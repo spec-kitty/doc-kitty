@@ -26,7 +26,12 @@ test.describe('Diagram legibility (#369, #370)', () => {
     test(`labels fit and contrast; edges contrast — ${width}px`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       await gotoInMode(page, ROUTES.diagramContrast, modeOf(testInfo.project.name));
-      test.skip((await renderModeOf(page)) === 'client', 'build-render defects; this dist renders diagrams client-side');
+      const renderMode = await renderModeOf(page);
+      // CI builds the example in build mode (build-example sets DK_DIAGRAM_BUILD_RENDER),
+      // so a client-mode dist there is a broken build, not a reason to skip.
+      if (process.env.CI) expect(renderMode, 'CI serves a build-rendered dist').toBe('build');
+      test.skip(renderMode === 'client', 'build-render defects; this dist renders diagrams client-side');
+      await page.locator('figure.dk-diagram .dk-lightbox__trigger').first().waitFor();
       await page.evaluate(() => document.fonts.ready);
 
       const report = await measureLegibility(page);
