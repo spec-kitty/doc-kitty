@@ -13,3 +13,6 @@ section: Added
   load. Without the key, nothing changes. See
   [ADR-0088](docs/adr/0088-required-fields-when-status.md) and the
   [consumer setup guide](docs/guides/consumer-setup.md).
+  The Kitty Variation doctrine pack (1.0.0, unreleased) and the
+  `doc-kitty-write` skill now tell agents to leave such a page `draft` rather
+  than fabricate the field.

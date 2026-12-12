@@ -56,7 +56,7 @@ export const PACK_NAME = 'kitty-variation';
  * removed rule is a major one, a wording fix is a patch.
  */
 export const PACK_RELEASES = Object.freeze({
-  '1.0.0': 'sha256:6f76c1126fea6781ad770ff382a7abdf64f6a8629fceb7686e75c3e453f94eb9',
+  '1.0.0': 'sha256:290acdd23ad9882872c41d2ff724536a433123d009c9554c1e459c9e98abf03b',
 });
 
 /** The pack version: the last entry of {@link PACK_RELEASES}. */
@@ -154,7 +154,7 @@ const PRINCIPLES = /** @type {Principle[]} */ ([
   },
   {
     name: 'Metadata is never fabricated',
-    description: 'Optional fields (`authors`, `related`, `tags`, `sources`, `stale_after`, the `agent` block) are added only when a real value exists. An agent never sets `verified`; that is a human action.',
+    description: 'Optional fields (`authors`, `related`, `tags`, `sources`, `stale_after`, the `agent` block) are added only when a real value exists. An agent never sets `verified`; if a status needs a field it cannot fill, the page stays `draft`.',
   },
   {
     name: 'One concern per file, kebab-case names',

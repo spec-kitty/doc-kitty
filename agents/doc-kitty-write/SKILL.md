@@ -53,6 +53,9 @@ only), `sources` (only with a real citation), `stale_after` (`security/*` and
 `configuration/*`: +6mo; `architecture/*`, `context/*`, `integrations/*`: +12mo),
 and the Kitty `agent` block when you want to tune agent-API visibility/priority.
 Never set `verified` — that's a human action.
+If the docs charter requires a field for the page's status
+(`required_fields.when_status` in `_meta/charter.yaml`) and you cannot fill it
+with a real value, leave the page `doc_status: draft`.
 
 ## ADR rules
 
