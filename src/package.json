@@ -53,6 +53,7 @@
     "dockitty-check-redirect-coverage": "./scripts/check-redirect-coverage.mjs",
     "dockitty-generate-legacy-redirects": "./scripts/generate-legacy-redirects.mjs",
     "dockitty-validate-catalog": "./scripts/validate-catalog.mjs",
+    "dockitty-adr-index": "./scripts/generate-adr-index.mjs",
     "dockitty-new-doc": "./scripts/new-doc.mjs",
     "dockitty-scaffold": "./scripts/scaffold.mjs",
     "dockitty-generate-feature-pages": "./scripts/generate-feature-pages.mjs",

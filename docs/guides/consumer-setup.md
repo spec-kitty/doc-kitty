@@ -2,7 +2,7 @@
 title: Consumer setup — build a docsite from the published toolkit
 description: The install → configure → theme → build path for a net-new adopter, using only the published @spec-kitty/doc-toolkit surface.
 doc_status: active
-updated: 2026-11-25T00:00:00Z
+updated: 2026-12-12T00:00:00Z
 type: Guide
 kind: How-To
 tags: [adoption, setup, consumer, theming, release]
@@ -691,6 +691,43 @@ The other binaries are `dockitty-check-redirect-coverage`,
 [Gherkin feature pages](#optional-gherkin-feature-pages) below). The same files are
 also importable as `@spec-kitty/doc-toolkit/scripts/<name>.mjs`.
 
+### Keep the ADR index honest
+
+If your docs hold ADRs with an index table in `docs/adr/README.md`,
+`dockitty-adr-index` writes that table from the ADR files and checks it in CI:
+
+```sh
+pnpm exec dockitty-adr-index                 # rewrite the table in docs/adr/README.md
+pnpm exec dockitty-adr-index --check         # exit 1 when the table is stale
+pnpm exec dockitty-adr-index --check-ids     # exit 1 when two ADRs share an id
+```
+
+`--check-ids` names both files of every shared id, for example
+`0072: 0072-a.md, era/0072-b.md`. It reads ids by your charter's
+[`adr.id`](#8-govern-your-docs--the-documentation-charter) rule, so it covers
+numbered and date-named ADRs, era folders included. `--dir` names the ADR folder
+(default `docs/adr`), `--readme` the index file (default `<dir>/README.md`),
+`--docs-root` the folder whose `_meta/charter.yaml` gives the id rule (default
+the parent of `--dir`), and `--docs` your site's docs folder, so ADRs in an
+[excluded folder](#leave-folders-out-of-the-site) stay out of the table. The
+command replaces only the table and keeps the prose above and below it.
+
+Like the other gates, it exits 0 on success, 1 when a check fails, and 2 on a
+usage error: an unknown option, a missing value, `--check` with `--check-ids`,
+a folder or README that does not exist, a README with no table, or a malformed
+`adr.id`. A CI step:
+
+```yaml
+- name: ADR index
+  run: |
+    pnpm exec dockitty-adr-index --dir docs/adr --check
+    pnpm exec dockitty-adr-index --dir docs/adr --check-ids
+```
+
+Before 0.8.0 there was no bin, and some sites called the script by its path in
+the installed package. That path keeps working, but the bin is the published
+interface: switch to it.
+
 **Links between pages.** You can write either form. A root-absolute route such as
 `/guides/setup/` works as it did. A relative link to another page's Markdown file,
 such as `[setup](../guides/setup.md)` or `[setup](./setup.md#install)`, is now
@@ -856,8 +893,8 @@ The governable dimensions:
   ```
 
   When an ADR has no body `## Status` section, its frontmatter `status` is shown,
-  and when it has no `updated`, its frontmatter `date`. The generator reads the
-  charter next to its `--dir` (`docs/adr` → `docs/_meta/charter.yaml`); pass
+  and when it has no `updated`, its frontmatter `date`. The generator
+  (`dockitty-adr-index`) reads the charter next to its `--dir` (`docs/adr` → `docs/_meta/charter.yaml`); pass
   `--docs-root` when it lives elsewhere. See
   [ADR-0069](/adr/0069-configurable-adr-id-and-frontmatter-status/).
 
