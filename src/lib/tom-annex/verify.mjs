@@ -96,6 +96,10 @@ export function tomAnnexProblems({ graph, indexLinks, annexText, pageBuilt, site
   }
 
   const prefix = sitePrefix ?? prefixFromSelf(indexLinks);
+  if (prefix === undefined) {
+    problems.push('evidence index: api/index.json has no _links.self and no site prefix was given, so evidence URLs cannot be checked');
+    return problems;
+  }
   const pages = new Map(graph.nodes.map((n) => [n.id, n]));
   /** @type {Set<string>} */
   const expected = new Set();
@@ -105,7 +109,11 @@ export function tomAnnexProblems({ graph, indexLinks, annexText, pageBuilt, site
       problems.push(`evidence index: the content graph's page ${edge.source} has no href`);
       continue;
     }
-    expected.add(triple(String(edge.target).slice(MEASURE_PREFIX.length), edge.scope === 'organisation' ? 'organisation' : 'system', new URL(href.replace(/^\//, ''), prefix).href));
+    if (edge.scope !== 'system' && edge.scope !== 'organisation') {
+      problems.push(`evidence index: the content graph's classified-as edge from ${edge.source} has scope ${JSON.stringify(edge.scope)}, expected system or organisation`);
+      continue;
+    }
+    expected.add(triple(String(edge.target).slice(MEASURE_PREFIX.length), edge.scope, new URL(href.replace(/^\//, ''), prefix).href));
   }
 
   /** @type {Set<string>} */
@@ -179,9 +187,11 @@ function accountingProblems(covered, uncovered, catalogIds) {
  * The site prefix (origin + base, with a trailing slash), read from the index's own `self` link.
  *
  * @param {Record<string, { href?: string }>} indexLinks
+ * @returns {string | undefined} undefined when there is no `self` link
  */
 function prefixFromSelf(indexLinks) {
-  const self = indexLinks?.self?.href ?? 'http://localhost:4321/api/index.json';
+  const self = indexLinks?.self?.href;
+  if (typeof self !== 'string') return undefined;
   return self.replace(/api\/index\.json$/, '');
 }
 
