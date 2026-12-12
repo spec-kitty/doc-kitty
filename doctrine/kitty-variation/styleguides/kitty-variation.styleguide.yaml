@@ -29,7 +29,7 @@ principles:
   - name: Plans, ADRs and architecture keep their tense
     description: "Plans describe the future, ADRs record the past and architecture describes the present. An accepted ADR is immutable: supersede it. Its decision status lives in the body `## Status`, not in `doc_status`."
   - name: Metadata is never fabricated
-    description: Optional fields (`authors`, `related`, `tags`, `sources`, `stale_after`, the `agent` block) are added only when a real value exists. An agent never sets `verified`; that is a human action.
+    description: Optional fields (`authors`, `related`, `tags`, `sources`, `stale_after`, the `agent` block) are added only when a real value exists. An agent never sets `verified`; if a status needs a field it cannot fill, the page stays `draft`.
   - name: One concern per file, kebab-case names
     description: File and directory names are lowercase kebab-case. Keep one concern per file and split a file past about 300 lines.
 patterns:
