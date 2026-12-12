@@ -215,6 +215,22 @@ export function clientDiagramsDrawn() {
 }
 
 /** Print one document; returns the PDF bytes before the post-pass. */
+/**
+ * `promise`, or a rejection with `message` once `ms` pass first.
+ * @template T
+ * @param {Promise<T>} promise
+ * @param {number} ms
+ * @param {string} message
+ * @returns {Promise<T>}
+ */
+function withTimeout(promise, ms, message) {
+  let timer;
+  const expiry = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([promise, expiry]).finally(() => clearTimeout(timer));
+}
+
 async function printDocument(browser, origin, doc, timeout) {
   const context = await browser.newContext();
   try {
@@ -233,7 +249,9 @@ async function printDocument(browser, origin, doc, timeout) {
     // Lazy images below the fold would print blank, or not, depending on timing: load
     // every image now and wait for each to decode (a broken one is not this command's
     // concern; the link gates own it).
-    await page.evaluate(async () => {
+    // Bounded by --timeout: an image on an unresponsive host would otherwise hold the
+    // print until Chromium's own network timeout, minutes later.
+    await withTimeout(page.evaluate(async () => {
       const images = [...document.images];
       for (const img of images) img.loading = 'eager';
       await Promise.all(images.map((img) => (img.complete ? img.decode() : new Promise((r) => {
@@ -241,7 +259,7 @@ async function printDocument(browser, origin, doc, timeout) {
         img.addEventListener('error', r, { once: true });
       })).catch(() => undefined)));
       await document.fonts.ready;
-    });
+    }), timeout, `${doc.route}: images and fonts did not load within ${timeout} ms`);
     await page.waitForLoadState('networkidle', { timeout });
     if ((await page.locator('pre.mermaid').count()) > 0) {
       try {
