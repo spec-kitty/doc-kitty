@@ -22,7 +22,7 @@
   "mission_base_sha": "3b0db70233907b1256efb30134ef76a1514bf8e4",
   "mission_branch": "kitty/mission-large-hubs-paged-hub-listing-01M84WYV",
   "mission_id": "01M84WYVDYWGBH777TED2ZYGC8",
-  "mission_number": null,
+  "mission_number": 23,
   "mission_slug": "large-hubs-paged-hub-listing-01M84WYV",
   "mission_type": "software-dev",
   "pr_bound": true,
