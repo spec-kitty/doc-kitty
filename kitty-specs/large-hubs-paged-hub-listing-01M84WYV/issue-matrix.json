@@ -25,7 +25,7 @@
       "wp": null
     },
     "#342": {
-      "evidence_ref": "spec.md Input: the mission's own issue (WP01-WP07)",
+      "evidence_ref": "WP01-WP07; paged hub listing; sitemap ruling recorded #342 comment 7659768777",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -33,7 +33,7 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "in-mission",
+      "verdict": "fixed",
       "wp": "WP01"
     },
     "#343": {
