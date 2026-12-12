@@ -175,7 +175,7 @@ describe('tomAnnexIntegration mounts the route only for a classified site (WP03 
     expect(plugins).toHaveLength(1);
     // The route gets the site root, so the stamp's digest does not depend on the build's working directory.
     const load = (plugins[0] as { load: (id: string) => string }).load('\0virtual:doc-kitty/tom-annex');
-    expect(load).toContain(JSON.stringify(root));
+    expect(load).toContain(`"root":${JSON.stringify(`${root}/`)}`);
   });
 
   it('injects nothing and adds no plugin for a site with no classified page (same tree, unclassified)', async () => {

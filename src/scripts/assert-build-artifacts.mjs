@@ -651,6 +651,13 @@ async function assertTomClassification(distDir, index, builtRelOf) {
  */
 async function assertTomAnnex(distDir, index, builtRelOf, optedIn) {
   const { graph } = await loadContentGraph(distDir, index, builtRelOf);
+  if (optedIn === undefined) {
+    // No site config was found, so the opt-in is unknown: a site with classified pages cannot be vouched for.
+    if (graph.edges.some((e) => e.rel === 'classified-as')) {
+      fail('evidence index: the content graph has classified-as edges, but no astro config was found to say whether the site opted in (`tomAnnex: true`); pass --site-root or --astro-config');
+    }
+    optedIn = false;
+  }
   const annexPath = path.join(distDir, 'api', 'tom-annex.json');
   const annexText = existsSync(annexPath) ? await readFile(annexPath, 'utf8') : undefined;
   const pageBuilt = (url) => {
@@ -2595,7 +2602,9 @@ async function main() {
       astroConfig,
       tool: 'assert-build-artifacts',
     });
-    tomAnnexOptedIn = config?.tomAnnex === true;
+    // No config at all cannot be read as "did not opt in": a classified site would then pass with no index.
+    if (config === null) tomAnnexOptedIn = undefined;
+    else tomAnnexOptedIn = config.tomAnnex === true;
   } catch (err) {
     process.stderr.write(`${err instanceof ConfigEvalError ? evalRefusal(err, 'assert-build-artifacts') : err.message}\n`);
     process.exit(2);

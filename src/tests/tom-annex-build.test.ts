@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOM_ANNEX_LABEL } from '../lib/tom-annex/core.mjs';
 import { tomAnnexProblems } from '../lib/tom-annex/verify.mjs';
+import { evaluateSiteConfig } from '../scripts/site-config-eval.mjs';
 import { loadMeasuresCatalog } from '../lib/measures-loader.mjs';
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -117,7 +118,8 @@ function gateProblems(variant: Variant): string[] {
     pageBuilt: (url: string) =>
       url.startsWith(prefix) && existsSync(dist(variant, url.slice(prefix.length), 'index.html')),
     catalogIds: loadMeasuresCatalog(path.join(siteDir(variant), 'docs')).records.map((r: { id: string }) => r.id),
-    optedIn: variant !== 'optout',
+    // The opt-in as the gate reads it: from the evaluated site config, so the DK_TOM_ANNEX handoff is exercised.
+    optedIn: evaluateSiteConfig({ siteRoot: siteDir(variant), tool: 'tom-annex-build-test' }).config?.tomAnnex === true,
   });
 }
 
