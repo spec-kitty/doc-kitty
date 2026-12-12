@@ -166,20 +166,34 @@ describe('without when_status, governance keeps its old shape (byte-identical)',
 });
 
 // The parity table: each row is one page; the gate and the build must agree.
-const ROWS: { name: string; rel: string; fields: Record<string, unknown>; rejects: boolean }[] = [
+const STAMP = { by: 'doc-kitty-gherkin/9.9.9', at: '2026-12-01T00:00:00Z' };
+// A consumer that sets `gherkin.section` narrows the producer's scope to it.
+const NARROWED = { 'doc-kitty-gherkin': { type: 'section' as const, section: 'behaviour' } };
+const ROWS: {
+  name: string;
+  rel: string;
+  fields: Record<string, unknown>;
+  rejects: boolean;
+  scopes?: Record<string, { type: 'section'; section: string }>;
+}[] = [
   { name: 'active without verified', rel: 'guides/approved.md', fields: { doc_status: 'active' }, rejects: true },
   { name: 'active with an empty verified list', rel: 'guides/empty.md', fields: { doc_status: 'active', verified: [] }, rejects: true },
   { name: 'active with verified', rel: 'guides/ok.md', fields: { doc_status: 'active', verified: VERIFIED }, rejects: false },
   { name: 'active with one bare verified mapping', rel: 'guides/bare.md', fields: { doc_status: 'active', verified: VERIFIED[0] }, rejects: false },
   { name: 'draft without verified', rel: 'guides/wip.md', fields: { doc_status: 'draft' }, rejects: false },
   { name: 'a generated glossary page (exempt)', rel: 'glossary/terms.md', fields: { doc_status: 'active', kind: 'Glossary' }, rejects: false },
+  { name: 'a stamped page inside the narrowed gherkin section (exempt)', rel: 'behaviour/f.md', fields: { doc_status: 'active', generated: STAMP }, rejects: false, scopes: NARROWED },
+  { name: 'a stamped page outside the narrowed gherkin section', rel: 'guides/f.md', fields: { doc_status: 'active', generated: STAMP }, rejects: true, scopes: NARROWED },
 ];
 
 describe('the gate: validate() with whenStatus', () => {
   for (const row of ROWS) {
     it(`${row.name}: ${row.rejects ? 'rejects' : 'accepts'}`, () => {
       const data = matter(page(row.fields)).data;
-      const { problems } = validate(row.rel, data, undefined, undefined, { whenStatus: { active: ['verified'] } });
+      const { problems } = validate(row.rel, data, undefined, undefined, {
+        whenStatus: { active: ['verified'] },
+        producerScopes: row.scopes,
+      });
       if (row.rejects) expect(problems).toEqual([statusFieldProblem('verified', 'active')]);
       else expect(problems).toEqual([]);
     });
@@ -224,7 +238,11 @@ describe('the build: docKittyDocsLoader with the charter rule', () => {
   type Entry = { id: string; data: Record<string, unknown>; digest?: string; filePath?: string };
 
   /** Load a docs tree through the loader, parsing frontmatter with the real build schema. */
-  async function load(files: Record<string, string>, seeded: Entry[] = []): Promise<Map<string, Entry>> {
+  async function load(
+    files: Record<string, string>,
+    seeded: Entry[] = [],
+    producerScopes?: Record<string, { type: 'section'; section: string }>,
+  ): Promise<Map<string, Entry>> {
     const { root, docs } = docsTree(files);
     const entries = new Map<string, Entry>(seeded.map((e) => [e.id, e]));
     const store = {
@@ -257,7 +275,7 @@ describe('the build: docKittyDocsLoader with the charter rule', () => {
         } }],
       ]),
     };
-    const loader = docKittyDocsLoader({ base: docs });
+    const loader = docKittyDocsLoader({ base: docs, producerScopes });
     await loader.load(context as unknown as Parameters<typeof loader.load>[0]);
     return entries;
   }
@@ -265,7 +283,7 @@ describe('the build: docKittyDocsLoader with the charter rule', () => {
   for (const row of ROWS) {
     it(`${row.name}: the build ${row.rejects ? 'rejects' : 'accepts'}, as the gate does`, async () => {
       const files = { '_meta/charter.yaml': RULE, [row.rel]: page(row.fields) };
-      const run = load(files);
+      const run = load(files, [], row.scopes);
       if (row.rejects) {
         await expect(run).rejects.toThrow(`docs/${row.rel}: ${statusFieldProblem('verified', 'active')}`);
       } else {
