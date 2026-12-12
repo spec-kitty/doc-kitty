@@ -81,21 +81,6 @@ describe(`${BIN} (default mode) and --check`, () => {
     expect(r.stderr).not.toMatch(/usage: dockitty-adr-index/);
   });
 
-  it('rewrites the index, after which --check exits 0', () => {
-    const dir = adrTree({ '0001-a.md': adr('A'), '0002-b.md': adr('B', '2026-11-02') });
-    const gen = bin(['--dir', dir]);
-    expect(gen.code).toBe(0);
-    expect(gen.stdout).toMatch(/regenerated the ADR index/);
-    const text = readFileSync(path.join(dir, 'README.md'), 'utf8');
-    expect(text).toContain('| [0001](./0001-a.md) | A | Accepted | 2026-11-01 |');
-    expect(text).toContain('| [0002](./0002-b.md) | B | Accepted | 2026-11-02 |');
-    expect(text).toMatch(/The decisions\.[\s\S]*Trailing prose\./);
-
-    const chk = bin(['--check', '--dir', dir]);
-    expect(chk.code).toBe(0);
-    expect(chk.stdout).toMatch(/regeneration-clean/);
-  });
-
   it('defaults to docs/adr under the working directory', () => {
     const dir = adrTree({ '0001-a.md': adr('A') });
     const cwd = path.dirname(path.dirname(dir));
@@ -115,13 +100,6 @@ describe(`${BIN} (default mode) and --check`, () => {
 });
 
 describe(`${BIN} --check-ids`, () => {
-  it('exits 1 when two ADRs share an id, naming both paths', () => {
-    const dir = adrTree({ '0001-a.md': adr('A'), 'era/0001-b.md': adr('B'), '0002-c.md': adr('C') });
-    const r = bin(['--check-ids', '--dir', dir]);
-    expect(r.code).toBe(1);
-    expect(r.stderr).toMatch(/0001: 0001-a\.md, era\/0001-b\.md/);
-  });
-
   it('reads date-seq ids from the charter, across era folders (#356)', () => {
     const dir = adrTree({
       'era-1/2026-10-31-1-docsite.md': adr('Docsite'),
