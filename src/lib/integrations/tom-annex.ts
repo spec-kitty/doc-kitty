@@ -12,6 +12,7 @@
  */
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import type { IndexBasenameOption } from '../metadata.js';
 import { hasPublishedClassifiedPages } from '../tom-annex/scan.mjs';
@@ -24,11 +25,12 @@ export function tomAnnexIntegration(docsDir: string, indexBasename: IndexBasenam
   return {
     name: 'doc-kitty:tom-annex',
     hooks: {
-      'astro:config:setup': ({ injectRoute, updateConfig }) => {
+      'astro:config:setup': ({ config, injectRoute, updateConfig }) => {
         const docsRoot = path.resolve(process.cwd(), docsDir);
         if (!hasPublishedClassifiedPages(docsRoot, indexBasename)) return;
         const resolved = `\0${TOM_ANNEX_MODULE_ID}`;
-        const options = { docsDir, ...(indexBasename !== undefined ? { indexBasename } : {}) };
+        // The site root names the source files in the stamp's digest, so it does not vary with the build's working directory.
+        const options = { docsDir, root: fileURLToPath(config.root), ...(indexBasename !== undefined ? { indexBasename } : {}) };
         updateConfig({
           vite: {
             plugins: [

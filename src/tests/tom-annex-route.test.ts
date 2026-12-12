@@ -85,9 +85,11 @@ describe('the served index carries the ADR-0087 stamp (WP06 T029)', () => {
     const { graph: g, catalog: c } = canonical();
     const root = docsTree(g);
     state.site = siteGraph(g, c, root);
-    const text = await served();
+    // Built from a directory other than the site root: the digest names sources relative to the root the integration gives.
+    const siteRoot = path.dirname(root);
+    const text = await (await tomAnnexRoute({ docsDir: 'docs', root: siteRoot })({ site: SITE } as never)).text();
     const annex = JSON.parse(text);
-    const rel = (f: string) => path.relative(process.cwd(), path.join(root, f)).split(path.sep).join('/');
+    const rel = (f: string) => path.relative(siteRoot, path.join(root, f)).split(path.sep).join('/');
     const evidencePages = evidenceSourceFiles(g, (state.site as ReturnType<typeof siteGraph>).locations).map((f: string) => ({
       path: rel(f),
       bytes: readFileSync(path.join(root, f)),
@@ -153,15 +155,16 @@ describe('tomAnnexIntegration mounts the route only for a classified site (WP03 
     const plugins: unknown[] = [];
     const hook = tomAnnexIntegration(root, undefined).hooks['astro:config:setup'] as (args: unknown) => void;
     hook({
+      config: { root: new URL(`file://${root}/`) },
       injectRoute: (r: (typeof injected)[number]) => injected.push(r),
       updateConfig: (c: { vite?: { plugins?: unknown[] } }) => plugins.push(...(c.vite?.plugins ?? [])),
     });
-    return { injected, plugins };
+    return { injected, plugins, root };
   };
   const page = (data: string) => `---\ntitle: "T"\ndoc_status: "active"\n${data}---\n\nBody.\n`;
 
   it('injects /api/tom-annex.json, prerendered, when a published page is classified', async () => {
-    const { injected, plugins } = await setup({
+    const { injected, plugins, root } = await setup({
       'README.md': page(''),
       'security/audit.md': page('tom_classification:\n  - measure: events-logging\n'),
     });
@@ -169,6 +172,9 @@ describe('tomAnnexIntegration mounts the route only for a classified site (WP03 
       { pattern: '/api/tom-annex.json', entrypoint: '@spec-kitty/doc-toolkit/routes/tom-annex-injected', prerender: true },
     ]);
     expect(plugins).toHaveLength(1);
+    // The route gets the site root, so the stamp's digest does not depend on the build's working directory.
+    const load = (plugins[0] as { load: (id: string) => string }).load('\0virtual:doc-kitty/tom-annex');
+    expect(load).toContain(JSON.stringify(root));
   });
 
   it('injects nothing and adds no plugin for a site with no classified page (same tree, unclassified)', async () => {

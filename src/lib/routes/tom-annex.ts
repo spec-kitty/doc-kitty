@@ -28,10 +28,12 @@ import { siteContentGraph } from './site-graph.js';
 export interface TomAnnexRouteOptions {
   /** The docs directory, relative to the project root (the integration's `docsDir`). */
   docsDir: string;
+  /** The site root (absolute): source files are named relative to it in the stamp's digest. Defaults to the working directory. */
+  root?: string;
   indexBasename?: IndexBasenameOption;
 }
 
-export function tomAnnexRoute({ docsDir, indexBasename }: TomAnnexRouteOptions): APIRoute {
+export function tomAnnexRoute({ docsDir, root, indexBasename }: TomAnnexRouteOptions): APIRoute {
   return async ({ site }) => {
     const { graph, measures, docsRoot, locations } = await siteContentGraph({ docsDir, indexBasename });
     // The mount was decided by a frontmatter scan at config time (scan.mjs). A
@@ -46,7 +48,7 @@ export function tomAnnexRoute({ docsDir, indexBasename }: TomAnnexRouteOptions):
     const annex = buildTomAnnex(graph, measures, { site, base });
     const source = (rel: string) => {
       const abs = path.join(docsRoot, rel);
-      return { path: path.relative(process.cwd(), abs).split(path.sep).join('/'), bytes: readFileSync(abs) };
+      return { path: path.relative(root ?? process.cwd(), abs).split(path.sep).join('/'), bytes: readFileSync(abs) };
     };
     const inputs = annexInputs({
       evidencePages: evidenceSourceFiles(graph, locations).map(source),
