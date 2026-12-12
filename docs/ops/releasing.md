@@ -75,10 +75,16 @@ The visibility is a setting on the package, not something the release workflow
 sets. Only an org owner can change it, on the package settings page reached from
 the repository's [Packages page](https://github.com/spec-kitty/doc-kitty/packages).
 
-**Last verified by an org owner:** 2026-12-12, by the Architect (#466).
+**Last verified by an org owner:** 2026-12-12, by the Architect (#466). The
+same day, the release workflow's `visibility` job read the setting back as
+public on its own
+([rehearsal run](https://github.com/spec-kitty/doc-kitty/actions/runs/48987572371),
+dispatched on `main` at `0b0f063`).
 
 **Install with a workflow's `GITHUB_TOKEN`, including from fork pull requests:**
-expected, **not verified**. The install guides state it as expected and keep a
+expected, **still not verified**. The rehearsal above shows only that this
+repository's own `GITHUB_TOKEN` can read the package's metadata; it says nothing
+about a token from another repository or a fork pull request installing it. The install guides state it as expected and keep a
 `read:packages` PAT secret as the fallback. To verify it, run a workflow in
 another repository (ideally a consumer's, and a fork pull request there) that
 installs the toolkit with only `GITHUB_TOKEN` and `packages: read`, record the
@@ -93,14 +99,16 @@ guide and the install page.
   runs after a publish and on a rehearsal. A read that shows a different
   visibility from this table fails the job, and so does a missing token or an
   HTTP 404 (the package exists after a publish, so a 404 means it is invisible to
-  the token). GitHub documents that endpoint for classic tokens only, so the
-  run's token may be refused (401 or 403); then the job stays green, prints a
-  warning and adds a "NOT verified" line to the run summary, and the
-  manual check below is required. If the release `GITHUB_TOKEN` turns out to be
-  refused on every run, switch to an org read-only token secret. The script's
+  the token). The run's `GITHUB_TOKEN` can read this endpoint: the 2026-12-12
+  [rehearsal](https://github.com/spec-kitty/doc-kitty/actions/runs/48987572371)
+  logged `@spec-kitty/doc-toolkit is public, as recorded.`, although GitHub
+  documents the endpoint for classic tokens only. If the token is ever refused
+  (401 or 403), the job stays green, prints a warning and adds a "NOT verified"
+  line to the run summary, and the manual check below is required. If that
+  starts to happen on every run, switch to an org read-only token secret. The script's
   `PACKAGES` list mirrors the table above: change both together.
-- **Manual check.** When the `visibility` job warns instead of reading the
-  value, or after changing the table, an org owner opens the package settings
+- **Manual check.** Needed only when the `visibility` job warns instead of
+  reading the value, or after changing the table: an org owner opens the package settings
   page, confirms the visibility matches, and updates the *Last verified* date
   above through a PR.
 

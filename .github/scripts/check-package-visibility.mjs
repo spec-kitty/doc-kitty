@@ -14,8 +14,10 @@
 //   error   — also: no token (a configuration bug), or HTTP 404. The package
 //             exists once published, so a 404 means it is invisible to this
 //             token, which is the failure this check exists to catch.
-//   warning — the token was refused (401 or 403: GitHub documents this endpoint
-//             for classic tokens only, so GITHUB_TOKEN may be refused), or the
+//   warning — the token was refused (401 or 403). GitHub documents this endpoint
+//             for classic tokens only, but the release run's GITHUB_TOKEN read
+//             it on 2026-12-12 (Actions run 48987572371); this path is the
+//             fallback if that ever changes. Also: the
 //             request failed or returned another status. The job stays green,
 //             prints a loud warning that points at the manual checklist item in
 //             releasing.md, and adds a "NOT verified" line to the run summary.
