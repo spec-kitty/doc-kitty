@@ -389,7 +389,7 @@ export function parseArgs(argv) {
     else if (a === '--check-ids') args.checkIds = true;
     else if (VALUE_OPTIONS.has(a)) {
       const value = argv[i + 1];
-      if (value === undefined || value === '' || value.startsWith('--')) throw new UsageError(`${a} needs a value`);
+      if (value === undefined || value === '' || value.startsWith('-')) throw new UsageError(`${a} needs a value`);
       args[VALUE_OPTIONS.get(a)] = value;
       i++;
     } else if (a.startsWith('-')) throw new UsageError(`unknown option ${a}`);

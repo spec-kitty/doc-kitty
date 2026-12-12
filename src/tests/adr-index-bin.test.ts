@@ -130,6 +130,7 @@ describe(`${BIN} usage errors exit 2`, () => {
     [['extra'], /unexpected argument extra/],
     [['--dir'], /--dir needs a value/],
     [['--readme', '--check'], /--readme needs a value/],
+    [['--dir', '-x'], /--dir needs a value/],
     [['--check', '--check-ids'], /separate modes/],
   ])('%j', (args, message) => {
     const r = bin(args as string[]);
