@@ -8,6 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
+  builtRoute,
   dropUnbuiltListingAlternates,
   listingAlternateTargets,
   unbuiltListingAlternates,
@@ -89,7 +90,10 @@ describe('dropUnbuiltListingAlternates', () => {
     const elsewhere = `<link rel="alternate" hreflang="fr" href="https://example.test/other/fr/missions/page/9/"/>`;
     expect(dropUnbuiltListingAlternates(elsewhere, BASE, built)).toBe(elsewhere);
     const encoded = `<link rel="alternate" hreflang="fr" href="https://example.test${BASE}/fr/caf%C3%A9/page/2/"/>`;
-    expect(dropUnbuiltListingAlternates(encoded, BASE, new Set(['fr/café/page/2']))).toBe(encoded);
+    // The built set comes from Astro's pathnames, which may be percent-encoded and,
+    // under build.format 'file', end in .html (R5): builtRoute decodes and trims both.
+    const builtEncoded = new Set([builtRoute('fr/caf%C3%A9/page/2.html')]);
+    expect(dropUnbuiltListingAlternates(encoded, BASE, builtEncoded)).toBe(encoded);
     expect(dropUnbuiltListingAlternates(encoded, BASE, new Set())).toBe('');
   });
 
