@@ -71,8 +71,8 @@ consumer's authority model. Each consumer states its own rule.
    schema's keys.
 
 3. **v1 checks presence only.** A field counts as missing when it is absent,
-   `null`, an empty string or an empty list (`verified: []` records no
-   verification). The rule does not constrain the field's content. For example,
+   `null`, a string of only whitespace, an empty list or an empty mapping
+   (`verified: []` records no verification). The rule does not constrain the field's content. For example,
    it does not check that `verified[].by` matches `^human:`. Presence answers
    Wayfinder's recorded gap. A content rule needs its own small language (which
    path, which pattern, any or all entries), and the evidence does not show what

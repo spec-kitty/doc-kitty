@@ -1011,9 +1011,9 @@ function parseWhenStatus(raw, source, legalStatuses) {
  *
  * The page's status is its `doc_status`, or `draft` when it has none (the build
  * schema's default, so the gate reads an absent status the way the build does).
- * A field is missing when it is absent, `null`, an empty string, or an empty
- * list: `verified: []` records no verification. v1 checks presence only, not
- * the field's content.
+ * A field is missing when it is absent, `null`, a string of only whitespace, an
+ * empty list, or an empty mapping (`{}`): `verified: []` records no verification.
+ * v1 checks presence only, not the field's content.
  *
  * @param {Record<string, unknown>} data The page's frontmatter.
  * @param {Record<string, string[]> | undefined} whenStatus
@@ -1024,15 +1024,18 @@ export function missingStatusFields(data, whenStatus) {
   const status = raw === undefined || raw === null ? 'draft' : String(raw);
   if (whenStatus === undefined || !Object.hasOwn(whenStatus, status)) return { status, fields: [] };
   const fields = whenStatus[status].filter((field) => {
-    const value = data[field];
-    return (
-      value === undefined ||
-      value === null ||
-      value === '' ||
-      (Array.isArray(value) && value.length === 0)
-    );
+    return !isPresent(data[field]);
   });
   return { status, fields };
+}
+
+/** Whether a frontmatter value counts as present for `when_status` (ADR-0088). */
+function isPresent(value) {
+  if (value === undefined || value === null) return false;
+  if (typeof value === 'string') return value.trim() !== '';
+  if (Array.isArray(value)) return value.length > 0;
+  const plain = typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
+  return !(plain && Object.keys(value).length === 0);
 }
 
 /**
