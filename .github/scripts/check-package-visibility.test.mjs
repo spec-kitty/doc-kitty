@@ -1,0 +1,61 @@
+// Offline proof of the release workflow's package visibility decision (#466).
+// Runnable: `node --test .github/scripts/*.test.mjs`.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { decideVisibility, PACKAGES } from './check-package-visibility.mjs';
+
+const base = { name: 'doc-toolkit', expected: 'public' };
+
+test('matching visibility → ok', () => {
+  const r = decideVisibility({ ...base, status: 200, body: { visibility: 'public' } });
+  assert.equal(r.level, 'ok');
+});
+
+test('private when public is recorded → error (job fails)', () => {
+  const r = decideVisibility({ ...base, status: 200, body: { visibility: 'private' } });
+  assert.equal(r.level, 'error');
+  assert.match(r.message, /is private/);
+});
+
+test('internal when public is recorded → error', () => {
+  assert.equal(decideVisibility({ ...base, status: 200, body: { visibility: 'internal' } }).level, 'error');
+});
+
+for (const status of [401, 403, 404, 500]) {
+  test(`HTTP ${status} → warning, never a pass`, () => {
+    const r = decideVisibility({ ...base, status, body: { message: 'nope' } });
+    assert.equal(r.level, 'warning');
+    assert.match(r.message, /NOT verified/);
+    assert.match(r.message, /releasing\.md/);
+  });
+}
+
+test('request failure → warning', () => {
+  const r = decideVisibility({ ...base, error: 'ECONNRESET' });
+  assert.equal(r.level, 'warning');
+  assert.match(r.message, /NOT verified/);
+});
+
+test('200 without a visibility field → warning, not ok', () => {
+  assert.equal(decideVisibility({ ...base, status: 200, body: {} }).level, 'warning');
+  assert.equal(decideVisibility({ ...base, status: 200, body: undefined }).level, 'warning');
+});
+
+test('PACKAGES records doc-toolkit as public, and only decided packages', () => {
+  assert.deepEqual({ ...PACKAGES }, { 'doc-toolkit': 'public' });
+});
+
+test('releasing.md records the same visibility the script checks', () => {
+  const doc = readFileSync(new URL('../../docs/ops/releasing.md', import.meta.url), 'utf8');
+  for (const [name, visibility] of Object.entries(PACKAGES)) {
+    assert.match(doc, new RegExp(`\\| \`@spec-kitty/${name}\` \\| \\*\\*${visibility}\\*\\*`));
+  }
+});
+
+test('release.yml runs the check with packages: read', () => {
+  const wf = readFileSync(new URL('../workflows/release.yml', import.meta.url), 'utf8');
+  assert.match(wf, /node \.github\/scripts\/check-package-visibility\.mjs/);
+  assert.match(wf, /packages: read/);
+});

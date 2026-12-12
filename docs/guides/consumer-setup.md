@@ -2,7 +2,7 @@
 title: Consumer setup — build a docsite from the published toolkit
 description: The install → configure → theme → build path for a net-new adopter, using only the published @spec-kitty/doc-toolkit surface.
 doc_status: active
-updated: 2026-11-25T00:00:00Z
+updated: 2026-12-12T00:00:00Z
 type: Guide
 kind: How-To
 tags: [adoption, setup, consumer, theming, release]
@@ -47,9 +47,9 @@ The short version of this page is published on the docsite as
 If you just want the commands, this is the whole of
 [step 1](#1-authenticate-to-github-packages) and
 [step 2](#2-install-the-toolkit-and-its-peers) in one place. The toolkit lives on
-the **GitHub Packages** registry, so you need a GitHub token with `read:packages`
-(while the package is private, your account must also have read access to
-`spec-kitty/doc-kitty`). It takes **two** `.npmrc` files, because pnpm expands
+the **GitHub Packages** registry, so you need a GitHub token with `read:packages`.
+The package is public, so any such token works: your account needs no access to
+`spec-kitty/doc-kitty`. It takes **two** `.npmrc` files, because pnpm expands
 `${ENV_VAR}` only in the user-level one:
 
 ```ini
@@ -69,8 +69,9 @@ pnpm add @spec-kitty/doc-toolkit@0.7.1 astro@^7.4.0 @astrojs/starlight@^0.42.6 @
 
 Getting `401 Unauthorized` from `pnpm add`? The usual causes: the `_authToken`
 line is in the project `.npmrc` instead of `~/.npmrc` (pnpm ignores it there),
-the token has no `read:packages` scope, or your account has not been granted
-access to the package. The sections below walk through each step and then
+or the token has no `read:packages` scope. The package is public, so a missing
+grant on `spec-kitty/doc-kitty` should not be the cause; if a correct token
+still fails, open an issue. The sections below walk through each step and then
 configure, theme, and build the site.
 
 ## Prerequisites
@@ -79,6 +80,7 @@ configure, theme, and build the site.
 - A GitHub account with a **personal access token** that has the `read:packages`
   scope. GitHub Packages never serves npm packages anonymously, even public ones,
   so you need this to install — see [step 1](#1-authenticate-to-github-packages).
+  The toolkit is public, so the token needs no access to `spec-kitty/doc-kitty`.
 - A project directory with a `docs/` tree that follows the
   [DocKitty](/context/convention/) (section folders, a
   `README.md` section index per folder, required frontmatter). An empty tree is
@@ -130,6 +132,32 @@ workflow's built-in token as `NODE_AUTH_TOKEN`, and grant
 `permissions: packages: read` — setup-node writes the credential to a
 runner-level npmrc, so the env expansion works there too. GitHub's reference is
 [Installing a package](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#installing-a-package).
+
+Because the package is public, the workflow's own `GITHUB_TOKEN` is enough: you
+need no personal access token stored as a secret. That matters for **pull
+requests from forks**: GitHub gives them no repository secrets, so a PAT secret
+would be empty there, but their `GITHUB_TOKEN` still gets `packages: read` and
+can install a public package. A minimal job:
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+steps:
+  - uses: actions/setup-node@v4
+    with:
+      node-version: 22
+      registry-url: https://npm.pkg.github.com
+      scope: '@spec-kitty'
+  - run: pnpm install --frozen-lockfile
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+The visibility decision, and the date an org owner last verified it, are
+recorded in
+[Releasing, Package visibility](https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/releasing.md#package-visibility)
+(#466).
 
 ## 2. Install the toolkit and its peers
 

@@ -2,7 +2,7 @@
 title: Install the toolkit
 description: Install @spec-kitty/doc-toolkit 0.4.0 from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.
 doc_status: active
-updated: 2026-11-11T00:00:00Z
+updated: 2026-12-12T00:00:00Z
 type: Guide
 kind: How-To
 tags: [setup, install, consumer, release]
@@ -31,6 +31,8 @@ deprecated.
 - **pnpm** (`corepack enable`).
 - **A GitHub token with the `read:packages` scope.** The toolkit is published
   to the GitHub Packages npm registry, which never serves a package anonymously.
+  The package is public, so any such token works, and your account needs no
+  access to the toolkit's repository.
 
 The toolkit declares these peers. Your project installs them:
 
@@ -68,6 +70,8 @@ user-level one. The project file holds no secret; commit it:
 In GitHub Actions, use `actions/setup-node` with
 `registry-url: https://npm.pkg.github.com` and `scope: '@spec-kitty'`, pass the
 workflow token as `NODE_AUTH_TOKEN`, and grant `permissions: packages: read`.
+That token is enough because the package is public, so the install also works
+in pull requests from forks, which get no repository secrets.
 
 ## 2. Install the toolkit and its peers
 
@@ -79,8 +83,7 @@ pnpm add @spec-kitty/doc-toolkit@0.7.1 astro@^7.4.0 @astrojs/starlight@^0.42.6 @
 not add it yourself.
 
 A `401 Unauthorized` usually means the `_authToken` line sits in the project
-`.npmrc` (pnpm ignores it there), the token lacks `read:packages`, or your
-account cannot read the package.
+`.npmrc` (pnpm ignores it there) or the token lacks `read:packages`.
 
 ## 3. Wire the integrations in `astro.config.mjs`
 
