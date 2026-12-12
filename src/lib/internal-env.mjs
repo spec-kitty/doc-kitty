@@ -23,6 +23,7 @@
  * | DK_SERVED_SURFACES            | routes     | doc-kitty:served-surfaces routes:resolved | servedSurfaces() (served-surfaces.ts)    |
  * | DK_PDF_OPTIONS                | define     | defineDocKittyIntegrations               | pdfOptions() (pdf-options.ts): print route, PrintControl |
  * | DK_TOM_ANNEX                  | define     | defineDocKittyIntegrations               | site-config-eval (the evidence-index gate) |
+ * | DK_HUB_DATA                   | setup      | doc-kitty:route-shaping config:setup     | agent API, llms.txt, build id (#342)      |
  *
  * Readers read `process.env` at call time. Vite SSR evaluates the content config
  * and routes in a separate module graph, so module state would arrive empty.
@@ -95,6 +96,16 @@ export const DK_PDF_OPTIONS_ENV = 'DK_PDF_OPTIONS';
  */
 export const DK_TOM_ANNEX_ENV = 'DK_TOM_ANNEX';
 
+/**
+ * Absolute path of a JSON file holding `Array<[hubFolder, HubCap]>`: every
+ * published `kind: Hub` hub's cap, page size, count and children (#342/#429), the
+ * same data `virtual:doc-kitty/route-shaping` serves. A path, never the data (a big
+ * env string breaks every later child spawn, E2BIG; see hub-data-handoff.ts).
+ * Read by the agent API, `llms.txt` and the build identity. Absent until
+ * route shaping's `astro:config:setup`.
+ */
+export const DK_HUB_DATA_ENV = 'DK_HUB_DATA';
+
 /** Every internal handoff name. */
 export const INTERNAL_ENV_NAMES = Object.freeze([
   DK_INDEX_BASENAME_ENV,
@@ -110,6 +121,7 @@ export const INTERNAL_ENV_NAMES = Object.freeze([
   DK_SERVED_SURFACES_ENV,
   DK_PDF_OPTIONS_ENV,
   DK_TOM_ANNEX_ENV,
+  DK_HUB_DATA_ENV,
 ]);
 
 /**
