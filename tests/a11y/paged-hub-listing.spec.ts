@@ -35,11 +35,23 @@ test.describe('paged hub listing', () => {
       if (await next.evaluate((el) => el === document.activeElement)) break;
     }
     await expect(next).toBeFocused();
+    // The toolkit's ring, not the browser's default outline (which alone would
+    // pass a "shadow or outline" check): the shadow is the shared focus token,
+    // resolved through a probe so both are serialised the same way, and the
+    // outline is the transparent 2px fallback for forced colours.
     const ring = await next.evaluate((el) => {
       const style = getComputedStyle(el);
-      return { shadow: style.boxShadow, outline: style.outlineStyle };
+      const probe = document.createElement('span');
+      probe.style.boxShadow = 'var(--dk-shadow-focus)';
+      el.parentElement!.append(probe);
+      const token = getComputedStyle(probe).boxShadow;
+      probe.remove();
+      return { shadow: style.boxShadow, token, outlineColor: style.outlineColor, outlineWidth: style.outlineWidth };
     });
-    expect(ring.shadow !== 'none' || ring.outline !== 'none').toBe(true);
+    expect(ring.token).not.toBe('none');
+    expect(ring.shadow).toBe(ring.token);
+    expect(ring.outlineColor).toBe('rgba(0, 0, 0, 0)');
+    expect(ring.outlineWidth).toBe('2px');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(PAGE(2));
   });
