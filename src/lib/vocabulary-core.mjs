@@ -529,6 +529,18 @@ export const SECTION_TYPE = Object.freeze({
  */
 
 /**
+ * The BUILT-IN sub-path types, the single source for {@link expectedDocType} and
+ * for the doctrine pack's rendered list. A rule names a section and either a
+ * `file` (a file of that name at any depth) or a `dir` (the first sub-path segment).
+ */
+export const SUB_PATH_TYPES = Object.freeze([
+  { section: 'adr', file: 'template.md', type: 'Template' },
+  { section: 'plans', dir: 'epics', type: 'Epic' },
+  { section: 'plans', dir: 'features', type: 'Feature' },
+  { section: 'operations', dir: 'runbooks', type: 'Runbook' },
+]);
+
+/**
  * The expected frontmatter `type` for a page path (null = no expectation).
  *
  * PURE and parameterized (issue #24, FR-005/D-03): `typesBySection` is the
@@ -573,18 +585,8 @@ export function expectedDocType(
     if (rule) return rule.type;
   }
 
-  switch (section) {
-    case 'adr':
-      return file === 'template.md' ? 'Template' : sectionDefault;
-    case 'plans':
-      if (parts[1] === 'epics') return 'Epic';
-      if (parts[1] === 'features') return 'Feature';
-      return sectionDefault;
-    case 'operations':
-      return parts[1] === 'runbooks' ? 'Runbook' : sectionDefault;
-    default:
-      return sectionDefault;
-  }
+  const builtin = SUB_PATH_TYPES.find((r) => r.section === section && (r.file ? file === r.file : parts[1] === r.dir));
+  return builtin?.type ?? sectionDefault;
 }
 
 // ---------------------------------------------------------------------------
