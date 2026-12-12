@@ -23,12 +23,13 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { EXAMPLE_PAGE_COUNT } from '../corpus/helpers.js';
 import { CORPUS_FIXTURES, PERF_DIR, ensureMcpDistBuilt, generateSyntheticCorpus } from './perf-helpers.js';
 
 const MB = 1024 * 1024;
 const DRIVER = path.join(PERF_DIR, 'memory-driver.mjs');
 /** 70 docs pages + the 3 synthetic OpenAPI version records (WP03). */
-const EXAMPLE_PAGES = 93;
+const EXAMPLE_PAGES = EXAMPLE_PAGE_COUNT;
 const NFR_TARGET_PAGES = 10_000;
 
 interface MemoryReport {
@@ -56,7 +57,7 @@ afterAll(() => {
 });
 
 describe('NFR-002 per-page snapshot cost at example scale', () => {
-  it('measures retained RSS delta over the 93-page example corpus, reproducibly', () => {
+  it('measures retained RSS delta over the example corpus, reproducibly', () => {
     const exampleDir = path.join(CORPUS_FIXTURES, 'example');
     const first = probe(exampleDir);
     const second = probe(exampleDir);

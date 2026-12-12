@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { fixture } from '../corpus/helpers.js';
+import { EXAMPLE_PAGE_COUNT, fixture } from '../corpus/helpers.js';
 import { SurfaceClient } from './harness.js';
 import { connectFixture, resultJson } from './helpers.js';
 
@@ -40,7 +40,7 @@ describe('list_pages', () => {
       expect(pages.map((p) => p.id)).toEqual(expectedPageIds(fixture('example')));
       // 70 docs pages + the 3 synthetic OpenAPI version records
       // (openapi-second-slice WP03; the fixture's index carries them last).
-      expect(pages.length).toBe(93);
+      expect(pages.length).toBe(EXAMPLE_PAGE_COUNT);
     });
 
     it('emits exactly the contract record shape, uri included, no score fields', () => {
