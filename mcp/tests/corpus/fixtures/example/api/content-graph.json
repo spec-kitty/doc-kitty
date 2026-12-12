@@ -522,6 +522,24 @@
       "updated": "2026-08-21T00:00:00Z"
     },
     {
+      "id": "context/evidence-index/index",
+      "kind": "page",
+      "type": "Reference",
+      "title": "Evidence index (technical and organisational measures)",
+      "description": "Evidence index, not the contractual annex. The published pages classified under each technical and organisational measure.",
+      "status": "stable",
+      "generated": {
+        "by": "doc-kitty-tom-annex/0.7.1",
+        "at": "2026-11-22T00:00:00Z",
+        "content_hash": "sha256:88df990eb13c"
+      },
+      "doc_status": "active",
+      "doc_kind": "Hub",
+      "section": "context",
+      "href": "/context/evidence-index/",
+      "updated": "2026-11-22T00:00:00Z"
+    },
+    {
       "id": "context/incident-handling",
       "kind": "page",
       "type": "Context",
@@ -806,7 +824,7 @@
       "kind": "page",
       "type": "Guide",
       "title": "Install the toolkit",
-      "description": "Install @spec-kitty/doc-toolkit 0.4.0 from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.",
+      "description": "Install @spec-kitty/doc-toolkit from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.",
       "tags": [
         "setup",
         "install",
@@ -818,7 +836,7 @@
       "doc_kind": "How-To",
       "section": "guides",
       "href": "/guides/install/",
-      "updated": "2026-11-11T00:00:00Z"
+      "updated": "2026-12-12T00:00:00Z"
     },
     {
       "id": "guides/markua-footnotes-showcase",
@@ -1830,6 +1848,12 @@
     {
       "id": "context/domain|in-section|context/README",
       "source": "context/domain",
+      "target": "context/README",
+      "rel": "in-section"
+    },
+    {
+      "id": "context/evidence-index/index|in-section|context/README",
+      "source": "context/evidence-index/index",
       "target": "context/README",
       "rel": "in-section"
     },

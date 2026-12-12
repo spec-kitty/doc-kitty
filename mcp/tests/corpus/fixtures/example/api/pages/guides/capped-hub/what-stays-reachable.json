@@ -17,7 +17,7 @@
   "authors": [],
   "keywords": [],
   "markdown": "# What stays reachable\n\nThe cap changes the sidebar only. Each capped page is still built, listed on its\nhub, included in the sitemap and the agent API, and found by search. The previous\nand next links on each page still lead through the hub's pages in the hub's\norder.",
-  "buildId": "c6d7e3a0098fbbfea0b8b368010ba1e4351cc7feabdab259fb8e2539d681425d",
+  "buildId": "91cc05ffde272af8e7adf9f63f49d859efb5b25c4a75dc652537369d72232e21",
   "_links": {
     "self": {
       "href": "https://spec-kitty.github.io/doc-kitty/api/pages/guides/capped-hub/what-stays-reachable.json"

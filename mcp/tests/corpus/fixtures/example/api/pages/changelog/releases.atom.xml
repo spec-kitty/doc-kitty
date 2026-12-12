@@ -9,8 +9,31 @@
   <content type="html">&lt;p&gt;All notable changes to &lt;code&gt;@spec-kitty/doc-toolkit&lt;/code&gt; are recorded here. The format
 follows &lt;a href=&quot;https://keepachangelog.com/en/1.1.0/&quot;&gt;Keep a Changelog&lt;/a&gt;, and the project
 adheres to &lt;a href=&quot;https://semver.org/spec/v2.0.0.html&quot;&gt;Semantic Versioning&lt;/a&gt;.&lt;/p&gt;
-&lt;h2 id=&quot;unreleased&quot;&gt;&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/compare/v0.7.1...HEAD&quot;&gt;Unreleased&lt;/a&gt;&lt;/h2&gt;
+&lt;h2 id=&quot;unreleased&quot;&gt;&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/compare/v0.8.0...HEAD&quot;&gt;Unreleased&lt;/a&gt;&lt;/h2&gt;
 &lt;h3 id=&quot;added&quot;&gt;Added&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Large hubs list their pages across static listing pages (#342, #429).&lt;/strong&gt;
+Before, a hub over its sidebar child cap still listed every page as a card on
+one page. Now such a hub lists its first page of cards and links
+&lt;code&gt;/&amp;#x3C;hub&gt;/page/2/&lt;/code&gt; onwards with a labelled pagination that needs no script. Set
+the page size (default 50) with &lt;code&gt;hub_page_size&lt;/code&gt; on the hub, &lt;code&gt;hub.pageSize&lt;/code&gt; on a
+section, or &lt;code&gt;hub.pageSize&lt;/code&gt; in &lt;code&gt;defineDocKittyIntegrations&lt;/code&gt;. Listing pages are
+in the sitemap, search, the agent API (&lt;code&gt;kind: &quot;Listing&quot;&lt;/code&gt; records with their
+children) and &lt;code&gt;llms.txt&lt;/code&gt;, each once; the RSS and Atom feeds leave them out. On
+a translated site each locale pages to its own depth, and a listing page’s
+&lt;code&gt;hreflang&lt;/code&gt; links and language picker name only the listing pages that are
+built. Paging is on by default: after upgrading, a hub with more pages than
+its cap and its page size (both 50 by default) is paged; raise either to keep
+it on one page. A hub that is not paged, and a site with
+no paged hub, builds exactly as before. The route-shaping hub data now covers
+every hub, also on sites with their own sidebar; &lt;code&gt;HubCap&lt;/code&gt; gained the optional
+&lt;code&gt;capped&lt;/code&gt; and &lt;code&gt;pageSize&lt;/code&gt; fields, and &lt;code&gt;cappedHubCaps&lt;/code&gt; filters the capped ones. A
+strict Content Security Policy must allow the pagination’s inline-style hash.
+See &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/paged-hub-listing.md&quot;&gt;Page large hub listings&lt;/a&gt; and
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/adr/0089-paged-hub-listing.md&quot;&gt;ADR-0089&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;080--2026-12-12&quot;&gt;&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/compare/v0.7.1...v0.8.0&quot;&gt;0.8.0&lt;/a&gt; — 2026-12-12&lt;/h2&gt;
+&lt;h3 id=&quot;added-1&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;A pack reader, pinned to the charter’s packs contract (#330).&lt;/strong&gt; Before,
@@ -49,6 +72,55 @@ See &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guid
 &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/adr/0084-sidebar-child-cap.md&quot;&gt;ADR-0084&lt;/a&gt;.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Pages print cleanly, and dark mode prints light, with &lt;code&gt;print: true&lt;/code&gt; (#378).&lt;/strong&gt;
+Before, a reader in dark mode printed a near-black page, with the header bar,
+lightbox buttons and machine-readable links on it. Now an opt-in print layer
+hides the screen chrome, keeps the page title, status and metadata band,
+prints on white, fits diagrams to the sheet, wraps code, and prints the
+address of external links. A &lt;code&gt;beforeprint&lt;/code&gt; hook switches to light mode for the
+print, and a print-only fallback generated from the theme covers browsers that
+print without the event. &lt;code&gt;printControl&lt;/code&gt; and any PDF turn the layer on too, and
+the starter configuration for new sites sets &lt;code&gt;print: true&lt;/code&gt;. A site that sets
+none of these builds exactly what it built before. A theme overrides any rule,
+including the A4 paper size. See
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/printing-and-pdf.md&quot;&gt;Printing and PDF&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;An optional print control on every page (#379).&lt;/strong&gt; Before, readers had only
+the browser’s own print command. Now &lt;code&gt;printControl: true&lt;/code&gt; adds a “Print /
+Save as PDF” button to each page. When the page’s section has its own PDF, a
+“Download section PDF” link follows it. The control is off by default and is
+hidden on paper.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Sections and the whole site can be published as PDFs (#380, #381, #382).&lt;/strong&gt;
+Before, a site had no way to offer a section, or the whole site, as one
+document. Now &lt;code&gt;pdf: true&lt;/code&gt; on a section in &lt;code&gt;sections.yaml&lt;/code&gt;, or
+&lt;code&gt;defineDocKittyIntegrations({ pdf: { sections, site, exclude } })&lt;/code&gt;, adds a
+print document at &lt;code&gt;/print/&amp;#x3C;section&gt;/&lt;/code&gt; or &lt;code&gt;/print/&lt;/code&gt;, rendered through the
+site’s own pipeline behind a cover page. &lt;code&gt;dockitty-pdf&lt;/code&gt; prints these to
+&lt;code&gt;dist/pdf/&amp;#x3C;name&gt;.pdf&lt;/code&gt; with the Playwright Chromium the toolkit already uses.
+The PDFs are tagged and outlined, and two prints give the same bytes.
+&lt;code&gt;dockitty-assert-pdf&lt;/code&gt; and &lt;code&gt;dockitty-assert-pdf-determinism&lt;/code&gt; check them. Slide
+decks, OpenAPI pages and template pages are never included. See
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/adr/0081-print-and-pdf-output-from-built-html-via-chromium.md&quot;&gt;ADR-0081&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;A site with classified pages can build an evidence index of its measures
+(#401).&lt;/strong&gt; Before, the measures that pages classify with &lt;code&gt;tom_classification&lt;/code&gt;
+were only visible page by page. Now a site that sets &lt;code&gt;tomAnnex: true&lt;/code&gt; (off by
+default) builds &lt;code&gt;api/tom-annex.json&lt;/code&gt;:
+per measure of the catalog, the published pages that evidence it, by scope,
+and the measures nothing evidences yet. It is labelled “Evidence index, not
+the contractual annex.”, carries a not-legal-advice notice, the open questions
+for counsel and an ADR-0087 &lt;code&gt;generated&lt;/code&gt; stamp, and is linked from
+&lt;code&gt;api/index.json&lt;/code&gt; and copied into the OKF export. Drafts never count, and a
+site that leaves the option off, or has no published classified page, builds
+nothing new. The new &lt;code&gt;dockitty-tom-annex&lt;/code&gt;
+command writes an opt-in committed snapshot and hub page and checks them for
+drift, including a stamp &lt;code&gt;by&lt;/code&gt; whose version is not a SemVer 2.0.0 version. See &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/tom-annex.md&quot;&gt;the guide&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Operating-model templates and a Role kind (#402).&lt;/strong&gt; Before, the stub tools
 wrote pages with frontmatter and a TODO body only, and an accountable function
 had no page kind. Now &lt;code&gt;new-doc --template &amp;#x3C;id&gt;&lt;/code&gt; writes one of twelve
@@ -79,9 +151,82 @@ edges, &lt;code&gt;/api/pages&lt;/code&gt; records list the resolved measures, a
 a Measures section. See
 &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/adr/0080-tom-classification-field-and-measures-catalog.md&quot;&gt;ADR-0080&lt;/a&gt;.&lt;/p&gt;
 &lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;The ADR index generator ships as the &lt;code&gt;dockitty-adr-index&lt;/code&gt; bin (#464).&lt;/strong&gt;
+Before, a consumer called &lt;code&gt;scripts/generate-adr-index.mjs&lt;/code&gt; by its path inside
+&lt;code&gt;node_modules&lt;/code&gt;, which is internal layout, not a published interface. Now
+&lt;code&gt;dockitty-adr-index&lt;/code&gt; rewrites the index, &lt;code&gt;--check&lt;/code&gt; exits 1 when it is stale,
+and &lt;code&gt;--check-ids&lt;/code&gt; exits 1 when two ADRs share an id, naming both files. The
+id rule comes from the charter’s &lt;code&gt;adr.id&lt;/code&gt;, so date-named ADRs in era folders
+are checked too (#356). It takes &lt;code&gt;--dir&lt;/code&gt;, &lt;code&gt;--readme&lt;/code&gt;, &lt;code&gt;--docs-root&lt;/code&gt; and
+&lt;code&gt;--docs&lt;/code&gt;, and a usage error exits 2 with the usage text, as the other gates
+do. That covers an unknown option, a missing value, &lt;code&gt;--check&lt;/code&gt; with
+&lt;code&gt;--check-ids&lt;/code&gt;, a folder or README that does not exist, a README with no
+table, and a malformed &lt;code&gt;adr.id&lt;/code&gt;. The script path keeps working. See
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/consumer-setup.md&quot;&gt;Consumer setup&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;A charter can require a field when a page has a given status (#465).&lt;/strong&gt;
+Before, &lt;code&gt;required_fields&lt;/code&gt; held one required set for all pages, so a rule such
+as “an &lt;code&gt;active&lt;/code&gt; page must carry &lt;code&gt;verified&lt;/code&gt;” was left to review. Now,
+&lt;code&gt;required_fields.when_status&lt;/code&gt; maps a status to the fields its pages must carry
+(&lt;code&gt;when_status: { active: [verified] }&lt;/code&gt;). Both &lt;code&gt;dockitty-validate-frontmatter&lt;/code&gt;
+and the build reject a page that lacks one, naming the page, the field and
+the status. The check is for presence only. Generated pages are exempt. An
+unknown status, a malformed list or an undeclared field fails at charter
+load. Without the key, nothing changes. See
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/adr/0088-required-fields-when-status.md&quot;&gt;ADR-0088&lt;/a&gt; and the
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/consumer-setup.md&quot;&gt;consumer setup guide&lt;/a&gt;.
+The Kitty Variation doctrine pack (1.0.0, unreleased) and the
+&lt;code&gt;doc-kitty-write&lt;/code&gt; skill now tell agents to leave such a page &lt;code&gt;draft&lt;/code&gt; rather
+than fabricate the field.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;The Kitty Variation is staged as pack-ready doctrine (#467).&lt;/strong&gt; Before, no
+governance artifact stated the convention, and the &lt;code&gt;agents/&lt;/code&gt; skills were its
+only guidance for agents. Now &lt;code&gt;doctrine/kitty-variation/&lt;/code&gt; holds a styleguide,
+four procedures recast from those skills, a glossary context, &lt;code&gt;pack.yaml&lt;/code&gt; and
+a verified &lt;code&gt;pack-manifest.yaml&lt;/code&gt;. spec-kitty-open-packs can package it as is.
+&lt;code&gt;pnpm generate:doctrine&lt;/code&gt; writes it from the vocabulary the validator enforces,
+and &lt;code&gt;pnpm validate:doctrine&lt;/code&gt; checks it. A test fails when it drifts from that
+vocabulary, from &lt;code&gt;docs/context/convention.md&lt;/code&gt; or from its version, or when
+&lt;code&gt;dockitty-read-pack&lt;/code&gt; reports a warning. The hand-off is in
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/doctrine/README.md&quot;&gt;&lt;code&gt;doctrine/README.md&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&quot;changed&quot;&gt;Changed&lt;/h3&gt;
 &lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;CI prints the example’s PDFs, and the deploy publishes them (#396, #397).&lt;/strong&gt;
+Before, nothing built or checked a PDF. Now an advisory &lt;code&gt;pdf&lt;/code&gt; lane prints the
+example’s PDFs from the drafts-off build, then checks them and proves two
+prints are identical. The deploy on &lt;code&gt;main&lt;/code&gt; publishes them at &lt;code&gt;/pdf/&lt;/code&gt;. The lane
+is not part of &lt;code&gt;ci-ok&lt;/code&gt; yet. See &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/ci-cd.md&quot;&gt;Activating and operating CI/CD&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;dockitty-export-okf&lt;/code&gt; carries the evidence index, and its conformance check
+resolves links to non-Markdown files (#401).&lt;/strong&gt; Before, the export ignored a
+&lt;code&gt;tom-annex.json&lt;/code&gt; beside the content graph, and the on-disk conformance check
+registered only Markdown files, so a bundle page that linked to another file
+in the bundle read as a broken link. Now the export copies &lt;code&gt;tom-annex.json&lt;/code&gt;
+into the bundle with a root-index entry, and stops with an error if that file
+is not a &lt;code&gt;doc-kitty/tom-annex&lt;/code&gt; index. The check registers every file in the
+bundle, so a link to a file that is there resolves. A site that opts in with
+&lt;code&gt;tomAnnex: true&lt;/code&gt; also gains &lt;code&gt;tomAnnex&lt;/code&gt; in its &lt;code&gt;api/index.json&lt;/code&gt; links, which
+changes a pinned link set.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;A generated page keeps its &lt;code&gt;by&lt;/code&gt; only when the version in it is a SemVer
+2.0.0 version (#401).&lt;/strong&gt; Before, the stamp carry-over accepted any &lt;code&gt;x.y.z&lt;/code&gt;
+with a loose suffix, so a hand-edited &lt;code&gt;by&lt;/code&gt; such as &lt;code&gt;doc-kitty-gherkin/01.00.00&lt;/code&gt;
+or &lt;code&gt;doc-kitty-glossary/1.0.0+.&lt;/code&gt; was kept while the content was unchanged. Now
+the version must follow the SemVer 2.0.0 grammar, with no leading zeros and
+no empty identifier, and stay within npm semver’s bounds (at most 256
+characters, each number a safe integer). Any other &lt;code&gt;by&lt;/code&gt; is rewritten with
+the current toolkit version. This covers the Gherkin and glossary pages and
+the evidence index. A committed &lt;code&gt;by&lt;/code&gt; that names a released version is
+unaffected.&lt;/p&gt;
+&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;A pack manifest’s own hash is checked (#417).&lt;/strong&gt; Before, the pack reader
 showed &lt;code&gt;manifest_hash&lt;/code&gt; as written and never recomputed it. Now it recomputes
@@ -100,6 +245,28 @@ know routing catalogs, so open-packs’ &lt;code&gt;foundation&lt;/code&gt; mani
 unverified. Now the snapshot is at rc.2 (charter &lt;code&gt;33f3ad4&lt;/code&gt;), and every
 open-packs manifest verifies. rc.2 also holds graph shards only at the pack
 root and drops the &lt;code&gt;charter.yaml&lt;/code&gt; rule.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;scripts/generate-adr-index.mjs&lt;/code&gt; rejects a command line it used to accept
+(#464).&lt;/strong&gt; Before, the script ignored an unknown option, ran only
+&lt;code&gt;--check-ids&lt;/code&gt; when given both &lt;code&gt;--check&lt;/code&gt; and &lt;code&gt;--check-ids&lt;/code&gt;, and failed with a
+stack trace on a missing ADR folder or README. Now it runs the same command
+as &lt;code&gt;dockitty-adr-index&lt;/code&gt;, so each of these exits 2 with a message and, for an
+argument mistake, the usage text. A stale &lt;code&gt;--check&lt;/code&gt; names the command that
+fixes it: &lt;code&gt;dockitty-adr-index&lt;/code&gt; from an installed package, the script path in
+a checkout. Calls with the documented options are unchanged. See
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/consumer-setup.md&quot;&gt;Consumer setup&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;The ADR index workflow fails when it cannot open its PR (#472).&lt;/strong&gt; Before,
+when GitHub Actions was not allowed to create pull requests, the workflow
+pushed the regenerated table to &lt;code&gt;ci/adr-index&lt;/code&gt;, warned and passed. Nobody saw
+the warning, and the table on &lt;code&gt;main&lt;/code&gt; lagged by twelve ADRs. Now the run fails
+with an error that names the setting a repository admin must turn on, &lt;em&gt;Allow
+GitHub Actions to create and approve pull requests&lt;/em&gt;, and its summary links
+the compare page. Its permissions moved from the workflow to its one job:
+&lt;code&gt;contents&lt;/code&gt;, &lt;code&gt;pull-requests&lt;/code&gt; and &lt;code&gt;actions&lt;/code&gt;, each &lt;code&gt;write&lt;/code&gt;. See
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/ci-cd.md&quot;&gt;Activating and operating CI/CD&lt;/a&gt;.&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&quot;fixed&quot;&gt;Fixed&lt;/h3&gt;
@@ -129,6 +296,17 @@ covers the glossary and the Gherkin feature pages. The &lt;code&gt;bin&lt;/code&
 committed executable. CI fails the build lane when the build leaves the
 working tree dirty. See
 &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/architecture/metadata-model.md&quot;&gt;Metadata model&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Turning on section PDFs no longer fails the build on a long section purpose
+or an excluded section (#474).&lt;/strong&gt; Before, a section whose &lt;code&gt;purpose&lt;/code&gt; in
+&lt;code&gt;sections.yaml&lt;/code&gt; ran over 180 characters failed the build with “description:
+Too big”, and a folder the site excludes, or a registered section with no
+folder, still got a print document. Now the cover prints the whole purpose
+and the page description is shortened to fit. A section with no page on the
+site gets no print document, no manifest entry and no PDF. A section the
+build generates, such as the glossary, still prints. See
+&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/printing-and-pdf.md&quot;&gt;Printing and PDF&lt;/a&gt;.&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&quot;security&quot;&gt;Security&lt;/h3&gt;
@@ -171,9 +349,41 @@ with the producer registry (ADR-0083, also accepted). The ADR also says that
 &lt;code&gt;by&lt;/code&gt; and &lt;code&gt;at&lt;/code&gt; change only when the page does, and that doc-kitty never runs a
 producing repository’s code at build time.&lt;/p&gt;
 &lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;ADR-0087’s drift gate names two more cases (#359).&lt;/strong&gt; An &lt;code&gt;unowned&lt;/code&gt; verdict
+reports an expected output page whose ownership stamp was deleted or mistyped,
+which used to read as an authored page. A producer may also report a verdict
+of its own, such as the missions pages’ leak check, with exit 1 and the same
+output line.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;The toolkit’s package visibility is recorded, checked on each release, and
+stated in the install guides (#466).&lt;/strong&gt; Before, nothing recorded whether
+&lt;code&gt;@spec-kitty/doc-toolkit&lt;/code&gt; was public or private on GitHub Packages, and the
+install guides said a reader might need access to &lt;code&gt;spec-kitty/doc-kitty&lt;/code&gt;.
+Now &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/releasing.md#package-visibility&quot;&gt;Releasing&lt;/a&gt; records it as
+public (decided 2026-12-12, and verified by an org owner the same day). A
+new &lt;code&gt;visibility&lt;/code&gt; job in the release workflow reads the visibility with the run’s token and fails on a mismatch, or warns that it
+could not verify and points at the manual check. The README, the consumer
+setup guide and the install page say any &lt;code&gt;read:packages&lt;/code&gt; token installs it.
+They say a workflow’s &lt;code&gt;GITHUB_TOKEN&lt;/code&gt; with &lt;code&gt;packages: read&lt;/code&gt; is expected to
+work, including in pull requests from forks, but that this is not verified
+yet, so a PAT secret stays the fallback. The registry choice is unchanged.
+The MCP package’s visibility (#408) is not decided yet.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;The release runbook records that the visibility check reads the setting
+(#466).&lt;/strong&gt; Before, &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/releasing.md#package-visibility&quot;&gt;Releasing&lt;/a&gt; said
+the release workflow’s &lt;code&gt;GITHUB_TOKEN&lt;/code&gt; might be refused when it reads the
+package’s visibility. Now it records that a non-publishing rehearsal on
+2026-12-12 read &lt;code&gt;@spec-kitty/doc-toolkit&lt;/code&gt; as public with that token, so the
+warning and the manual check are only a fallback. Installing with another
+repository’s &lt;code&gt;GITHUB_TOKEN&lt;/code&gt;, including from fork pull requests, is still not
+verified.&lt;/p&gt;
+&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&quot;071--2026-11-11&quot;&gt;&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/compare/v0.7.0...v0.7.1&quot;&gt;0.7.1&lt;/a&gt; — 2026-11-11&lt;/h2&gt;
-&lt;h3 id=&quot;added-1&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-2&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;dockitty-assert-diagrams&lt;/code&gt; proves a built site drew every diagram (#314).&lt;/strong&gt;
@@ -251,7 +461,7 @@ environment variables, and name the container that serves &lt;code&gt;--server&l
 &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/migrations/0.6-to-0.7.md&quot;&gt;0.6 to 0.7 migration guide&lt;/a&gt;.&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;added-2&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-3&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;OpenAPI versions appear in the agent API (#257).&lt;/strong&gt; Before, the generated
@@ -378,7 +588,7 @@ optional in the contract types. An explicit &lt;code&gt;links&lt;/code&gt; value
 another path; &lt;code&gt;llms&lt;/code&gt; and &lt;code&gt;sitemap&lt;/code&gt; have no override.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&quot;060--2026-11-02&quot;&gt;&lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/compare/v0.5.0...v0.6.0&quot;&gt;0.6.0&lt;/a&gt; — 2026-11-02&lt;/h2&gt;
-&lt;h3 id=&quot;added-3&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-4&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;A site can publish versioned API reference pages from its OpenAPI files
@@ -732,7 +942,7 @@ only the gate did before. To list every page in one pass, run
 &lt;code&gt;updated: 2024-10-01T00:00:00Z&lt;/code&gt;. See the
 &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/adr/0059-content-graph-and-okf-alignment.md#per-output-dates-and-the-date-shape-rule-226-227&quot;&gt;ADR-0059 note&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;added-4&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-5&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Readers can expand diagrams and images to the full window again (#185).&lt;/strong&gt;
 Before, sites built on the toolkit drew diagrams and images at page width
@@ -1237,7 +1447,7 @@ definition is reported like an inline link, and an unknown option or the
 exits 2. The failure summary reads “N link problem(s) in M file(s); F file(s)
 scanned, C reference(s) checked.”&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;added-5&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-6&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Gherkin in any page (#120).&lt;/strong&gt; Set &lt;code&gt;gherkin: true&lt;/code&gt; and a &lt;code&gt;```gherkin&lt;/code&gt;
 fence on any docs page renders as a structured scenario: the feature and
@@ -1520,7 +1730,7 @@ the working directory) and &lt;code&gt;--mode &amp;#x3C;mode&gt;&lt;/code&gt; th
 &lt;code&gt;production&lt;/code&gt;).&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;added-6&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-7&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;--dk-width-frame&lt;/code&gt;&lt;/strong&gt; — a token that caps the page frame, for example
@@ -1727,7 +1937,7 @@ agent-API’s &lt;code&gt;generatedFrom&lt;/code&gt; field in &lt;code&gt;/api/i
 &lt;code&gt;common-docs-kitty&lt;/code&gt; to &lt;code&gt;doc-kitty&lt;/code&gt;; an agent that branched on the old value
 should update (the payload &lt;code&gt;version&lt;/code&gt; stays &lt;code&gt;2&lt;/code&gt;, as the shape is unchanged).&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;added-7&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-8&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;GitHub Packages release workflow&lt;/strong&gt; — &lt;code&gt;.github/workflows/release.yml&lt;/code&gt;
 publishes the toolkit to the GitHub Packages npm registry
@@ -1828,7 +2038,7 @@ and get a Starlight docsite plus &lt;code&gt;sitemap.xml&lt;/code&gt;, &lt;code&
 agent-API out of the box. See &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/plans/roadmap.md&quot;&gt;&lt;code&gt;docs/plans/roadmap.md&lt;/code&gt;&lt;/a&gt; for
 the feature-by-feature status and the decision records under
 &lt;a href=&quot;https://github.com/spec-kitty/doc-kitty/blob/main/docs/adr/&quot;&gt;&lt;code&gt;docs/adr/&lt;/code&gt;&lt;/a&gt; for the reasoning.&lt;/p&gt;
-&lt;h3 id=&quot;added-8&quot;&gt;Added&lt;/h3&gt;
+&lt;h3 id=&quot;added-9&quot;&gt;Added&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Common Docs rendering&lt;/strong&gt; — the README-as-index loader renders a repo-root
 &lt;code&gt;docs/&lt;/code&gt; tree; &lt;code&gt;README.md&lt;/code&gt; (or &lt;code&gt;index.md&lt;/code&gt;) is the section index and carries

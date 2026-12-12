@@ -42,7 +42,7 @@
     }
   ],
   "markdown": "# Audit logging\n\n> [!NOTE]\n> This page is an invented example of a TOM classification. It is not legal\n> advice.\n\nThe example product writes one log line for every administrative action. Each\nline names the actor, the action and the time.\n\nLog archives are encrypted at rest and kept for thirteen months.\n\n## Incidents\n\nIncident handling is an organisation-wide process. This page does not restate\nit. It links to [Incident handling](../context/incident-handling.md) through\n`related`, so the organisation measures stay written and reviewed in one place.",
-  "buildId": "c6d7e3a0098fbbfea0b8b368010ba1e4351cc7feabdab259fb8e2539d681425d",
+  "buildId": "91cc05ffde272af8e7adf9f63f49d859efb5b25c4a75dc652537369d72232e21",
   "_links": {
     "self": {
       "href": "https://spec-kitty.github.io/doc-kitty/api/pages/architecture/audit-logging.json"

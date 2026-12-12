@@ -17,7 +17,7 @@
   "authors": [],
   "keywords": [],
   "markdown": "# Why a cap\n\nStarlight lists every page of a folder in the sidebar of every page. For a\nfolder with a few pages that is what a reader wants. For a folder with hundreds\nof generated pages, every page of the site carries hundreds of links, and the\nbuild renders them again for every page.\n\nA hub over its cap keeps its overview link and one entry that leads to the hub,\nwhere the pages are listed.",
-  "buildId": "c6d7e3a0098fbbfea0b8b368010ba1e4351cc7feabdab259fb8e2539d681425d",
+  "buildId": "91cc05ffde272af8e7adf9f63f49d859efb5b25c4a75dc652537369d72232e21",
   "_links": {
     "self": {
       "href": "https://spec-kitty.github.io/doc-kitty/api/pages/guides/capped-hub/why-a-cap.json"
