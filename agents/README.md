@@ -6,10 +6,14 @@ They mirror the upstream
 and extend them with the Kitty twists (README-as-index with frontmatter, root
 `docs/`, the `agent` frontmatter extension) and the toolkit's builder scripts.
 
-> **Status / direction.** These are deliberately minimal. They capture and
-> enhance the upstream approach *before* we mint our own doctrine. They will be
-> recast as Spec Kitty **charter/doctrine** artifacts later; keep them small and
-> convention-faithful until then.
+> **Status / direction.** These are deliberately minimal. They are now recast
+> as Spec Kitty doctrine in the staged pack
+> [`doctrine/kitty-variation/`](../doctrine/kitty-variation/README.md): the
+> procedures `kitty-variation-scaffold`, `-write`, `-find` and `-convert`, with
+> a styleguide and a glossary (#467). That pack is handed to
+> spec-kitty-open-packs ([`doctrine/README.md`](../doctrine/README.md)). Once
+> open-packs ships it, these skills are retired in its favour. Until then, keep
+> them small and in step with the pack.
 
 ## Skills
 

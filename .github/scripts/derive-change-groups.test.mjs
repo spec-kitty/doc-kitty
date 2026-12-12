@@ -28,6 +28,9 @@ const CLASSIFY_CASES = [
   // classify as code (mirrors .github/filters.yml).
   ['mcp/src/corpus/snapshot.ts', 'code'],
   ['tests/consumption/mcp-package.test.ts', 'code'],
+  // #467: the generated doctrine pack, its README included, is code.
+  ['doctrine/kitty-variation/pack.yaml', 'code'],
+  ['doctrine/README.md', 'code'],
   // deployed example content.
   ['example/docs/adr/0001.md', 'example_content'],
   ['example/public/logo.svg', 'example_content'],
