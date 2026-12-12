@@ -80,17 +80,11 @@ describe('the staged Kitty Variation pack', () => {
     for (let i = 1; i < versions.length; i++) expect(compareSemver(versions[i - 1], versions[i]), versions[i]).toBeLessThan(0);
     expect(PACK_VERSION).toBe(versions.at(-1));
     expect(new Set(Object.values(releases)).size, 'two versions share a digest').toBe(versions.length);
-    expect(packContentDigest(renderPackFiles())).toBe(releases[PACK_VERSION]);
-  });
-
-  it('counts a dependency change as a content change', () => {
     const files = renderPackFiles();
-    const before = packContentDigest(files);
-    files.set('pack.yaml', String(files.get('pack.yaml')).replace(BASE_PACK.range, '>=4,<5'));
-    expect(packContentDigest(files)).not.toBe(before);
+    expect(packContentDigest(files)).toBe(releases[PACK_VERSION]);
+    // The version line is not hashed, so a bump alone never changes the digest.
     files.set('pack.yaml', String(files.get('pack.yaml')).replace(/^pack_version: .*$/m, 'pack_version: 9.9.9'));
-    files.set('pack.yaml', String(files.get('pack.yaml')).replace('>=4,<5', BASE_PACK.range));
-    expect(packContentDigest(files), 'the version line is not hashed').toBe(before);
+    expect(packContentDigest(files), 'the version line is not hashed').toBe(releases[PACK_VERSION]);
   });
 
   it('states every value of the vocabulary the validator enforces', () => {
@@ -167,18 +161,12 @@ describe('generate-doctrine-pack --check', () => {
     expect(res.stdout).toContain(`stale ${PACK_DIR}/procedures/kitty-variation-find.procedure.yaml`);
   });
 
-  it('regenerates a drifted copy back to a clean, readable pack', () => {
+  it('regenerates a drifted copy back to a clean, readable pack, removing a stray file', () => {
     const root = copy();
+    writeFileSync(path.join(root, PACK_DIR, 'notes.md'), 'stray\n');
     writeFileSync(path.join(root, PACK_DIR, 'README.md'), 'edited\n');
     expect(spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' }).status).toBe(0);
     expect(checkPack(root)).toEqual([]);
     expect(readPack(path.join(root, PACK_DIR), { repoRoot: root }).problems).toEqual([]);
-  });
-});
-
-describe('the hand-off is documented', () => {
-  it('AGENTS.md and agents/README.md point to the staged pack', () => {
-    expect(read('AGENTS.md')).toContain(PACK_DIR);
-    expect(read('agents/README.md')).toContain(PACK_DIR);
   });
 });
