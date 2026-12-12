@@ -90,6 +90,18 @@ const RELAXABLE = CANONICAL_REQUIRED.filter((f) => !(/** @type {readonly string[
 /** One sub-path rule as the pack states it: `adr/template` → `Template`, `plans/epics/*` → `Epic`. */
 const subPathEntry = (/** @type {(typeof SUB_PATH_TYPES)[number]} */ r) =>
   `\`${r.file ? `${r.section}/${r.file.replace(/\.md$/, '')}` : `${r.section}/${r.dir}/*`}\` → \`${r.type}\``;
+/** What every draft page is excluded from; one sentence fragment, stated once. */
+const DRAFT_LEFT_OUT = 'left out of feeds, the sitemap and the agent index';
+
+/** What each `doc_status` means, keyed by status. Its keys must equal {@link STATUSES}. */
+export const STATUS_MEANINGS = Object.freeze({
+  draft: `work in progress, not authoritative; ${DRAFT_LEFT_OUT}, though a site may still render it`,
+  active: 'current and maintained',
+  deprecated: 'no longer applies, kept for history',
+  superseded: 'replaced; link the replacement in `related`',
+  durable: 'a never-retire throughline',
+});
+
 const INDEX_FILE = `${DEFAULT_INDEX_BASENAME}.md`;
 
 /** @typedef {{ name: string, description: string }} Principle */
@@ -110,7 +122,7 @@ const PRINCIPLES = /** @type {Principle[]} */ ([
   },
   {
     name: 'doc_status is the one lifecycle field',
-    description: `\`doc_status\` is one of ${code(STATUSES)}. A project may add statuses but never remove these. A \`draft\` page is not authoritative and is left out of feeds, the sitemap and the agent index; a site may still render it.`,
+    description: `\`doc_status\` is one of ${code(STATUSES)}. A project may add statuses but never remove these. A \`draft\` page is not authoritative and is ${DRAFT_LEFT_OUT}; a site may still render it.`,
   },
   {
     name: 'type names the section',
@@ -166,8 +178,7 @@ const PATTERNS = [
   },
   {
     name: 'doc_status meanings',
-    description:
-      '`draft`: work in progress, not authoritative; left out of feeds, the sitemap and the agent index, though a site may still render it. `active`: current and maintained. `deprecated`: no longer applies, kept for history. `superseded`: replaced; link the replacement in `related`. `durable`: a never-retire throughline.',
+    description: STATUSES.map((s) => `\`${s}\`: ${STATUS_MEANINGS[s]}.`).join(' '),
   },
   {
     name: 'A section index page',
@@ -311,7 +322,7 @@ const TERMS = [
   {
     id: 'doc-status',
     name: 'doc_status',
-    definition: `The one lifecycle field of every page: ${STATUSES.join(', ')}. A project may add values but not remove these. A draft page is not authoritative and is left out of feeds, the sitemap and the agent index; a site may still render it.`,
+    definition: `The one lifecycle field of every page: ${STATUSES.join(', ')}. A project may add values but not remove these. A draft page is not authoritative and is ${DRAFT_LEFT_OUT}; a site may still render it.`,
   },
   {
     id: 'section-registry',
