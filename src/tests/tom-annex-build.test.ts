@@ -179,7 +179,7 @@ describe('a classified site: drafts never count as evidence (WP05 T022, FR-006)'
 });
 
 describe('a site with no classified pages gains nothing (WP05 T024, FR-012)', () => {
-  it('builds no index, no link and no OKF copy, and passes the gate', () => {
+  it('the bare fixture builds no index, no link and no OKF copy, and passes the gate', () => {
     expect(existsSync(dist('bare', 'api', 'tom-annex.json'))).toBe(false);
     expect(readJson('bare', 'api', 'index.json')._links).not.toHaveProperty('tomAnnex');
     expect(existsSync(dist('bare', 'okf', 'tom-annex.json'))).toBe(false);
@@ -188,7 +188,7 @@ describe('a site with no classified pages gains nothing (WP05 T024, FR-012)', ()
 });
 
 describe('a classified site that leaves tomAnnex off publishes nothing new (operator ruling Q11)', () => {
-  it('builds no index, no link and no OKF copy, and passes the gate', () => {
+  it('the opted-out fixture builds no index, no link and no OKF copy, and passes the gate', () => {
     expect(existsSync(dist('optout', 'api', 'tom-annex.json'))).toBe(false);
     expect(readJson('optout', 'api', 'index.json')._links).not.toHaveProperty('tomAnnex');
     expect(existsSync(dist('optout', 'okf', 'tom-annex.json'))).toBe(false);

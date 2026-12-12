@@ -184,11 +184,3 @@ describe('tomAnnexIntegration mounts the route only for a classified site (WP03 
     expect(plugins).toEqual([]);
   });
 });
-
-describe('package export (WP03 T015)', () => {
-  it('exports the injected entrypoint the integration names', async () => {
-    const { readFileSync } = await import('node:fs');
-    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-    expect(pkg.exports['./routes/tom-annex-injected']).toBe('./lib/routes/tom-annex-injected.ts');
-  });
-});

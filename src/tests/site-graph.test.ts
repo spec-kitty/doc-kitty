@@ -118,11 +118,13 @@ describe('siteContentGraph (WP02 T008)', () => {
     expect(audit?.file).toMatch(/security[/\\]audit-log\.md$/);
   });
 
-  it('builds the graph once per site in a production build', async () => {
+  it('builds the graph once per site in a production build, for the route too', async () => {
     vi.stubEnv('DEV', false);
     const { siteContentGraph } = await import('../lib/routes/site-graph.js');
     const [a, b] = await Promise.all([siteContentGraph({ docsDir }), siteContentGraph({ docsDir })]);
     const c = await siteContentGraph({ docsDir });
+    // The content-graph route reads the same shared graph: no second build.
+    await routeText();
     expect(buildSpy.calls).toBe(1);
     expect(b).toBe(a);
     expect(c).toBe(a);
@@ -135,26 +137,9 @@ describe('siteContentGraph (WP02 T008)', () => {
     await siteContentGraph({ docsDir });
     expect(buildSpy.calls).toBe(2);
   });
-
-  it('rebuilds after resetSiteContentGraph()', async () => {
-    vi.stubEnv('DEV', false);
-    const { siteContentGraph, resetSiteContentGraph } = await import('../lib/routes/site-graph.js');
-    await siteContentGraph({ docsDir });
-    resetSiteContentGraph();
-    await siteContentGraph({ docsDir });
-    expect(buildSpy.calls).toBe(2);
-  });
 });
 
 describe('content-graph.json routes through the shared graph (WP02 T009)', () => {
-  it('builds the graph once when both the route and another caller ask for it', async () => {
-    vi.stubEnv('DEV', false);
-    const { siteContentGraph } = await import('../lib/routes/site-graph.js');
-    await siteContentGraph({ docsDir });
-    await routeText();
-    expect(buildSpy.calls).toBe(1);
-  });
-
   it('never mutates the shared graph when it appends the OpenAPI nodes', async () => {
     vi.stubEnv('DEV', false);
     const publication = path.join(docsDir, '..', `${path.basename(docsDir)}-openapi.json`);

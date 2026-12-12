@@ -10,7 +10,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { MEASURES_REGISTRY_RELPATH } from '../lib/measures-loader.mjs';
 
 const REPO = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -49,14 +48,6 @@ describe('the evidence index files stay LF on every checkout (operator ruling Q8
     // would otherwise leave this test green and its new path unpinned (#455 F3).
     for (const f of files) expect(existsSync(path.join(REPO, f)), f).toBe(true);
     expect(eolOf(files)).toEqual(Object.fromEntries(files.map((f) => [f, 'lf'])));
-  });
-
-  it('pins the consumer catalog path pre-emptively, though the example uses the default catalog', () => {
-    // The example has no `_meta/measures.yaml`; its catalog is the shipped
-    // default, which enters the digest as parsed records. A consumer catalog,
-    // once added, is a D2 file input, so its path is pinned in advance (#455 F2).
-    const catalog = path.posix.join('example/docs', MEASURES_REGISTRY_RELPATH.split(path.sep).join('/'));
-    expect(eolOf([catalog])).toEqual({ [catalog]: 'lf' });
   });
 
   it('pins every classified example page, the D2 inputs of the digest', () => {

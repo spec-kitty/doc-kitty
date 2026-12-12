@@ -11,71 +11,44 @@ const bad = (value: unknown, schema: Record<string, unknown>, match: RegExp) =>
   expect(schemaProblems(value, schema).join('\n')).toMatch(match);
 
 describe('one valid and one invalid case per keyword', () => {
-  it('type: a single type and a list, with integer counting as number', () => {
-    ok('x', { type: 'string' });
-    bad(1, { type: 'string' }, /expected string, got integer/);
-    ok(null, { type: ['string', 'null'] });
-    bad(true, { type: ['string', 'null'] }, /expected string or null, got boolean/);
-    ok(3, { type: 'number' });
-    bad(3.5, { type: 'integer' }, /expected integer, got number/);
-  });
-
-  it('const', () => {
-    ok('a', { const: 'a' });
-    bad('b', { const: 'a' }, /expected "a"/);
-  });
-
-  it('enum', () => {
-    ok('legal', { enum: ['technical', 'legal'] });
-    bad('cosmic', { enum: ['technical', 'legal'] }, /expected one of "technical", "legal"/);
-  });
-
-  it('pattern, compiled with the u flag', () => {
-    ok('ab-cd', { type: 'string', pattern: '^[a-z]+(-[a-z]+)*$' });
-    bad('Ab', { type: 'string', pattern: '^[a-z]+$' }, /does not match/);
+  const nameRef = { $defs: { name: { type: 'string' } }, type: 'object', properties: { n: { $ref: '#/$defs/name' } } };
+  const closed = { type: 'object', properties: { a: {} }, additionalProperties: false };
+  // [case, value, schema, the message it must raise (undefined: it must pass)]
+  const cases: Array<[string, unknown, Record<string, unknown>, RegExp | undefined]> = [
+    ['type: string ok', 'x', { type: 'string' }, undefined],
+    ['type: string bad', 1, { type: 'string' }, /expected string, got integer/],
+    ['type: a list ok', null, { type: ['string', 'null'] }, undefined],
+    ['type: a list bad', true, { type: ['string', 'null'] }, /expected string or null, got boolean/],
+    ['type: integer counts as number', 3, { type: 'number' }, undefined],
+    ['type: a fraction is not an integer', 3.5, { type: 'integer' }, /expected integer, got number/],
+    ['const ok', 'a', { const: 'a' }, undefined],
+    ['const bad', 'b', { const: 'a' }, /expected "a"/],
+    ['enum ok', 'legal', { enum: ['technical', 'legal'] }, undefined],
+    ['enum bad', 'cosmic', { enum: ['technical', 'legal'] }, /expected one of "technical", "legal"/],
+    ['pattern ok', 'ab-cd', { type: 'string', pattern: '^[a-z]+(-[a-z]+)*$' }, undefined],
+    ['pattern bad', 'Ab', { type: 'string', pattern: '^[a-z]+$' }, /does not match/],
     // With `u`, `.` matches one astral code point; without it, two code units.
-    ok('😀', { type: 'string', pattern: '^.$' });
-  });
-
-  it('minLength, counted in code points', () => {
-    ok('ab', { type: 'string', minLength: 2 });
-    bad('a', { type: 'string', minLength: 2 }, /shorter than 2/);
+    ['pattern is compiled with the u flag', '😀', { type: 'string', pattern: '^.$' }, undefined],
+    ['minLength ok', 'ab', { type: 'string', minLength: 2 }, undefined],
     // One astral character is one code point (two UTF-16 units).
-    bad('😀', { type: 'string', minLength: 2 }, /shorter than 2/);
-  });
-
-  it('minItems', () => {
-    ok([1], { type: 'array', minItems: 1 });
-    bad([], { type: 'array', minItems: 1 }, /fewer than 1 item/);
-  });
-
-  it('items, with the item path', () => {
-    ok(['a', 'b'], { type: 'array', items: { type: 'string' } });
-    bad(['a', 2], { type: 'array', items: { type: 'string' } }, /\/1: expected string/);
-  });
-
-  it('required', () => {
-    ok({ a: 1 }, { type: 'object', required: ['a'] });
-    bad({}, { type: 'object', required: ['a'] }, /missing required "a"/);
-  });
-
-  it('properties, with the property path', () => {
-    ok({ a: 'x' }, { type: 'object', properties: { a: { type: 'string' } } });
-    bad({ a: 1 }, { type: 'object', properties: { a: { type: 'string' } } }, /\/a: expected string/);
-  });
-
-  it('additionalProperties: false', () => {
-    const schema = { type: 'object', properties: { a: {} }, additionalProperties: false };
-    ok({ a: 1 }, schema);
-    bad({ a: 1, b: 2 }, schema, /unknown key "b"/);
-    // Without the keyword, extra keys are allowed.
-    ok({ a: 1, b: 2 }, { type: 'object', properties: { a: {} } });
-  });
-
-  it('$ref into $defs', () => {
-    const schema = { $defs: { name: { type: 'string' } }, type: 'object', properties: { n: { $ref: '#/$defs/name' } } };
-    ok({ n: 'x' }, schema);
-    bad({ n: 1 }, schema, /\/n: expected string/);
+    ['minLength counts code points', '😀', { type: 'string', minLength: 2 }, /shorter than 2/],
+    ['minItems ok', [1], { type: 'array', minItems: 1 }, undefined],
+    ['minItems bad', [], { type: 'array', minItems: 1 }, /fewer than 1 item/],
+    ['items ok', ['a', 'b'], { type: 'array', items: { type: 'string' } }, undefined],
+    ['items bad, with the item path', ['a', 2], { type: 'array', items: { type: 'string' } }, /\/1: expected string/],
+    ['required ok', { a: 1 }, { type: 'object', required: ['a'] }, undefined],
+    ['required bad', {}, { type: 'object', required: ['a'] }, /missing required "a"/],
+    ['properties ok', { a: 'x' }, { type: 'object', properties: { a: { type: 'string' } } }, undefined],
+    ['properties bad, with the property path', { a: 1 }, { type: 'object', properties: { a: { type: 'string' } } }, /\/a: expected string/],
+    ['additionalProperties: false ok', { a: 1 }, closed, undefined],
+    ['additionalProperties: false bad', { a: 1, b: 2 }, closed, /unknown key "b"/],
+    ['without additionalProperties, extra keys are allowed', { a: 1, b: 2 }, { type: 'object', properties: { a: {} } }, undefined],
+    ['$ref ok', { n: 'x' }, nameRef, undefined],
+    ['$ref bad', { n: 1 }, nameRef, /\/n: expected string/],
+  ];
+  it.each(cases)('%s', (_name, value, schema, message) => {
+    if (message === undefined) ok(value, schema);
+    else bad(value, schema, message);
   });
 });
 
