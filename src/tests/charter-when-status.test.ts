@@ -111,8 +111,8 @@ describe('parseRequiredFields — when_status (core)', () => {
 
 describe('missingStatusFields', () => {
   const rule = { active: ['verified'], draft: ['authors'] };
-  it('finds a field that is absent, null, empty or an empty list', () => {
-    for (const verified of [undefined, null, '', []]) {
+  it('finds a field that is absent, null, blank, an empty list or an empty mapping', () => {
+    for (const verified of [undefined, null, '', ' \t\n', [], {}]) {
       expect(missingStatusFields({ doc_status: 'active', verified }, rule)).toEqual({ status: 'active', fields: ['verified'] });
     }
     expect(missingStatusFields({ doc_status: 'active', verified: VERIFIED }, rule).fields).toEqual([]);
@@ -174,11 +174,14 @@ const ROWS: {
   rel: string;
   fields: Record<string, unknown>;
   rejects: boolean;
+  /** The field the charter requires for `active`; `verified` unless named. */
+  field?: string;
   scopes?: Record<string, { type: 'section'; section: string }>;
 }[] = [
   { name: 'active without verified', rel: 'guides/approved.md', fields: { doc_status: 'active' }, rejects: true },
   { name: 'active with an empty verified list', rel: 'guides/empty.md', fields: { doc_status: 'active', verified: [] }, rejects: true },
   { name: 'active with verified', rel: 'guides/ok.md', fields: { doc_status: 'active', verified: VERIFIED }, rejects: false },
+  { name: 'active with a whitespace-only okf_version', rel: 'guides/blank.md', fields: { doc_status: 'active', okf_version: '  ' }, field: 'okf_version', rejects: true },
   { name: 'active with one bare verified mapping', rel: 'guides/bare.md', fields: { doc_status: 'active', verified: VERIFIED[0] }, rejects: false },
   { name: 'draft without verified', rel: 'guides/wip.md', fields: { doc_status: 'draft' }, rejects: false },
   { name: 'a generated glossary page (exempt)', rel: 'glossary/terms.md', fields: { doc_status: 'active', kind: 'Glossary' }, rejects: false },
@@ -191,10 +194,10 @@ describe('the gate: validate() with whenStatus', () => {
     it(`${row.name}: ${row.rejects ? 'rejects' : 'accepts'}`, () => {
       const data = matter(page(row.fields)).data;
       const { problems } = validate(row.rel, data, undefined, undefined, {
-        whenStatus: { active: ['verified'] },
+        whenStatus: { active: [row.field ?? 'verified'] },
         producerScopes: row.scopes,
       });
-      if (row.rejects) expect(problems).toEqual([statusFieldProblem('verified', 'active')]);
+      if (row.rejects) expect(problems).toEqual([statusFieldProblem(row.field ?? 'verified', 'active')]);
       else expect(problems).toEqual([]);
     });
   }
@@ -282,10 +285,11 @@ describe('the build: docKittyDocsLoader with the charter rule', () => {
 
   for (const row of ROWS) {
     it(`${row.name}: the build ${row.rejects ? 'rejects' : 'accepts'}, as the gate does`, async () => {
-      const files = { '_meta/charter.yaml': RULE, [row.rel]: page(row.fields) };
+      const rule = `required_fields:\n  when_status:\n    active: [${row.field ?? 'verified'}]\n`;
+      const files = { '_meta/charter.yaml': rule, [row.rel]: page(row.fields) };
       const run = load(files, [], row.scopes);
       if (row.rejects) {
-        await expect(run).rejects.toThrow(`docs/${row.rel}: ${statusFieldProblem('verified', 'active')}`);
+        await expect(run).rejects.toThrow(`docs/${row.rel}: ${statusFieldProblem(row.field ?? 'verified', 'active')}`);
       } else {
         await expect(run).resolves.toBeDefined();
       }

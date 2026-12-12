@@ -928,7 +928,8 @@ The governable dimensions:
 
   With this charter, an `active` page without a `verified` entry fails both
   `dockitty-validate-frontmatter` and the build. The error names the page, the
-  field and the status. An empty `verified: []` counts as missing. The rule
+  field and the status. A field is missing when it is absent, `null`, a whitespace-only string, an
+  empty list (`verified: []`) or an empty mapping (`{}`). The rule
   checks only that the field is present, not what it says, so a check that
   `verified[].by` is a human actor is still a review task. A page with no
   `doc_status` is read as `draft`. Generated pages (glossary, Gherkin) are
