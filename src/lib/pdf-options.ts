@@ -122,6 +122,11 @@ export function resolvePdfOptions(
           `section "${SITE_PDF_NAME}" cannot have its own PDF: /pdf/${SITE_PDF_NAME}.pdf is reserved for the whole-site PDF (ADR-0081)`,
         );
       }
+      // The id names the PDF file and its print route: `dockitty-assert-pdf` accepts only
+      // letters, digits, `_` and `-`, so refuse anything else here, before a print.
+      if (!/^[\w-]+$/.test(entry.id)) {
+        fail(`section "${entry.id}" cannot have a PDF: a PDF section id uses only letters, digits, "_" and "-" (ADR-0081)`);
+      }
       resolved.sections.push(entry.id);
     }
     if (entry.pdf?.site === 'appendix') resolved.appendix.push(entry.id);

@@ -88,9 +88,12 @@ describe('resolvePdfOptions', () => {
     expect(warnings).toEqual(['pdf.exclude.sections names "nope", which is not a section in sections.yaml']);
   });
 
-  it('reserves the name site for the whole-site PDF', () => {
+  it('reserves the name site, and refuses an id the PDF gate cannot name', () => {
     const clash: SectionRegistry = [{ id: 'site', label: 'Site', order: 10, pdf: { section: true } }];
     expect(() => resolvePdfOptions(undefined, clash)).toThrow(/\/pdf\/site\.pdf is reserved/);
+    // An id the PDF gate would refuse as a file name fails here, before any print.
+    const odd: SectionRegistry = [{ id: 'über.notes', label: 'Notes', order: 10, pdf: { section: true } }];
+    expect(() => resolvePdfOptions(undefined, odd)).toThrow(/uses only letters, digits/);
     // Without its own PDF the section is fine.
     expect(resolvePdfOptions({ site: true }, [{ id: 'site', label: 'Site', order: 10 }]).sections).toEqual([]);
   });
