@@ -50,9 +50,10 @@ Wayfinder.
 - Wayfinder's own `check-navigation` script was not rerun.
 - #469 was reviewed from its PR text and file list only. It does not touch
   Wayfinder.
-- My question to E5 about needs recorded on Wayfinder's side had no answer when
-  this was written. The needs below come from Wayfinder's files at `5722e8f` and
-  from the builds.
+- The needs below come from Wayfinder's files at `5722e8f`, from the builds,
+  and from authoring friction reported by E5 on 2026-12-12 (Wayfinder branch
+  `claude/wayfinder-charter-domain-evolution` at `710d6fc`; *reported*, not
+  re-observed here). Section 1.1 lists what E5 reported.
 
 ## 1. Wayfinder's needs, observed
 
@@ -66,6 +67,39 @@ Wayfinder.
 | **Diagram presentation** | 142 Mermaid fences, rendered client-side ("the build has no Chromium"). A bounded-context canvas is drawn with heading-scoped CSS (`site/src/styles/canvas.css`). | Client and build modes. Print and PDF are now on `main` (#462). | **Gaps G1 and G2** (print and PDF). #369/#370 (build-mode readability). The canvas could use a theme `kind` layout; that is a consumer choice. |
 | **Stable links** | 106 hand-written `github.com/spec-kitty/wayfinder/blob|tree/main/…` links to files outside `docs/`, and 403 into the excluded `research/`. They are written so the Markdown "reads the same on GitHub" and on the site. No renames yet. | Relative links that leave the docs root are left alone, and the built-link gate reports them. A redirect-coverage gate (`dockitty-check-redirect-coverage`) exists; Wayfinder doesn't use it. | **Gap G5** (new); #399 |
 | **Publication visibility** | `exclude: ['research']` works. Drafts are published. The package visibility for fork PRs is recorded as "not verified". | The draft notice works. `exclude` works for the site. #468 records the package as public. | #466 / #468: qualifies **on the Architect's confirmation** |
+
+### 1.1 Authoring friction reported by E5
+
+- **Four places to update per new page.** Adding a page means editing the
+  sidebar module and three hand-kept indexes: a numbered reading list in
+  `docs/architecture/README.md`, tables in `architecture/domain/README.md`,
+  and `changelog/README.md`. This feeds G3 (hubs list their children), G4
+  (collection blocks) and #463 (generated groups).
+- **Coverage is checked only after a build.** `npm run validate` does not show a
+  page missing from the navigation; only the post-build check does. #463's
+  coverage validation should run before the build.
+- **Frontmatter errors don't say how to fix them.** An unquoted ": " gives
+  "unparseable frontmatter" with no hint. **G8.**
+- **Views and standing are prose, not metadata.** The ADR-0003 view is an
+  italic line, and the standing of a statement (Decided or Candidate) is a bold
+  word in prose. So no collection by view or standing is possible. Standing at
+  statement level is prose by nature, and the toolkit should not model it.
+  Whether to put the view in frontmatter or `tags` is Wayfinder's choice (E5).
+  Once the view is metadata, G4 serves it.
+- **Identifier families.** `X-nn`, `INV-nn`, `D-nn` and others are defined in
+  tables. An author greps to find the next free id. **G10.**
+- **Client-mode Mermaid errors go unnoticed.** A semicolon in a sequence message
+  silently broke a diagram. **G9.**
+- **Links to excluded research.** Absolute GitHub links into the excluded
+  research are unchecked, point at `main` (and so are broken on stacked or
+  unmerged branches), and cannot follow a rename. Heading-anchor links break
+  when a heading is reworded. That is caught inside `docs/`, not through
+  absolute URLs. **G5** covers both: relative links become checkable, and `ref`
+  follows the branch.
+- **Portable documents.** A self-contained transfer document was assembled by
+  script from nine pages. **G11.**
+- **What works:** `related` and `audience`, the link checker and frontmatter
+  validation all work as intended.
 
 ## 2. The 0.8.0 PRs, reviewed and qualified
 
@@ -242,6 +276,10 @@ Drafts are in [`issue-drafts/`](./issue-drafts/), numbered after the first four.
 | G5 | [`9-repository-links.md`](./issue-drafts/9-repository-links.md): relative links that leave the docs tree, or point into an excluded folder, rewritten to a configured repository URL | enhancement | M | 0.9.0 |
 | G6 | [`10-when-status-scope.md`](./issue-drafts/10-when-status-scope.md): scope `when_status` by type, kind or section | enhancement, **D11** | S | 0.8.0 (as a #470 change) |
 | G7 | [`11-consumer-build-noise.md`](./issue-drafts/11-consumer-build-noise.md): empty optional collections and the missing 404 entry warn on every consumer build | chore | S | 0.9.0 |
+| G8 | [`12-frontmatter-error-hints.md`](./issue-drafts/12-frontmatter-error-hints.md): frontmatter errors that name the fix (an unquoted colon, an over-long description) | enhancement | S | 0.9.0 |
+| G9 | [`13-diagram-syntax-gate.md`](./issue-drafts/13-diagram-syntax-gate.md): a diagram syntax check that also covers client-mode sites, before the build | enhancement | M | 0.9.0 |
+| G10 | [`14-defined-identifiers-index.md`](./issue-drafts/14-defined-identifiers-index.md): defined identifiers, with an index, a collision check and the next free id | enhancement, needs design | M–L | 0.9.0+ |
+| G11 | [`15-markdown-bundle-export.md`](./issue-drafts/15-markdown-bundle-export.md): bundle pages into one portable Markdown document, reusing the print layer's rewrite rules | enhancement | M | 0.9.0+ |
 
 The navigation coverage check is not a separate draft. It belongs in #463's
 design, since its desired-capabilities list already names it.
