@@ -42,9 +42,12 @@ first-class — it drives navigation, the RSS feed, and the agent-API. See
 ## Install the published toolkit
 
 `@spec-kitty/doc-toolkit` is published to the **GitHub Packages** npm registry
-(`npm.pkg.github.com`), not the public npm registry. GitHub Packages never serves
-a package anonymously, so installing it needs a GitHub token with the
-`read:packages` scope. Map the `@spec-kitty` scope to the registry in a
+(`npm.pkg.github.com`), not the public npm registry. The package is **public**
+there, but GitHub Packages never serves a package anonymously, so installing it
+needs a GitHub token with the `read:packages` scope. Any such token works: you
+need no access to this repository. In GitHub Actions the workflow's own
+`GITHUB_TOKEN` with `permissions: packages: read` is enough, including in pull
+requests from forks, which get no repository secrets. Map the `@spec-kitty` scope to the registry in a
 project-root `.npmrc` (no secret — commit it):
 
 ```ini

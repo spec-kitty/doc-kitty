@@ -1,7 +1,7 @@
 # Release — publish @spec-kitty/doc-toolkit (src/) to GitHub Packages on a version tag.
 #
 # Runbook: docs/ops/releasing.md. Tag convention matches the existing v0.1.0 tag:
-# `v<semver>`. Two jobs:
+# `v<semver>`. Three jobs:
 #
 #   verify  — read-only. Fails closed unless the tag equals `src/package.json`
 #             `version`, the tagged commit is on `main`, and the CHANGELOG has a
@@ -13,11 +13,14 @@
 #             verified tarball, and publishes exactly it to the GitHub Packages
 #             npm registry (npm.pkg.github.com) with the run's built-in
 #             GITHUB_TOKEN. No external publish secret is needed.
+#   visibility — `packages: read` only. Checks that each published package's
+#             visibility on GitHub Packages matches the record in releasing.md
+#             (#466); warns when the token cannot read it.
 #
 # Fork-safety: the `push: tags` + `workflow_dispatch` triggers run only in the base
 # repo, never from fork PRs. No `pull_request`/`pull_request_target` here.
 #
-# Manual dispatch is a REHEARSAL on any ref: it runs `verify` plus
+# Manual dispatch is a REHEARSAL on any ref: it runs `verify` (and `visibility`) plus
 # `npm publish --dry-run` and never publishes. `publish` runs only for a pushed
 # `v*` tag (event `push`), never for a dispatch, even one started on a tag ref.
 name: Release
@@ -158,3 +161,29 @@ jobs:
         # The leading `./` forces npm to read a local tarball; `release/*.tgz`
         # without it is parsed as a GitHub `owner/repo` shorthand and fails.
         run: npm publish ./release/*.tgz --access public --tag "$DIST_TAG"
+
+  # Package visibility (#466). The recorded visibility lives in
+  # docs/ops/releasing.md ("Package visibility") and in PACKAGES in the script.
+  # Runs after a real publish, and after verify on a rehearsal. Fails on a read
+  # that shows the wrong visibility; if the token cannot read package metadata it
+  # warns loudly and the manual checklist item in releasing.md applies. It checks
+  # out only .github/scripts and installs nothing.
+  visibility:
+    needs: [verify, publish]
+    if: >-
+      always() && needs.verify.result == 'success' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read # read the package's visibility from the REST API
+    steps:
+      - name: Checkout (scripts only)
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - name: Check package visibility matches the record
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/check-package-visibility.mjs

@@ -2,7 +2,7 @@
 title: Releasing the toolkit to GitHub Packages
 description: How a maintainer publishes @spec-kitty/doc-toolkit to the GitHub Packages npm registry by pushing a version tag, and why it needs no publish secret.
 doc_status: active
-updated: 2026-11-21T00:00:00Z
+updated: 2026-12-12T00:00:00Z
 type: Operations
 kind: How-To
 authors:
@@ -30,7 +30,9 @@ registry. The trade-off:
   `publish` job only. There is no `NPM_TOKEN` to create or rotate.
 - **Installing needs a token.** GitHub Packages does not serve npm packages
   anonymously, even public ones. Every consumer — and every CI job — authenticates
-  with a GitHub token that has `read:packages`. The
+  with a GitHub token that has `read:packages`. Because the package is public
+  (see [Package visibility](#package-visibility)), any such token works, not only
+  one with access to this repository. The
   [consumer setup guide](/guides/consumer-setup/) covers the `.npmrc` they need.
 
 GitHub's own reference is
@@ -46,17 +48,51 @@ GitHub's own reference is
 2. **No publish secret.** Nothing to add. `GITHUB_TOKEN` is injected into every
    run; the workflow widens it to `packages: write` for the `publish` job alone,
    and fork PRs never trigger the release workflow.
-3. **Confirm visibility after the first publish.** `--access public` is an
-   npm-CLI flag that GitHub Packages does not use to set visibility — a package
-   can be created private on its first publish. After the first release, open the
-   package on the repository's
-   [Packages page](https://github.com/spec-kitty/doc-kitty/packages) and, if it is
-   private, set it to public there. This is a one-time check; later releases keep
-   the visibility you set.
+3. **Set the package visibility.** `--access public` is an npm-CLI flag that
+   GitHub Packages does not use to set visibility, so a package can be created
+   private on its first publish. An org owner sets it on the package settings
+   page to match [Package visibility](#package-visibility).
 
 `publishConfig` in `src/package.json` pins the registry
 (`https://npm.pkg.github.com`) and `access: public`, so a stray `npm publish` from
 a checkout cannot go to the public npm registry by mistake.
+
+## Package visibility
+
+The registry choice above (PR #108) is unchanged. Issue #466 added the record of
+the packages' visibility on that registry.
+
+| Package | Visibility | Decided | Reason |
+| --- | --- | --- | --- |
+| `@spec-kitty/doc-toolkit` | **public** | 2026-12-12, by the Architect (#466) | Any GitHub token with `read:packages` can install it, so consumers' CI, including pull requests from forks, can install it without access to this repository. |
+| `@spec-kitty/doc-kitty-mcp` | not decided | — | Not published yet (#408). It is expected to follow the same rule as the toolkit, but that is the Architect's decision to make when #408 publishes it. |
+
+Public on GitHub Packages still needs a token to install: GitHub Packages never
+serves npm packages anonymously. Publishing to the public npm registry as well
+was an option and was not chosen.
+
+The visibility is a setting on the package, not something the release workflow
+sets. Only an org owner can change it, on the package settings page reached from
+the repository's [Packages page](https://github.com/spec-kitty/doc-kitty/packages).
+
+**Last verified by an org owner:** `YYYY-MM-DD` (pending: the Architect fills
+in the date after setting and confirming the visibility, #466).
+
+### How it is checked
+
+- **Every release run.** The release workflow's `visibility` job reads each
+  package's visibility from the GitHub REST API with the run's `GITHUB_TOKEN`
+  (`packages: read`), using `.github/scripts/check-package-visibility.mjs`. It
+  runs after a publish and on a rehearsal. A read that shows a different
+  visibility from this table fails the job. GitHub documents that endpoint for
+  classic tokens only, so the run's token may be refused; then the job stays
+  green, prints a warning that the visibility was **not** verified, and the
+  manual check below is required. The script's `PACKAGES` list mirrors the table
+  above: change both together.
+- **Manual check.** When the `visibility` job warns instead of reading the
+  value, or after changing the table, an org owner opens the package settings
+  page, confirms the visibility matches, and updates the *Last verified* date
+  above through a PR.
 
 ## Cutting a release
 
@@ -102,6 +138,10 @@ a checkout cannot go to the public npm registry by mistake.
    authenticated `npm view @spec-kitty/doc-toolkit@<version>` against the GitHub
    Packages registry), then create the GitHub release for the tag with the
    CHANGELOG section as its notes.
+8. **Check the visibility.** Read the `visibility` job of the release run. If it
+   read the value, it passed. If it warned that the visibility was not verified,
+   do the [manual check](#how-it-is-checked) and record the date. This applies to
+   every release, 0.8.0 included.
 
 ## When a release fails
 
