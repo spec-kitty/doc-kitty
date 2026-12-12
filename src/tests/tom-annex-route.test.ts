@@ -156,6 +156,7 @@ describe('tomAnnexIntegration mounts the route only for a classified site (WP03 
     const hook = tomAnnexIntegration(root, undefined).hooks['astro:config:setup'] as (args: unknown) => void;
     hook({
       config: { root: new URL(`file://${root}/`) },
+      logger: { warn() {} },
       injectRoute: (r: (typeof injected)[number]) => injected.push(r),
       updateConfig: (c: { vite?: { plugins?: unknown[] } }) => plugins.push(...(c.vite?.plugins ?? [])),
     });

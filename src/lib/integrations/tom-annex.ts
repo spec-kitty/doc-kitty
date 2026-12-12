@@ -25,9 +25,13 @@ export function tomAnnexIntegration(docsDir: string, indexBasename: IndexBasenam
   return {
     name: 'doc-kitty:tom-annex',
     hooks: {
-      'astro:config:setup': ({ config, injectRoute, updateConfig }) => {
+      'astro:config:setup': ({ config, injectRoute, updateConfig, logger }) => {
         const docsRoot = path.resolve(process.cwd(), docsDir);
-        if (!hasPublishedClassifiedPages(docsRoot, indexBasename)) return;
+        if (!hasPublishedClassifiedPages(docsRoot, indexBasename)) {
+          // Opted in, but nothing to index: the route is not mounted, so no api/tom-annex.json is built.
+          logger.warn('`tomAnnex: true` is set, but no published page carries `tom_classification`, so /api/tom-annex.json is not built.');
+          return;
+        }
         const resolved = `\0${TOM_ANNEX_MODULE_ID}`;
         // The site root names the source files in the stamp's digest, so it does not vary with the build's working directory.
         const options = { docsDir, root: fileURLToPath(config.root), ...(indexBasename !== undefined ? { indexBasename } : {}) };
