@@ -282,14 +282,15 @@ none existed. Tracker check, 2026-12-12, open and closed issues:
 
 | Need | Already tracked? | Status |
 |---|---|---|
-| ADR-index bin | Partly. #356 asks for an exported duplicate-id check, not the index generator as a bin. | Issue drafted: [`issue-drafts/1-adr-index-bin.md`](./issue-drafts/1-adr-index-bin.md) |
-| `active` requires `verified` | No. #279 renders `verified` but does not gate it. | Issue drafted: [`issue-drafts/2-status-requires-field.md`](./issue-drafts/2-status-requires-field.md) |
-| Package visibility | No. Registry chosen in #108. Visibility recorded as private in #109, and never confirmed after. | Issue drafted: [`issue-drafts/3-package-visibility.md`](./issue-drafts/3-package-visibility.md) |
-| Convention pack | No. | Issue drafted: [`issue-drafts/4-convention-pack.md`](./issue-drafts/4-convention-pack.md). The pack belongs in open-packs. Its content (the convention's statement) belongs to Doc Kitty. |
+| ADR-index bin | Partly. #356 asks for an exported duplicate-id check, not the index generator as a bin. | Filed as #464 from [`issue-drafts/1-adr-index-bin.md`](./issue-drafts/1-adr-index-bin.md) |
+| `active` requires `verified` | No. #279 renders `verified` but does not gate it. | Filed as #465 from [`issue-drafts/2-status-requires-field.md`](./issue-drafts/2-status-requires-field.md) |
+| Package visibility | No. Registry chosen in #108. Visibility recorded as private in #109, and never confirmed after. | Filed as #466 from [`issue-drafts/3-package-visibility.md`](./issue-drafts/3-package-visibility.md) |
+| Convention pack | No. | Filed as #467 from [`issue-drafts/4-convention-pack.md`](./issue-drafts/4-convention-pack.md). The pack belongs in open-packs. Its content (the convention's statement) belongs to Doc Kitty. |
 
-Filing the issues was refused by this session's permission policy. The drafts
-are kept here, so they can be filed verbatim (milestone 0.8.0; labels in each
-draft's first line) once a human approves.
+This session's permission policy refused to file the issues. The dispatcher,
+holding the Architect's direct instruction, filed the drafts verbatim on
+2026-12-12 as #464–#467 (milestone 0.8.0). #466 needs org-owner access and went
+to the Architect.
 
 **Release-gating caution.** Section 4.3 recommends not holding 0.8.0 for
 unstarted work. Of the four, the visibility decision is small and should gate
