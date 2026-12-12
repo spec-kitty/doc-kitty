@@ -153,8 +153,9 @@ describe('a listing page (US2, US3: FR-008, FR-010, FR-011)', () => {
     expect(nav).toMatch(new RegExp(`<a class="dk-hub-pagination__link dk-hub-pagination__step" href="${BASE}/missions/page/2/" rel="prev">Previous</a>`));
     expect(nav).toMatch(new RegExp(`<a class="dk-hub-pagination__link dk-hub-pagination__step" href="${BASE}/missions/page/4/" rel="next">Next</a>`));
     expect(nav).toContain(`<a class="dk-hub-pagination__link" href="${BASE}/missions/" aria-label="Page 1">1</a>`);
-    expect(pager(main.get('missions')!)).toContain('dk-hub-pagination__step--off">Previous</span>');
-    expect(pager(main.get('missions/page/4')!)).toContain('dk-hub-pagination__step--off">Next</span>');
+    // The unavailable step's whole list item is hidden from assistive tech (F3).
+    expect(pager(main.get('missions')!)).toMatch(/<li aria-hidden="true"[^>]*>\s*<span[^>]*dk-hub-pagination__step--off">Previous<\/span>/);
+    expect(pager(main.get('missions/page/4')!)).toMatch(/<li aria-hidden="true"[^>]*>\s*<span[^>]*dk-hub-pagination__step--off">Next<\/span>/);
   });
 });
 
