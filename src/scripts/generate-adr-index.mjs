@@ -1,14 +1,21 @@
 #!/usr/bin/env node
 /**
  * generate-adr-index.mjs — regenerate the ADR index table in `docs/adr/README.md`.
+ * Published as the `dockitty-adr-index` bin (#464); the script path keeps working.
  *
  * Usage:
- *   node src/scripts/generate-adr-index.mjs                 # rewrite in place
- *   node src/scripts/generate-adr-index.mjs --check         # lockfile check
- *   node src/scripts/generate-adr-index.mjs --check-ids     # no two ADRs share a number (CI)
- *   node src/scripts/generate-adr-index.mjs --dir <adrDir> --readme <path>
- *   node src/scripts/generate-adr-index.mjs --dir <adrDir> --docs-root <docsRoot>
- *   node src/scripts/generate-adr-index.mjs --docs <docsDir> --dir <adrDir>
+ *   dockitty-adr-index                         # rewrite in place
+ *   dockitty-adr-index --check                 # lockfile check: exit 1 when stale
+ *   dockitty-adr-index --check-ids             # no two ADRs share an id (CI): exit 1 naming both paths
+ *   dockitty-adr-index --dir <adrDir> --readme <path>
+ *   dockitty-adr-index --dir <adrDir> --docs-root <docsRoot>
+ *   dockitty-adr-index --docs <docsDir> --dir <adrDir>
+ *   node src/scripts/generate-adr-index.mjs …  # the same, by path (0.7.x)
+ *
+ * Exit 0 on success, 1 when `--check` finds the index stale or `--check-ids`
+ * finds a shared id, 2 on a usage error: an unknown option, a missing value,
+ * `--check` with `--check-ids`, an ADR folder or README that does not exist, a
+ * README with no table, or a charter whose `adr.id` axis is malformed.
  *
  * `--docs` names the site's docs folder: the site config's `exclude` list
  * (ADR-0070) is read for it, and ADRs inside an excluded folder are left out of
@@ -42,7 +49,7 @@
  * Zero new dependencies: `gray-matter` is already vendored (used by the
  * frontmatter gate); everything else is string/regex work.
  */
-import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import matter from 'gray-matter';
@@ -343,35 +350,119 @@ export function check({ dir, readme, docsRoot }) {
   return { clean: next === current };
 }
 
-function parseArgs(argv) {
-  const args = { check: false, checkIds: false, dir: 'docs/adr', readme: null, docsRoot: undefined, docs: undefined };
+export const USAGE = `usage: dockitty-adr-index [--check | --check-ids] [--dir <adrDir>] [--readme <path>] [--docs-root <docsRoot>] [--docs <docsDir>]
+
+  (no mode)     rewrite the ADR index table in the README
+  --check       exit 1 when the README's table is not what the ADRs give
+  --check-ids   exit 1 when two ADRs share an id, naming both paths
+  --dir         the ADR folder (default: docs/adr)
+  --readme      the index README (default: <dir>/README.md)
+  --docs-root   the docs root whose _meta/charter.yaml gives the adr.id rule
+                (default: the parent of --dir)
+  --docs        the site's docs folder; ADRs in its excluded folders are left out`;
+
+/** A command-line mistake: printed with the usage text, exit 2. */
+class UsageError extends Error {}
+
+const VALUE_OPTIONS = new Map([
+  ['--dir', 'dir'],
+  ['--readme', 'readme'],
+  ['--docs-root', 'docsRoot'],
+  ['--docs', 'docs'],
+]);
+
+/**
+ * Parse the command line. Throws {@link UsageError} on an unknown option, a
+ * positional argument, an option with no value, or both modes at once.
+ *
+ * @param {string[]} argv `process.argv`
+ */
+export function parseArgs(argv) {
+  const args = { help: false, check: false, checkIds: false, dir: 'docs/adr', readme: null, docsRoot: undefined, docs: undefined };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--check') args.check = true;
+    if (a === '--help' || a === '-h') args.help = true;
+    else if (a === '--check') args.check = true;
     else if (a === '--check-ids') args.checkIds = true;
-    else if (a === '--dir') args.dir = argv[++i];
-    else if (a === '--readme') args.readme = argv[++i];
-    else if (a === '--docs-root') args.docsRoot = argv[++i];
-    else if (a === '--docs') args.docs = argv[++i];
+    else if (VALUE_OPTIONS.has(a)) {
+      const value = argv[i + 1];
+      if (value === undefined || value === '' || value.startsWith('--')) throw new UsageError(`${a} needs a value`);
+      args[VALUE_OPTIONS.get(a)] = value;
+      i++;
+    } else if (a.startsWith('-')) throw new UsageError(`unknown option ${a}`);
+    else throw new UsageError(`unexpected argument ${a}`);
   }
+  if (args.check && args.checkIds) throw new UsageError('--check and --check-ids are separate modes; run them one at a time');
   if (!args.readme) args.readme = join(args.dir, 'README.md');
   return args;
 }
 
+function isDirectory(p) {
+  try {
+    return statSync(p).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+function isFile(p) {
+  try {
+    return statSync(p).isFile();
+  } catch {
+    return false;
+  }
+}
+
+/** The command a stale `--check` tells the reader to run: the same paths, no mode. */
+function regenerateCommand({ dir, readme, docsRoot, docs }) {
+  const parts = ['dockitty-adr-index'];
+  if (dir !== 'docs/adr') parts.push('--dir', dir);
+  if (readme !== join(dir, 'README.md')) parts.push('--readme', readme);
+  if (docsRoot !== undefined) parts.push('--docs-root', docsRoot);
+  if (docs !== undefined) parts.push('--docs', docs);
+  return parts.join(' ');
+}
+
+/** Print a usage problem and exit 2. */
+function usageExit(message, { withUsage = false } = {}) {
+  console.error(`✖ dockitty-adr-index: ${message}`);
+  if (withUsage) console.error(USAGE);
+  process.exit(2);
+}
+
 async function main(argv) {
-  const { check: isCheck, checkIds, dir, readme, docsRoot, docs } = parseArgs(argv);
+  let args;
+  try {
+    args = parseArgs(argv);
+  } catch (err) {
+    if (err instanceof UsageError) usageExit(err.message, { withUsage: true });
+    throw err;
+  }
+  if (args.help) {
+    console.log(USAGE);
+    return;
+  }
+  const { check: isCheck, checkIds, dir, readme, docsRoot, docs } = args;
+  if (!isDirectory(dir)) usageExit(`the ADR folder ${dir} does not exist or is not a folder`);
+  if (docsRoot !== undefined && !isDirectory(docsRoot)) usageExit(`the docs root ${docsRoot} does not exist or is not a folder`);
+  if (!checkIds && !isFile(readme)) usageExit(`the index README ${readme} does not exist`);
   if (docs !== undefined) {
     // Registers the site's excluded folders with the shared walk (ADR-0070).
     const { announceIndexNames, resolveSiteIndexBasenames } = await import('./site-index-names.mjs');
     try {
       announceIndexNames(resolveSiteIndexBasenames(docs, { tool: 'generate-adr-index' }));
     } catch (err) {
-      console.error(`✖ ${err instanceof Error ? err.message : String(err)}`);
-      process.exit(2);
+      usageExit(err instanceof Error ? err.message : String(err));
     }
   }
+  let idRule;
+  try {
+    idRule = ruleFor({ dir, docsRoot });
+  } catch (err) {
+    usageExit(err instanceof Error ? err.message : String(err)); // malformed charter axis
+  }
   if (checkIds) {
-    const entries = discoverAdrs(dir, { idRule: ruleFor({ dir, docsRoot }) });
+    const entries = discoverAdrs(dir, { idRule });
     // A file the id rule cannot read is in neither the table nor this check:
     // name it, so a mistyped number (72- for 0072-) is seen. Not a failure, as
     // a folder may hold notes that are not ADRs, so warn only about a markdown
@@ -398,12 +489,22 @@ async function main(argv) {
     console.log(`✓ ${entries.length} ADR id(s), all unique, in ${dir}.`);
     return;
   }
+  let result;
+  try {
+    const { current, next } = computeReadme(dir, readme, { idRule });
+    if (isCheck) result = { clean: next === current };
+    else {
+      if (next !== current) writeFileSync(readme, next, 'utf8');
+      result = { changed: next !== current };
+    }
+  } catch (err) {
+    usageExit(err instanceof Error ? err.message : String(err)); // e.g. no table region in the README
+  }
   if (isCheck) {
-    const { clean } = check({ dir, readme, docsRoot });
-    if (!clean) {
+    if (!result.clean) {
       console.error(
         `✖ ${readme} is out of sync with the ADR sources.\n` +
-          `  Run \`node src/scripts/generate-adr-index.mjs\` and commit the result ` +
+          `  Run \`${regenerateCommand(args)}\` and commit the result ` +
           `(the ADR index is a generated artifact, kept honest by this lockfile check).`,
       );
       process.exit(1);
@@ -411,9 +512,8 @@ async function main(argv) {
     console.log(`✓ ${readme} is regeneration-clean (ADR index in sync).`);
     return;
   }
-  const { changed } = generate({ dir, readme, docsRoot });
   console.log(
-    changed
+    result.changed
       ? `✓ regenerated the ADR index in ${readme}.`
       : `✓ ${readme} already up to date (no change).`,
   );

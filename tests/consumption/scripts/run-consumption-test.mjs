@@ -34,6 +34,9 @@
  *   5. Run the four tarball-portable gate scripts from the INSTALLED package
  *      (node_modules/@spec-kitty/doc-toolkit/scripts/*.mjs) against the
  *      fixture's docs/ and dist/.
+ *   5b. Run `dockitty-adr-index` through the fixture's `node_modules/.bin`
+ *      shim on a throwaway ADR tree (#464): --check stale and clean,
+ *      --check-ids with a shared id, and a usage error.
  *   6. Auto-discover and run every tests/consumption/scripts/assert-consumer-*.mjs
  *      against dist/ (so later WPs' checkers plug in without editing this file).
  *
@@ -44,6 +47,8 @@ import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   lstatSync,
+  mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
   realpathSync,
@@ -51,6 +56,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pinToolkitIntegrity } from './pin-toolkit-integrity.mjs';
@@ -462,6 +468,8 @@ function gates() {
     ]),
   );
 
+  results.push(adrIndexBin());
+
   const discovered = readdirSync(SCRIPT_DIR)
     .filter((f) => /^assert-consumer-.*\.mjs$/.test(f))
     .sort();
@@ -473,6 +481,62 @@ function gates() {
   }
 
   return results.every(Boolean);
+}
+
+// ── Step 5b: a bin through the installed package's .bin shim (#464) ─────────
+/**
+ * Run `dockitty-adr-index` the way a consumer does, through the fixture's
+ * `node_modules/.bin` shim, on a throwaway ADR tree. Unlike `gate()`, it does
+ * NOT resolve the realpath first: going through the symlinked shim is the
+ * point, so a CLI guard that never fired (exit 0 having done nothing) would
+ * show up here. Each case asserts the exit code AND a line only the real run
+ * prints.
+ */
+function adrIndexBin() {
+  log('Bin: dockitty-adr-index (node_modules/.bin)');
+  const shim = path.join(FIXTURE_DIR, 'node_modules', '.bin', 'dockitty-adr-index');
+  if (!existsSync(shim)) {
+    console.error(`✖ dockitty-adr-index: no bin shim at ${shim}`);
+    return false;
+  }
+  const root = mkdtempSync(path.join(tmpdir(), 'dk-adr-index-bin-'));
+  try {
+    const adrDir = path.join(root, 'docs', 'adr');
+    mkdirSync(path.join(adrDir, 'era'), { recursive: true });
+    const adr = (title) =>
+      `---\ntitle: "${title}"\ndescription: A fixture ADR.\ndoc_status: active\nupdated: 2026-12-01\nkind: ADR\n---\n\n# ${title}\n\n## Status\n\nAccepted\n`;
+    writeFileSync(path.join(adrDir, 'README.md'), '# ADRs\n\n| ID | Title | Status | Date |\n|----|----|----|----|\n');
+    writeFileSync(path.join(adrDir, '0001-first.md'), adr('First'));
+    writeFileSync(path.join(adrDir, '0002-second.md'), adr('Second'));
+
+    const runBin = (args) => {
+      const r = spawnSync(shim, args, { cwd: root, encoding: 'utf8' });
+      return { code: r.error ? -1 : r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}${r.error?.message ?? ''}` };
+    };
+    const cases = [
+      ['--check on a stale index exits 1', ['--check'], 1, /out of sync/],
+      ['the default mode rewrites the index', [], 0, /regenerated the ADR index/],
+      ['--check on the rewritten index exits 0', ['--check'], 0, /regeneration-clean/],
+      ['--check-ids on unique ids exits 0', ['--check-ids'], 0, /2 ADR id\(s\), all unique/],
+      ['a usage error exits 2', ['--no-such-option'], 2, /usage: dockitty-adr-index/],
+    ];
+    let ok = true;
+    const check = (label, args, code, pattern) => {
+      const r = runBin(args);
+      if (r.code === code && pattern.test(r.out)) {
+        console.log(`✓ ${label}`);
+      } else {
+        console.error(`✖ ${label}: exit ${r.code}, wanted ${code} and ${pattern}\n${r.out}`);
+        ok = false;
+      }
+    };
+    for (const c of cases) check(...c);
+    writeFileSync(path.join(adrDir, 'era', '0001-again.md'), adr('Again'));
+    check('--check-ids on a shared id exits 1, naming both paths', ['--check-ids'], 1, /0001: 0001-first\.md, era\/0001-again\.md/);
+    return ok;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 }
 
 // ── main ────────────────────────────────────────────────────────────────────
