@@ -291,6 +291,9 @@ export function buildAdrTable(entries) {
   );
 }
 
+/** The `code` of the error {@link regenerateReadme} throws for a README with no table. */
+export const NO_TABLE = 'DK_ADR_INDEX_NO_TABLE';
+
 /**
  * Replace ONLY the contiguous `|`-prefixed table region of `readme` with
  * `table`, preserving the H1 + intro prose above and the trailing prose below.
@@ -308,9 +311,9 @@ export function regenerateReadme(readme, table) {
     }
   }
   if (start === -1) {
-    throw new Error(
-      'generate-adr-index: no `|`-prefixed table region found in the ADR README',
-    );
+    const err = new Error('generate-adr-index: no `|`-prefixed table region found in the ADR README');
+    /** @type {any} */ (err).code = NO_TABLE;
+    throw err;
   }
   return [...lines.slice(0, start), ...table.split('\n'), ...lines.slice(end + 1)].join('\n');
 }
@@ -413,9 +416,22 @@ function isFile(p) {
   }
 }
 
+/**
+ * How this run was started, for the fix a stale `--check` names: the bin name
+ * when the script runs from an installed package (a `node_modules/.bin` shim),
+ * else `node <script path>`, since `dockitty-adr-index` is not on PATH in the
+ * toolkit's own repository.
+ */
+function invocation(argv1 = process.argv[1] ?? '') {
+  const script = argv1.split('\\').join('/');
+  if (script.includes('/node_modules/') || !/\.mjs$/.test(script)) return 'dockitty-adr-index';
+  const rel = relative(process.cwd(), argv1).split('\\').join('/');
+  return `node ${rel.startsWith('..') ? script : rel}`;
+}
+
 /** The command a stale `--check` tells the reader to run: the same paths, no mode. */
 function regenerateCommand({ dir, readme, docsRoot, docs }) {
-  const parts = ['dockitty-adr-index'];
+  const parts = [invocation()];
   if (dir !== 'docs/adr') parts.push('--dir', dir);
   if (readme !== join(dir, 'README.md')) parts.push('--readme', readme);
   if (docsRoot !== undefined) parts.push('--docs-root', docsRoot);
@@ -459,7 +475,10 @@ async function main(argv) {
   try {
     idRule = ruleFor({ dir, docsRoot });
   } catch (err) {
-    usageExit(err instanceof Error ? err.message : String(err)); // malformed charter axis
+    // A malformed charter is a configuration error (exit 2). A system error,
+    // such as EACCES on the charter, is not a usage error: let it surface.
+    if (/** @type {any} */ (err)?.code) throw err;
+    usageExit(err instanceof Error ? err.message : String(err));
   }
   if (checkIds) {
     const entries = discoverAdrs(dir, { idRule });
@@ -498,7 +517,10 @@ async function main(argv) {
       result = { changed: next !== current };
     }
   } catch (err) {
-    usageExit(err instanceof Error ? err.message : String(err)); // e.g. no table region in the README
+    // Only a README with no table is a usage error. An unreadable file or an
+    // ADR with broken frontmatter surfaces as itself (exit 1, with the cause).
+    if (/** @type {any} */ (err)?.code !== NO_TABLE) throw err;
+    usageExit(err.message);
   }
   if (isCheck) {
     if (!result.clean) {

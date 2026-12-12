@@ -67,7 +67,18 @@ describe(`${BIN} (default mode) and --check`, () => {
     const r = bin(['--check', '--dir', dir]);
     expect(r.code).toBe(1);
     expect(r.stderr).toMatch(/out of sync/);
-    expect(r.stderr).toContain(`dockitty-adr-index --dir ${dir}`);
+    // Run from a checkout, not an installed package, the bin name is not on
+    // PATH, so the fix names the script by path. The installed-package run
+    // (consumption test) checks that it names `dockitty-adr-index` there.
+    expect(r.stderr).toMatch(/Run `node \S*scripts\/generate-adr-index\.mjs --dir /);
+    expect(r.stderr).toContain(`--dir ${dir}\``);
+  });
+
+  it('an ADR with broken frontmatter is not a usage error: it exits 1 naming the cause', () => {
+    const dir = adrTree({ '0001-a.md': '---\ntitle: [unclosed\n---\n\n# A\n' });
+    const r = bin(['--check', '--dir', dir]);
+    expect(r.code).toBe(1);
+    expect(r.stderr).not.toMatch(/usage: dockitty-adr-index/);
   });
 
   it('rewrites the index, after which --check exits 0', () => {

@@ -514,7 +514,7 @@ function adrIndexBin() {
       return { code: r.error ? -1 : r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}${r.error?.message ?? ''}` };
     };
     const cases = [
-      ['--check on a stale index exits 1', ['--check'], 1, /out of sync/],
+      ['--check on a stale index exits 1, naming the bin as the fix', ['--check'], 1, /out of sync[\s\S]*Run `dockitty-adr-index`/],
       ['the default mode rewrites the index', [], 0, /regenerated the ADR index/],
       ['--check on the rewritten index exits 0', ['--check'], 0, /regeneration-clean/],
       ['--check-ids on unique ids exits 0', ['--check-ids'], 0, /2 ADR id\(s\), all unique/],
