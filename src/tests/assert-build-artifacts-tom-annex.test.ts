@@ -117,6 +117,19 @@ describe('tomAnnexProblems (WP05 T021)', () => {
     expect(problems({ indexLinks: moved }).length).toBeGreaterThan(0);
   });
 
+  it('without _links.self or a site prefix the URLs cannot be checked: a problem, no localhost fallback', () => {
+    const { self, ...withoutSelf } = links;
+    void self;
+    expect(problems({ indexLinks: withoutSelf }).join('\n')).toMatch(/no _links\.self/);
+    expect(problems({ indexLinks: withoutSelf, sitePrefix: PREFIX })).toEqual([]);
+  });
+
+  it('fails a graph edge whose scope is neither system nor organisation, instead of filing it as system', () => {
+    const odd = structuredClone(graph) as typeof graph;
+    (odd.edges.find((e: { rel: string }) => e.rel === 'classified-as') as { scope: string }).scope = 'vendor';
+    expect(problems({ graph: odd }).join('\n')).toMatch(/has scope "vendor", expected system or organisation/);
+  });
+
   describe('every catalog measure is accounted for exactly once (SC-001)', () => {
     it('fails an empty uncovered list when a catalog measure has no evidence', () => {
       expect(problems({ annexText: edited((a) => (a.uncovered = [])) }).join('\n')).toMatch(/not accounted for.*backup/);
