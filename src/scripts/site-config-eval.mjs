@@ -20,7 +20,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findAstroConfig, findSiteRoot, viteEnvDirOf } from '../lib/draft-publication.mjs';
 import { DK_INDEX_BASENAME_ENV as ENV_NAME, parsePublishedIndexBasenames } from '../lib/vocabulary-core.mjs';
-import { DK_DOCS_ROOT_ENV, DK_EXCLUDE_ENV, DK_PDF_OPTIONS_ENV, DK_PLANTUML_ALLOW_EXTERNAL_RESOLVED_ENV } from '../lib/internal-env.mjs';
+import { DK_DOCS_ROOT_ENV, DK_EXCLUDE_ENV, DK_PDF_OPTIONS_ENV, DK_TOM_ANNEX_ENV, DK_PLANTUML_ALLOW_EXTERNAL_RESOLVED_ENV } from '../lib/internal-env.mjs';
 import { parsePublishedExclude } from '../lib/docs-walk.mjs';
 
 /**
@@ -34,11 +34,12 @@ export const EVALUATE_TIMEOUT_MS = 30_000;
  * @typedef {{ names: string[] | null, envDir: string | false | null,
  *   exclude: string[], docsRoot: string | null,
  *   plantumlAllowExternal: { mode: string, entries: string[], source: string } | null,
- *   pdf: { sections: string[], site: boolean } | null }} EvaluatedConfig
+ *   pdf: { sections: string[], site: boolean } | null, tomAnnex: boolean }} EvaluatedConfig
  * `pdf`: the print documents the config resolved (ADR-0081, `DK_PDF_OPTIONS`); null
  * when it never called `defineDocKittyIntegrations`.
  * `plantumlAllowExternal`: the PlantUML opt-in the config resolved (#268), sandbox
  * included; null when it never called `defineDocKittyIntegrations`.
+ * `tomAnnex`: whether the config opted into the evidence index (`tomAnnex: true`, #401).
  * `exclude`: the folders the site leaves out (ADR-0070), relative to `docsRoot`,
  * the absolute docs root the config named (null when it never called
  * `defineDocKittyIntegrations`).
@@ -93,6 +94,7 @@ function evaluateConfigFile(configPath, siteDir, tool, timeoutMs) {
   delete env[DK_DOCS_ROOT_ENV];
   delete env[DK_PLANTUML_ALLOW_EXTERNAL_RESOLVED_ENV];
   delete env[DK_PDF_OPTIONS_ENV];
+  delete env[DK_TOM_ANNEX_ENV];
   const res = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--evaluate', configPath, siteDir], {
     cwd: siteDir,
     env,
@@ -117,6 +119,7 @@ function evaluateConfigFile(configPath, siteDir, tool, timeoutMs) {
     docsRoot: answer.docsRoot ?? null,
     plantumlAllowExternal: answer.plantumlAllowExternal ?? null,
     pdf: answer.pdf ?? null,
+    tomAnnex: answer.tomAnnex === true,
   };
   evaluated.set(configPath, result);
   return result;
@@ -197,7 +200,7 @@ export function evalRefusal(err, label) {
 }
 
 /** Child-process side of {@link evaluateConfigFile}: print one JSON answer line,
- * `{ ok, names, envDir, exclude, docsRoot, plantumlAllowExternal, pdf }`. */
+ * `{ ok, names, envDir, exclude, docsRoot, plantumlAllowExternal, pdf, tomAnnex }`. */
 async function evaluate(configPath, siteDir) {
   try {
     const astroPkg = createRequire(join(siteDir, 'package.json')).resolve('astro/package.json');
@@ -213,7 +216,8 @@ async function evaluate(configPath, siteDir) {
     const plantumlAllowExternal = published ? JSON.parse(published) : null;
     const pdfPublished = process.env[DK_PDF_OPTIONS_ENV];
     const pdf = pdfPublished ? JSON.parse(pdfPublished) : null;
-    console.log(JSON.stringify({ ok: true, names, envDir, exclude, docsRoot, plantumlAllowExternal, pdf }));
+    const tomAnnex = process.env[DK_TOM_ANNEX_ENV] === 'on';
+    console.log(JSON.stringify({ ok: true, names, envDir, exclude, docsRoot, plantumlAllowExternal, pdf, tomAnnex }));
   } catch (err) {
     console.log(JSON.stringify({ ok: false, message: err instanceof Error ? err.message : String(err) }));
   }

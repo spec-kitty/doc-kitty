@@ -12,8 +12,9 @@
  *   unclassified pages cannot slip in or fall out (FR-006). It carries the
  *   ADR-0087 `generated` stamp, whose `content_hash` matches its body (WP06).
  * - A site with no such edge must build neither the file nor the link (FR-012).
- * - The index is opt-in (`tomAnnex: true`), so a classified site may build
- *   neither; building only one of the two is an error.
+ * - The index is opt-in (`tomAnnex: true`): an opted-in site with classified
+ *   edges must build both (a missing file or link is an error, not a pass),
+ *   and a site that did not opt in must build neither.
  *
  * @module tom-annex/verify
  */
@@ -28,6 +29,7 @@ const MEASURE_PREFIX = 'catalog:measure:';
  * @typedef {object} TomAnnexBuild
  * @property {{ nodes: Array<Record<string, any>>, edges: Array<Record<string, any>> }} graph the built content graph
  * @property {Record<string, { href?: string }>} indexLinks `api/index.json`'s `_links`
+ * @property {boolean} optedIn whether the site config set `tomAnnex: true`
  * @property {string | undefined} annexText the built `api/tom-annex.json`, or undefined when absent
  * @property {(url: string) => boolean} pageBuilt whether an absolute page URL names a built page
  * @property {string[]} [catalogIds] the effective catalog's measure ids; when given, every one must be covered or uncovered, exactly once (SC-001)
@@ -38,7 +40,7 @@ const MEASURE_PREFIX = 'catalog:measure:';
  * @param {TomAnnexBuild} build
  * @returns {string[]} the problems, empty when the build is right
  */
-export function tomAnnexProblems({ graph, indexLinks, annexText, pageBuilt, sitePrefix, catalogIds }) {
+export function tomAnnexProblems({ graph, indexLinks, annexText, pageBuilt, sitePrefix, catalogIds, optedIn }) {
   const edges = graph.edges.filter((e) => e.rel === 'classified-as');
   const linked = indexLinks?.tomAnnex !== undefined;
   if (edges.length === 0) {
@@ -49,8 +51,13 @@ export function tomAnnexProblems({ graph, indexLinks, annexText, pageBuilt, site
   }
 
   // The index is opt-in (`tomAnnex: true`): a classified site that did not opt in
-  // builds neither the file nor the link. One without the other is always wrong.
-  if (annexText === undefined && !linked) return [];
+  // builds neither the file nor the link; an opted-in one builds both.
+  if (!optedIn) {
+    const stray = [];
+    if (annexText !== undefined) stray.push('evidence index: the site did not opt in (`tomAnnex: true`), yet api/tom-annex.json was built');
+    if (linked) stray.push('evidence index: the site did not opt in (`tomAnnex: true`), yet api/index.json has _links.tomAnnex');
+    return stray;
+  }
   const problems = [];
   if (!linked) problems.push('evidence index: the content graph has classified-as edges, but api/index.json has no _links.tomAnnex');
   if (annexText === undefined) {

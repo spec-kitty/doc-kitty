@@ -117,6 +117,7 @@ function gateProblems(variant: Variant): string[] {
     pageBuilt: (url: string) =>
       url.startsWith(prefix) && existsSync(dist(variant, url.slice(prefix.length), 'index.html')),
     catalogIds: loadMeasuresCatalog(path.join(siteDir(variant), 'docs')).records.map((r: { id: string }) => r.id),
+    optedIn: variant !== 'optout',
   });
 }
 
