@@ -147,7 +147,7 @@ describe('the governable field set matches the build schema (parity guard)', () 
 });
 
 describe('without when_status, governance keeps its old shape (byte-identical)', () => {
-  it('resolveGovernance and the effective charter carry no whenStatus key', () => {
+  it('resolveGovernance and the effective charter carry no whenStatus key, and carry it when declared', () => {
     const { docs } = docsTree({ '_meta/charter.yaml': 'required_fields:\n  optional: [kind]\n' });
     expect(resolveGovernance(docs, { emitDeprecation: false }).requiredFields).toEqual({
       required: ['title', 'description', 'doc_status', 'updated'],
@@ -156,12 +156,10 @@ describe('without when_status, governance keeps its old shape (byte-identical)',
     expect(JSON.stringify(computeEffectiveCharter(docs).requiredFields)).toBe(
       '{"required":["title","description","doc_status","updated"],"floor":["title"]}',
     );
-  });
 
-  it('with the key, both carry it', () => {
-    const { docs } = docsTree({ '_meta/charter.yaml': RULE });
-    expect(resolveGovernance(docs, { emitDeprecation: false }).requiredFields.whenStatus).toEqual({ active: ['verified'] });
-    expect(computeEffectiveCharter(docs).requiredFields.whenStatus).toEqual({ active: ['verified'] });
+    const ruled = docsTree({ '_meta/charter.yaml': RULE }).docs;
+    expect(resolveGovernance(ruled, { emitDeprecation: false }).requiredFields.whenStatus).toEqual({ active: ['verified'] });
+    expect(computeEffectiveCharter(ruled).requiredFields.whenStatus).toEqual({ active: ['verified'] });
   });
 });
 
