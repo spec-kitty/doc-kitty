@@ -157,6 +157,9 @@ hide content. No child page is listed twice because of paging.
 - **Not in the feeds.** The RSS feed and the per-page Atom entries carry no
   listing pages, by design: a listing page is a slice of its hub, not a dated
   page with news of its own. The pages it lists are in the feeds as before.
+- **Print and PDF.** The print document renders a paged hub's first page of
+  cards only; the listing pages are not printed. Every child page still prints
+  in full, in the hub's order.
 
 The build identity (`buildId`) covers the listing, so a changed page size
 changes it.
