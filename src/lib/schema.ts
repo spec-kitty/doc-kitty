@@ -57,7 +57,7 @@ import {
 } from './vocabulary-core.mjs';
 import { retiredStampProblem } from './generator-stamp.mjs';
 import { resolveGovernance } from './vocabulary-loader.mjs';
-import { PRODUCER_REGISTRY } from './producers.mjs';
+import { PRODUCER_REGISTRY, type OwnershipScope } from './producers.mjs';
 import { publishDraftsInForce } from './draft-publication.mjs';
 import { excludedFoldersFor, walkMarkdownPaths } from './docs-walk.mjs';
 import {
@@ -369,6 +369,14 @@ export interface DocKittyLoaderOptions {
    * without the integration (unit tests, a custom pipeline).
    */
   indexBasename?: IndexBasenameOption;
+  /**
+   * Resolved ownership scopes per producer id (#330), narrowing the producer
+   * registry's defaults: the same option `validate()` takes as `producerScopes`.
+   * A site that sets `gherkin.section` passes the section here, so the build and
+   * the gate agree on which pages are generated. Nothing resolves it from the site
+   * config yet (ADR-0083).
+   */
+  producerScopes?: Record<string, OwnershipScope | undefined>;
 }
 
 /** The names the integration published, or undefined when it has not run. */
@@ -699,6 +707,7 @@ export function docKittyDocsLoader(options: DocKittyLoaderOptions = {}) {
   const {
     base = 'docs',
     pattern = DEFAULT_DOCS_PATTERN,
+    producerScopes,
   } = options;
   if (JSON.stringify([pattern].flat()) !== JSON.stringify(DEFAULT_DOCS_PATTERN)) {
     throw new Error(
@@ -775,7 +784,7 @@ export function docKittyDocsLoader(options: DocKittyLoaderOptions = {}) {
     load: async (context: LoaderContext): Promise<void> => {
       const publishDrafts = publishDraftsInForce();
       const { store } = context;
-      const checkStatusFields = statusFieldChecker(base, context);
+      const checkStatusFields = statusFieldChecker(base, context, producerScopes);
       const violations = new Map<string, string[]>();
       let loading = true;
       const check = (entry: Parameters<typeof store.set>[0]): void => {
@@ -829,6 +838,7 @@ type LoaderContext = Parameters<ReturnType<typeof glob>['load']>[0];
 function statusFieldChecker(
   base: string,
   context: LoaderContext,
+  producerScopes?: DocKittyLoaderOptions['producerScopes'],
 ): (entry: { id: string; data: Record<string, unknown>; filePath?: string }) => string[] {
   const absBase = path.resolve(process.cwd(), base);
   const { whenStatus } = resolveGovernance(absBase, { emitDeprecation: false }).requiredFields;
@@ -837,7 +847,7 @@ function statusFieldChecker(
   return (entry) => {
     const abs = path.resolve(projectRoot, entry.filePath ?? '');
     const rel = path.relative(absBase, abs).split(path.sep).join('/');
-    if (PRODUCER_REGISTRY.ownerOfPage(rel, entry.data) !== undefined) return [];
+    if (PRODUCER_REGISTRY.ownerOfPage(rel, entry.data, { scopes: producerScopes }) !== undefined) return [];
     const { status, fields } = missingStatusFields(entry.data, whenStatus);
     const where = path.relative(process.cwd(), abs).split(path.sep).join('/');
     return fields.map((field) => `${where}: ${statusFieldProblem(field, status)}`);
