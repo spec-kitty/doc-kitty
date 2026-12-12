@@ -945,6 +945,7 @@ export const STATUS_GOVERNABLE_FIELDS = Object.freeze([
   'glossary_autolink',
   'schematic_path',
   'sidebar_child_cap',
+  'hub_page_size',
   'status',
   'date',
 ]);
