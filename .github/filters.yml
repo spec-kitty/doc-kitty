@@ -29,6 +29,9 @@ code:
   - 'src/**'
   - 'mcp/**'
   - 'tests/consumption/**'
+  # #467: the staged doctrine pack is generated from src/; a hand edit must run
+  # the drift test (unit tests), so it is code, not repo_docs.
+  - 'doctrine/**'
   - 'example/src/**'
   - 'example/*.ts'
   - 'example/*.mjs'

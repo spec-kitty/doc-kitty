@@ -40,8 +40,14 @@ When making an architectural decision, check `docs/adr/README.md`.
 ## Agent skills
 
 Reusable skills for operating on a DocKitty tree live in
-[`agents/`](./agents) (scaffold / write / find / convert). These are minimal for
-now and will be recast as Spec Kitty charter/doctrine later.
+[`agents/`](./agents) (scaffold / write / find / convert). They are recast as
+Spec Kitty doctrine in the staged pack
+[`doctrine/kitty-variation/`](./doctrine/kitty-variation/README.md): a
+styleguide, four procedures and a glossary, generated from the vocabulary the
+validator enforces (`pnpm generate:doctrine`; never edit it by hand). The pack
+is handed to spec-kitty-open-packs, which ships it
+([`doctrine/README.md`](./doctrine/README.md)). The skills are retired once
+open-packs ships it.
 
 ## Repository conventions
 

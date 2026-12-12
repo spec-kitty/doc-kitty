@@ -30,6 +30,9 @@ export const GROUP_GLOBS = {
     // consumption harness are code surfaces; mirrors .github/filters.yml.
     'mcp/**',
     'tests/consumption/**',
+    // #467: the staged doctrine pack is generated; a change to it must run the
+    // drift test in the unit tests. Mirrors .github/filters.yml.
+    'doctrine/**',
     'example/src/**',
     'example/*.ts',
     'example/*.mjs',
