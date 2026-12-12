@@ -1,0 +1,138 @@
+{
+  "event_count": 76,
+  "last_event_id": "01M9P16EKQGT7TDX7VNQMYXTY3",
+  "materialized_at": "2026-12-12T21:05:29.207849+00:00",
+  "mission_number": "",
+  "mission_slug": "large-hubs-paged-hub-listing-01M84WYV",
+  "mission_type": "",
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 7,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "claude",
+      "force_count": 0,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01M9P168Y6CDR2A4M99MWKGE6G",
+      "last_transition_at": "2026-12-12T21:05:23.398943+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/doc-kitty/.worktrees/large-hubs-paged-hub-listing-01M84WYV-coord/kitty-specs/large-hubs-paged-hub-listing-01M84WYV/tasks/WP01-paging-api-and-settings/review-cycle-1.md",
+        "reference": "review-cycle://large-hubs-paged-hub-listing-01M84WYV/WP01-paging-api-and-settings/review-cycle-1.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 4298,
+      "shell_pid_created_at": "1795536101.16"
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 1,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9P169WE0YPBEJ35K2Y8C03Y",
+      "last_transition_at": "2026-12-12T21:05:24.366689+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/doc-kitty/.worktrees/large-hubs-paged-hub-listing-01M84WYV-coord/kitty-specs/large-hubs-paged-hub-listing-01M84WYV/tasks/WP02-hub-data-every-hub/review-cycle-2.md",
+        "reference": "review-cycle://large-hubs-paged-hub-listing-01M84WYV/WP02-hub-data-every-hub/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 218,
+      "shell_pid_created_at": "1795542637.25"
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 0,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9P16ATTWM5BSK672G793TF8",
+      "last_transition_at": "2026-12-12T21:05:25.338265+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/doc-kitty/.worktrees/large-hubs-paged-hub-listing-01M84WYV-coord/kitty-specs/large-hubs-paged-hub-listing-01M84WYV/tasks/WP03-hub-page-and-pagination/review-cycle-1.md",
+        "reference": "review-cycle://large-hubs-paged-hub-listing-01M84WYV/WP03-hub-page-and-pagination/review-cycle-1.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 333,
+      "shell_pid_created_at": "1795544971.89"
+    },
+    "WP04": {
+      "actor": "merge",
+      "agent": "claude",
+      "force_count": 1,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01M9P16CQ996Y8EM07Z7GCTQ4K",
+      "last_transition_at": "2026-12-12T21:05:27.273654+00:00",
+      "review_result": {
+        "reference": "review-cycle://large-hubs-paged-hub-listing-01M84WYV/WP04-paged-route/review-cycle-3.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 3633951,
+      "shell_pid_created_at": "1797109050.19"
+    },
+    "WP05": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 1,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9P16BS6F1S03374T97S5QF8",
+      "last_transition_at": "2026-12-12T21:05:26.310198+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/doc-kitty/.worktrees/large-hubs-paged-hub-listing-01M84WYV-coord/kitty-specs/large-hubs-paged-hub-listing-01M84WYV/tasks/WP05-agent-surfaces/review-cycle-2.md",
+        "reference": "review-cycle://large-hubs-paged-hub-listing-01M84WYV/WP05-agent-surfaces/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 196,
+      "shell_pid_created_at": "1795554890.08"
+    },
+    "WP06": {
+      "actor": "merge",
+      "agent": "claude",
+      "force_count": 1,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01M9P16DNN2ZBBNYNX1009Z1B8",
+      "last_transition_at": "2026-12-12T21:05:28.245700+00:00",
+      "review_result": {
+        "reference": "review-cycle://large-hubs-paged-hub-listing-01M84WYV/WP06-example-gates-a11y/review-cycle-3.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 3654363,
+      "shell_pid_created_at": "1797109352.18"
+    },
+    "WP07": {
+      "actor": "merge",
+      "agent": "claude::implementer-ivan",
+      "force_count": 1,
+      "implementer_of_record": "claude::implementer-ivan",
+      "lane": "done",
+      "last_event_id": "01M9P16EKQGT7TDX7VNQMYXTY3",
+      "last_transition_at": "2026-12-12T21:05:29.207849+00:00",
+      "review_result": {
+        "feedback_path": "/home/user/doc-kitty/.worktrees/large-hubs-paged-hub-listing-01M84WYV-coord/kitty-specs/large-hubs-paged-hub-listing-01M84WYV/tasks/WP07-documentation-and-adr/review-cycle-2.md",
+        "reference": "review-cycle://large-hubs-paged-hub-listing-01M84WYV/WP07-documentation-and-adr/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "shell_pid": 439,
+      "shell_pid_created_at": "1795557187.18"
+    }
+  }
+}
