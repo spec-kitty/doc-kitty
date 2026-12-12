@@ -297,3 +297,78 @@ design, since its desired-capabilities list already names it.
 
 No material conflict with Wayfinder guidance was found. Every gap is proposed
 as a general capability. Wayfinder appears only as the worked example.
+
+## 6. After the Architect's rulings of 2026-12-12 (R-1 to R-3)
+
+### 6.1 Is #463 needed for 0.8.0? Recommendation: no
+
+R-1 includes #463 only "if necessary for meaningful qualification against
+Wayfinder's intended documentation structure". The evidence says it is not
+necessary.
+
+- **The structure is realised today, mechanism aside.** The Architect's
+  direction of 2026-12-07 accepts the hand-written sidebar as the interim
+  realisation, and says the capability request "is not a commission to
+  implement toolkit changes". It names no mechanism.
+- **0.8.0 renders that structure exactly.** *Observed:* building Wayfinder
+  against `main` gives output byte-identical to 0.7.1 apart from hashed assets,
+  and the sidebar and prev/next middleware are unchanged.
+- **Coverage is already checked.** Wayfinder's own `check-navigation` covers the
+  navigation, so 0.8.0 can be qualified against the intended structure as it
+  stands.
+- **#463 is not ready.** It has no design decision (D6), is size L, and touches
+  ADR-0004, ADR-0075 and ADR-0084. Adding it now would hold up a release whose
+  other contents are nearly done.
+
+Grouping is a real capability, as R-1 says, not a cosmetic one. It should be
+the **first item of the next release**. **Decision needed now:** settle D6
+(option C, or B first), so the design can start in parallel.
+
+**What would change this recommendation:** a statement from Wayfinder (E5 or
+the Architect) that it must drop the hand-written sidebar before qualification.
+
+### 6.2 Final 0.8.0 list (proposed under R-1)
+
+| Item | State at about 12:35 UTC | Note |
+|---|---|---|
+| #377 print and PDF (PR #462) | merged | Opt-in. Its defect is G1. |
+| G1: print-route description cap and excluded sections | to be filed (bug) | Needed: the opt-in feature fails on Wayfinder. |
+| #464 ADR-index bin (PR #471) | open, CI green | Qualified on Wayfinder. |
+| #465 `when_status` (PR #470) **with G6 scope** | open | G6 goes as a comment on #465. Without it, Wayfinder cannot adopt the rule (D11). |
+| #467 Kitty Variation doctrine (PR #469) | open | Settle the merge order with #470 (`vocabulary-core.mjs`, agent `draft` line). The open-packs companion issue is D7. |
+| #472 ADR index regeneration | open | Regenerate again after ADR-0088 lands, or rely on the bot once it may open PRs (ruling section 4). |
+| #466 package visibility (PR #468) | open, on hold | Ruling section 4: package visibility is a separate product decision. It is in the milestone but does not gate the code. |
+
+**Defer from the 0.8.0 milestone:** #150, #262, #263, #265, #266, #278 and #280
+(none started), and the new G2–G5 and G7–G11. #459 recovery comes after 0.8.0
+(ruling section 4).
+
+**Also authorised by ruling section 4, to be done before qualification:**
+
+- narrowly scoped Actions permission for PR creation, and visible ADR-index
+  failures (D13);
+- a throwaway consumer qualification of token-only installation;
+- a non-publishing release rehearsal.
+
+### 6.3 R-2 qualification procedure
+
+E6 owns the qualification. It runs against the release head, on the real
+Wayfinder docsite:
+
+1. **Pack the head.** Pack `src/` at the release head, and install it into a
+   scratch copy of Wayfinder's `site/` (and, through the authorised throwaway,
+   with a token only, from GitHub Packages).
+2. **Default build.** It must succeed. Its output must equal 0.7.1's apart from
+   hashed assets, or every difference is explained.
+3. **Wayfinder's own checks.** `npm run validate`, `check:built-links` and
+   `check:navigation` pass.
+4. **ADR index.** `dockitty-adr-index --check` and `--check-ids` pass on
+   Wayfinder's ADRs.
+5. **The `verified` rule.** A charter with the scoped `when_status` rule passes
+   Wayfinder's tree, and fails a seeded `active` knowledge page that has no
+   `verified`.
+6. **Print and PDF.** With `print: true` and `pdf: { sections: true }` and no
+   exclusions, the build passes, and `dockitty-pdf` prints every published
+   section (G1 fixed). Diagram-heavy sections may need `--timeout` until G2.
+7. **Record the result.** Write the revisions and outcomes to this directory.
+   Publication stays on hold (R-2) until this passes.
