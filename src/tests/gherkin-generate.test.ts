@@ -1369,7 +1369,7 @@ describe('the resolved gherkin.lint option reaches the renderer (#196 plumbing)'
     const lint: NonNullable<Parameters<typeof planFeaturePages>[1]['lint']> = {
       imperativeSteps: { verbs: undefined, extend: [], keywords: ['context', 'action'] },
     };
-    const opts = { docsRoot: site.docsRoot, sourceRoot: site.root };
+    const opts = { docsRoot: site.docsRoot, sourceRoot: site.root, now: new Date('2026-01-01T00:00:00Z') };
     const linted = fresh.planFeaturePages(model, { ...opts, lint });
     const plain = fresh.planFeaturePages(model, opts);
     expect(seen).toEqual([lint, undefined]);
