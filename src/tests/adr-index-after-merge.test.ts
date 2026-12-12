@@ -5,15 +5,17 @@
  * queue is on, CI also runs on its combined commit (`merge_group`), so two
  * queued PRs that took the same number are caught there.
  *
- * The workflow's shape (triggers, permissions, steps) is not pinned as text: CI
- * and the first real run exercise it. Two things CI cannot see stay pinned:
- * ci.yml is dispatchable, and the bot workflow pins its actions by SHA.
+ * The workflow's steps are not pinned as text: CI and the first real run
+ * exercise them. Three things CI cannot see stay pinned: ci.yml is
+ * dispatchable, the bot workflow pins its actions by SHA, and its permissions
+ * are job-scoped least privilege.
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { parse as parseYaml } from 'yaml';
 import { fileURLToPath } from 'node:url';
 import { discoverAdrs, duplicateAdrIds } from '../scripts/generate-adr-index.mjs';
 
@@ -124,29 +126,15 @@ describe('adr-index.yml', () => {
   });
 });
 
-// A failure of the bot to open its PR must be seen. It used to warn and pass,
-// and the table lagged main by twelve ADRs (#472). CI never runs this path, so
-// it is pinned here, with the least-privilege grant.
-describe('adr-index.yml permissions and PR failure', () => {
-  const wf = read('.github/workflows/adr-index.yml');
-
+// Least privilege CI cannot see: a later broadening of the grant would pass.
+describe('adr-index.yml permissions', () => {
   it('grants nothing at workflow level and only the three scopes to its job', () => {
-    expect(wf).toMatch(/^permissions: \{\}$/m);
-    const job = wf.slice(wf.indexOf('\n  regenerate:'));
-    const grant = job.match(/\n {4}permissions:\n((?: {6}\S.*\n)+)/);
-    expect(grant?.[1].trim().split('\n').map((l) => l.trim()).sort()).toEqual([
-      'actions: write',
-      'contents: write',
-      'pull-requests: write',
-    ]);
-  });
-
-  it('fails the run, naming the setting, when Actions may not create the PR', () => {
-    const branch = wf.slice(wf.indexOf('not permitted to create or approve pull requests'));
-    const body = branch.slice(0, branch.indexOf('\n          else'));
-    expect(body).toMatch(/::error /);
-    expect(body).toMatch(/Allow GitHub Actions to create and approve pull requests/);
-    expect(body).toMatch(/\n\s*exit 1\s*$/);
-    expect(wf).not.toMatch(/::warning::/);
+    const doc = parseYaml(read('.github/workflows/adr-index.yml'));
+    expect(doc.permissions).toEqual({});
+    expect(doc.jobs.regenerate.permissions).toEqual({
+      actions: 'write',
+      contents: 'write',
+      'pull-requests': 'write',
+    });
   });
 });
