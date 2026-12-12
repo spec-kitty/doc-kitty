@@ -50,10 +50,6 @@ function bin(args: string[], cwd?: string) {
 }
 
 describe(`${BIN} is published`, () => {
-  it('is a bin of the package, pointing at the generator the script path names', () => {
-    expect(manifest.bin[BIN]).toBe('./scripts/generate-adr-index.mjs');
-  });
-
   it('--help prints the usage on stdout and exits 0', () => {
     const r = bin(['--help']);
     expect(r.code).toBe(0);

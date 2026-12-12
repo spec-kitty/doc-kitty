@@ -35,8 +35,8 @@
  *      (node_modules/@spec-kitty/doc-toolkit/scripts/*.mjs) against the
  *      fixture's docs/ and dist/.
  *   5b. Run `dockitty-adr-index` through the fixture's `node_modules/.bin`
- *      shim on a throwaway ADR tree (#464): --check stale and clean,
- *      --check-ids with a shared id, and a usage error.
+ *      shim on a throwaway ADR tree (#464): --check on a stale index, and a
+ *      usage error. The bin's other modes are covered in tests/adr-index-bin.test.ts.
  *   6. Auto-discover and run every tests/consumption/scripts/assert-consumer-*.mjs
  *      against dist/ (so later WPs' checkers plug in without editing this file).
  *
@@ -502,7 +502,7 @@ function adrIndexBin() {
   const root = mkdtempSync(path.join(tmpdir(), 'dk-adr-index-bin-'));
   try {
     const adrDir = path.join(root, 'docs', 'adr');
-    mkdirSync(path.join(adrDir, 'era'), { recursive: true });
+    mkdirSync(adrDir, { recursive: true });
     const adr = (title) =>
       `---\ntitle: "${title}"\ndescription: A fixture ADR.\ndoc_status: active\nupdated: 2026-12-01\nkind: ADR\n---\n\n# ${title}\n\n## Status\n\nAccepted\n`;
     writeFileSync(path.join(adrDir, 'README.md'), '# ADRs\n\n| ID | Title | Status | Date |\n|----|----|----|----|\n');
@@ -515,9 +515,6 @@ function adrIndexBin() {
     };
     const cases = [
       ['--check on a stale index exits 1, naming the bin as the fix', ['--check'], 1, /out of sync[\s\S]*Run `dockitty-adr-index`/],
-      ['the default mode rewrites the index', [], 0, /regenerated the ADR index/],
-      ['--check on the rewritten index exits 0', ['--check'], 0, /regeneration-clean/],
-      ['--check-ids on unique ids exits 0', ['--check-ids'], 0, /2 ADR id\(s\), all unique/],
       ['a usage error exits 2', ['--no-such-option'], 2, /usage: dockitty-adr-index/],
     ];
     let ok = true;
@@ -531,8 +528,6 @@ function adrIndexBin() {
       }
     };
     for (const c of cases) check(...c);
-    writeFileSync(path.join(adrDir, 'era', '0001-again.md'), adr('Again'));
-    check('--check-ids on a shared id exits 1, naming both paths', ['--check-ids'], 1, /0001: 0001-first\.md, era\/0001-again\.md/);
     return ok;
   } finally {
     rmSync(root, { recursive: true, force: true });
