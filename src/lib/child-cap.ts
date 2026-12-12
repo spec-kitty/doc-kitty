@@ -146,7 +146,7 @@ export type PagedHubInput = Pick<HubCap, 'count' | 'capped' | 'pageSize'>;
  * not a positive whole number. The API is exported for page producers (FR-019),
  * so a bad value must fail rather than page forever or slice nothing.
  */
-function checkedPageSize(pageSize: number | undefined): number {
+export function checkedPageSize(pageSize: number | undefined): number {
   if (pageSize === undefined) return DEFAULT_HUB_PAGE_SIZE;
   if (!isChildCap(pageSize)) throw new RangeError(`[dk-hubs] page size ${pageSize} is not a positive whole number`);
   return pageSize;

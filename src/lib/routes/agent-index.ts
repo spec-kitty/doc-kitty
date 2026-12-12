@@ -25,7 +25,7 @@ import {
   pagedHubListing,
   readHubData,
 } from './shared.js';
-import { DEFAULT_HUB_PAGE_SIZE, HUB_PAGINATION_KEYS, resolveHubString, type HubCap, type HubListingPage } from '../child-cap.js';
+import { checkedPageSize, HUB_PAGINATION_KEYS, resolveHubString, type HubCap, type HubListingPage } from '../child-cap.js';
 import { buildDocsIndex, collectDocEntries } from '../docs-index.js';
 import { servedSurfaces } from '../served-surfaces.js';
 import { DK_OPENAPI_ENV } from '../internal-env.mjs';
@@ -219,7 +219,9 @@ export function toListingRecord(
 
 /** `51–100`: the 1-based positions of a listing page's children in its hub. */
 export function listingRange(page: HubListingPage, data: Pick<HubCap, 'pageSize'>): string {
-  const first = (page.page - 1) * (data.pageSize ?? DEFAULT_HUB_PAGE_SIZE);
+  // The same page-size rule that cut the listing pages (hubListingPages): the
+  // default when unset, a RangeError on a bad value, never a silent guess.
+  const first = (page.page - 1) * checkedPageSize(data.pageSize);
   return `${first + 1}–${first + page.children.length}`;
 }
 
