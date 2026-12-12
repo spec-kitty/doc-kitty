@@ -2,7 +2,7 @@
 title: Activating and operating CI/CD
 description: How a repository admin turns the CI/CD pipeline into a required merge gate and operates its path-scoped lanes.
 doc_status: active
-updated: 2026-11-03T00:00:00Z
+updated: 2026-12-12T00:00:00Z
 type: Operations
 kind: How-To
 authors:
@@ -143,9 +143,13 @@ branch and PR. When the table on `main` is current again, the workflow deletes
 the branch, which closes a leftover PR. It never pushes to `main`.
 
 Opening the PR needs **Settings → Actions → General → Workflow permissions →
-Allow GitHub Actions to create and approve pull requests**. Without it the
-workflow warns and links the compare page in its run summary; open the PR from
-there. Whoever opens it is its author and cannot approve it, so a second person
+Allow GitHub Actions to create and approve pull requests**, which a repository
+or organisation admin turns on. Without it the run **fails**, naming the
+setting, and its summary links the compare page; open the PR from there until
+the setting is on. (It used to warn and pass, and nobody saw the warning for
+weeks.) The workflow grants nothing at workflow level: its one job takes
+`contents: write` to push the branch, `pull-requests: write` to open the PR and
+`actions: write` to dispatch CI on it. Whoever opens the PR by hand is its author and cannot approve it, so a second person
 reviews it. Review and merge the bot PR like any other. `ci/adr-index` is the
 bot's branch: each run rebuilds it from `main` and force-pushes it, so do not
 commit to it by hand.
