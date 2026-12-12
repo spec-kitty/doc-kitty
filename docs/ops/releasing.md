@@ -78,6 +78,14 @@ the repository's [Packages page](https://github.com/spec-kitty/doc-kitty/package
 **Last verified by an org owner:** `YYYY-MM-DD` (pending: the Architect fills
 in the date after setting and confirming the visibility, #466).
 
+**Install with a workflow's `GITHUB_TOKEN`, including from fork pull requests:**
+expected, **not verified**. The install guides state it as expected and keep a
+`read:packages` PAT secret as the fallback. To verify it, run a workflow in
+another repository (ideally a consumer's, and a fork pull request there) that
+installs the toolkit with only `GITHUB_TOKEN` and `packages: read`, record the
+run link and date here, and drop the hedge from the README, the consumer setup
+guide and the install page.
+
 ### How it is checked
 
 - **Every release run.** The release workflow's `visibility` job reads each

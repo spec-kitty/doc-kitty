@@ -133,20 +133,33 @@ workflow's built-in token as `NODE_AUTH_TOKEN`, and grant
 runner-level npmrc, so the env expansion works there too. GitHub's reference is
 [Installing a package](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#installing-a-package).
 
-Because the package is public, the workflow's own `GITHUB_TOKEN` is enough: you
-need no personal access token stored as a secret. That matters for **pull
-requests from forks**: GitHub gives them no repository secrets, so a PAT secret
-would be empty there, but their `GITHUB_TOKEN` still gets `packages: read` and
-can install a public package. A minimal job:
+Because the package is public, the workflow's own `GITHUB_TOKEN` is
+**expected** to be enough, with no personal access token stored as a secret.
+That would matter for **pull requests from forks**: GitHub gives them no
+repository secrets, so a PAT secret is empty there, while their `GITHUB_TOKEN`
+can still be granted `packages: read`.
+
+> **Not verified yet.** No run has yet shown a workflow in another repository,
+> or a fork pull request, installing the toolkit with only `GITHUB_TOKEN`.
+> Whether it works can also depend on GitHub's cross-repository rules for
+> `GITHUB_TOKEN`. Until the status in the page linked below says it is verified,
+> keep a `read:packages` PAT secret as the fallback for same-repository runs,
+> and expect fork pull requests that need the toolkit to fail if
+> `GITHUB_TOKEN` is refused.
+
+A job that tries the `GITHUB_TOKEN` path:
 
 ```yaml
 permissions:
   contents: read
   packages: read
 steps:
+  - uses: actions/checkout@v5
+  - uses: pnpm/action-setup@v4
   - uses: actions/setup-node@v4
     with:
       node-version: 22
+      cache: pnpm
       registry-url: https://npm.pkg.github.com
       scope: '@spec-kitty'
   - run: pnpm install --frozen-lockfile
@@ -154,8 +167,9 @@ steps:
       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-The visibility decision, and the date an org owner last verified it, are
-recorded in
+`pnpm/action-setup` reads the pnpm version from your `packageManager` field.
+The visibility decision, the date an org owner last verified it, and whether the
+`GITHUB_TOKEN` path is verified are recorded in
 [Releasing, Package visibility](https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/releasing.md#package-visibility)
 (#466).
 

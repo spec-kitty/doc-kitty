@@ -1,6 +1,6 @@
 ---
 title: Install the toolkit
-description: Install @spec-kitty/doc-toolkit 0.4.0 from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.
+description: Install @spec-kitty/doc-toolkit from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.
 doc_status: active
 updated: 2026-12-12T00:00:00Z
 type: Guide
@@ -70,8 +70,11 @@ user-level one. The project file holds no secret; commit it:
 In GitHub Actions, use `actions/setup-node` with
 `registry-url: https://npm.pkg.github.com` and `scope: '@spec-kitty'`, pass the
 workflow token as `NODE_AUTH_TOKEN`, and grant `permissions: packages: read`.
-That token is enough because the package is public, so the install also works
-in pull requests from forks, which get no repository secrets.
+Because the package is public, that token is expected to be enough, which would
+also cover pull requests from forks (they get no repository secrets). This is
+not verified yet. Until it is, keep a `read:packages` PAT secret as the
+fallback. The status is recorded in the toolkit's
+[release runbook](https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/releasing.md#package-visibility).
 
 ## 2. Install the toolkit and its peers
 
