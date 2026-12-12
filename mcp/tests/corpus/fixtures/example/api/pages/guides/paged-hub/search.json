@@ -17,7 +17,7 @@
   "authors": [],
   "keywords": [],
   "markdown": "# Search\n\nListing pages are indexed like any other page, so a search finds them. The\npage numbers in the pagination are not indexed.\n\nA child's title is the heading of its own page, so a search for that title\nleads to the child first, not to the listing page that lists it.",
-  "buildId": "c6d7e3a0098fbbfea0b8b368010ba1e4351cc7feabdab259fb8e2539d681425d",
+  "buildId": "91cc05ffde272af8e7adf9f63f49d859efb5b25c4a75dc652537369d72232e21",
   "_links": {
     "self": {
       "href": "https://spec-kitty.github.io/doc-kitty/api/pages/guides/paged-hub/search.json"

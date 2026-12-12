@@ -17,7 +17,7 @@
   "authors": [],
   "keywords": [],
   "markdown": "# Capped hub\n\nThis hub has five pages and a sidebar child cap of 3, set with\n`sidebar_child_cap: 3` in this page's frontmatter. Because five is more than\nthree, the sidebar shows this hub's overview link and one \"5 pages\" entry\ninstead of the five pages.\n\nOpen any of the pages below. The \"5 pages\" entry is marked as the current page,\nand the previous and next links walk the pages in the order this list shows.",
-  "buildId": "c6d7e3a0098fbbfea0b8b368010ba1e4351cc7feabdab259fb8e2539d681425d",
+  "buildId": "91cc05ffde272af8e7adf9f63f49d859efb5b25c4a75dc652537369d72232e21",
   "_links": {
     "self": {
       "href": "https://spec-kitty.github.io/doc-kitty/api/pages/guides/capped-hub.json"

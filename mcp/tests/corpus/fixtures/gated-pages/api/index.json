@@ -3,7 +3,7 @@
   "version": "3",
   "generatedFrom": "doc-kitty",
   "count": 3,
-  "buildId": "c6d7e3a0098fbbfea0b8b368010ba1e4351cc7feabdab259fb8e2539d681425d",
+  "buildId": "91cc05ffde272af8e7adf9f63f49d859efb5b25c4a75dc652537369d72232e21",
   "sections": [
     {
       "id": "context",
@@ -77,6 +77,10 @@
     },
     "scenarios": {
       "href": "https://spec-kitty.github.io/doc-kitty/api/scenarios.json"
+    },
+    "tomAnnex": {
+      "href": "https://spec-kitty.github.io/doc-kitty/api/tom-annex.json",
+      "title": "Evidence index, not the contractual annex."
     }
   },
   "pages": [

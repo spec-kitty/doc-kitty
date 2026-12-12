@@ -2,8 +2,8 @@
   "title": "DocKitty Example",
   "version": "3",
   "generatedFrom": "doc-kitty",
-  "count": 92,
-  "buildId": "c6d7e3a0098fbbfea0b8b368010ba1e4351cc7feabdab259fb8e2539d681425d",
+  "count": 93,
+  "buildId": "91cc05ffde272af8e7adf9f63f49d859efb5b25c4a75dc652537369d72232e21",
   "sections": [
     {
       "id": "context",
@@ -187,6 +187,32 @@
         },
         "html": {
           "href": "https://spec-kitty.github.io/doc-kitty/context/domain/"
+        },
+        "related": []
+      }
+    },
+    {
+      "slug": "context/evidence-index",
+      "route": "/context/evidence-index/",
+      "section": "context",
+      "title": "Evidence index (technical and organisational measures)",
+      "description": "Evidence index, not the contractual annex. The published pages classified under each technical and organisational measure.",
+      "type": "Reference",
+      "doc_status": "active",
+      "kind": "Hub",
+      "tags": [],
+      "related": [],
+      "priority": 0.5,
+      "updated": "2026-11-22T00:00:00Z",
+      "source": "https://spec-kitty.github.io/doc-kitty/api/pages/context/evidence-index.json",
+      "audience": [],
+      "url": "https://spec-kitty.github.io/doc-kitty/context/evidence-index/",
+      "_links": {
+        "self": {
+          "href": "https://spec-kitty.github.io/doc-kitty/api/pages/context/evidence-index.json"
+        },
+        "html": {
+          "href": "https://spec-kitty.github.io/doc-kitty/context/evidence-index/"
         },
         "related": []
       }
@@ -1226,7 +1252,7 @@
       "route": "/guides/install/",
       "section": "guides",
       "title": "Install the toolkit",
-      "description": "Install @spec-kitty/doc-toolkit 0.4.0 from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.",
+      "description": "Install @spec-kitty/doc-toolkit from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.",
       "type": "Guide",
       "doc_status": "active",
       "kind": "How-To",
@@ -1251,7 +1277,7 @@
         }
       ],
       "priority": 0.5,
-      "updated": "2026-11-11T00:00:00Z",
+      "updated": "2026-12-12T00:00:00Z",
       "source": "https://spec-kitty.github.io/doc-kitty/api/pages/guides/install.json",
       "audience": [],
       "url": "https://spec-kitty.github.io/doc-kitty/guides/install/",

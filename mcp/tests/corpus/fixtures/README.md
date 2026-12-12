@@ -50,3 +50,9 @@ example has classified pages). Nothing else changed. A full re-mint needs the
 PlantUML render server above, which was not available where WP03 ran; it also
 picks up the pages added since the last re-mint (73 → 75 records), so do it
 with the commands above wherever that server runs.
+
+Re-minted 2026-12-12 (#459, the paged hub listing rebuilt on 0.8.0): 93
+pages. It replaces the hand amendment above: `_links.tomAnnex` and the
+evidence-index hub (`context/evidence-index`, #401) now come from a real build,
+alongside the paged hub listing records. Minted without the PlantUML render
+server, which does not change the API artifacts.
