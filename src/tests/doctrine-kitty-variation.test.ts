@@ -24,7 +24,7 @@ import {
   renderPackFiles,
 } from '../lib/doctrine/kitty-variation.mjs';
 import { checkPack } from '../scripts/generate-doctrine-pack.mjs';
-import { CANONICAL_REQUIRED, DEFAULT_INDEX_BASENAME, DOC_TYPES, KINDS, SECTION_TYPE, STATUSES } from '../lib/vocabulary-core.mjs';
+import { CANONICAL_REQUIRED, DEFAULT_INDEX_BASENAME, DOC_TYPES, KINDS, SECTION_TYPE, STATUSES, SUB_PATH_TYPES } from '../lib/vocabulary-core.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const PACK = path.join(ROOT, PACK_DIR);
@@ -97,6 +97,10 @@ describe('the staged Kitty Variation pack', () => {
     const text = JSON.stringify(guide);
     for (const value of [...STATUSES, ...KINDS, ...DOC_TYPES, ...CANONICAL_REQUIRED, ...Object.keys(SECTION_TYPE)]) {
       expect(text, value).toContain(`\`${value}`);
+    }
+    for (const r of SUB_PATH_TYPES) {
+      const sub = r.file ? r.file.replace(/\.md$/, '') : `${r.dir}/*`;
+      expect(text, `${r.section}/${sub}`).toContain(`\`${r.section}/${sub}\` → \`${r.type}\``);
     }
     expect(text).toContain(`\`${DEFAULT_INDEX_BASENAME}.md\``);
     for (const p of guide.principles) expect(p.description.length, p.name).toBeLessThanOrEqual(PRINCIPLE_DESCRIPTION_MAX);

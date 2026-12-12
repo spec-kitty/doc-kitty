@@ -30,6 +30,7 @@ import {
   REQUIRED_FIELD_FLOOR,
   SECTION_TYPE,
   STATUSES,
+  SUB_PATH_TYPES,
   compareCodeUnit,
 } from '../vocabulary-core.mjs';
 
@@ -86,6 +87,9 @@ const code = (xs) => xs.map((x) => `\`${x}\``).join(', ');
 
 const SECTIONS = Object.keys(SECTION_TYPE);
 const RELAXABLE = CANONICAL_REQUIRED.filter((f) => !(/** @type {readonly string[]} */ (REQUIRED_FIELD_FLOOR)).includes(f));
+/** One sub-path rule as the pack states it: `adr/template` → `Template`, `plans/epics/*` → `Epic`. */
+const subPathEntry = (/** @type {(typeof SUB_PATH_TYPES)[number]} */ r) =>
+  `\`${r.file ? `${r.section}/${r.file.replace(/\.md$/, '')}` : `${r.section}/${r.dir}/*`}\` → \`${r.type}\``;
 const INDEX_FILE = `${DEFAULT_INDEX_BASENAME}.md`;
 
 /** @typedef {{ name: string, description: string }} Principle */
@@ -150,7 +154,7 @@ const PRINCIPLES = /** @type {Principle[]} */ ([
 const PATTERNS = [
   {
     name: 'Canonical sections',
-    description: `The canonical sections and the \`type\` each derives: ${SECTIONS.map((s) => `\`${s}/\` → \`${SECTION_TYPE[/** @type {keyof typeof SECTION_TYPE} */ (s)]}\``).join(', ')}. Sub-path types: \`adr/template\` → \`Template\`, \`plans/epics/*\` → \`Epic\`, \`plans/features/*\` → \`Feature\`, \`operations/runbooks/*\` → \`Runbook\`.`,
+    description: `The canonical sections and the \`type\` each derives: ${SECTIONS.map((s) => `\`${s}/\` → \`${SECTION_TYPE[/** @type {keyof typeof SECTION_TYPE} */ (s)]}\``).join(', ')}. Sub-path types: ${SUB_PATH_TYPES.map(subPathEntry).join(', ')}.`,
   },
   {
     name: 'Canonical type values',
