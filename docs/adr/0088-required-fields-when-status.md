@@ -1,7 +1,7 @@
 ---
 title: "ADR-0088: Require a field when a page has a given status"
 description: The charter's required_fields axis gains when_status, which makes a field required for pages with a named doc_status. The gate and the build enforce it in parity.
-doc_status: draft
+doc_status: active
 updated: 2026-12-12T00:00:00Z
 type: ADR
 kind: ADR
@@ -18,7 +18,9 @@ related:
 
 ## Status
 
-Proposed (2026-12-12), with #465. It extends the `required_fields` axis of
+Accepted on 2026-12-12, by operator ruling on PR #470 ([acceptance
+record](https://github.com/spec-kitty/doc-kitty/pull/470#issuecomment-7651327265)).
+Proposed on 2026-12-12, with #465. It extends the `required_fields` axis of
 [ADR-0042](0042-native-documentation-charter.md) and does not edit that ADR.
 
 ## Context
