@@ -1,5 +1,9 @@
 # Filing manifest for G1–G11 (Architect ruling R-3, 2026-12-12)
 
+> **Filed by the dispatcher on 2026-12-12:** G1 #474 (0.8.0), G2 #475, G3 #476,
+> G4 #478, G5 #477, G7 #479, G8 #480, G9 #481, G10 #482, G11 #483. G6 was posted
+> as a comment on #465.
+
 This session's permission policy refused issue creation. The bodies below are
 ready to file verbatim. The duplicate check was run against all 472 issues and
 PRs on 2026-12-12 at about 12:35 UTC. No duplicates were found, apart from G6.

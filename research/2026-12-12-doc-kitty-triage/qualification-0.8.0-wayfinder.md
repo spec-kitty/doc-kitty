@@ -332,7 +332,7 @@ the Architect) that it must drop the hand-written sidebar before qualification.
 | Item | State at about 12:35 UTC | Note |
 |---|---|---|
 | #377 print and PDF (PR #462) | merged | Opt-in. Its defect is G1. |
-| G1: print-route description cap and excluded sections | to be filed (bug) | Needed: the opt-in feature fails on Wayfinder. |
+| G1: print-route description cap and excluded sections (#474) | filed, 0.8.0 | Needed: the opt-in feature fails on Wayfinder. |
 | #464 ADR-index bin (PR #471) | open, CI green | Qualified on Wayfinder. |
 | #465 `when_status` (PR #470) **with G6 scope** | open | G6 goes as a comment on #465. Without it, Wayfinder cannot adopt the rule (D11). |
 | #467 Kitty Variation doctrine (PR #469) | open | Settle the merge order with #470 (`vocabulary-core.mjs`, agent `draft` line). The open-packs companion issue is D7. |
