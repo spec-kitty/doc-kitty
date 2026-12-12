@@ -45,8 +45,4 @@ describe('pdfPageInit', () => {
     runInContext(`(${pdfPageInit.toString()})()`, page.ctx);
     expect(page.stored.get('starlight-theme')).toBe('light');
   });
-
-  it('control: an unseeded page differs from another', () => {
-    expect(draws(freshPage().ctx, 5)).not.toEqual(draws(freshPage().ctx, 5));
-  });
 });

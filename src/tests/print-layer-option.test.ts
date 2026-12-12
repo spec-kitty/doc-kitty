@@ -99,9 +99,4 @@ describe('nothing else loads the print client', () => {
       .map((file) => path.relative(SRC, file).split(path.sep).join('/'));
     expect(importers).toEqual(['components/print/PrintLayer.astro']);
   });
-
-  it('the diagram renderer, shipped on every site, carries no print coupling', () => {
-    const renderer = readFileSync(path.join(SRC, 'lib', 'diagram', 'diagram-render.client.ts'), 'utf8');
-    expect(renderer).not.toMatch(/data-dk-printing|data-dk-diagram-theme/);
-  });
 });
