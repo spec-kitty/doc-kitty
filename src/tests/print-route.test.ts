@@ -11,6 +11,7 @@ import {
   readPrintDocument,
 } from '../lib/integrations/print-route.js';
 import { composeSitemapPredicates } from '../lib/openapi/materialise.mjs';
+import { printRoutesInSitemap } from '../scripts/assert-print-artifacts.mjs';
 
 const docsRoot = () => mkdtempSync(path.join(tmpdir(), 'dk-print-route-'));
 const base = { siteTitle: 'Site', siteDescription: undefined, base: '/doc-kitty' };
@@ -69,6 +70,19 @@ describe('printSitemapPredicate', () => {
     expect(keep('https://x.org/doc-kitty/print/')).toBe(false);
     expect(keep('https://x.org/doc-kitty/printing/')).toBe(true);
     expect(keep('not a url')).toBe(true);
+  });
+
+  it('agrees with the gate, which flags only top-level print routes in the sitemap', () => {
+    const xml =
+      '<urlset><url><loc>https://x.org/doc-kitty/print/</loc></url>' +
+      '<url><loc>https://x.org/doc-kitty/print/guides/</loc></url>' +
+      '<url><loc>https://x.org/doc-kitty/guides/print/</loc></url>' +
+      '<url><loc>https://x.org/doc-kitty/printing/</loc></url></urlset>';
+    const flagged = printRoutesInSitemap(xml, '/doc-kitty');
+    expect(flagged).toEqual(['https://x.org/doc-kitty/print/', 'https://x.org/doc-kitty/print/guides/']);
+    const keep = printSitemapPredicate('/doc-kitty/');
+    for (const loc of flagged) expect(keep(loc)).toBe(false);
+    expect(keep('https://x.org/doc-kitty/guides/print/')).toBe(true);
   });
 });
 

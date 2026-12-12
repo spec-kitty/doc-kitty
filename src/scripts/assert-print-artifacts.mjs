@@ -55,6 +55,27 @@ function distFileFor(distDir, base, pathname) {
 }
 
 /**
+ * The sitemap `<loc>` URLs that are print routes: their path starts with `<base>/print/`.
+ * Only that top-level folder is reserved, so a nested page such as `guides/print/` is not
+ * one (the same rule as `printSitemapPredicate` in `print-route.ts`).
+ * @param {string} xml
+ * @param {string} base the site base path without a trailing slash, e.g. `/doc-kitty`
+ * @returns {string[]}
+ */
+export function printRoutesInSitemap(xml, base) {
+  const prefix = `${base.replace(/\/+$/, '')}/print/`;
+  const hits = [];
+  for (const [, loc] of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) {
+    try {
+      if (new URL(loc).pathname.startsWith(prefix)) hits.push(loc);
+    } catch {
+      // not a URL: not a print route
+    }
+  }
+  return hits;
+}
+
+/**
  * @param {string} distDir
  * @param {{ ok: (m: string) => void, fail: (m: string) => void }} report
  */
@@ -83,6 +104,9 @@ export async function assertPrintArtifacts(distDir, { ok, fail }) {
   if (JSON.stringify(listed) !== JSON.stringify(wanted)) {
     fail(`print routes: the manifest lists ${listed.join(', ') || 'nothing'}, the config expects ${wanted.join(', ')}`);
   }
+
+  /** The site base, from the first print document's canonical URL. */
+  let siteBase;
 
   // No print route beyond the expected ones.
   const built = (await readdir(printDir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -124,6 +148,7 @@ export async function assertPrintArtifacts(distDir, { ok, fail }) {
     }
     const docUrl = new URL(canonical);
     const base = docUrl.pathname.replace(/\/print\/(?:[^/]+\/)?$/, '');
+    siteBase ??= base;
     const dangling = [];
     const missingFragments = [];
     for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*data-dk-print-link/g)) {
@@ -155,7 +180,8 @@ export async function assertPrintArtifacts(distDir, { ok, fail }) {
   }
 
   for (const name of (await readdir(distDir)).filter((f) => /^sitemap.*\.xml$/.test(f))) {
-    if ((await readFile(path.join(distDir, name), 'utf8')).includes('/print/')) fail(`print routes: ${name} lists a print route`);
+    const listed = printRoutesInSitemap(await readFile(path.join(distDir, name), 'utf8'), siteBase ?? '');
+    if (listed.length) fail(`print routes: ${name} lists a print route: ${listed.slice(0, 5).join(', ')}`);
   }
   ok(`print routes: exactly ${expected.join(', ')}, as the config and sections.yaml expect; none in the sitemap`);
 }
