@@ -2,7 +2,7 @@
 title: Printing and PDF
 description: What a doc-kitty page looks like on paper, how a theme changes it, and how a site publishes section and whole-site PDFs built in CI.
 doc_status: active
-updated: 2026-11-25T00:00:00Z
+updated: 2026-12-12T00:00:00Z
 type: Guide
 kind: How-To
 authors:
@@ -140,6 +140,12 @@ cover holds the site name, the section's label and purpose, the build date, the
 section index and a table of contents. Each page starts on a new
 sheet. A link to another page in the same document jumps inside it, and any
 other link points at the live site.
+
+A registered section with no page on the site gets no print document and no
+PDF. That covers a folder the site excludes and a section with no folder. The
+glossary and other sections the build generates still print. A long purpose
+prints in full on the cover; only the page's meta description is shortened, to
+the 180 characters Starlight allows.
 
 Print documents are hidden from search engines, the site search and the
 sitemap. `llms.txt`, the Agent-API, RSS and the OKF bundle never list them.
