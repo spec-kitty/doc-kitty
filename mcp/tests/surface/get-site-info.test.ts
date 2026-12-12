@@ -4,6 +4,7 @@
  * allowance OMITS buildId rather than inventing one.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { EXAMPLE_PAGE_COUNT } from '../corpus/helpers.js';
 import { SurfaceClient } from './harness.js';
 import { connectFixture, resultJson } from './helpers.js';
 
@@ -29,7 +30,7 @@ describe('get_site_info', () => {
       expect(info.baseUrl).toMatch(/^\/.*fixtures\/example$/); // fs launch: the local dist dir
       expect(info.buildId).toMatch(/^[0-9a-f]{64}$/);
       // 70 docs pages + the 3 synthetic OpenAPI version records (WP03).
-      expect(info.pageCount).toBe(93);
+      expect(info.pageCount).toBe(EXAMPLE_PAGE_COUNT);
     });
 
     it('announces all surfaces live', () => {

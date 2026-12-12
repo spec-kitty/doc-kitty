@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { fixture } from '../corpus/helpers.js';
+import { EXAMPLE_PAGE_COUNT, fixture } from '../corpus/helpers.js';
 import { SurfaceClient } from './harness.js';
 import { connectFixture, resultJson } from './helpers.js';
 
@@ -72,7 +72,7 @@ describe('get_page', () => {
       expect(text.startsWith('PAGE_NOT_FOUND: ')).toBe(true);
       expect(text).toContain('guides/no-such-page');
       // 70 docs pages + the 3 synthetic OpenAPI version records (WP03).
-      expect(text).toContain('93 pages');
+      expect(text).toContain(`${EXAMPLE_PAGE_COUNT} pages`);
     });
 
     it('MALFORMED_CORPUS for empty or blank ids (guard path, named error)', async () => {

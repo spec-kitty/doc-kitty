@@ -41,6 +41,7 @@ import {
   ensureMcpDistBuilt,
   startStaticCorpusServer,
 } from './perf-helpers.js';
+import { EXAMPLE_PAGE_COUNT } from '../corpus/helpers.js';
 import type { SpawnedMcp, StaticCorpusServer, ToolResultWire } from './perf-helpers.js';
 
 const EXAMPLE_FIXTURE = path.join(CORPUS_FIXTURES, 'example');
@@ -96,7 +97,7 @@ describe('FR-002 control: fs mode opens zero sockets with network tripwired', ()
       });
       expect(code, io.err.join('\n')).toBe(0);
       // 70 docs pages + the 3 synthetic OpenAPI version records (WP03).
-      expect(served?.snapshot.pages.length).toBe(93);
+      expect(served?.snapshot.pages.length).toBe(EXAMPLE_PAGE_COUNT);
       // The whole load happened with the traps armed and bit NOTHING new.
       expect(hits).toHaveLength(hitsAfterSelfCheck);
     } finally {

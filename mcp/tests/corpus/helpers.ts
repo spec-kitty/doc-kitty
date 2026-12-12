@@ -1,4 +1,5 @@
 /** Test helpers: fixture locations, IO capture, load-event collection. */
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CliIo } from '../../src/cli.js';
@@ -9,6 +10,14 @@ export const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 
 export function fixture(name: string): string {
   return path.join(FIXTURES, name);
 }
+
+/**
+ * The example corpus' page count, read from its index once: the tests that count
+ * the served pages compare against the fixture, so a re-mint does not edit them.
+ */
+export const EXAMPLE_PAGE_COUNT: number = (
+  JSON.parse(readFileSync(path.join(FIXTURES, 'example', 'api', 'index.json'), 'utf8')) as { pages: unknown[] }
+).pages.length;
 
 export interface CapturedIo extends CliIo {
   out: string[];
