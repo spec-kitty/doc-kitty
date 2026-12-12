@@ -241,11 +241,30 @@ its technical contract, and a domain responsibility owns the meaning.
    architecture. The answer decides whether #345, #350, #351 and #354 belong
    in this repository.
 
+   **Ruled (Architect, 2026-12-12, relayed by the Wayfinder dispatcher):** Doc
+   Kitty is a **general-purpose documentation toolkit**, option (a). It is not
+   an ecosystem component with responsibilities in Wayfinder's logical
+   architecture. What follows for scope is this record's reading, not part of
+   the ruling:
+   - Portal-style work that projects Spec Kitty-specific state is in scope only
+     as a generic, opt-in capability over a published contract, never as an
+     ecosystem responsibility. That covers Missions and Ops (#345, #347–#349),
+     the active charter hub (#332), roadmap pages from the tracker (#350) and
+     the design-only mission, QA and ticketing portals.
+   - Each of these should be re-scoped to its domain-agnostic core, or moved to
+     the repository that owns the projected state. That decision is the
+     maintainers'.
+   - Generic work stays in scope: generated reference pages (#353), packs as
+     generic pack pages (#328), and core-parity items that are ordinary docsite
+     features (#351).
+   - Consumer upgrades (#354, #365–#368) are work in the consumers'
+     repositories.
+
 ## 7. Decisions for the Architect and maintainers
 
 | # | Decision | Owner | Why now |
 |---|---|---|---|
-| D1 | Doc Kitty's role: a domain-agnostic toolkit or an ecosystem component (6.3) | Architect | Scopes about 30 issues (the portal-style epics). |
+| D1 | Doc Kitty's role: a domain-agnostic toolkit or an ecosystem component (6.3) | Architect | **Ruled 2026-12-12: a general-purpose documentation toolkit** (see 6.3). Re-scoping the portal-style issues is now for the maintainers. |
 | D2 | The "charter" term collision (6.1) | Architect (semantic authority), then the maintainers | Cheap now, expensive after more consumers adopt `charter.yaml`. |
 | D3 | Hold or continue the Missions and Ops build (6.2) | Architect | Avoids building on legacy semantics. |
 | D4 | Whether #459 and #403 may land without spec-kitty `consolidate` (4.2) | Operator | This is what keeps `main` stalled. |
@@ -254,6 +273,29 @@ its technical contract, and a domain responsibility owns the meaning.
 | D7 | A Doc Kitty convention pack in open-packs (5, item 4) | Architect with the open-packs maintainers | Closes Wayfinder charter-trial gap G-3. |
 | D8 | #325 feedback contract; #281 agent-surface sharding; #373 audience areas; #311 relative links | Maintainers (ADR-level) | Each gates a cluster of issues (3). |
 | D9 | #442–#444 | Counsel | Not engineering. |
+
+### 7.1 Follow-up: Wayfinder needs added to the 0.8.0 release set (2026-12-12)
+
+The Architect directed, through the dispatcher, that the four Wayfinder needs in
+section 5 join the 0.8.0 release set. Each was to get a doc-kitty issue where
+none existed. Tracker check, 2026-12-12, open and closed issues:
+
+| Need | Already tracked? | Status |
+|---|---|---|
+| ADR-index bin | Partly. #356 asks for an exported duplicate-id check, not the index generator as a bin. | Issue drafted: [`issue-drafts/1-adr-index-bin.md`](./issue-drafts/1-adr-index-bin.md) |
+| `active` requires `verified` | No. #279 renders `verified` but does not gate it. | Issue drafted: [`issue-drafts/2-status-requires-field.md`](./issue-drafts/2-status-requires-field.md) |
+| Package visibility | No. Registry chosen in #108. Visibility recorded as private in #109, and never confirmed after. | Issue drafted: [`issue-drafts/3-package-visibility.md`](./issue-drafts/3-package-visibility.md) |
+| Convention pack | No. | Issue drafted: [`issue-drafts/4-convention-pack.md`](./issue-drafts/4-convention-pack.md). The pack belongs in open-packs. Its content (the convention's statement) belongs to Doc Kitty. |
+
+Filing the issues was refused by this session's permission policy. The drafts
+are kept here, so they can be filed verbatim (milestone 0.8.0; labels in each
+draft's first line) once a human approves.
+
+**Release-gating caution.** Section 4.3 recommends not holding 0.8.0 for
+unstarted work. Of the four, the visibility decision is small and should gate
+the release. The ADR-index bin is S. The status-requires-field rule is S to M
+and needs a short design. Publishing the pack in open-packs is outside this
+repository and should not gate the toolkit release.
 
 ## 8. Prioritised recommendations
 
