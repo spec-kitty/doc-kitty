@@ -160,8 +160,21 @@ function run(argv) {
   }
   // Render first, so an index the hub cannot render (no `at`) writes nothing at all.
   const hubText = hubFile ? hubToWrite(built, readIfPresent(hubFile)) : undefined;
-  if (snapshotFile) write(snapshotFile, snapshotToWrite(builtText, readIfPresent(snapshotFile)), values.snapshot);
-  if (hubFile && hubText !== undefined) write(hubFile, hubText, values.hub);
+  const priorSnapshot = snapshotFile ? readIfPresent(snapshotFile) : undefined;
+  if (snapshotFile) write(snapshotFile, snapshotToWrite(builtText, priorSnapshot), values.snapshot);
+  if (hubFile && hubText !== undefined) {
+    try {
+      write(hubFile, hubText, values.hub);
+    } catch (err) {
+      // The pair must stay consistent: a new snapshot beside an old hub page would read as ordinary drift.
+      if (snapshotFile) {
+        if (priorSnapshot === undefined) rmSync(snapshotFile, { force: true });
+        else writeFileSync(snapshotFile, priorSnapshot);
+        console.error(`${TOOL}: writing ${values.hub} failed, so ${values.snapshot} was put back as it was`);
+      }
+      throw err;
+    }
+  }
   return 0;
 }
 
