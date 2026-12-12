@@ -75,7 +75,7 @@ import { PRE_PAINT_SCRIPT } from './toc-rail/pre-paint.js';
 import { normalizeIndexBasenames } from './vocabulary-core.mjs';
 import { isGlossaryActive } from './glossary/load.js';
 import { validateIndexBasenames } from './gherkin/options.mjs';
-import { assertExcludedFoldersExist, excludedFoldersFor, normalizeExcludedFolders } from './docs-walk.mjs';
+import { assertExcludedFoldersExist, excludedFoldersFor, normalizeExcludedFolders, walkMarkdownPaths } from './docs-walk.mjs';
 import {
   PLANTUML_ALLOW_EXTERNAL_ENV,
   PLANTUML_CANARY_PORT,
@@ -683,13 +683,35 @@ export function defineDocKittyIntegrations(options: DocKittyOptions) {
   const chromeInput = validateChromeOptions({ sidebar: sidebarChrome, metadataBlocks, footer, pageFormats, repository, printControl });
   setInternalEnv(DK_CHROME_OPTIONS_ENV, JSON.stringify(chromeInput));
 
+  // Opt-in gherkin seam (ADR-0046/0051): normalised + validated EAGERLY here, so a
+  // bad option throws a `[dk-gherkin]` Error at config time, before any hook runs.
+  // `undefined` when the option is absent — every gherkin branch below then
+  // contributes nothing (byte-identical array, sidebar call and corpus).
+  const gherkinOpts = gherkin === undefined ? undefined : resolveGherkinOptions(gherkin);
+
   // Print documents and PDFs (ADR-0081): validated eagerly, resolved against the
   // section registry (an authored section `pdf` wins over the site default), and
   // published for the print route, the print control, served surfaces and the gates.
   const pdfInput = pdf === undefined ? undefined : validatePdfOptions(pdf);
   // The registry is read again here, quietly: the sidebar's own read already printed
   // any registry warning, including one for an invalid `pdf` value.
-  const resolvedPdf = resolvePdfOptions(pdfInput, resolveSectionRegistry(path.resolve(process.cwd(), docsDir), { warn: () => {} }));
+  // A section with no page on the site (an excluded folder, or no folder at all) gets no
+  // print document (#474). A section the build generates later (the glossary, the
+  // gherkin pages) counts as present, as it does for the sidebar (`registrySidebar`).
+  const pdfDocsRoot = path.resolve(process.cwd(), docsDir);
+  let sectionsWithPages: Set<string> | undefined;
+  const hasPages = (id: string): boolean => {
+    const excludedNow = normalizeExcludedFolders(exclude);
+    if (excludedNow.includes(id)) return false;
+    if (BUILD_GENERATED_SECTION_IDS.includes(id) || id === gherkinOpts?.pages?.section) return true;
+    sectionsWithPages ??= new Set(
+      walkMarkdownPaths(pdfDocsRoot, { exclude: excludedNow })
+        .filter((rel) => rel.includes('/'))
+        .map((rel) => rel.split('/')[0]),
+    );
+    return sectionsWithPages.has(id);
+  };
+  const resolvedPdf = resolvePdfOptions(pdfInput, resolveSectionRegistry(pdfDocsRoot, { warn: () => {} }), undefined, hasPages);
   setInternalEnv(DK_PDF_OPTIONS_ENV, JSON.stringify(resolvedPdf));
   // The print layer (ADR-0081): opt-in, resolved eagerly so `print: false` next to the
   // print control or a PDF throws at config time. Off, it is in no module graph.
@@ -709,11 +731,6 @@ export function defineDocKittyIntegrations(options: DocKittyOptions) {
   const plantumlNotice = plantumlExternalNotice(plantumlExternal, diagrams === true);
   if (plantumlNotice) console.warn(plantumlNotice);
 
-  // Opt-in gherkin seam (ADR-0046/0051): normalised + validated EAGERLY here, so a
-  // bad option throws a `[dk-gherkin]` Error at config time, before any hook runs.
-  // `undefined` when the option is absent — every gherkin branch below then
-  // contributes nothing (byte-identical array, sidebar call and corpus).
-  const gherkinOpts = gherkin === undefined ? undefined : resolveGherkinOptions(gherkin);
   // Always validated (FR-007): the list is now published to the loader and the
   // CLIs, so a bad entry must fail here whether or not `gherkin` is on.
   validateIndexBasenames(indexBasename, 'indexBasename');

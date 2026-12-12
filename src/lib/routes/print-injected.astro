@@ -22,6 +22,7 @@ import PrintPage from '../../components/print/PrintPage.astro';
 import { DK_DOCS_ROOT_ENV } from '../internal-env.mjs';
 import { slugFromEntryId } from '../metadata.js';
 import { pdfOptions, SITE_PDF_NAME } from '../pdf-options.js';
+import { printDescription } from '../print/description.js';
 import { sectionPages, siteSections } from '../print/order.js';
 import { humanizeSection } from '../vocabulary-core.mjs';
 import { resolveSectionRegistry, sectionLabels, sectionOrder, sectionPurposes } from '../sections.js';
@@ -152,7 +153,8 @@ const date = epoch === undefined ? undefined : new Date(epoch * 1000).toISOStrin
 <StarlightPage
   frontmatter={{
     title,
-    description: summary ?? `${title}, as one printable document.`,
+    // Starlight caps a description at 180 characters; the cover prints the full summary.
+    description: printDescription(summary ?? `${title}, as one printable document.`),
     doc_status: 'active',
     pagefind: false,
     tableOfContents: false,

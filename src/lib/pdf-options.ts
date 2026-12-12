@@ -91,11 +91,15 @@ export function validatePdfOptions(input: unknown): PdfOptionsInput {
  * wins over `input.sections`; excluded sections get no print document at all; the
  * `site` name is reserved for the whole-site PDF, so a section with that id cannot
  * have its own. `warn` receives advisory messages (an excluded id that is no section).
+ * `hasPages` says whether a registered section has any page on the site: one without
+ * (an excluded folder, ADR-0070, or no folder at all) gets no print document either, and
+ * joins `excludeSections` so the print gate expects none (#474).
  */
 export function resolvePdfOptions(
   input: PdfOptionsInput | undefined,
   registry: SectionRegistry | null,
   warn: (message: string) => void = (m) => console.warn(`[dk-config] ${m}`),
+  hasPages: (id: string) => boolean = () => true,
 ): ResolvedPdfOptions {
   if (input === undefined && !registry?.some((entry) => entry.pdf !== undefined)) return { ...DISABLED };
   const entries = registry ?? [];
@@ -116,6 +120,10 @@ export function resolvePdfOptions(
   };
   for (const entry of entries) {
     if (excluded.has(entry.id)) continue;
+    if (!hasPages(entry.id)) {
+      excludeSections.push(entry.id);
+      continue;
+    }
     if (entry.pdf?.section ?? sectionDefault) {
       if (entry.id === SITE_PDF_NAME) {
         fail(
