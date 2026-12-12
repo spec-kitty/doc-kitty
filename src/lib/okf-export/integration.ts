@@ -18,6 +18,7 @@ import { exportOkfToDisk } from './disk.mjs';
 export function okfExportIntegration(
   docsDir: string,
   indexBasename: IndexBasenameOption | undefined,
+  tomAnnexOptedIn = false,
 ): AstroIntegration {
   let base = '';
   let siteUrl = '';
@@ -42,8 +43,9 @@ export function okfExportIntegration(
           );
         }
         // The evidence index (#401) is built only with `tomAnnex: true` on a site with classified pages; its absence is normal.
+        // A site that did not opt in exports none, even if a stale file sits in the output directory.
         const annexFile = path.join(distDir, 'api', 'tom-annex.json');
-        const tomAnnex = existsSync(annexFile) ? readFileSync(annexFile, 'utf8') : undefined;
+        const tomAnnex = tomAnnexOptedIn && existsSync(annexFile) ? readFileSync(annexFile, 'utf8') : undefined;
         const bundle = exportOkfToDisk({
           graphFile,
           docsDir,

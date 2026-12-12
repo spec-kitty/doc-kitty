@@ -1138,7 +1138,7 @@ export function defineDocKittyIntegrations(options: DocKittyOptions) {
     // Always-on OKF export (#178, FR-018): an `astro:build:done` step that writes
     // `dist/okf/` from the graph file the content-graph route already built. No
     // option disables it. Registered AFTER the graph route and the sitemap step.
-    okfExportIntegration(docsDir, indexBasename),
+    okfExportIntegration(docsDir, indexBasename, tomAnnex === true),
     // Transport the merged `kind → layout` + `dk:slot → component` maps to the
     // carriers as `virtual:doc-kitty/manifest` (synchronous `resolveLayout`, no
     // dynamic import — C-006). Present in EVERY build: `kind-layouts.ts` imports
