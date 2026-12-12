@@ -8,6 +8,325 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!-- Unreleased entries live in docs/changelog/unreleased/ as one file per change and are written here at release time. Do not add entries here. -->
 
+## [0.8.0] — 2026-12-12
+
+### Added
+
+- **A pack reader, pinned to the charter's packs contract (#330).** Before,
+  doc-kitty could not read a Spec Kitty pack. Now `readPack(dir)` reads a pack
+  directory into one model: identity, the README's title, preamble and
+  sections, presets, mutability levels, an inventory per kind, a manifest whose hashes are
+  recomputed, and warnings that never fail the build. It classifies files with a
+  vendored snapshot of the charter's packs contract at
+  `contract-packs-v0.1.0-rc.1`, checked by a lock and by the charter's own
+  conformance cases. `pnpm packs:sync-contract --ref <tag>` refreshes the
+  snapshot. The new `packs.charterLock` and `packs.contract` options pin the
+  contract, and `dockitty-read-pack <dir> --json` prints the model. Pack pages
+  follow in #338. See
+  [ADR-0079](docs/adr/0079-kitty-packs-through-a-charter-contract-reader.md).
+- **One registry for generated pages (#330).** Before, the frontmatter gate,
+  the stamp helpers and the Gherkin generator each named the Gherkin and
+  glossary producers themselves. Now every producer is registered once, with an
+  ownership scope: a whole section, or directories inside one. A stamp outside
+  its producer's scope no longer exempts a page. See
+  [ADR-0083](docs/adr/0083-producer-registry-and-ownership-scopes.md).
+
+- **A sidebar child cap keeps large hubs out of every page's sidebar (#341).**
+  Before, every page of a folder was listed in every page's sidebar, so a hub
+  with hundreds of pages put hundreds of links on each page. Now, a hub (a folder whose
+  index page has `kind: Hub`) with more pages than its cap (default 50) shows its overview link and one "N pages"
+  entry, marked current on every page below the hub, and prev/next follow the
+  hub's order. The cap is on by default, so an existing hub with more than 50
+  pages is capped when you upgrade; set a higher cap to keep it expanded. Set the cap with `sidebar.childCap` in the site config, on a section in
+  `sections.yaml`, or with `sidebar_child_cap` on a hub; label the entry with
+  `sidebar.cappedLabel` or the `dockitty.sidebar.cappedEntry` UI string. Page
+  generators can use `cappedChildHidden` from `@spec-kitty/doc-toolkit/child-cap`.
+  See [Cap large sidebar groups](docs/guides/sidebar-child-cap.md) and
+  [ADR-0084](docs/adr/0084-sidebar-child-cap.md).
+
+- **Pages print cleanly, and dark mode prints light, with `print: true` (#378).**
+  Before, a reader in dark mode printed a near-black page, with the header bar,
+  lightbox buttons and machine-readable links on it. Now an opt-in print layer
+  hides the screen chrome, keeps the page title, status and metadata band,
+  prints on white, fits diagrams to the sheet, wraps code, and prints the
+  address of external links. A `beforeprint` hook switches to light mode for the
+  print, and a print-only fallback generated from the theme covers browsers that
+  print without the event. `printControl` and any PDF turn the layer on too, and
+  the starter configuration for new sites sets `print: true`. A site that sets
+  none of these builds exactly what it built before. A theme overrides any rule,
+  including the A4 paper size. See
+  [Printing and PDF](docs/guides/printing-and-pdf.md).
+
+- **An optional print control on every page (#379).** Before, readers had only
+  the browser's own print command. Now `printControl: true` adds a "Print /
+  Save as PDF" button to each page. When the page's section has its own PDF, a
+  "Download section PDF" link follows it. The control is off by default and is
+  hidden on paper.
+
+- **Sections and the whole site can be published as PDFs (#380, #381, #382).**
+  Before, a site had no way to offer a section, or the whole site, as one
+  document. Now `pdf: true` on a section in `sections.yaml`, or
+  `defineDocKittyIntegrations({ pdf: { sections, site, exclude } })`, adds a
+  print document at `/print/<section>/` or `/print/`, rendered through the
+  site's own pipeline behind a cover page. `dockitty-pdf` prints these to
+  `dist/pdf/<name>.pdf` with the Playwright Chromium the toolkit already uses.
+  The PDFs are tagged and outlined, and two prints give the same bytes.
+  `dockitty-assert-pdf` and `dockitty-assert-pdf-determinism` check them. Slide
+  decks, OpenAPI pages and template pages are never included. See
+  [ADR-0081](docs/adr/0081-print-and-pdf-output-from-built-html-via-chromium.md).
+
+- **A site with classified pages can build an evidence index of its measures
+  (#401).** Before, the measures that pages classify with `tom_classification`
+  were only visible page by page. Now a site that sets `tomAnnex: true` (off by
+  default) builds `api/tom-annex.json`:
+  per measure of the catalog, the published pages that evidence it, by scope,
+  and the measures nothing evidences yet. It is labelled "Evidence index, not
+  the contractual annex.", carries a not-legal-advice notice, the open questions
+  for counsel and an ADR-0087 `generated` stamp, and is linked from
+  `api/index.json` and copied into the OKF export. Drafts never count, and a
+  site that leaves the option off, or has no published classified page, builds
+  nothing new. The new `dockitty-tom-annex`
+  command writes an opt-in committed snapshot and hub page and checks them for
+  drift, including a stamp `by` whose version is not a SemVer 2.0.0 version. See [the guide](docs/guides/tom-annex.md).
+
+- **Operating-model templates and a Role kind (#402).** Before, the stub tools
+  wrote pages with frontmatter and a TODO body only, and an accountable function
+  had no page kind. Now `new-doc --template <id>` writes one of twelve
+  operating-model templates, and `scaffold --preset operating-model` writes the
+  set with an `operating-model/` section index. Each template holds headings and
+  authoring prompts only, and presets its `tom_classification` measures at
+  organisation scope. Neither tool overwrites an existing file. A new `Role`
+  kind records an accountable function and requires `role` and
+  `responsibilities`. The `operating-model` section is opt-in, through a
+  documented `sections.yaml` entry. Two runs without a template also change:
+  `new-doc` refuses a `--title` with a control character, a slug with a `..`
+  segment, a bare `--title` and extra positional arguments (exit 2), and
+  `scaffold` no longer takes a flag's value, such as `--index-basename index`,
+  as its base folder. See
+  [ADR-0085](docs/adr/0085-role-kind.md) and
+  [Documenting your operating model](docs/guides/operating-model.md).
+
+- **Pages can classify the technical and organisational measures they evidence
+  (#406).** Before, a page could not say which data-protection measure it
+  documents. Now an optional `tom_classification` field lists measure ids, each
+  with an optional `scope` (`system` or `organisation`) and `note`. Ids resolve
+  against `docs/_meta/measures.yaml`, or against a shipped default of the 17
+  example headings of the EU standard contractual clauses (Decision (EU)
+  2021/914, Annex II), the first four also citing GDPR Art. 32(1)(a)–(d). An
+  unknown id fails the build and `pnpm validate:catalog`. The content graph gains `classified-as`
+  edges, `/api/pages` records list the resolved measures, and the OKF export adds
+  a Measures section. See
+  [ADR-0080](docs/adr/0080-tom-classification-field-and-measures-catalog.md).
+
+- **The ADR index generator ships as the `dockitty-adr-index` bin (#464).**
+  Before, a consumer called `scripts/generate-adr-index.mjs` by its path inside
+  `node_modules`, which is internal layout, not a published interface. Now
+  `dockitty-adr-index` rewrites the index, `--check` exits 1 when it is stale,
+  and `--check-ids` exits 1 when two ADRs share an id, naming both files. The
+  id rule comes from the charter's `adr.id`, so date-named ADRs in era folders
+  are checked too (#356). It takes `--dir`, `--readme`, `--docs-root` and
+  `--docs`, and a usage error exits 2 with the usage text, as the other gates
+  do. That covers an unknown option, a missing value, `--check` with
+  `--check-ids`, a folder or README that does not exist, a README with no
+  table, and a malformed `adr.id`. The script path keeps working. See
+  [Consumer setup](docs/guides/consumer-setup.md).
+
+- **A charter can require a field when a page has a given status (#465).**
+  Before, `required_fields` held one required set for all pages, so a rule such
+  as "an `active` page must carry `verified`" was left to review. Now,
+  `required_fields.when_status` maps a status to the fields its pages must carry
+  (`when_status: { active: [verified] }`). Both `dockitty-validate-frontmatter`
+  and the build reject a page that lacks one, naming the page, the field and
+  the status. The check is for presence only. Generated pages are exempt. An
+  unknown status, a malformed list or an undeclared field fails at charter
+  load. Without the key, nothing changes. See
+  [ADR-0088](docs/adr/0088-required-fields-when-status.md) and the
+  [consumer setup guide](docs/guides/consumer-setup.md).
+  The Kitty Variation doctrine pack (1.0.0, unreleased) and the
+  `doc-kitty-write` skill now tell agents to leave such a page `draft` rather
+  than fabricate the field.
+
+- **The Kitty Variation is staged as pack-ready doctrine (#467).** Before, no
+  governance artifact stated the convention, and the `agents/` skills were its
+  only guidance for agents. Now `doctrine/kitty-variation/` holds a styleguide,
+  four procedures recast from those skills, a glossary context, `pack.yaml` and
+  a verified `pack-manifest.yaml`. spec-kitty-open-packs can package it as is.
+  `pnpm generate:doctrine` writes it from the vocabulary the validator enforces,
+  and `pnpm validate:doctrine` checks it. A test fails when it drifts from that
+  vocabulary, from `docs/context/convention.md` or from its version, or when
+  `dockitty-read-pack` reports a warning. The hand-off is in
+  [`doctrine/README.md`](doctrine/README.md).
+
+### Changed
+
+- **CI prints the example's PDFs, and the deploy publishes them (#396, #397).**
+  Before, nothing built or checked a PDF. Now an advisory `pdf` lane prints the
+  example's PDFs from the drafts-off build, then checks them and proves two
+  prints are identical. The deploy on `main` publishes them at `/pdf/`. The lane
+  is not part of `ci-ok` yet. See [Activating and operating CI/CD](docs/ops/ci-cd.md).
+
+- **`dockitty-export-okf` carries the evidence index, and its conformance check
+  resolves links to non-Markdown files (#401).** Before, the export ignored a
+  `tom-annex.json` beside the content graph, and the on-disk conformance check
+  registered only Markdown files, so a bundle page that linked to another file
+  in the bundle read as a broken link. Now the export copies `tom-annex.json`
+  into the bundle with a root-index entry, and stops with an error if that file
+  is not a `doc-kitty/tom-annex` index. The check registers every file in the
+  bundle, so a link to a file that is there resolves. A site that opts in with
+  `tomAnnex: true` also gains `tomAnnex` in its `api/index.json` links, which
+  changes a pinned link set.
+
+- **A generated page keeps its `by` only when the version in it is a SemVer
+  2.0.0 version (#401).** Before, the stamp carry-over accepted any `x.y.z`
+  with a loose suffix, so a hand-edited `by` such as `doc-kitty-gherkin/01.00.00`
+  or `doc-kitty-glossary/1.0.0+.` was kept while the content was unchanged. Now
+  the version must follow the SemVer 2.0.0 grammar, with no leading zeros and
+  no empty identifier, and stay within npm semver's bounds (at most 256
+  characters, each number a safe integer). Any other `by` is rewritten with
+  the current toolkit version. This covers the Gherkin and glossary pages and
+  the evidence index. A committed `by` that names a released version is
+  unaffected.
+
+- **A pack manifest's own hash is checked (#417).** Before, the pack reader
+  showed `manifest_hash` as written and never recomputed it. Now it recomputes
+  the hash from the manifest's RFC 8785 canonical JSON, as the charter's schema
+  defines it. A manifest whose hash does not match reads as unverified, with a
+  `manifest-own-hash-mismatch` warning, even when every constituent matches.
+  A manifest with no `manifest_hash`, which verified before, now reads as
+  unverified too, with a `manifest-own-hash-missing` warning.
+  `packManifestHash` is exported. See
+  [the packs architecture page](docs/architecture/packs.md).
+
+- **The vendored packs contract moves to `contract-packs-v0.1.0-rc.2` (#418).**
+  Before, doc-kitty read packs with the charter's rc.1 contract, which does not
+  know routing catalogs, so open-packs' `foundation` manifest read as
+  unverified. Now the snapshot is at rc.2 (charter `33f3ad4`), and every
+  open-packs manifest verifies. rc.2 also holds graph shards only at the pack
+  root and drops the `charter.yaml` rule.
+
+- **`scripts/generate-adr-index.mjs` rejects a command line it used to accept
+  (#464).** Before, the script ignored an unknown option, ran only
+  `--check-ids` when given both `--check` and `--check-ids`, and failed with a
+  stack trace on a missing ADR folder or README. Now it runs the same command
+  as `dockitty-adr-index`, so each of these exits 2 with a message and, for an
+  argument mistake, the usage text. A stale `--check` names the command that
+  fixes it: `dockitty-adr-index` from an installed package, the script path in
+  a checkout. Calls with the documented options are unchanged. See
+  [Consumer setup](docs/guides/consumer-setup.md).
+
+- **The ADR index workflow fails when it cannot open its PR (#472).** Before,
+  when GitHub Actions was not allowed to create pull requests, the workflow
+  pushed the regenerated table to `ci/adr-index`, warned and passed. Nobody saw
+  the warning, and the table on `main` lagged by twelve ADRs. Now the run fails
+  with an error that names the setting a repository admin must turn on, *Allow
+  GitHub Actions to create and approve pull requests*, and its summary links
+  the compare page. Its permissions moved from the workflow to its one job:
+  `contents`, `pull-requests` and `actions`, each `write`. See
+  [Activating and operating CI/CD](docs/ops/ci-cd.md).
+
+### Fixed
+
+- **`links.mcp` no longer points at an MCP package that cannot be installed (#307).**
+  Before, a site with `links.mcp: true` put `npm:@spec-kitty/doc-kitty-mcp` in
+  `_links.mcp.href` on `/api/index.json` and in its `llms.txt` line, but that
+  package is not published, so a reader who followed it got nothing. Now both
+  surfaces say the server is not published yet and point at the
+  build-from-source steps in
+  [the MCP server quickstart](docs/guides/mcp-server-quickstart.md#build-from-source).
+  `_links.mcp.title` says so too, and the `llms.txt` line now reads
+  `MCP server (not published yet, build it from source: <link>): once built,
+  doc-kitty-mcp --site <url> serves …`. The shape of `_links.mcp` is unchanged.
+  With `links.mcp` unset or `false`, nothing is emitted, as before. Publishing
+  the package is tracked in #408.
+
+- **A clean `pnpm install` and `pnpm build` no longer change tracked files
+  (#398).** Before, every build after a release restamped the committed
+  glossary pages with the new toolkit version, though their content was
+  unchanged, and `pnpm install` flipped the thirteen `bin` scripts of
+  `@spec-kitty/doc-toolkit` from mode `644` to `755`. Now a generated page whose
+  `content_hash` is unchanged keeps its whole `generated` stamp, `by` as well as
+  `at`, so `by` names the toolkit version that last changed the content. This
+  covers the glossary and the Gherkin feature pages. The `bin` scripts are
+  committed executable. CI fails the build lane when the build leaves the
+  working tree dirty. See
+  [Metadata model](docs/architecture/metadata-model.md).
+
+- **Turning on section PDFs no longer fails the build on a long section purpose
+  or an excluded section (#474).** Before, a section whose `purpose` in
+  `sections.yaml` ran over 180 characters failed the build with "description:
+  Too big", and a folder the site excludes, or a registered section with no
+  folder, still got a print document. Now the cover prints the whole purpose
+  and the page description is shortened to fit. A section with no page on the
+  site gets no print document, no manifest entry and no PDF. A section the
+  build generates, such as the glossary, still prints. See
+  [Printing and PDF](docs/guides/printing-and-pdf.md).
+
+### Security
+
+- **A contract lock cannot name a file outside its snapshot (#423).** Before,
+  `pnpm packs:sync-contract` wrote each key of `contract.lock.json` without
+  checking it, so a `../` key could write outside `--to`. Now a key with a `..`
+  segment, a leading `/`, a backslash or an empty segment stops the sync before
+  anything is fetched, read or written, and names the key. A `packs.contract`
+  snapshot with such a key fails the build with a `[dk-packs]` error.
+
+### Documentation
+
+- **The example site's "Markua graceful degradation" page says it is broken on
+  purpose (#195).** Before, its intro spoke in test terms ("exit 0", "NFR-002"),
+  so a reader could mistake the page for a rendering bug. Now an info aside and a
+  short list explain that each example is deliberately malformed, what DocKitty
+  does with each kind of mistake, and where the build warning appears, with a link
+  to the Markua showcase.
+
+- **An ADR for missions and Ops pages (#346).** Before, there was only
+  research and a plan for rendering a kittified repository's missions and Ops.
+  Now
+  [ADR-0082](docs/adr/0082-missions-and-ops-through-a-mission-status-contract-reader.md)
+  records the decisions: a reader over core's mission-status contract, an
+  authoritative export adapter with a file fallback labelled "snapshot,
+  unverified", two producer-registry entries, publication by allow-list, and a
+  leak gate.
+
+- **ADR-0087 defines one contract for generated sections (#359).** It is
+  accepted, and the code follows in later changes. Under it, every generated page
+  will carry the same `generated` stamp: `by`, `at`, a new `source_digest` over
+  its declared inputs (with a byte-exact algorithm and a worked example), and
+  `content_hash` over the rendered page. Every producer will answer the same
+  `--check` drift gate, which flags stale and hand-edited pages. Ownership stays
+  with the producer registry (ADR-0083, also accepted). The ADR also says that
+  `by` and `at` change only when the page does, and that doc-kitty never runs a
+  producing repository's code at build time.
+
+- **ADR-0087's drift gate names two more cases (#359).** An `unowned` verdict
+  reports an expected output page whose ownership stamp was deleted or mistyped,
+  which used to read as an authored page. A producer may also report a verdict
+  of its own, such as the missions pages' leak check, with exit 1 and the same
+  output line.
+
+- **The toolkit's package visibility is recorded, checked on each release, and
+  stated in the install guides (#466).** Before, nothing recorded whether
+  `@spec-kitty/doc-toolkit` was public or private on GitHub Packages, and the
+  install guides said a reader might need access to `spec-kitty/doc-kitty`.
+  Now [Releasing](docs/ops/releasing.md#package-visibility) records it as
+  public (decided 2026-12-12, and verified by an org owner the same day). A
+  new `visibility` job in the release workflow reads the visibility with the run's token and fails on a mismatch, or warns that it
+  could not verify and points at the manual check. The README, the consumer
+  setup guide and the install page say any `read:packages` token installs it.
+  They say a workflow's `GITHUB_TOKEN` with `packages: read` is expected to
+  work, including in pull requests from forks, but that this is not verified
+  yet, so a PAT secret stays the fallback. The registry choice is unchanged.
+  The MCP package's visibility (#408) is not decided yet.
+
+- **The release runbook records that the visibility check reads the setting
+  (#466).** Before, [Releasing](docs/ops/releasing.md#package-visibility) said
+  the release workflow's `GITHUB_TOKEN` might be refused when it reads the
+  package's visibility. Now it records that a non-publishing rehearsal on
+  2026-12-12 read `@spec-kitty/doc-toolkit` as public with that token, so the
+  warning and the manual check are only a fallback. Installing with another
+  repository's `GITHUB_TOKEN`, including from fork pull requests, is still not
+  verified.
+
 ## [0.7.1] — 2026-11-11
 
 ### Added
@@ -1661,7 +1980,8 @@ the feature-by-feature status and the decision records under
 - Build-time PlantUML rendering requires a PlantUML service (provided in CI); a
   local build without it skips PlantUML figures.
 
-[Unreleased]: https://github.com/spec-kitty/doc-kitty/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/spec-kitty/doc-kitty/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/spec-kitty/doc-kitty/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/spec-kitty/doc-kitty/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/spec-kitty/doc-kitty/compare/v0.5.0...v0.6.0
