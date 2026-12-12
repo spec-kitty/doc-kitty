@@ -2193,11 +2193,11 @@ walk.
 
 ## Internal environment names
 
-DocKitty passes twelve settings between its own parts through environment
+DocKitty passes fourteen settings between its own parts through environment
 variables: `DK_INDEX_BASENAME`, `DK_GHERKIN_RESULTS`, `DK_GHERKIN_ROUTE`,
 `DK_PUBLISH_DRAFTS_RESOLVED`, `DK_DOCS_ROOT`, `DK_MARKUA`, `DK_EXCLUDE`,
 `DK_OPENAPI`, `DK_PLANTUML_ALLOW_EXTERNAL_RESOLVED`, `DK_CHROME_OPTIONS`,
-`DK_SERVED_SURFACES` and `DK_PDF_OPTIONS`. DocKitty sets these for its own
+`DK_SERVED_SURFACES`, `DK_PDF_OPTIONS`, `DK_TOM_ANNEX` and `DK_HUB_DATA`. DocKitty sets these for its own
 use; never set them by hand. DocKitty clears any value you set when the config loads.
 Set the matching option on `defineDocKittyIntegrations` instead.
 ([ADR-0057](../adr/0057-internal-env-handoff-seam.md) explains the design.)
