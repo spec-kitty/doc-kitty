@@ -150,8 +150,8 @@ the setting is on. (It used to warn and pass, and nobody saw the warning for
 weeks.) The workflow grants nothing at workflow level: its one job takes
 `contents: write` to push the branch, `pull-requests: write` to open the PR and
 `actions: write` to dispatch CI on it. Whoever opens the PR by hand is its
-author and cannot approve it, so a second person reviews it. Review and merge the bot PR like any other. `ci/adr-index` is the
-bot's branch: each run rebuilds it from `main` and force-pushes it, so do not
+author and cannot approve it, so a second person reviews it. Review and merge
+the bot PR like any other. `ci/adr-index` is the bot's branch: each run rebuilds it from `main` and force-pushes it, so do not
 commit to it by hand.
 
 Until the bot PR merges, the table on `main` can lag a merged ADR. The ADR
