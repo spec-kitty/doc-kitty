@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { decideVisibility, PACKAGES } from './check-package-visibility.mjs';
+import { decideVisibility, exitCode, PACKAGES } from './check-package-visibility.mjs';
 
 const base = { name: 'doc-toolkit', expected: 'public' };
 
@@ -19,14 +19,21 @@ test('private when public is recorded → error (job fails)', () => {
   assert.match(r.message, /is private/);
 });
 
-for (const status of [401, 403, 404, 500]) {
-  test(`HTTP ${status} → warning, never a pass`, () => {
-    const r = decideVisibility({ ...base, status, body: { message: 'nope' } });
-    assert.equal(r.level, 'warning');
-    assert.match(r.message, /NOT verified/);
-    assert.match(r.message, /releasing\.md/);
-  });
-}
+test('HTTP 403 (token cannot read the endpoint) → warning, never a pass', () => {
+  const r = decideVisibility({ ...base, status: 403, body: { message: 'nope' } });
+  assert.equal(r.level, 'warning');
+  assert.match(r.message, /NOT verified/);
+  assert.match(r.message, /releasing\.md/);
+});
+
+test('fails closed: missing token and 404 are errors, and only errors exit 1', () => {
+  assert.equal(decideVisibility({ ...base, missingToken: true }).level, 'error');
+  const notFound = decideVisibility({ ...base, status: 404, body: { message: 'Not Found' } });
+  assert.equal(notFound.level, 'error');
+  assert.match(notFound.message, /invisible to this token/);
+  assert.equal(exitCode(['ok', 'error']), 1);
+  assert.equal(exitCode(['ok', 'warning']), 0);
+});
 
 test('request failure → warning', () => {
   const r = decideVisibility({ ...base, error: 'ECONNRESET' });
