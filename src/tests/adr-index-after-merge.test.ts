@@ -123,3 +123,30 @@ describe('adr-index.yml', () => {
     for (const u of uses) expect(u).toMatch(/@[0-9a-f]{40}$/);
   });
 });
+
+// A failure of the bot to open its PR must be seen. It used to warn and pass,
+// and the table lagged main by twelve ADRs (#472). CI never runs this path, so
+// it is pinned here, with the least-privilege grant.
+describe('adr-index.yml permissions and PR failure', () => {
+  const wf = read('.github/workflows/adr-index.yml');
+
+  it('grants nothing at workflow level and only the three scopes to its job', () => {
+    expect(wf).toMatch(/^permissions: \{\}$/m);
+    const job = wf.slice(wf.indexOf('\n  regenerate:'));
+    const grant = job.match(/\n {4}permissions:\n((?: {6}\S.*\n)+)/);
+    expect(grant?.[1].trim().split('\n').map((l) => l.trim()).sort()).toEqual([
+      'actions: write',
+      'contents: write',
+      'pull-requests: write',
+    ]);
+  });
+
+  it('fails the run, naming the setting, when Actions may not create the PR', () => {
+    const branch = wf.slice(wf.indexOf('not permitted to create or approve pull requests'));
+    const body = branch.slice(0, branch.indexOf('\n          else'));
+    expect(body).toMatch(/::error /);
+    expect(body).toMatch(/Allow GitHub Actions to create and approve pull requests/);
+    expect(body).toMatch(/\n\s*exit 1\s*$/);
+    expect(wf).not.toMatch(/::warning::/);
+  });
+});

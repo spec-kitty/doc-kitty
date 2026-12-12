@@ -12,9 +12,11 @@
 #     would never get the required `ci-ok`. A `workflow_dispatch` is the
 #     exception: the bot dispatches ci.yml on the branch, and that run's `ci-ok`
 #     lands on the commit the PR shows.
-#   - This repository may not let Actions create pull requests. Opening the PR
-#     is then refused: the branch is still pushed, and the run summary links
-#     the compare page, which opens the PR in one click.
+#   - Opening the PR needs the repository (or organisation) setting "Allow
+#     GitHub Actions to create and approve pull requests". When it is off,
+#     GitHub refuses the PR: the run then FAILS, naming the setting, with the
+#     compare page in its summary. It used to warn and pass, and the table
+#     lagged main by twelve ADRs before anyone noticed (#472).
 # When the table is already current, a leftover `ci/adr-index` branch is
 # deleted, which closes its PR. Nothing here pushes to main. The branch is the
 # bot's alone: every run rebuilds it from main and force-pushes it, so a commit
@@ -28,11 +30,8 @@ on:
       - 'docs/adr/**'
   workflow_dispatch:
 
-# Push the bot branch (contents), open its PR (pull-requests), dispatch CI on it (actions).
-permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+# Nothing at workflow level; the one job below takes only what it needs.
+permissions: {}
 
 # One run at a time, queued rather than cancelled: a cancelled run can leave a
 # pushed branch head without the CI dispatch, so ci-ok never lands on it.
@@ -43,6 +42,12 @@ concurrency:
 jobs:
   regenerate:
     runs-on: ubuntu-latest
+    # Push the bot branch (contents), open its PR (pull-requests), and dispatch
+    # CI on it (actions: a branch pushed with GITHUB_TOKEN starts no workflow).
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     env:
       BRANCH: ci/adr-index
       GH_TOKEN: ${{ github.token }}
@@ -108,11 +113,18 @@ jobs:
           elif URL=$(gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" --title "$TITLE" --body "$BODY" 2> "$RUNNER_TEMP/pr-create.err"); then
             echo "Opened the ADR index PR: $URL" >> "$GITHUB_STEP_SUMMARY"
           elif grep -qi "not permitted to create or approve pull requests" "$RUNNER_TEMP/pr-create.err"; then
+            # Fail, do not warn: a passing run with a warning went unseen for weeks.
             COMPARE="${{ github.server_url }}/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...$BRANCH?expand=1"
-            echo "::warning::GitHub Actions may not open pull requests here. The table is on $BRANCH; open the PR from the run summary."
-            echo "The regenerated table is on \`$BRANCH\`. [Open the pull request]($COMPARE)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=ADR index PR not opened::GitHub Actions may not create pull requests in this repository. A repository admin must turn on Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests. Until then, open the PR from $BRANCH by hand: $COMPARE"
+            {
+              echo "**The ADR index PR was not opened.** GitHub Actions may not create pull requests in this repository."
+              echo
+              echo "- A repository admin must turn on *Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests*."
+              echo "- Until then, the regenerated table is on \`$BRANCH\` with CI dispatched: [open the pull request]($COMPARE)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           else
-            # Any other failure (auth, network, a bad base) is a real error: do not hide it behind the compare link.
+            # Any other failure (auth, network, a bad base) is a real error too.
             cat "$RUNNER_TEMP/pr-create.err" >&2
             exit 1
           fi
