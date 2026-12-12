@@ -165,8 +165,9 @@ jobs:
   # Package visibility (#466). The recorded visibility lives in
   # docs/ops/releasing.md ("Package visibility") and in PACKAGES in the script.
   # Runs after a real publish, and after verify on a rehearsal. Fails on a read
-  # that shows the wrong visibility; if the token cannot read package metadata it
-  # warns loudly and the manual checklist item in releasing.md applies. It checks
+  # that shows the wrong visibility, a 404 or a missing token; if the token is
+  # refused (401/403) it warns loudly and the manual checklist item in
+  # releasing.md applies. It checks
   # out only .github/scripts and installs nothing.
   visibility:
     needs: [verify, publish]

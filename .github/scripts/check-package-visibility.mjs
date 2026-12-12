@@ -11,14 +11,20 @@
 // Outcomes, per package:
 //   ok      — the API answered and the visibility matches the record.
 //   error   — the API answered and the visibility does NOT match. The job fails.
-//   warning — the token could not read the metadata (GitHub documents this
-//             endpoint for classic tokens only, so GITHUB_TOKEN may get 401, 403
-//             or 404), or the request failed. The job stays green but prints a
-//             loud warning that points at the manual checklist item in
-//             releasing.md. Unreadable is never reported as a pass.
+//   error   — also: no token (a configuration bug), or HTTP 404. The package
+//             exists once published, so a 404 means it is invisible to this
+//             token, which is the failure this check exists to catch.
+//   warning — the token was refused (401 or 403: GitHub documents this endpoint
+//             for classic tokens only, so GITHUB_TOKEN may be refused), or the
+//             request failed or returned another status. The job stays green,
+//             prints a loud warning that points at the manual checklist item in
+//             releasing.md, and adds a "NOT verified" line to the run summary.
+//             Unreadable is never reported as a pass.
 //
 // Pure decision + a thin I/O shell, so `node --test .github/scripts/*.test.mjs` proves the
 // decision offline.
+
+import { appendFileSync } from 'node:fs';
 
 export const ORG = 'spec-kitty';
 
@@ -32,14 +38,24 @@ export const PACKAGES = Object.freeze({
 const MANUAL = 'Check it by hand on the package settings page and record the date (docs/ops/releasing.md, "Package visibility").';
 
 /**
- * @param {{name:string, expected:string, status?:number, body?:unknown, error?:string}} input
- *   `status`/`body` are the API response; `error` is a request failure message.
+ * @param {{name:string, expected:string, missingToken?:boolean, status?:number, body?:unknown, error?:string}} input
+ *   `missingToken` is true when no token was supplied; `status`/`body` are the
+ *   API response; `error` is a request failure message.
  * @returns {{level:'ok'|'error'|'warning', message:string}}
  */
-export function decideVisibility({ name, expected, status, body, error }) {
+export function decideVisibility({ name, expected, missingToken, status, body, error }) {
   const pkg = `@${ORG}/${name}`;
+  if (missingToken) {
+    return { level: 'error', message: `${pkg}: no GITHUB_TOKEN was supplied to the visibility check. This is a workflow configuration bug; pass the token in the job's env.` };
+  }
   if (error) {
     return { level: 'warning', message: `${pkg}: could not query package metadata (${error}). Visibility NOT verified. ${MANUAL}` };
+  }
+  if (status === 404) {
+    return {
+      level: 'error',
+      message: `${pkg}: the API answered HTTP 404. The package exists after a publish, so it is invisible to this token. Check its visibility and access on the package settings page. ${MANUAL}`,
+    };
   }
   if (status !== 200) {
     return {
@@ -58,6 +74,14 @@ export function decideVisibility({ name, expected, status, body, error }) {
     };
   }
   return { level: 'ok', message: `${pkg} is ${actual}, as recorded.` };
+}
+
+/**
+ * Process exit code for a run: only an `error` fails the job.
+ * @param {Iterable<'ok'|'error'|'warning'>} levels
+ */
+export function exitCode(levels) {
+  return [...levels].includes('error') ? 1 : 0;
 }
 
 async function query(name, token) {
@@ -92,12 +116,16 @@ function isMain() {
 
 if (isMain()) {
   const token = process.env.GITHUB_TOKEN;
-  let failed = false;
+  const levels = [];
   for (const [name, expected] of Object.entries(PACKAGES)) {
-    const { level, message } = decideVisibility({ name, expected, ...(await query(name, token)) });
+    const result = token ? await query(name, token) : { missingToken: true };
+    const { level, message } = decideVisibility({ name, expected, ...result });
+    levels.push(level);
     if (level === 'ok') process.stdout.write(`${message}\n`);
     else process.stdout.write(`::${level}::${message}\n`);
-    if (level === 'error') failed = true;
+    if (level === 'warning' && process.env.GITHUB_STEP_SUMMARY) {
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `- Package visibility NOT verified: ${message}\n`);
+    }
   }
-  process.exit(failed ? 1 : 0);
+  process.exit(exitCode(levels));
 }

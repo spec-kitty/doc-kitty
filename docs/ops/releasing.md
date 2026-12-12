@@ -91,11 +91,14 @@ guide and the install page.
   package's visibility from the GitHub REST API with the run's `GITHUB_TOKEN`
   (`packages: read`), using `.github/scripts/check-package-visibility.mjs`. It
   runs after a publish and on a rehearsal. A read that shows a different
-  visibility from this table fails the job. GitHub documents that endpoint for
-  classic tokens only, so the run's token may be refused; then the job stays
-  green, prints a warning that the visibility was **not** verified, and the
-  manual check below is required. The script's `PACKAGES` list mirrors the table
-  above: change both together.
+  visibility from this table fails the job, and so does a missing token or an
+  HTTP 404 (the package exists after a publish, so a 404 means it is invisible to
+  the token). GitHub documents that endpoint for classic tokens only, so the
+  run's token may be refused (401 or 403); then the job stays green, prints a
+  warning and adds a "NOT verified" line to the run summary, and the
+  manual check below is required. If the release `GITHUB_TOKEN` turns out to be
+  refused on every run, switch to an org read-only token secret. The script's
+  `PACKAGES` list mirrors the table above: change both together.
 - **Manual check.** When the `visibility` job warns instead of reading the
   value, or after changing the table, an org owner opens the package settings
   page, confirms the visibility matches, and updates the *Last verified* date
