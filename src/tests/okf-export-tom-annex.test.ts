@@ -13,6 +13,8 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { exportOkfBundle } from '../lib/okf-export/core.mjs';
 import { checkOkfBundle, checkOkfBundleReport } from '../lib/okf-export/conformance.mjs';
 import { TOM_ANNEX_LABEL, buildTomAnnex, serializeTomAnnex } from '../lib/tom-annex/core.mjs';
+import { pathToFileURL } from 'node:url';
+import { okfExportIntegration } from '../lib/okf-export/integration.js';
 import { readTree } from './helpers/read-tree.js';
 
 const FIX = path.join(import.meta.dirname, 'fixtures', 'okf-export-measures');
@@ -80,6 +82,28 @@ describe('the bundle carries the evidence index (WP04 T017, T018)', () => {
   it('refuses text that is not an evidence index, naming the problem', () => {
     expect(() => bundleOf({ tomAnnex: '{ not json' })).toThrow(/\[dk-okf\].*tom-annex/);
     expect(() => bundleOf({ tomAnnex: JSON.stringify({ format: 'something/else' }) })).toThrow(/\[dk-okf\].*doc-kitty\/tom-annex/);
+  });
+});
+
+describe('the integration exports the index only for a site that opted in', () => {
+  it('leaves a stale dist/api/tom-annex.json out of the bundle unless tomAnnex is on', () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'dk-okf-optin-'));
+    try {
+      mkdirSync(path.join(root, 'dist', 'api'), { recursive: true });
+      writeFileSync(path.join(root, 'dist', 'api', 'content-graph.json'), JSON.stringify(graph));
+      writeFileSync(path.join(root, 'dist', 'api', 'tom-annex.json'), ANNEX);
+      cpSync(path.join(FIX, 'docs'), path.join(root, 'docs'), { recursive: true });
+      const bundled = (optedIn: boolean) => {
+        const hook = okfExportIntegration(path.join(root, 'docs'), undefined, optedIn).hooks['astro:build:done'] as (a: unknown) => void;
+        hook({ dir: pathToFileURL(`${path.join(root, 'dist')}/`), logger: { info() {} } });
+        return existsSync(path.join(root, 'dist', 'okf', 'tom-annex.json'));
+      };
+      expect(bundled(false)).toBe(false);
+      rmSync(path.join(root, 'dist', 'okf'), { recursive: true, force: true });
+      expect(bundled(true)).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 
