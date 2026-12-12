@@ -25,6 +25,7 @@
 // decision offline.
 
 import { appendFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 export const ORG = 'spec-kitty';
 
@@ -106,15 +107,7 @@ async function query(name, token) {
   }
 }
 
-function isMain() {
-  try {
-    return import.meta.url === new URL(`file://${process.argv[1]}`).href;
-  } catch {
-    return false;
-  }
-}
-
-if (isMain()) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const token = process.env.GITHUB_TOKEN;
   const levels = [];
   for (const [name, expected] of Object.entries(PACKAGES)) {
