@@ -367,6 +367,17 @@ function projectAxis(rawAxis, axisName, source) {
  */
 
 /**
+ * A deep copy of a `required_fields.when_status` policy (ADR-0088), so a caller
+ * that mutates the resolved governance never reaches the charter's own lists.
+ *
+ * @param {Record<string, string[]>} whenStatus
+ * @returns {Record<string, string[]>}
+ */
+export function copyWhenStatus(whenStatus) {
+  return Object.fromEntries(Object.entries(whenStatus).map(([status, fields]) => [status, [...fields]]));
+}
+
+/**
  * Resolve the effective governance for a docs root (T007). Applies per-axis
  * precedence of `charter.yaml` over the legacy loaders, emits exactly one
  * deprecation notice when any legacy file is present, and fails closed on a
@@ -458,7 +469,15 @@ export function resolveGovernance(docsRoot, { emitDeprecation = true } = {}) {
     resolveStatus: statuses.resolveStatus,
     legalStatuses: [...statuses.legalStatuses],
     sections,
-    requiredFields: { required: [...requiredFields.required], floor: [...requiredFields.floor] },
+    requiredFields: {
+      required: [...requiredFields.required],
+      floor: [...requiredFields.floor],
+      // ADR-0088: only when the charter declares it, so an undeclared rule leaves
+      // the resolved shape (and everything projected from it) byte-identical.
+      ...(requiredFields.whenStatus !== undefined && {
+        whenStatus: copyWhenStatus(requiredFields.whenStatus),
+      }),
+    },
     vocabulary: {
       types: projectAxis(typesRaw, 'types', source),
       kinds: projectAxis(kindsRaw, 'kinds', source),
