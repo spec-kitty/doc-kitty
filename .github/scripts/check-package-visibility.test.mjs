@@ -56,6 +56,10 @@ test('releasing.md records the same visibility the script checks', () => {
 
 test('release.yml runs the check with packages: read', () => {
   const wf = readFileSync(new URL('../workflows/release.yml', import.meta.url), 'utf8');
-  assert.match(wf, /node \.github\/scripts\/check-package-visibility\.mjs/);
-  assert.match(wf, /packages: read/);
+  const start = wf.indexOf('\n  visibility:\n');
+  assert.ok(start > 0, 'release.yml has a visibility job');
+  const job = wf.slice(start);
+  assert.match(job, /\n {6}packages: read # read the package/);
+  assert.doesNotMatch(job, /packages: write/);
+  assert.match(job, /node \.github\/scripts\/check-package-visibility\.mjs/);
 });
