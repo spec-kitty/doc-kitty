@@ -15,9 +15,9 @@ import { parse as parseYaml } from 'yaml';
 import { readPack } from '../lib/packs/index.mjs';
 import {
   BASE_PACK,
-  PACK_CONTENT_DIGEST,
   PACK_DIR,
   PACK_ID,
+  PACK_RELEASES,
   PACK_VERSION,
   PRINCIPLE_DESCRIPTION_MAX,
   packContentDigest,
@@ -29,6 +29,11 @@ import { CANONICAL_REQUIRED, DEFAULT_INDEX_BASENAME, DOC_TYPES, KINDS, SECTION_T
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const PACK = path.join(ROOT, PACK_DIR);
 const SCRIPT = fileURLToPath(new URL('../scripts/generate-doctrine-pack.mjs', import.meta.url));
+const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
+const compareSemver = (a: string, b: string) => {
+  const [x, y] = [a, b].map((v) => (SEMVER.exec(v) ?? []).slice(1).map(Number));
+  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+};
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
 
 const temps: string[] = [];
@@ -66,8 +71,25 @@ describe('the staged Kitty Variation pack', () => {
     expect(model.document?.title).toBe('Kitty Variation');
   });
 
-  it('cannot change content under an unchanged version (bump PACK_VERSION and re-pin PACK_CONTENT_DIGEST)', () => {
-    expect(packContentDigest(renderPackFiles())).toBe(PACK_CONTENT_DIGEST);
+  it('cannot change content under a listed version (add a new PACK_RELEASES entry; never edit a released one)', () => {
+    const releases: Record<string, string> = PACK_RELEASES;
+    const versions = Object.keys(releases);
+    expect(versions.every((v) => SEMVER.test(v)), versions.join(', ')).toBe(true);
+    // Listed in ascending order, so the last entry, PACK_VERSION, is the highest.
+    for (let i = 1; i < versions.length; i++) expect(compareSemver(versions[i - 1], versions[i]), versions[i]).toBeLessThan(0);
+    expect(PACK_VERSION).toBe(versions.at(-1));
+    expect(new Set(Object.values(releases)).size, 'two versions share a digest').toBe(versions.length);
+    expect(packContentDigest(renderPackFiles())).toBe(releases[PACK_VERSION]);
+  });
+
+  it('counts a dependency change as a content change', () => {
+    const files = renderPackFiles();
+    const before = packContentDigest(files);
+    files.set('pack.yaml', String(files.get('pack.yaml')).replace(BASE_PACK.range, '>=4,<5'));
+    expect(packContentDigest(files)).not.toBe(before);
+    files.set('pack.yaml', String(files.get('pack.yaml')).replace(/^pack_version: .*$/m, 'pack_version: 9.9.9'));
+    files.set('pack.yaml', String(files.get('pack.yaml')).replace('>=4,<5', BASE_PACK.range));
+    expect(packContentDigest(files), 'the version line is not hashed').toBe(before);
   });
 
   it('states every value of the vocabulary the validator enforces', () => {

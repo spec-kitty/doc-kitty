@@ -76,6 +76,13 @@ open-packs ships it.
   [`docs/changelog/unreleased/README.md`](./docs/changelog/unreleased/README.md); the reasoning is in
   [ADR-0072](./docs/adr/0072-parallel-landing-without-shared-files.md).
   `docs/changelog/` is separate: dated, themed write-ups of a body of work.
+- **Doctrine pack: regenerate and add a version.** `doctrine/kitty-variation/`
+  is generated from `src/lib/doctrine/kitty-variation.mjs` and the vocabulary in
+  `src/lib/vocabulary-core.mjs`. Changing either (the statuses, `type` or `kind`
+  sets, required fields or canonical sections included) fails
+  `doctrine-kitty-variation.test.ts` until you run `pnpm generate:doctrine` and
+  add a new version to `PACK_RELEASES`. Never edit a released entry. See
+  [`doctrine/README.md`](./doctrine/README.md).
 - **ADRs: add the file, never the index row.** A new ADR takes the next free
   number (check `main` and open PRs). Do not edit the table in
   `docs/adr/README.md`: after merge, `.github/workflows/adr-index.yml`
