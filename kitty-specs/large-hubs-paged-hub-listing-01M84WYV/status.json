@@ -1,7 +1,7 @@
 {
-  "event_count": 58,
-  "last_event_id": "01M9P0QPDKNCBVCXRRXZCY85CW",
-  "materialized_at": "2026-12-12T20:57:25.683980+00:00",
+  "event_count": 60,
+  "last_event_id": "01M9P0QYMESB0FJENW9C83JQVX",
+  "materialized_at": "2026-12-12T20:57:34.006769+00:00",
   "mission_number": "",
   "mission_slug": "large-hubs-paged-hub-listing-01M84WYV",
   "mission_type": "software-dev",
@@ -12,9 +12,9 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "in_review": 0,
-    "planned": 1
+    "planned": 0
   },
   "work_packages": {
     "WP01": {
@@ -117,14 +117,14 @@
       }
     },
     "WP04": {
-      "actor": "user",
-      "agent": null,
-      "agent_profile": "reviewer-renata",
-      "agent_profile_version": "1.0",
+      "actor": "claude",
+      "agent": "claude",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
-      "lane": "planned",
-      "last_event_id": "01M9P0QPDKNCBVCXRRXZCY85CW",
-      "last_transition_at": "2026-12-12T20:57:25.683980+00:00",
+      "lane": "in_progress",
+      "last_event_id": "01M9P0QYMESB0FJENW9C83JQVX",
+      "last_transition_at": "2026-12-12T20:57:34.006769+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "Paged route mounted only for paged hubs; 200-child build suite; full pnpm test green (src 246/4827, mcp 23/181).",
@@ -138,9 +138,9 @@
         "reviewer": "claude::reviewer-renata",
         "verdict": "changes_requested"
       },
-      "role": "reviewer",
-      "shell_pid": null,
-      "shell_pid_created_at": null,
+      "role": "implementer",
+      "shell_pid": 3633951,
+      "shell_pid_created_at": "1797109050.19",
       "subtasks": {
         "T017": "planned",
         "T018": "planned",
