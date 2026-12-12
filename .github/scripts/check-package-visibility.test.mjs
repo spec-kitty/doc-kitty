@@ -58,7 +58,9 @@ test('release.yml runs the check with packages: read', () => {
   const start = wf.indexOf('\n  visibility:\n');
   assert.ok(start > 0, 'release.yml has a visibility job');
   const job = wf.slice(start);
-  assert.match(job, /\n {6}packages: read # read the package/);
+  const permissions = job.match(/\n {4}permissions:\n((?: {6}\S.*\n)+)/);
+  assert.ok(permissions, 'the visibility job has a permissions block');
+  assert.match(permissions[1], /^ {6}packages: read\b/m);
   assert.doesNotMatch(job, /packages: write/);
   assert.match(job, /node \.github\/scripts\/check-package-visibility\.mjs/);
 });
