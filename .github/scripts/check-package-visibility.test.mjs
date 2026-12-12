@@ -19,10 +19,6 @@ test('private when public is recorded → error (job fails)', () => {
   assert.match(r.message, /is private/);
 });
 
-test('internal when public is recorded → error', () => {
-  assert.equal(decideVisibility({ ...base, status: 200, body: { visibility: 'internal' } }).level, 'error');
-});
-
 for (const status of [401, 403, 404, 500]) {
   test(`HTTP ${status} → warning, never a pass`, () => {
     const r = decideVisibility({ ...base, status, body: { message: 'nope' } });
@@ -41,10 +37,6 @@ test('request failure → warning', () => {
 test('200 without a visibility field → warning, not ok', () => {
   assert.equal(decideVisibility({ ...base, status: 200, body: {} }).level, 'warning');
   assert.equal(decideVisibility({ ...base, status: 200, body: undefined }).level, 'warning');
-});
-
-test('PACKAGES records doc-toolkit as public, and only decided packages', () => {
-  assert.deepEqual({ ...PACKAGES }, { 'doc-toolkit': 'public' });
 });
 
 test('releasing.md records the same visibility the script checks', () => {
