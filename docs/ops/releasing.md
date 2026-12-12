@@ -75,8 +75,7 @@ The visibility is a setting on the package, not something the release workflow
 sets. Only an org owner can change it, on the package settings page reached from
 the repository's [Packages page](https://github.com/spec-kitty/doc-kitty/packages).
 
-**Last verified by an org owner:** `YYYY-MM-DD` (pending: the Architect fills
-in the date after setting and confirming the visibility, #466).
+**Last verified by an org owner:** 2026-12-12, by the Architect (#466).
 
 **Install with a workflow's `GITHUB_TOKEN`, including from fork pull requests:**
 expected, **not verified**. The install guides state it as expected and keep a
