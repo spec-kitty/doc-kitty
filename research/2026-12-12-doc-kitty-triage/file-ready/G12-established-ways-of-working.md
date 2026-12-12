@@ -1,3 +1,5 @@
+> **Filed by the dispatcher on 2026-12-12 as #486.**
+
 **Kind:** capability gap. Recording this need is not a commitment to implement it (Architect ruling R-3, 2026-12-12). Post-0.8.0; not in the release set.
 
 Raised from Operation Enlightened Kitty: E7's finding J13 in spec-kitty-charter #719 (*claimed*; this session cannot read that repository). Assessed against doc-kitty `main` `1274cc8`.
