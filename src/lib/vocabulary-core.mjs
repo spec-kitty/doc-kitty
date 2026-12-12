@@ -914,7 +914,7 @@ export function parseRequiredFields(raw, source, legalStatuses = STATUSES) {
  * build, so requiring it could never fail there while the gate, which reads the
  * raw frontmatter, could: naming one would break the gate/build parity. A field
  * the build schema does not declare is dropped by it, so requiring one could
- * never pass the build. `schema-validator-parity.test.ts` holds this list equal
+ * never pass the build. `charter-when-status.test.ts` holds this list equal
  * to the schema's keys.
  */
 export const STATUS_GOVERNABLE_FIELDS = Object.freeze([
