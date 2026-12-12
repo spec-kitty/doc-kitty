@@ -868,6 +868,10 @@ function parseStatusAddList(raw, source) {
  * @property {string[]} required The effective required set: {@link CANONICAL_REQUIRED}
  *   minus any relaxed (`required_fields.optional`) field. `title` is never absent.
  * @property {string[]} floor The never-removable floor ({@link REQUIRED_FIELD_FLOOR}).
+ * @property {Record<string, string[]>} [whenStatus] Per-status required fields
+ *   (`required_fields.when_status`, ADR-0088): status → the fields a page with
+ *   that `doc_status` must carry. PRESENT ONLY when the charter declares the key,
+ *   so a charter without it resolves to exactly the pre-ADR-0088 shape.
  */
 
 /**
@@ -877,11 +881,16 @@ function parseStatusAddList(raw, source) {
  * they are subtracted from {@link CANONICAL_REQUIRED}. Listing `title` fails
  * closed — it is a floor field and can never be relaxed.
  *
+ * `required_fields.when_status` (ADR-0088) maps a status to the fields a page
+ * with that `doc_status` must carry; see {@link parseWhenStatus}.
+ *
  * @param {unknown} raw The `required_fields` sub-mapping (or `undefined`).
  * @param {string} source
+ * @param {readonly string[]} [legalStatuses=STATUSES] The resolved legal status
+ *   set (canonical ∪ `statuses.add`); a `when_status` key outside it fails.
  * @returns {RequiredFieldsPolicy}
  */
-export function parseRequiredFields(raw, source) {
+export function parseRequiredFields(raw, source, legalStatuses = STATUSES) {
   const optional = parseOptionalFieldList(raw, source);
   if (optional.includes('title')) {
     throw new Error(
@@ -890,7 +899,152 @@ export function parseRequiredFields(raw, source) {
   }
   const optionalSet = new Set(optional);
   const required = CANONICAL_REQUIRED.filter((field) => !optionalSet.has(field));
-  return { required, floor: [...REQUIRED_FIELD_FLOOR] };
+  /** @type {RequiredFieldsPolicy} */
+  const policy = { required, floor: [...REQUIRED_FIELD_FLOOR] };
+  const whenStatus = parseWhenStatus(raw, source, legalStatuses);
+  if (whenStatus !== undefined) policy.whenStatus = whenStatus;
+  return policy;
+}
+
+/**
+ * The frontmatter fields a `required_fields.when_status` rule may name
+ * (ADR-0088): `title` plus every field the build schema (`docKittyFields` in
+ * `schema.ts`) declares, EXCEPT the three it fills with a default
+ * (`doc_status`, `sidebar`, `agent`). A defaulted field is always present in the
+ * build, so requiring it could never fail there while the gate, which reads the
+ * raw frontmatter, could: naming one would break the gate/build parity. A field
+ * the build schema does not declare is dropped by it, so requiring one could
+ * never pass the build. `schema-validator-parity.test.ts` holds this list equal
+ * to the schema's keys.
+ */
+export const STATUS_GOVERNABLE_FIELDS = Object.freeze([
+  'title',
+  'description',
+  'updated',
+  'type',
+  'kind',
+  'okf_version',
+  'authors',
+  'related',
+  'external_references',
+  'tom_classification',
+  'audience',
+  'moscow',
+  'hero_image',
+  'social_thumb',
+  'tags',
+  'resource',
+  'generated',
+  'verified',
+  'sources',
+  'stale_after',
+  'role',
+  'goals',
+  'responsibilities',
+  'glossary_context',
+  'glossary_autolink',
+  'schematic_path',
+  'sidebar_child_cap',
+  'status',
+  'date',
+]);
+
+const STATUS_GOVERNABLE_SET = new Set(STATUS_GOVERNABLE_FIELDS);
+
+/**
+ * Parse `required_fields.when_status` (ADR-0088): a mapping of status → list of
+ * field names. Fails closed, naming the key, on a non-mapping, a status outside
+ * the legal set, a value that is not a list of strings, or a field outside
+ * {@link STATUS_GOVERNABLE_FIELDS}. Statuses come out code-unit sorted and each
+ * field list deduplicated in authored order, so the result is deterministic.
+ *
+ * @param {unknown} raw The `required_fields` sub-mapping (or `undefined`).
+ * @param {string} source
+ * @param {readonly string[]} legalStatuses
+ * @returns {Record<string, string[]> | undefined} `undefined` when the key is absent.
+ */
+function parseWhenStatus(raw, source, legalStatuses) {
+  if (raw == null) return undefined;
+  const { when_status: whenStatus } = /** @type {Record<string, unknown>} */ (raw);
+  if (whenStatus == null) return undefined;
+  const key = '"required_fields.when_status"';
+  if (typeof whenStatus !== 'object' || Array.isArray(whenStatus)) {
+    throw new Error(`${source}: ${key} must be a mapping of status to a list of field names`);
+  }
+  const legal = new Set(legalStatuses);
+  /** @type {Record<string, string[]>} */
+  const out = {};
+  const entries = Object.entries(/** @type {Record<string, unknown>} */ (whenStatus));
+  for (const [status, fields] of entries.sort(([a], [b]) => compareCodeUnit(a, b))) {
+    const where = `"required_fields.when_status.${status}"`;
+    if (!legal.has(status)) {
+      throw new Error(
+        `${source}: ${where} names an unknown status (legal: ${legalStatuses.join(', ')}); ` +
+          `add it under "statuses.add" first`,
+      );
+    }
+    if (!Array.isArray(fields)) {
+      throw new Error(`${source}: ${where} must be a list of field names`);
+    }
+    /** @type {string[]} */
+    const list = [];
+    for (const field of fields) {
+      if (typeof field !== 'string') {
+        throw new Error(`${source}: ${where} entries must be strings`);
+      }
+      if (!STATUS_GOVERNABLE_SET.has(field)) {
+        throw new Error(
+          `${source}: ${where} names field "${field}", which is not a frontmatter field the ` +
+            `schema declares (or it has a default); allowed: ${STATUS_GOVERNABLE_FIELDS.join(', ')}`,
+        );
+      }
+      if (!list.includes(field)) list.push(field);
+    }
+    out[status] = list;
+  }
+  return out;
+}
+
+/**
+ * The fields a page is missing under `required_fields.when_status` (ADR-0088).
+ * Shared by the standalone gate and the build, so both reach the same verdict.
+ *
+ * The page's status is its `doc_status`, or `draft` when it has none (the build
+ * schema's default, so the gate reads an absent status the way the build does).
+ * A field is missing when it is absent, `null`, an empty string, or an empty
+ * list: `verified: []` records no verification. v1 checks presence only, not
+ * the field's content.
+ *
+ * @param {Record<string, unknown>} data The page's frontmatter.
+ * @param {Record<string, string[]> | undefined} whenStatus
+ * @returns {{ status: string, fields: string[] }} `fields` is empty when the page passes.
+ */
+export function missingStatusFields(data, whenStatus) {
+  const raw = data?.doc_status;
+  const status = raw === undefined || raw === null ? 'draft' : String(raw);
+  if (whenStatus === undefined || !Object.hasOwn(whenStatus, status)) return { status, fields: [] };
+  const fields = whenStatus[status].filter((field) => {
+    const value = data[field];
+    return (
+      value === undefined ||
+      value === null ||
+      value === '' ||
+      (Array.isArray(value) && value.length === 0)
+    );
+  });
+  return { status, fields };
+}
+
+/**
+ * The one wording of a `when_status` violation (ADR-0088), shared by the gate and
+ * the build: it names the missing field and the status that requires it.
+ *
+ * @param {string} field
+ * @param {string} status
+ * @returns {string}
+ */
+export function statusFieldProblem(field, status) {
+  return `\`${field}\`: required when \`doc_status\` is \`${status}\` (charter required_fields.when_status)`;
 }
 
 /**
@@ -981,7 +1135,7 @@ export function parseCharter(raw, source = 'charter.yaml') {
   const typeAxis = parseVocabularyAxis(vocabulary?.types, 'types', source);
   const kindAxis = parseVocabularyAxis(vocabulary?.kinds, 'kinds', source);
   const { legalStatuses, resolveStatus } = parseStatusesAxis(data?.statuses, source);
-  const requiredFields = parseRequiredFields(data?.required_fields, source);
+  const requiredFields = parseRequiredFields(data?.required_fields, source, legalStatuses);
   const rawSections = data?.sections;
   const sections =
     rawSections != null && typeof rawSections === 'object' && !Array.isArray(rawSections)

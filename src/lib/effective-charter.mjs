@@ -15,7 +15,7 @@
  * @module effective-charter
  */
 
-import { resolveGovernance } from './vocabulary-loader.mjs';
+import { copyWhenStatus, resolveGovernance } from './vocabulary-loader.mjs';
 
 /**
  * The serializable effective charter — the resolved axes plus provenance. Every
@@ -30,8 +30,9 @@ import { resolveGovernance } from './vocabulary-loader.mjs';
  * @property {string[]} statuses The legal `doc_status` set (canonical ∪ added).
  * @property {Record<string, unknown> | import('./vocabulary-loader.mjs').SectionRegistry | null} sections
  *   The winning section registry (charter mapping, legacy array, or `null`).
- * @property {{ required: string[], floor: string[] }} requiredFields The
- *   effective required-field policy (`floor` is always `['title']`).
+ * @property {{ required: string[], floor: string[], whenStatus?: Record<string, string[]> }} requiredFields
+ *   The effective required-field policy (`floor` is always `['title']`;
+ *   `whenStatus` only when the charter declares `required_fields.when_status`).
  * @property {{ fromCharter: boolean, legacyPresent: boolean }} sourceMeta
  *   Provenance — whether a non-empty charter drove resolution, and whether any
  *   legacy file is still present.
@@ -61,6 +62,10 @@ export function computeEffectiveCharter(docsRoot) {
     requiredFields: {
       required: [...governance.requiredFields.required],
       floor: [...governance.requiredFields.floor],
+      // ADR-0088: present only when the charter declares `when_status`.
+      ...(governance.requiredFields.whenStatus !== undefined && {
+        whenStatus: copyWhenStatus(governance.requiredFields.whenStatus),
+      }),
     },
     sourceMeta: {
       fromCharter: governance.sourceMeta.fromCharter,

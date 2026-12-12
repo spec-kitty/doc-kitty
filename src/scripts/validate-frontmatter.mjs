@@ -66,6 +66,8 @@ import {
   SECTION_TYPE,
   CANONICAL_REQUIRED,
   REQUIRED_FIELD_FLOOR,
+  missingStatusFields,
+  statusFieldProblem,
   expectedDocType,
   DEFAULT_INDEX_BASENAME,
   isIndexPath,
@@ -463,6 +465,8 @@ function requireAttributeFields(data, label, listFields, problems) {
  * charter-added, C-004/FR-005); a value outside it WARNS, never fails.
  * `options.requiredFields` is the resolved required-field set (C-005/FR-006); a
  * missing member is a hard problem, and the `title` floor is always required.
+ * `options.whenStatus` is the charter's `required_fields.when_status` (ADR-0088):
+ * a page with a named status that lacks a listed field is a hard problem.
  * `options.producerScopes` narrows the producer registry's ownership scopes
  * (see {@link isGeneratedPage}).
  * Both default to the shipped canonical behavior, so `validate(relPath, data)`
@@ -494,6 +498,9 @@ export function validate(
     //     relax any canonical field EXCEPT the `title` floor (always enforced).
     legalStatuses = STATUSES,
     requiredFields = CANONICAL_REQUIRED,
+    //   • `whenStatus` — per-status required fields (ADR-0088,
+    //     `required_fields.when_status`). Absent by default: no extra rule.
+    whenStatus,
     // Resolved ownership scopes per producer id (#330), narrowing the registry's
     // defaults: a caller that knows `gherkin.section` passes it here.
     producerScopes,
@@ -559,6 +566,17 @@ export function validate(
     if (value === undefined || value === null || value === '') {
       problems.push(`\`${field}\`: required`);
     }
+  }
+
+  // Per-status required fields (ADR-0088): a page whose `doc_status` the charter
+  // names under `required_fields.when_status` must carry those fields. The build
+  // runs the same `missingStatusFields` on the same pages (docKittyDocsLoader), so
+  // the two arms agree. Generated pages are exempt, as from the other authored-
+  // metadata rules: their frontmatter is written by a producer, so an author
+  // cannot add a human `verified` stamp to them (glossary pages are `active`).
+  if (!isGenerated) {
+    const { status, fields } = missingStatusFields(data ?? {}, whenStatus);
+    for (const field of fields) problems.push(statusFieldProblem(field, status));
   }
 
   // `doc_status` legality (C-004/FR-005): a value outside the resolved legal set
@@ -809,6 +827,7 @@ export function run(argv) {
     }
     const legalStatuses = governance.legalStatuses;
     const requiredFields = governance.requiredFields.required;
+    const whenStatus = governance.requiredFields.whenStatus;
 
     // Section-default `type` authority for THIS root: the registry when present,
     // else the frozen fallback so a registry-less tree still validates (issue #24).
@@ -876,6 +895,7 @@ export function run(argv) {
         subtypesBySection,
         legalStatuses,
         requiredFields,
+        whenStatus,
       });
       if (problems.length) {
         failures++;

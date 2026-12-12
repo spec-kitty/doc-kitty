@@ -915,6 +915,28 @@ The governable dimensions:
   and `kind`. A corpus that does not carry `kind` on every page yet can list
   `kind` here until it does ([ADR-0065](/adr/0065-kind-required-again/)).
 
+- **Fields required by status — `required_fields.when_status`**
+  (*overridable*). Make a field required when a page has a given `doc_status`.
+  Use this when your process gives a status a meaning. For example, "`active`
+  means approved, and approval is recorded in `verified`":
+
+  ```yaml
+  required_fields:
+    when_status:
+      active: [ verified ]
+  ```
+
+  With this charter, an `active` page without a `verified` entry fails both
+  `dockitty-validate-frontmatter` and the build. The error names the page, the
+  field and the status. An empty `verified: []` counts as missing. The rule
+  checks only that the field is present, not what it says, so a check that
+  `verified[].by` is a human actor is still a review task. A page with no
+  `doc_status` is read as `draft`. Generated pages (glossary, Gherkin) are
+  exempt. A status must be canonical or listed under `statuses.add`, and a field
+  must be one the frontmatter schema declares. Anything else fails at charter
+  load, naming the key. Without `when_status`, nothing changes
+  ([ADR-0088](/adr/0088-required-fields-when-status/)).
+
 - **ADR id — `adr.id`** (*overridable*). How an ADR's id is read from its file
   name, for the generated ADR index and the ADR cards of a `kind: Hub` page. By
   default it is the `NNNN-` prefix (`0032-slug.md` → `0032`). A corpus of

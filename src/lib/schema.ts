@@ -47,8 +47,17 @@ import {
 // is an OPEN string here (see `docKittyFields.doc_status`) rather than a static
 // `z.enum(STATUSES)`; the canonical `STATUSES` set stays the core's reference for
 // the bare-Node gate's warn-not-fail legality check (documentation-charter WP03).
-import { compareCodeUnit, DOC_TYPES, KINDS, normalizeIndexBasenames } from './vocabulary-core.mjs';
+import {
+  compareCodeUnit,
+  DOC_TYPES,
+  KINDS,
+  missingStatusFields,
+  normalizeIndexBasenames,
+  statusFieldProblem,
+} from './vocabulary-core.mjs';
 import { retiredStampProblem } from './generator-stamp.mjs';
+import { resolveGovernance } from './vocabulary-loader.mjs';
+import { PRODUCER_REGISTRY } from './producers.mjs';
 import { publishDraftsInForce } from './draft-publication.mjs';
 import { excludedFoldersFor, walkMarkdownPaths } from './docs-walk.mjs';
 import {
@@ -755,16 +764,32 @@ export function docKittyDocsLoader(options: DocKittyLoaderOptions = {}) {
   //    including the files its dev-server watcher re-reads;
   //  - a sweep after the load, which covers entries `glob()` left alone because
   //    their digest was unchanged since a build that ran with the other value.
+  //
+  // Per-status required fields (ADR-0088) are checked in the same two places,
+  // BEFORE the draft policy, so a draft the site leaves out is still checked, as
+  // the standalone gate checks it. During a load every violation is collected and
+  // the load fails once, listing them all; a page the dev watcher re-reads after
+  // the load fails on its own.
   return {
     ...inner,
     load: async (context: LoaderContext): Promise<void> => {
       const publishDrafts = publishDraftsInForce();
       const { store } = context;
+      const checkStatusFields = statusFieldChecker(base, context);
+      const violations = new Map<string, string[]>();
+      let loading = true;
+      const check = (entry: Parameters<typeof store.set>[0]): void => {
+        const found = checkStatusFields(entry);
+        if (found.length === 0) return;
+        if (!loading) throw new Error(formatStatusFieldViolations(found));
+        violations.set(entry.id, found);
+      };
       await globFor().load({
         ...gherkin.wrap(context),
         store: {
           ...store,
           set: (entry) => {
+            check(entry);
             const next = applyDraftPolicy(entry, publishDrafts);
             if (next === null) {
               store.delete(entry.id);
@@ -774,6 +799,12 @@ export function docKittyDocsLoader(options: DocKittyLoaderOptions = {}) {
           },
         },
       });
+      // Entries `glob()` kept from an earlier build: the charter may have changed.
+      for (const [, entry] of store.entries()) check(entry);
+      loading = false;
+      if (violations.size > 0) {
+        throw new Error(formatStatusFieldViolations([...violations.values()].flat()));
+      }
       for (const [id, entry] of [...store.entries()]) {
         const next = applyDraftPolicy(entry, publishDrafts);
         if (next === entry) continue;
@@ -786,6 +817,41 @@ export function docKittyDocsLoader(options: DocKittyLoaderOptions = {}) {
 }
 
 type LoaderContext = Parameters<ReturnType<typeof glob>['load']>[0];
+
+/**
+ * The build's check of `required_fields.when_status` (ADR-0088): for one entry,
+ * the problems the charter's per-status rule finds, each prefixed with the page's
+ * path. The rule is read once per load, from the charter of the loader's `base`;
+ * with no rule declared the checker finds nothing. The verdict is the standalone
+ * gate's: the same `missingStatusFields`, and generated pages are exempt, as
+ * there (`isGeneratedPage` is the producer registry's `ownerOfPage`).
+ */
+function statusFieldChecker(
+  base: string,
+  context: LoaderContext,
+): (entry: { id: string; data: Record<string, unknown>; filePath?: string }) => string[] {
+  const absBase = path.resolve(process.cwd(), base);
+  const { whenStatus } = resolveGovernance(absBase, { emitDeprecation: false }).requiredFields;
+  if (whenStatus === undefined) return () => [];
+  const projectRoot = fileURLToPath(context.config.root);
+  return (entry) => {
+    const abs = path.resolve(projectRoot, entry.filePath ?? '');
+    const rel = path.relative(absBase, abs).split(path.sep).join('/');
+    if (PRODUCER_REGISTRY.ownerOfPage(rel, entry.data) !== undefined) return [];
+    const { status, fields } = missingStatusFields(entry.data, whenStatus);
+    const where = path.relative(process.cwd(), abs).split(path.sep).join('/');
+    return fields.map((field) => `${where}: ${statusFieldProblem(field, status)}`);
+  };
+}
+
+/** One error for every page that misses a field its status requires (ADR-0088). */
+function formatStatusFieldViolations(problems: string[]): string {
+  return (
+    `[dk-charter] ${problems.length} required field(s) missing for the page's doc_status ` +
+    `(required_fields.when_status in _meta/charter.yaml):\n` +
+    [...problems].sort(compareCodeUnit).map((p) => `  - ${p}`).join('\n')
+  );
+}
 
 /**
  * Decide what the docs collection keeps of one entry (FR-013, FR-014).
