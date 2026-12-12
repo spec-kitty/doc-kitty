@@ -6,6 +6,7 @@
 declare module 'virtual:doc-kitty/tom-annex' {
   export const tomAnnexOptions: {
     docsDir: string;
+    root: string;
     indexBasename?: string | string[];
   };
 }
