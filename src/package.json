@@ -69,7 +69,9 @@
   "files": [
     "index.ts",
     "lib",
+    "!lib/doctrine",
     "scripts",
+    "!scripts/generate-doctrine-pack.mjs",
     "components",
     "layouts",
     "themes",

@@ -7,7 +7,7 @@ description: The vocabulary of the Kitty Variation documentation convention, min
 terms:
   - id: doc-status
     name: doc_status
-    definition: "The one lifecycle field of every page: draft, active, deprecated, superseded, durable. A project may add values but not remove these. Only draft is unpublished."
+    definition: "The one lifecycle field of every page: draft, active, deprecated, superseded, durable. A project may add values but not remove these. A draft page is not authoritative and is left out of feeds, the sitemap and the agent index; a site may still render it."
     status: active
   - id: generated-page
     name: generated page

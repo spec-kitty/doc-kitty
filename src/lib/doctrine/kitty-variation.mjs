@@ -44,19 +44,22 @@ export const PACK_ID = '01M9MHBXMZCHX455GTQ7JXF04R';
 export const PACK_NAME = 'kitty-variation';
 
 /**
- * The pack version. Bump it (semver) in the same change as any change to the
- * generated content, and re-pin {@link PACK_CONTENT_DIGEST}: the drift test fails
- * until both move together. A new rule or term is a minor bump, a changed or
- * removed rule a major one, a wording fix a patch.
+ * Every pack version with the digest of its content ({@link packContentDigest}).
+ * APPEND-ONLY: a change to the generated content adds a new version here, with
+ * a new digest, in the same change. Never edit a released entry. The drift test
+ * fails when the current content's digest is not the entry of
+ * {@link PACK_VERSION}, when {@link PACK_VERSION} is not the highest version
+ * listed, or when two versions share a digest. Changed content therefore needs
+ * a new entry; re-pinning a listed version instead is an edit to a released line,
+ * which review sees. 1.0.0 is unreleased until open-packs first ships the pack. Semver: a new rule or term is a minor bump, a changed or
+ * removed rule is a major one, a wording fix is a patch.
  */
-export const PACK_VERSION = '1.0.0';
+export const PACK_RELEASES = Object.freeze({
+  '1.0.0': 'sha256:6f76c1126fea6781ad770ff382a7abdf64f6a8629fceb7686e75c3e453f94eb9',
+});
 
-/**
- * The digest of the content released as {@link PACK_VERSION}: see
- * {@link packContentDigest}. The drift test compares it with the generated
- * content, so changed content cannot ship under an unchanged version.
- */
-export const PACK_CONTENT_DIGEST = 'sha256:121a5796d06bb77b81d4384585f01b970ab7b27d083d46567bef1d0db351adcc';
+/** The pack version: the last entry of {@link PACK_RELEASES}. */
+export const PACK_VERSION = Object.keys(PACK_RELEASES).at(-1) ?? '';
 
 /**
  * The `writing` pack of spec-kitty-open-packs, which holds the base Common Docs
@@ -103,7 +106,7 @@ const PRINCIPLES = /** @type {Principle[]} */ ([
   },
   {
     name: 'doc_status is the one lifecycle field',
-    description: `\`doc_status\` is one of ${code(STATUSES)}. A project may add statuses but never remove these. A \`draft\` page is not published; every other status is.`,
+    description: `\`doc_status\` is one of ${code(STATUSES)}. A project may add statuses but never remove these. A \`draft\` page is not authoritative and is left out of feeds, the sitemap and the agent index; a site may still render it.`,
   },
   {
     name: 'type names the section',
@@ -119,7 +122,7 @@ const PRINCIPLES = /** @type {Principle[]} */ ([
   },
   {
     name: 'The bundle root is an OKF bundle',
-    description: `\`docs/${INDEX_FILE}\` carries \`okf_version: "${OKF_VERSION}"\` and is exempt from \`type\`; it is still \`kind: Hub\` with a \`doc_status\`. Every other page resolves to a non-empty \`type\` (OKF's one hard requirement).`,
+    description: `\`docs/${INDEX_FILE}\` carries \`okf_version: "${OKF_VERSION}"\` and is exempt from \`type\`; it is still \`kind: Hub\` with a \`doc_status\`. Every other non-orphan page resolves to a non-empty \`type\` (OKF's one hard requirement).`,
   },
   {
     name: 'Reserved files carry no frontmatter',
@@ -160,7 +163,7 @@ const PATTERNS = [
   {
     name: 'doc_status meanings',
     description:
-      '`draft`: work in progress, not authoritative, not published. `active`: current and maintained. `deprecated`: no longer applies, kept for history. `superseded`: replaced; link the replacement in `related`. `durable`: a never-retire throughline.',
+      '`draft`: work in progress, not authoritative; left out of feeds, the sitemap and the agent index, though a site may still render it. `active`: current and maintained. `deprecated`: no longer applies, kept for history. `superseded`: replaced; link the replacement in `related`. `durable`: a never-retire throughline.',
   },
   {
     name: 'A section index page',
@@ -304,7 +307,7 @@ const TERMS = [
   {
     id: 'doc-status',
     name: 'doc_status',
-    definition: `The one lifecycle field of every page: ${STATUSES.join(', ')}. A project may add values but not remove these. Only draft is unpublished.`,
+    definition: `The one lifecycle field of every page: ${STATUSES.join(', ')}. A project may add values but not remove these. A draft page is not authoritative and is left out of feeds, the sitemap and the agent index; a site may still render it.`,
   },
   {
     id: 'section-registry',
@@ -470,15 +473,18 @@ export function manifestConstituents(files) {
 }
 
 /**
- * The digest {@link PACK_CONTENT_DIGEST} pins: SHA-256 over every rendered file
- * except `pack.yaml` (which carries the version itself), in path order.
+ * The digest {@link PACK_RELEASES} pins: SHA-256 over every rendered file in
+ * path order. `pack.yaml` is hashed without its `pack_version` line, so a
+ * dependency change counts as a content change and the version does not hash itself.
  *
  * @param {Map<string, string>} files from {@link renderPackFiles}
  */
 export function packContentDigest(files) {
   const hash = createHash('sha256');
-  for (const rel of [...files.keys()].filter((r) => r !== 'pack.yaml').sort(compareCodeUnit)) {
-    hash.update(`${rel}\n${sha256(/** @type {string} */ (files.get(rel)))}\n`);
+  for (const rel of [...files.keys()].sort(compareCodeUnit)) {
+    let text = /** @type {string} */ (files.get(rel));
+    if (rel === 'pack.yaml') text = text.replace(/^pack_version: .*\n/m, '');
+    hash.update(`${rel}\n${sha256(text)}\n`);
   }
   return `sha256:${hash.digest('hex')}`;
 }

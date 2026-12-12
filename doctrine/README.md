@@ -46,7 +46,10 @@ fails when:
   section of the vocabulary;
 - [`docs/context/convention.md`](../docs/context/convention.md) lists other
   statuses, required fields, `type` or `kind` values than the vocabulary;
-- the content changed but `PACK_VERSION` and `PACK_CONTENT_DIGEST` did not.
+- the content's digest is not the `PACK_RELEASES` entry of the current
+  version, the current version is not the highest listed, or two versions share
+  a digest. `pack.yaml` counts, without its `pack_version` line, so a
+  dependency change is a content change.
 
 ## Hand-off to open-packs
 
@@ -62,11 +65,16 @@ fails when:
   open-packs splits it into its own pack, change `BASE_PACK` in the source
   module to point at that pack.
 - **Update cadence.** The pack version moves with the convention, not with every
-  toolkit release. A Doc Kitty release whose changes alter the generated content
-  bumps `PACK_VERSION` (semver: a new rule or term is minor, a changed or
-  removed rule is major, a wording fix is a patch) and re-pins
-  `PACK_CONTENT_DIGEST` in the same change; the test enforces that. After that
-  release, open-packs copies the directory again.
+  toolkit release. `PACK_RELEASES` in the source module is an append-only map
+  from each pack version to the digest of its content. A change that alters the
+  generated content adds a new version entry in the same change (semver: a new
+  rule or term is minor, a changed or removed rule is major, a wording fix is a
+  patch). The test fails until the current content matches the newest entry.
+  Re-pinning an already-listed version instead is an edit to a released line,
+  which review must refuse once that version has shipped. A change to
+  `vocabulary-core.mjs` that touches the statuses, `type` or `kind` sets,
+  required fields or canonical sections changes the content too. After the Doc
+  Kitty release, open-packs copies the directory again.
 - **Retiring the skills.** Once open-packs ships the pack, the `agents/` skills
   point to it and are then retired.
 
