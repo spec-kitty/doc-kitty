@@ -52,7 +52,11 @@ export function readHubData(): Array<[string, HubCap]> {
   try {
     value = JSON.parse(readFileSync(file, 'utf8')) as Array<[string, HubCap]>;
   } catch (error) {
-    throw new Error(`[dk-hubs] cannot read the hub data handoff ${file}: ${(error as Error).message}`, { cause: error });
+    throw new Error(
+      `[dk-hubs] cannot read the hub data handoff ${file} (the file named by ${DK_HUB_DATA_ENV}): ${(error as Error).message}. ` +
+        'It is written by this build\'s route-shaping step; rerun the build.',
+      { cause: error },
+    );
   }
   memo.set(file, value);
   return value;

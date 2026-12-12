@@ -101,8 +101,8 @@ export const DK_TOM_ANNEX_ENV = 'DK_TOM_ANNEX';
  * published `kind: Hub` hub's cap, page size, count and children (#342/#429), the
  * same data `virtual:doc-kitty/route-shaping` serves. A path, never the data (a big
  * env string breaks every later child spawn, E2BIG; see hub-data-handoff.ts).
- * Read by the agent API, `llms.txt` and the build identity. Absent until
- * route shaping's `astro:config:setup`.
+ * Read by the agent API, `llms.txt` and the build identity. Set by the
+ * route-shaping integration's `astro:config:setup` hook; absent before it.
  */
 export const DK_HUB_DATA_ENV = 'DK_HUB_DATA';
 

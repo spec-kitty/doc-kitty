@@ -19,6 +19,12 @@ describe('readHubData errors (N2)', () => {
     expect(() => readHubData()).toThrow(`[dk-hubs] cannot read the hub data handoff ${missing}`);
   });
 
+  it('names DK_HUB_DATA and says to rerun the build (WP06 review, a)', () => {
+    const missing = path.join(tmpdir(), 'dk-no-such-dir', 'y.hubs.json');
+    setInternalEnv(DK_HUB_DATA_ENV, missing);
+    expect(() => readHubData()).toThrow(/named by DK_HUB_DATA.*rerun the build/);
+  });
+
   it('throws a [dk-hubs] error naming a corrupt file', () => {
     const file = path.join(mkdtempSync(path.join(tmpdir(), 'dk-hubs-bad-')), 'bad.hubs.json');
     writeFileSync(file, '{ not json');

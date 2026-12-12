@@ -452,4 +452,3 @@ export function agentIndexRoute(options: AgentIndexRouteOptions): APIRoute {
     });
   };
 }
-
