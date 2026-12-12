@@ -20,6 +20,7 @@ import {
   PACK_RELEASES,
   PACK_VERSION,
   PRINCIPLE_DESCRIPTION_MAX,
+  STATUS_MEANINGS,
   packContentDigest,
   renderPackFiles,
 } from '../lib/doctrine/kitty-variation.mjs';
@@ -102,6 +103,7 @@ describe('the staged Kitty Variation pack', () => {
       const sub = r.file ? r.file.replace(/\.md$/, '') : `${r.dir}/*`;
       expect(text, `${r.section}/${sub}`).toContain(`\`${r.section}/${sub}\` → \`${r.type}\``);
     }
+    expect(Object.keys(STATUS_MEANINGS)).toEqual([...STATUSES]);
     expect(text).toContain(`\`${DEFAULT_INDEX_BASENAME}.md\``);
     for (const p of guide.principles) expect(p.description.length, p.name).toBeLessThanOrEqual(PRINCIPLE_DESCRIPTION_MAX);
     const glossary = parseYaml(read(`${PACK_DIR}/glossaries/kitty-variation.glossary.yaml`));
