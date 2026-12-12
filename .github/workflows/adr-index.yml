@@ -115,11 +115,11 @@ jobs:
           elif grep -qi "not permitted to create or approve pull requests" "$RUNNER_TEMP/pr-create.err"; then
             # Fail, do not warn: a passing run with a warning went unseen for weeks.
             COMPARE="${{ github.server_url }}/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...$BRANCH?expand=1"
-            echo "::error title=ADR index PR not opened::GitHub Actions may not create pull requests in this repository. A repository admin must turn on Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests. Until then, open the PR from $BRANCH by hand: $COMPARE"
+            echo "::error title=ADR index PR not opened::GitHub Actions may not create pull requests in this repository. A repository (or organisation) admin must turn on Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests. Until then, open the PR from $BRANCH by hand: $COMPARE"
             {
               echo "**The ADR index PR was not opened.** GitHub Actions may not create pull requests in this repository."
               echo
-              echo "- A repository admin must turn on *Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests*."
+              echo "- A repository (or organisation) admin must turn on *Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests*."
               echo "- Until then, the regenerated table is on \`$BRANCH\` with CI dispatched: [open the pull request]($COMPARE)."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
