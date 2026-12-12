@@ -33,7 +33,8 @@ import { assertSpecificationArtifacts } from './assert-specification-artifacts.m
 import { assertOpenApiArtifacts } from './assert-openapi-artifacts.mjs';
 import { assertPrintArtifacts } from './assert-print-artifacts.mjs';
 import { resolveSiteIndexBasenames } from './site-index-names.mjs';
-import { ConfigEvalError, evalRefusal, evaluateGateConfig } from './site-config-eval.mjs';
+import { ConfigEvalError, evalRefusal, evaluateGateConfig, evaluateSiteConfig } from './site-config-eval.mjs';
+import { findSiteRoot } from '../lib/draft-publication.mjs';
 import { compareCodeUnit, parseActor } from '../lib/vocabulary-core.mjs';
 import { checkOkfBundle } from '../lib/okf-export/conformance.mjs';
 import { tomAnnexProblems } from '../lib/tom-annex/verify.mjs';
@@ -644,11 +645,11 @@ async function assertTomClassification(distDir, index, builtRelOf) {
 }
 
 /**
- * The evidence index (#401): built and linked exactly when the content graph has
- * classified-as edges, in format 1.x with its label, citing only built pages,
+ * The evidence index (#401): built and linked exactly when the site opted in and the
+ * content graph has classified-as edges, in format 1.x with its label, citing only built pages,
  * and agreeing triple for triple with those edges (see `tom-annex/verify.mjs`).
  */
-async function assertTomAnnex(distDir, index, builtRelOf) {
+async function assertTomAnnex(distDir, index, builtRelOf, optedIn) {
   const { graph } = await loadContentGraph(distDir, index, builtRelOf);
   const annexPath = path.join(distDir, 'api', 'tom-annex.json');
   const annexText = existsSync(annexPath) ? await readFile(annexPath, 'utf8') : undefined;
@@ -664,11 +665,11 @@ async function assertTomAnnex(distDir, index, builtRelOf) {
   const sitePrefix = `${selfUrl.origin}${basePath}/`;
   // SC-001: every measure of the example's effective catalog is covered or uncovered, exactly once.
   const catalogIds = loadMeasuresCatalog(EXAMPLE_DOCS_DIR).records.map((r) => r.id);
-  const problems = tomAnnexProblems({ graph, indexLinks: index?._links ?? {}, annexText, pageBuilt, sitePrefix, catalogIds });
+  const problems = tomAnnexProblems({ graph, indexLinks: index?._links ?? {}, annexText, pageBuilt, sitePrefix, catalogIds, optedIn });
   if (problems.length > 0) fail(problems.join('; '));
   ok(
     annexText === undefined
-      ? 'evidence index: no classified pages, so neither api/tom-annex.json nor _links.tomAnnex (FR-012)'
+      ? 'evidence index: nothing built or linked, as expected (no `tomAnnex` opt-in, or no classified pages: FR-012)'
       : 'evidence index: api/tom-annex.json is linked, format 1.x with its label, and agrees with every classified-as edge',
   );
 }
@@ -2585,7 +2586,21 @@ async function main() {
   await assertContentGraph(distDir, index, builtRelOf);
   assertOkfBundle(distDir);
   await assertTomClassification(distDir, index, builtRelOf);
-  await assertTomAnnex(distDir, index, builtRelOf);
+  // The opt-in is the site config's (`tomAnnex: true`), read from the same evaluation as the env
+  // dir above (cached per config); with `--env-dir` that evaluation was skipped, so it runs here.
+  let tomAnnexOptedIn;
+  try {
+    const { config } = evaluateSiteConfig({
+      siteRoot: siteRoot ?? (astroConfig === undefined ? findSiteRoot(distDir) : undefined),
+      astroConfig,
+      tool: 'assert-build-artifacts',
+    });
+    tomAnnexOptedIn = config?.tomAnnex === true;
+  } catch (err) {
+    process.stderr.write(`${err instanceof ConfigEvalError ? evalRefusal(err, 'assert-build-artifacts') : err.message}\n`);
+    process.exit(2);
+  }
+  await assertTomAnnex(distDir, index, builtRelOf, tomAnnexOptedIn);
 
   // 4c) /api/bibliography.json — a catalog projection OUTSIDE page gating: valid
   // JSON, { version, count, records[] }, each record carrying id/title/url

@@ -22,6 +22,7 @@
  * | DK_CHROME_OPTIONS             | define     | defineDocKittyIntegrations               | chromeOptions() (chrome-options.ts)       |
  * | DK_SERVED_SURFACES            | routes     | doc-kitty:served-surfaces routes:resolved | servedSurfaces() (served-surfaces.ts)    |
  * | DK_PDF_OPTIONS                | define     | defineDocKittyIntegrations               | pdfOptions() (pdf-options.ts): print route, PrintControl |
+ * | DK_TOM_ANNEX                  | define     | defineDocKittyIntegrations               | site-config-eval (the evidence-index gate) |
  *
  * Readers read `process.env` at call time. Vite SSR evaluates the content config
  * and routes in a separate module graph, so module state would arrive empty.
@@ -87,6 +88,13 @@ export const DK_SERVED_SURFACES_ENV = 'DK_SERVED_SURFACES';
  */
 export const DK_PDF_OPTIONS_ENV = 'DK_PDF_OPTIONS';
 
+/**
+ * `on` when the site opted into the evidence index (`tomAnnex: true`, #401). Outbound
+ * only: the artifact gate reads it through the config evaluation, to tell an opted-in
+ * site that lost its index from one that never asked for it.
+ */
+export const DK_TOM_ANNEX_ENV = 'DK_TOM_ANNEX';
+
 /** Every internal handoff name. */
 export const INTERNAL_ENV_NAMES = Object.freeze([
   DK_INDEX_BASENAME_ENV,
@@ -101,6 +109,7 @@ export const INTERNAL_ENV_NAMES = Object.freeze([
   DK_CHROME_OPTIONS_ENV,
   DK_SERVED_SURFACES_ENV,
   DK_PDF_OPTIONS_ENV,
+  DK_TOM_ANNEX_ENV,
 ]);
 
 /**

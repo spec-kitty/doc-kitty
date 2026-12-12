@@ -106,6 +106,7 @@ import {
 import {
   DK_CHROME_OPTIONS_ENV,
   DK_PDF_OPTIONS_ENV,
+  DK_TOM_ANNEX_ENV,
   DK_DOCS_ROOT_ENV,
   DK_EXCLUDE_ENV,
   DK_GHERKIN_RESULTS_ENV,
@@ -725,6 +726,8 @@ export function defineDocKittyIntegrations(options: DocKittyOptions) {
   };
   const resolvedPdf = resolvePdfOptions(pdfInput, resolveSectionRegistry(pdfDocsRoot, { warn: () => {} }), undefined, hasPages);
   setInternalEnv(DK_PDF_OPTIONS_ENV, JSON.stringify(resolvedPdf));
+  // The evidence-index opt-in (#401), published for the artifact gate.
+  if (tomAnnex === true) setInternalEnv(DK_TOM_ANNEX_ENV, 'on');
   // The print layer (ADR-0081): opt-in, resolved eagerly so `print: false` next to the
   // print control or a PDF throws at config time. Off, it is in no module graph.
   const printLayer = resolvePrintLayer({ print, printControl, pdfDocuments: pdfDocumentNames(resolvedPdf) });

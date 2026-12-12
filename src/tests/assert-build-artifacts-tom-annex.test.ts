@@ -24,7 +24,7 @@ const everyPageBuilt = () => true;
 
 const catalogIds = catalog.records.map((r) => r.id);
 const problems = (over: Record<string, unknown> = {}) =>
-  tomAnnexProblems({ graph, indexLinks: links, annexText, pageBuilt: everyPageBuilt, catalogIds, ...over } as never);
+  tomAnnexProblems({ graph, indexLinks: links, annexText, pageBuilt: everyPageBuilt, catalogIds, optedIn: true, ...over } as never);
 
 /** A loose view of the parsed index, for editing test variants. */
 type AnnexJson = {
@@ -50,10 +50,21 @@ describe('tomAnnexProblems (WP05 T021)', () => {
     expect(problems({ annexText: undefined }).join('\n')).toMatch(/api\/tom-annex\.json.*not built/);
   });
 
-  it('passes a classified site that did not opt in: neither the file nor the link (operator ruling Q11)', () => {
+  describe('the opt-in decides, not what happened to be built (operator ruling Q11)', () => {
     const { tomAnnex, ...withoutLink } = links;
     void tomAnnex;
-    expect(problems({ annexText: undefined, indexLinks: withoutLink })).toEqual([]);
+    it('passes a classified site that did not opt in and built neither the file nor the link', () => {
+      expect(problems({ optedIn: false, annexText: undefined, indexLinks: withoutLink })).toEqual([]);
+    });
+    it('fails an opted-in site that built neither (the index silently vanished)', () => {
+      const found = problems({ optedIn: true, annexText: undefined, indexLinks: withoutLink }).join('\n');
+      expect(found).toMatch(/api\/tom-annex\.json was not built/);
+      expect(found).toMatch(/no _links\.tomAnnex/);
+    });
+    it('fails a site that did not opt in but built the file or the link', () => {
+      expect(problems({ optedIn: false }).join('\n')).toMatch(/did not opt in.*tom-annex\.json was built/);
+      expect(problems({ optedIn: false }).join('\n')).toMatch(/did not opt in.*_links\.tomAnnex/);
+    });
   });
 
   it('requires the _links.tomAnnex entry', () => {
