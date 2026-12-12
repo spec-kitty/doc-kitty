@@ -3,7 +3,7 @@
  * child process on a temporary `dist` holding a built, stamped index.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,6 +52,22 @@ describe('dockitty-tom-annex (WP07 T034)', () => {
     const check = p.run(...p.both, '--check');
     expect(check.status).toBe(0);
     expect(check.out).toBe('');
+  });
+
+  it.skipIf(process.getuid?.() === 0)('puts the snapshot back when the hub page cannot be written, so the pair never disagrees', () => {
+    const p = project();
+    p.run(...p.both);
+    const before = readFileSync(p.snapshot, 'utf8');
+    p.rebuild(variant((a) => (a.scopes.system[0].label = `${a.scopes.system[0].label} (renamed)`)));
+    chmodSync(path.dirname(p.hub), 0o555);
+    try {
+      const run = p.run(...p.both);
+      expect(run.status).not.toBe(0);
+      expect(run.out).toMatch(/writing .*index\.md failed, so .*snapshot\.json was put back/);
+      expect(readFileSync(p.snapshot, 'utf8')).toBe(before);
+    } finally {
+      chmodSync(path.dirname(p.hub), 0o755);
+    }
   });
 
   it('reports stale-source for both files when the build digested other inputs (exit 1, with the hint)', () => {
