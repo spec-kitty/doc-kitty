@@ -12,7 +12,5 @@ section: Added
   `--docs`, and a usage error exits 2 with the usage text, as the other gates
   do. That covers an unknown option, a missing value, `--check` with
   `--check-ids`, a folder or README that does not exist, a README with no
-  table, and a malformed `adr.id`. The script path keeps working and runs
-  the same command, so a call through it that passed an unknown option, which
-  was ignored, or both modes, where `--check-ids` won, now exits 2. See
+  table, and a malformed `adr.id`. The script path keeps working. See
   [Consumer setup](docs/guides/consumer-setup.md).
