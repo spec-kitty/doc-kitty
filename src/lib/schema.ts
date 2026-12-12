@@ -840,16 +840,19 @@ function statusFieldChecker(
   context: LoaderContext,
   producerScopes?: DocKittyLoaderOptions['producerScopes'],
 ): (entry: { id: string; data: Record<string, unknown>; filePath?: string }) => string[] {
-  const absBase = path.resolve(process.cwd(), base);
+  // Entry paths come from the Astro config root, so `base` resolves against it:
+  // from another working directory the page paths would start with `..`, and the
+  // generated-page exemption would not match.
+  const projectRoot = fileURLToPath(context.config.root);
+  const absBase = path.resolve(projectRoot, base);
   const { whenStatus } = resolveGovernance(absBase, { emitDeprecation: false }).requiredFields;
   if (whenStatus === undefined) return () => [];
-  const projectRoot = fileURLToPath(context.config.root);
   return (entry) => {
     const abs = path.resolve(projectRoot, entry.filePath ?? '');
     const rel = path.relative(absBase, abs).split(path.sep).join('/');
     if (PRODUCER_REGISTRY.ownerOfPage(rel, entry.data, { scopes: producerScopes }) !== undefined) return [];
     const { status, fields } = missingStatusFields(entry.data, whenStatus);
-    const where = path.relative(process.cwd(), abs).split(path.sep).join('/');
+    const where = path.relative(projectRoot, abs).split(path.sep).join('/');
     return fields.map((field) => `${where}: ${statusFieldProblem(field, status)}`);
   };
 }
