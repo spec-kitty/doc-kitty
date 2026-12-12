@@ -98,6 +98,7 @@ kind: Hub
 | [0084](./0084-sidebar-child-cap.md) | ADR-0084: A sidebar child cap, set per hub, section or site | Proposed | 2026-11-23 |
 | [0085](./0085-role-kind.md) | ADR-0085: A Role kind for accountable functions | Accepted | 2026-11-24 |
 | [0087](./0087-generated-section-contract.md) | ADR-0087: A generated-section contract: one stamp, one drift gate, registry ownership | Accepted | 2026-11-24 |
+| [0088](./0088-required-fields-when-status.md) | ADR-0088: Require a field when a page has a given status | Accepted | 2026-12-12 |
 
 New ADRs copy [`template.md`](./template.md) and take the next free number. Do
 not edit the table above: after a merge, the ADR index workflow regenerates it
