@@ -8,6 +8,44 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!-- Unreleased entries live in docs/changelog/unreleased/ as one file per change and are written here at release time. Do not add entries here. -->
 
+## [0.8.1] — 2026-12-13
+
+### Added
+
+- **Large hubs list their pages across static listing pages (#342, #429).**
+  Before, a hub over its sidebar child cap still listed every page as a card on
+  one page. Now such a hub lists its first page of cards and links
+  `/<hub>/page/2/` onwards with a labelled pagination that needs no script. Set
+  the page size (default 50) with `hub_page_size` on the hub, `hub.pageSize` on a
+  section, or `hub.pageSize` in `defineDocKittyIntegrations`. Listing pages are
+  in the sitemap, search, the agent API (`kind: "Listing"` records with their
+  children) and `llms.txt`, each once; the RSS and Atom feeds leave them out. On
+  a translated site each locale pages to its own depth, and a listing page's
+  `hreflang` links and language picker name only the listing pages that are
+  built. Paging is on by default: after upgrading, a hub with more pages than
+  its cap and its page size (both 50 by default) is paged; raise either to keep
+  it on one page. A hub that is not paged, and a site with
+  no paged hub, builds exactly as before. The route-shaping hub data now covers
+  every hub, also on sites with their own sidebar; `HubCap` gained the optional
+  `capped` and `pageSize` fields, and `cappedHubCaps` filters the capped ones. A
+  strict Content Security Policy must allow the pagination's inline-style hash.
+  See [Page large hub listings](docs/guides/paged-hub-listing.md) and
+  [ADR-0089](docs/adr/0089-paged-hub-listing.md).
+
+### Security
+
+- **The toolkit no longer installs `astro-plantuml`, `glob` 10, `minimatch` 9 or
+  `axios`.** Before, the toolkit depended on `astro-plantuml`, which brought in
+  `glob` 10.5.0 and `minimatch` 9.0.9 with four open advisories
+  (`GHSA-3g3m-2fjr-6pw4`, `GHSA-c6wh-w8c3-cv3g`, `GHSA-c859-jr93-m5j4`,
+  `GHSA-g3hv-75wg-m249`) and no release that fixes them. Now, the toolkit requests
+  each PlantUML diagram from the server itself. The rendered pages are the same.
+  A failed render now names the server's reason, and a redirect from the server
+  fails the render: set `DK_PLANTUML_SERVER_URL` to the final address. A build that reaches its
+  PlantUML server through `HTTP_PROXY`/`HTTPS_PROXY` must set
+  `NODE_USE_ENV_PROXY=1`. See
+  [ADR-0090](docs/adr/0090-plantuml-render-in-the-toolkit.md).
+
 ## [0.8.0] — 2026-12-12
 
 ### Added
@@ -1980,7 +2018,8 @@ the feature-by-feature status and the decision records under
 - Build-time PlantUML rendering requires a PlantUML service (provided in CI); a
   local build without it skips PlantUML figures.
 
-[Unreleased]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/spec-kitty/doc-kitty/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/spec-kitty/doc-kitty/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/spec-kitty/doc-kitty/compare/v0.6.0...v0.7.0
