@@ -702,14 +702,13 @@ async function textFilesUnder(dir) {
 const TOOLKIT_LIB_DIR = path.join(REPO_ROOT, 'src', 'lib');
 const PNPM_LOCKFILE = path.join(REPO_ROOT, 'pnpm-lock.yaml');
 // #13 (C-002): the build-render deps are exact-pinned (golden-file deps):
-// `@beoe/rehype-mermaid` (Mermaid) and `astro-plantuml` (PlantUML, WP02), AND the
-// client-fallback `mermaid` stays pinned at 11.17.1. All are declared regardless
-// of the active render mode, so the manifest/lockfile pin checks below run in
-// BOTH modes.
+// `@beoe/rehype-mermaid` (Mermaid), AND the client-fallback `mermaid` stays
+// pinned at 11.17.1. Both are declared regardless of the active render mode, so
+// the manifest/lockfile pin checks below run in BOTH modes. PlantUML has no
+// render dependency: the toolkit's own `plantumlRender` calls the server (ADR-0090).
 const PINNED_DIAGRAM_DEPS = {
   mermaid: '11.17.1',
   '@beoe/rehype-mermaid': '0.4.2',
-  'astro-plantuml': '1.0.0',
 };
 // A CDN import of mermaid in a shipped asset would defeat the self-contained,
 // no-external-runtime-request guarantee (NFR-004). In CLIENT mode Mermaid must be

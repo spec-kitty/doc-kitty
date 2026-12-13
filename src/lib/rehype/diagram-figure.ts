@@ -204,7 +204,7 @@ function buildFigure(inner: HastNode, fields: FigureFields, index: number): Hast
 
 // --- PlantUML build figure (#13 WP02, FR-006/007/008) ----------------------
 //
-// `astro-plantuml` is a REMARK plugin: it replaces a ```plantuml fence with a
+// `plantumlRender` is a REMARK plugin: it replaces a ```plantuml fence with a
 // raw HTML node (`<figure class="plantuml-diagram"><svg …>…</svg></figure>`).
 // Astro's markdown pipeline runs its terminal `rehype-raw` parse AFTER the user
 // rehype plugins, so by the time THIS pass runs that HTML is still a single
@@ -217,7 +217,7 @@ function buildFigure(inner: HastNode, fields: FigureFields, index: number): Hast
 // only strips the PlantUML PIs, injects the accessible `<title>`/`<desc>`, and
 // re-wraps the `<svg>` in the `dk-diagram` figure + caption.
 
-/** True for the raw HTML node `astro-plantuml` emits (a `plantuml-diagram`
+/** True for the raw HTML node `plantumlRender` emits (a `plantuml-diagram`
  * `<figure>` holding the rendered `<svg>`). */
 function isPlantumlRaw(node: HastNode): boolean {
   return (
@@ -229,8 +229,8 @@ function isPlantumlRaw(node: HastNode): boolean {
 }
 
 /**
- * True for `astro-plantuml`'s RENDER-ERROR fallback node (#13 WP03, renata WP02
- * INFO). On a failed render `astro-plantuml` splices a `<div class="plantuml-error">`
+ * True for `plantumlRender`'s RENDER-ERROR fallback node (#13 WP03, renata WP02
+ * INFO). On a failed render `plantumlRender` splices a `<div class="plantuml-error">`
  * (NOT a `plantuml-diagram` `<figure><svg>`) in place of the fence. Two hazards
  * this creates:
  *   1. it is a SILENT degrade — a broken diagram would ship a bare error `<div>`
@@ -270,7 +270,7 @@ function captionHtml(fields: PlantumlFigure): string {
 }
 
 /**
- * Re-wrap `astro-plantuml`'s raw `<figure class="plantuml-diagram">` string into
+ * Re-wrap `plantumlRender`'s raw `<figure class="plantuml-diagram">` string into
  * the shared `dk-diagram` figure (the string twin of {@link buildFigure}): strip
  * the PlantUML PIs, inject the accessible `<title>`/`<desc>` into the `<svg>`,
  * drop the `plantuml-diagram` wrapper, and emit `<figure class="dk-diagram"
@@ -281,7 +281,7 @@ function captionHtml(fields: PlantumlFigure): string {
  */
 function buildPlantumlFigureHtml(rawValue: string, fields: PlantumlFigure, index: number): string {
   let svg = stripPlantumlPis(rawValue);
-  // Extract the `<svg>…</svg>` (drop astro-plantuml's `plantuml-diagram` wrapper).
+  // Extract the `<svg>…</svg>` (drop `plantumlRender`'s `plantuml-diagram` wrapper).
   const svgMatch = /<svg\b[\s\S]*<\/svg>/i.exec(svg);
   svg = svgMatch ? svgMatch[0] : svg;
   svg = injectSvgAccessibleName(svg, fields.name, fields.desc);
@@ -329,7 +329,7 @@ export default function diagramFigure() {
           children[k] = buildFigure(svg, diagrams[index] ?? {}, index);
           index++;
         } else if (isPlantumlRaw(child)) {
-          // Build mode (PlantUML): re-wrap the raw `astro-plantuml` figure string
+          // Build mode (PlantUML): re-wrap the raw `plantumlRender` figure string
           // into the shared `dk-diagram` shape (document-order correlation to the
           // `dkPlantuml` stash, mirroring the Mermaid counter). ROBUST INDEX (#13
           // WP03): a rendered figure with no matching stash entry means the two
@@ -354,7 +354,7 @@ export default function diagramFigure() {
           const errText = plantumlErrorRaw(child);
           if (errText !== null) {
             throw new Error(
-              `[doc-kitty] astro-plantuml failed to render a plantuml diagram: ${errText} — a diagram ` +
+              `[doc-kitty] PlantUML failed to render a plantuml diagram: ${errText} — a diagram ` +
                 `render error fails the build (#13 WP03, renata WP02 INFO). Check the self-hosted PlantUML ` +
                 `server (DK_PLANTUML_SERVER_URL) and the diagram source.`,
             );

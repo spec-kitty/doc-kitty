@@ -226,7 +226,7 @@ describe('diagramFigure (rehype plugin) — build-rendered <svg> path (#13)', ()
 
 // ---------------------------------------------------------------------------
 // #13 WP03 (renata WP02 INFO) — PlantUML render-error guard + multi-diagram
-// figure-index robustness. `astro-plantuml` emits a raw `<figure class=
+// figure-index robustness. `plantumlRender` emits a raw `<figure class=
 // "plantuml-diagram"><svg>…` on success and a raw `<div class="plantuml-error">`
 // on failure. `plantumlMeta` stashed one `dkPlantuml` entry per fence (errors
 // included), and `diagramFigure` correlates rendered figures to that stash by
@@ -285,7 +285,7 @@ describe('diagramFigure — PlantUML multi-diagram index + render-error guard (#
     const tree = root([plantumlErrorRaw('server unreachable')]);
     const file = { data: { dkPlantuml: [{ description: 'Diagram.' }] } };
     expect(() => diagramFigure()(tree as never, file as never)).toThrowError(
-      /astro-plantuml failed to render.*server unreachable/i,
+      /PlantUML failed to render.*server unreachable/i,
     );
   });
 
@@ -308,7 +308,7 @@ describe('diagramFigure — PlantUML multi-diagram index + render-error guard (#
       },
     };
     expect(() => diagramFigure()(tree as never, file as never)).toThrowError(
-      /astro-plantuml failed to render.*bad syntax/i,
+      /PlantUML failed to render.*bad syntax/i,
     );
   });
 

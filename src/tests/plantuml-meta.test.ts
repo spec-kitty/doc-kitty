@@ -1,7 +1,7 @@
 /**
  * Unit matrix for the PlantUML metadata twin (#13 WP02, FR-006/007/008,
  * C-001/C-003) — the `'`-comment parser, the skinparam sentinel preamble, the
- * SVG accessibility helpers, the shared figure wrap over a raw `astro-plantuml`
+ * SVG accessibility helpers, the shared figure wrap over a raw `plantumlRender`
  * node, and the self-hosted `serverUrl` guard. Astro-free: everything here is a
  * pure string / hast-node exercise (the config-side resolver reads only env).
  */
@@ -210,7 +210,7 @@ describe('plantumlMeta remark plugin (stash + skinparam injection)', () => {
 });
 
 describe('diagramFigure — PlantUML raw-node branch (shared figure + var rewrite)', () => {
-  /** Simulate the raw node astro-plantuml emits (sentinel hexes, both PIs). */
+  /** Simulate the raw node plantumlRender emits (sentinel hexes, both PIs). */
   const rawPlantuml =
     '<?plantuml 1.2026.2?><figure class="plantuml-diagram">\n' +
     '  <svg class="plantuml-svg" viewBox="0 0 10 10">' +

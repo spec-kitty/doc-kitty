@@ -10,7 +10,7 @@
  *
  * Nothing here imports remark, hast, unified, vfile, or Astro — it is plain
  * functions over the fence's `value` string (and, for the SVG helpers, over the
- * raw HTML `astro-plantuml` emits), so the vitest matrix exercises it with zero
+ * raw HTML `plantumlRender` emits), so the vitest matrix exercises it with zero
  * build runtime. `plantuml-meta.ts` (the remark plugin) walks the mdast and
  * delegates all string work here; `diagram-figure.ts` (the rehype plugin)
  * consumes the caption shape {@link plantumlFigureFields} and the SVG helpers.
@@ -206,7 +206,7 @@ const isStartUml = (line: string): boolean => line.trimStart().startsWith('@star
  * `@startyaml` document gets its data-tree style ({@link JSON_DIAGRAM_STYLE},
  * {@link YAML_DIAGRAM_STYLE}) after that opening line instead: UML skinparams
  * sit outside a data tree and do not colour it. Otherwise the preamble is
- * prepended (and `astro-plantuml` wraps the whole thing in `@startuml`/`@enduml`
+ * prepended (and `plantumlRender` wraps the whole thing in `@startuml`/`@enduml`
  * at encode time, so the preamble still lands inside the document).
  */
 export function injectSkinparam(code: string): string {
