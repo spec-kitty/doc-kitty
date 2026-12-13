@@ -83,10 +83,11 @@ invariant (browser-free HTML, a Mermaid runtime chunk that ships).
 - Amended by [ADR-0067](./0067-schematic-pages-reference-a-schema.md): a `kind: Schematic`
   page adds a ```plantuml `@startjson` fence only when `diagrams` is on and the
   mode is `build`. Client mode still has no PlantUML renderer and is unchanged.
+- Three pinned render dependencies were added.
 - Amended by [ADR-0090](./0090-plantuml-render-in-the-toolkit.md): the toolkit
   requests PlantUML diagrams from the server with its own remark plugin, and
-  `astro-plantuml` is no longer a dependency.
-- Three pinned render dependencies were added.
+  `astro-plantuml` is no longer a dependency. Two pinned render dependencies
+  remain.
 
 ### Risks
 

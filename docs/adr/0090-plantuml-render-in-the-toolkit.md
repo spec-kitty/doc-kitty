@@ -10,6 +10,7 @@ authors:
 related:
   - adr/0040-build-time-diagram-render-dual-mode
   - architecture/diagrams
+  - guides/consumer-setup
 ---
 
 # ADR-0090: The toolkit renders PlantUML itself, without astro-plantuml
@@ -85,7 +86,8 @@ never `plantuml.com`, the sentinel theme rewrite and the accessible figure.
 - Node's `fetch` does not read `HTTP_PROXY`/`HTTPS_PROXY`; `axios` did. A build
   that reaches its PlantUML server through such a proxy must set
   `NODE_USE_ENV_PROXY=1`. A server on localhost or a service container, which
-  the consumer guide describes, is not affected.
+  the [consumer guide](../guides/consumer-setup.md#plantuml) describes, is not
+  affected.
 
 - A PlantUML server that is reached through a redirect, for example from
   `http://` to `https://`, now fails the build. Set `DK_PLANTUML_SERVER_URL` to
