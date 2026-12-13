@@ -2,7 +2,7 @@
 title: "ADR-0040: Build-time diagram render (Mermaid + PlantUML), dual-mode"
 description: Pre-render Mermaid and PlantUML to static, themed, accessible SVG at build, with a client-render fallback and a CSS-variable theming rewrite.
 doc_status: active
-updated: 2026-10-30T00:00:00Z
+updated: 2026-12-13T00:00:00Z
 type: ADR
 kind: ADR
 authors:
@@ -10,6 +10,7 @@ authors:
 related:
   - adr/0023-diagram-render-and-metadata-seam
   - adr/0024-diagram-token-promotion-and-brand-wiring
+  - adr/0090-plantuml-render-in-the-toolkit
   - architecture/diagrams
 ---
 
@@ -82,6 +83,9 @@ invariant (browser-free HTML, a Mermaid runtime chunk that ships).
 - Amended by [ADR-0067](./0067-schematic-pages-reference-a-schema.md): a `kind: Schematic`
   page adds a ```plantuml `@startjson` fence only when `diagrams` is on and the
   mode is `build`. Client mode still has no PlantUML renderer and is unchanged.
+- Amended by [ADR-0090](./0090-plantuml-render-in-the-toolkit.md): the toolkit
+  requests PlantUML diagrams from the server with its own remark plugin, and
+  `astro-plantuml` is no longer a dependency.
 - Three pinned render dependencies were added.
 
 ### Risks
