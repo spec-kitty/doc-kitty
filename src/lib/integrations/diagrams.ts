@@ -4,14 +4,14 @@
  * and `diagramsIntegration`. Moved out of `config.ts` (#115); `config.ts`
  * re-exports every public symbol.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import diagramMeta from '../remark/diagram-meta.js';
 import plantumlMeta from '../remark/plantuml-meta.js';
+import { createPlantumlRender } from '../remark/plantuml-render.js';
 import diagramFigure from '../rehype/diagram-figure.js';
 import { withMermaidDiskCache, beoeDiskCache, BEOE_CACHE_DIR } from '../diagram/beoe-cache.js';
 
@@ -348,7 +348,7 @@ async function loadBeoe(beoeUrl: string): Promise<unknown> {
  * and run it with `PLANTUML_SECURITY_PROFILE=SANDBOX`, #251). NEVER plantuml.com
  * (C-001, privacy — the public endpoint uploads the source off-site). CI/deploy
  * (WP03) overrides it via `DK_PLANTUML_SERVER_URL` to point at its own service
- * container. The trailing `/svg/` is required: `astro-plantuml` builds the
+ * container. The trailing `/svg/` is required: `plantumlRender` builds the
  * request URL as `serverUrl + <encoded>`.
  */
 export const DEFAULT_PLANTUML_SERVER_URL = 'http://localhost:8091/svg/';
@@ -377,34 +377,6 @@ export function resolvePlantumlServerUrl(env: NodeJS.ProcessEnv = process.env): 
   const url = raw !== '' ? raw : DEFAULT_PLANTUML_SERVER_URL;
   assertSelfHostedPlantuml(url);
   return url;
-}
-
-/**
- * Resolve the `astro-plantuml` ESM entry to an absolute `file://` URL. The
- * package ships an `exports`-only manifest (no CJS main), so `require.resolve`
- * cannot reach it — instead walk up `node_modules` from this module, read the
- * package's `exports['.'].import`, and build the URL. Deterministic and
- * Vite-safe (pure filesystem, no `import()`), then loaded through {@link loadBeoe}
- * so, like `@beoe`, it is pulled ONLY in the build branch (never a diagrams-off
- * or client build — C-004).
- */
-function resolvePlantumlEntry(baseUrl: string): string {
-  let dir = path.dirname(fileURLToPath(baseUrl));
-  for (;;) {
-    const pkgDir = path.join(dir, 'node_modules', 'astro-plantuml');
-    const pkgJsonPath = path.join(pkgDir, 'package.json');
-    if (existsSync(pkgJsonPath)) {
-      const exp = (JSON.parse(readFileSync(pkgJsonPath, 'utf8')) as {
-        exports?: { '.'?: { import?: string; default?: string } };
-      }).exports?.['.'];
-      const entry = exp?.import ?? exp?.default ?? './dist/index.js';
-      return pathToFileURL(path.join(pkgDir, entry)).href;
-    }
-    const parent = path.dirname(dir);
-    if (parent === dir) break;
-    dir = parent;
-  }
-  throw new Error('[doc-kitty] astro-plantuml is not resolvable — is it installed?');
 }
 
 /** sentinel hex (lowercase) → `var(--dk-diagram-*)`. */
@@ -454,7 +426,7 @@ export function sentinelThemeRewrite() {
   return function transformer(tree: RewriteHastNode): void {
     const walk = (node: RewriteHastNode): void => {
       // `text` — the CSS inside a mermaid `<svg>`'s `<style>`; `raw` — the whole
-      // PlantUML `<figure><svg>…` HTML string `astro-plantuml` emits (still a raw
+      // PlantUML `<figure><svg>…` HTML string `plantumlRender` emits (still a raw
       // node at rehype time, before Astro's terminal `rehype-raw`). Both carry
       // sentinel hexes to rewrite (#13 WP02 reuses this one shared pass for both
       // engines).
@@ -561,30 +533,14 @@ export const diagramsIntegration: AstroIntegration = {
           }),
         );
 
-        // PlantUML (build-only, #13 WP02): resolve `astro-plantuml` (exports-only
-        // package) and build its remark plugin against the SELF-HOSTED server
-        // (NEVER plantuml.com — `resolvePlantumlServerUrl` throws on a public
-        // endpoint, C-001). It renders ```plantuml → a raw `<figure><svg>` HTML
-        // node; `plantumlMeta` (remark, BEFORE it) parses the `'`-metadata and
-        // injects the skinparam sentinel preamble, and the SAME
+        // PlantUML (build-only, #13 WP02): `plantumlRender` renders each
+        // ```plantuml fence against the SELF-HOSTED server (NEVER plantuml.com —
+        // `resolvePlantumlServerUrl` throws on a public endpoint, C-001) to a raw
+        // `<figure><svg>` HTML node. `plantumlMeta` (remark, BEFORE it) parses the
+        // `'`-metadata and injects the skinparam sentinel preamble, and the SAME
         // `sentinelThemeRewrite` + `diagramFigure` rehype passes below theme and
-        // wrap its SVG (the rehype array is unchanged — both now handle the
-        // PlantUML raw node too). Loaded via `loadBeoe`, so a client / diagrams-
-        // off build never pulls `astro-plantuml` (or its `axios` dep) — C-004.
-        const plantumlUrl = resolvePlantumlEntry(import.meta.url);
-        // `createRemarkPlugin` returns a unified remark plugin (a `Plugin<[],
-        // Root>` factory); type its result as our own `diagramMeta` factory so it
-        // slots into `remarkPlugins` without a bare `unknown` (which the markdown
-        // config's plugin-tuple union rejects).
-        const { createRemarkPlugin } = (await loadBeoe(plantumlUrl)) as {
-          createRemarkPlugin: (opts: unknown) => typeof diagramMeta;
-        };
-        const plantumlRemark = createRemarkPlugin({
-          serverUrl: resolvePlantumlServerUrl(),
-          format: 'svg',
-          language: 'plantuml',
-          addWrapperClasses: true,
-        });
+        // wrap its SVG (both handle the PlantUML raw node too).
+        const plantumlRemark = createPlantumlRender({ serverUrl: resolvePlantumlServerUrl() });
 
         updateConfig({
           markdown: {

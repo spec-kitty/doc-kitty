@@ -9,7 +9,7 @@
  *     (`<pre data-language="…">` or a `language-…` class);
  *   - a client-rendered `<pre class="mermaid">` (client mode draws in the
  *     browser, so the page ships no picture);
- *   - an `astro-plantuml` `plantuml-error` block;
+ *   - a `plantuml-error` block (`plantumlRender`'s failed render);
  *   - a plantuml.com URL the page would load (a render endpoint anywhere, or a
  *     plantuml.com URL in `src`/`srcset`/`data`/`poster`): the output half of
  *     the no-plantuml.com guard. A plain link to PlantUML's documentation passes.

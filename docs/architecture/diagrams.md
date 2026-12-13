@@ -2,7 +2,7 @@
 title: Diagrams
 description: "How the diagrams surface fits together: the metadata transform, the single client render owner and its token map, the opt-in seam, and the two shells."
 doc_status: active
-updated: 2026-11-03T00:00:00Z
+updated: 2026-12-13T00:00:00Z
 type: Architecture
 kind: Explanation
 authors:
@@ -12,6 +12,7 @@ related:
   - adr/0023-diagram-render-and-metadata-seam
   - adr/0024-diagram-token-promotion-and-brand-wiring
   - adr/0040-build-time-diagram-render-dual-mode
+  - adr/0090-plantuml-render-in-the-toolkit
   - architecture/theming
   - architecture/slide-decks
   - plans/features/diagrams
@@ -140,8 +141,10 @@ alongside the client render described above ([ADR-0040](../adr/0040-build-time-d
   byte-identical to before. The mode is gate-observable so every diagram gate
   branches on it.
 - **Engines.** Mermaid renders via `@beoe/rehype-mermaid` (Playwright/Chromium);
-  PlantUML via `astro-plantuml` against a **self-hosted** server — never
-  `plantuml.com` (the resolver throws on any such URL). Both exact-pinned.
+  PlantUML via the toolkit's own remark plugin against a **self-hosted** server
+  — never `plantuml.com` (the resolver throws on any such URL). The Mermaid
+  packages are exact-pinned; PlantUML has no render dependency
+  ([ADR-0090](../adr/0090-plantuml-render-in-the-toolkit.md)).
 - **Theme without JavaScript.** Each engine is handed the six `--dk-diagram-*`
   colours as distinct sentinels (Mermaid `themeVariables`, PlantUML `skinparam`);
   a rehype pass rewrites every sentinel in the SVG to `var(--dk-diagram-*)`, so a

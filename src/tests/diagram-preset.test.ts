@@ -179,13 +179,13 @@ describe('defineDocKittyIntegrations diagrams preset (opt-in, FR-001)', () => {
     const md = configs.find((c) => c.markdown)?.markdown;
     // remark side (#13 WP02): `diagramMeta` (Mermaid `%%`-metadata) runs FIRST so
     // the baked SVG carries `<title>`/`<desc>`; then `plantumlMeta` (the PlantUML
-    // `'`-metadata twin + skinparam sentinel preamble); then `astro-plantuml`'s
-    // own render plugin (a lazily-loaded function). The client fence transform is
+    // `'`-metadata twin + skinparam sentinel preamble); then `plantumlRender`
+    // (the toolkit's own server render plugin). The client fence transform is
     // absent (the standard `code.language-mermaid` survives to hast for @beoe).
     expect(md?.remarkPlugins?.[0]).toBe(diagramMeta);
     expect(md?.remarkPlugins?.[1]).toBe(plantumlMeta);
     expect(md?.remarkPlugins).toHaveLength(3);
-    expect(typeof md?.remarkPlugins?.[2]).toBe('function'); // astro-plantuml createRemarkPlugin
+    expect(typeof md?.remarkPlugins?.[2]).toBe('function'); // createPlantumlRender(...)
 
     // The rehype chain: `@beoe/rehype-mermaid` (with the build opts tuple) → the
     // sentinel→var theme rewrite → the shared figure wrapper, in that order.

@@ -2,7 +2,7 @@
 title: Consumer setup — build a docsite from the published toolkit
 description: The install → configure → theme → build path for a net-new adopter, using only the published @spec-kitty/doc-toolkit surface.
 doc_status: active
-updated: 2026-12-12T00:00:00Z
+updated: 2026-12-13T00:00:00Z
 type: Guide
 kind: How-To
 tags: [adoption, setup, consumer, theming, release]
@@ -1394,6 +1394,13 @@ astro build
 When the variable is unset, the build uses `http://localhost:8091/svg/`. A
 `plantuml.com` URL stops the build, because the public server would receive
 your diagram source.
+
+The build requests each diagram with Node's `fetch`:
+
+- It does not follow a redirect, so the source reaches the configured server
+  only. Set the variable to the server's final address.
+- It ignores `HTTP_PROXY` and `HTTPS_PROXY`. If the server is only reachable
+  through such a proxy, set `NODE_USE_ENV_PROXY=1` for the build.
 
 #### Run the PlantUML service hardened
 

@@ -13,7 +13,7 @@
  * All string work is delegated to `plantuml-meta.internal.ts` (Astro-free, unit
  * tested); this wrapper only walks the tree and moves data onto `file.data`.
  *
- * Ordering: this runs BEFORE `astro-plantuml`'s own remark plugin (which replaces
+ * Ordering: this runs BEFORE the `plantumlRender` remark plugin (which replaces
  * the still-`code` plantuml node with the rendered `<figure><svg>…` HTML) — so
  * the skinparam preamble is present when the server renders, and the metadata is
  * stripped before it would otherwise appear as literal comments in the SVG.
