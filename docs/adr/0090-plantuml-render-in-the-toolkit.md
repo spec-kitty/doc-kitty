@@ -60,6 +60,11 @@ upgrade available to it.
    the server's `x-plantuml-diagram-error` header, and a failed connection with
    its cause.
 
+5. **A redirect is refused.** The request fails when the server answers with a
+   redirect, so the diagram source goes to the configured server only.
+   `astro-plantuml` followed redirects, which let a server or a proxy in front of
+   it pass the source to a host the self-hosted check never saw.
+
 Everything else in ADR-0040 holds: build mode only, a self-hosted server and
 never `plantuml.com`, the sentinel theme rewrite and the accessible figure.
 
@@ -81,6 +86,10 @@ never `plantuml.com`, the sentinel theme rewrite and the accessible figure.
   that reaches its PlantUML server through such a proxy must set
   `NODE_USE_ENV_PROXY=1`. A server on localhost or a service container, which
   the consumer guide describes, is not affected.
+
+- A PlantUML server that is reached through a redirect, for example from
+  `http://` to `https://`, now fails the build. Set `DK_PLANTUML_SERVER_URL` to
+  the address the redirect leads to.
 
 ### Risks
 

@@ -13,7 +13,9 @@ import {
 } from '../lib/remark/plantuml-render.js';
 import diagramFigure from '../lib/rehype/diagram-figure.js';
 import { decodePlantuml } from '../scripts/plantuml-include-guard.mjs';
-import { startFakePlantuml, closeAll } from './helpers/plantuml-check-harness.js';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { startFakePlantuml, closeAll, trackServer } from './helpers/plantuml-check-harness.js';
 
 interface Node {
   type: string;
@@ -148,6 +150,26 @@ describe('plantumlRender', () => {
     const tree = root(fence('A -> B'));
     await run(tree, { serverUrl: url });
     expect(tree.children?.[0].value).toMatch(/Error generating PlantUML diagram: fetch failed: .*ECONNREFUSED/);
+  });
+
+  it('does not follow a redirect: the source never reaches a second host', async () => {
+    const elsewhere = await startFakePlantuml('refuse');
+    const hits: string[] = [];
+    const redirecting = trackServer(
+      createServer((req, res) => {
+        hits.push(req.url ?? '');
+        res.writeHead(302, { location: `${elsewhere.url}${(req.url ?? '').replace('/svg/', '')}` }).end();
+      }),
+    );
+    elsewhere.server.on('request', (req) => hits.push(`elsewhere:${req.url}`));
+    await new Promise<void>((r) => redirecting.listen(0, '127.0.0.1', r));
+    const tree = root(fence('A -> B'));
+
+    await run(tree, { serverUrl: `http://127.0.0.1:${(redirecting.address() as AddressInfo).port}/svg/` });
+
+    expect(tree.children?.[0].value).toMatch(/<div class="plantuml-error">[\s\S]*redirect/i);
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).not.toMatch(/^elsewhere:/);
   });
 
   it('turns a request that outlasts the timeout into an error block', async () => {

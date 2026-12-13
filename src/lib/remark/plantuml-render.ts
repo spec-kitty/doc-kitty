@@ -17,7 +17,8 @@
  * and injects the skinparam preamble into the still-`code` node).
  *
  * The request uses Node's `fetch`. It does not read `HTTP_PROXY`/`HTTPS_PROXY`
- * unless Node itself is told to (`NODE_USE_ENV_PROXY=1`).
+ * unless Node itself is told to (`NODE_USE_ENV_PROXY=1`), and it does not
+ * follow a redirect: the source goes to the configured server only.
  */
 import { encodePlantuml } from '../../scripts/plantuml-include-guard.mjs';
 
@@ -92,7 +93,12 @@ function failureMessage(err: unknown): string {
 async function renderSvg(source: string, options: Required<PlantumlRenderOptions>): Promise<string> {
   if (source.trim() === '') throw new Error('Empty PlantUML content');
   const url = `${options.serverUrl}${encodePlantuml(plantumlDocument(source))}`;
-  const response = await options.fetchImpl(url, { signal: AbortSignal.timeout(options.timeoutMs) });
+  // A redirect is refused: it would send the encoded source to a host the
+  // self-hosted guard (`resolvePlantumlServerUrl`) never saw.
+  const response = await options.fetchImpl(url, {
+    redirect: 'error',
+    signal: AbortSignal.timeout(options.timeoutMs),
+  });
   if (!response.ok) {
     // The server names a diagram error (a syntax error, a refused `!include`) in this header.
     const reason = response.headers.get('x-plantuml-diagram-error');
