@@ -79,7 +79,7 @@ fallback. The status is recorded in the toolkit's
 ## 2. Install the toolkit and its peers
 
 ```sh
-pnpm add @spec-kitty/doc-toolkit@0.8.0 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3
+pnpm add @spec-kitty/doc-toolkit@0.8.1 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3
 ```
 
 `@astrojs/sitemap` comes with the toolkit as a regular dependency, so you do

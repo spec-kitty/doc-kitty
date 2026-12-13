@@ -969,8 +969,8 @@ packages:
     resolution: {integrity: sha512-83yeghZ2xxin3Nj8z1NMd/NCuca+gsYXswywDy5bHvwlWL8tpTQmzGeUuHd9FC3E/SBEMvzJRwWEOz5gGes9Qg==}
 
   '@spec-kitty/doc-toolkit@file:toolkit.tgz':
-    resolution: {integrity: sha512-vd7ZenVZdUv0nSR2ALALPzkFzj9Ssn1xgTiH4FMxylN7M3fTGV4A+ed56xW7BaJoQKrNu5dPgTEfyM87i1Yl9g==, tarball: file:toolkit.tgz}
-    version: 0.8.0
+    resolution: {integrity: sha512-usQqG93TYqWG5lWHSnzWs+QXG3WA5fzs9QN6vdNisRY8KM7uYkLhCu3w5Nk/gbgMFUADWdummwck2D0m5gH1vw==, tarball: file:toolkit.tgz}
+    version: 0.8.1
     engines: {node: '>=22.22.0'}
     hasBin: true
     peerDependencies:
