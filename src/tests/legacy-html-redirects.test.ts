@@ -329,7 +329,7 @@ describe('the integration refuses .html redirect keys only where Astro writes th
 describe('mechanicalHtmlMap', () => {
   it('maps X.html to X/ and X/index.html to X/, and the root index to /', () => {
     const { map, skipped } = mechanicalHtmlMap([
-      'https://docs.spec-kitty.ai/guides/how-to/accept.html',
+      'https://docs.example.org/guides/how-to/accept.html',
       '/guides/index.html',
       '/index.html',
       '/assets/logo.png',

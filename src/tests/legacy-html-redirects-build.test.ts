@@ -2,8 +2,8 @@
  * Legacy `.html` redirects in a REAL build (issue #249, ADR-0071).
  *
  * A minimal toolkit site (sitemap, `llms.txt`, agent API) with a
- * `legacyHtmlRedirects` map is built at the domain root (`base: '/'`, the
- * docs.spec-kitty.ai case) and under a base path (`/proj`, a GitHub Pages
+ * `legacyHtmlRedirects` map is built at the domain root (`base: '/'`, a
+ * custom-domain case) and under a base path (`/proj`, a GitHub Pages
  * project site). For each build:
  *  - every legacy URL is a flat file in `dist/` holding a `noindex` stub with a
  *    canonical link to its target, which a static host serves for that exact
