@@ -44,6 +44,12 @@ describe('reading the mark at config time', () => {
     expect(() => marksGroupIndex([{ label: 'G', items: [{ label: 'Inner', items: [], attrs: INDEX }] }], 'sidebar')).toThrow(
       'marks a link, not a group',
     );
+    expect(() => marksGroupIndex([{ label: 'G', items: [{ label: 'Auto', autogenerate: { directory: 'g' }, attrs: INDEX }] }], 'sidebar')).toThrow(
+      'sidebar[0].items[0]: "data-dk-group-index" marks a link, not a group',
+    );
+    expect(() => marksGroupIndex([{ label: 'G', items: [{ label: 'Auto', autogenerate: { directory: 'g', attrs: INDEX } }] }], 'sidebar')).toThrow(
+      '[dk-config] sidebar[0].items[0].autogenerate.attrs',
+    );
   });
 });
 
