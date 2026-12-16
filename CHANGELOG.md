@@ -9,6 +9,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 <!-- Unreleased entries live in docs/changelog/unreleased/ as one file per change and are written here at release time. Do not add entries here. -->
 
+## [0.8.3] — 2026-12-16
+
+### Added
+
+- **A sidebar you write yourself can make a group's label the link to its index page (#463).** Before, only a generated sidebar could do this, with `sidebar: { titleIsIndex: true }`, so a hand-written sidebar had to list each group's overview as a separate entry. Now, mark the first item of a group with `attrs: { 'data-dk-group-index': '' }`: the group's label opens that page, the page is not listed again, and a chevron opens and closes the group. A sidebar with no mark renders exactly as before, and a mark anywhere else stops the build with a `[dk-config]` message. See [Consumer setup](docs/guides/consumer-setup.md#a-group-index-in-a-sidebar-you-write) and [ADR-0091](docs/adr/0091-group-index-in-a-consumer-written-sidebar.md).
+
 ## [0.8.2] — 2026-12-16
 
 ### Changed
@@ -2039,7 +2045,9 @@ the feature-by-feature status and the decision records under
 - Build-time PlantUML rendering requires a PlantUML service (provided in CI); a
   local build without it skips PlantUML figures.
 
-[Unreleased]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.3...HEAD
+[0.8.3]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.2...v0.8.3
+[0.8.2]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/spec-kitty/doc-kitty/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/spec-kitty/doc-kitty/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/spec-kitty/doc-kitty/compare/v0.7.0...v0.7.1
