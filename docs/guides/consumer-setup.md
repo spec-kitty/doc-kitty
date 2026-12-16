@@ -1097,19 +1097,23 @@ groups render with Starlight's plain toggle.
 
 In a sidebar you write yourself, a group's label can link to the group's index
 page too. Put the index page first in the group's `items` and mark it with
-`attrs: { 'data-dk-group-index': '' }`:
+`attrs: { [GROUP_INDEX_ATTR]: '' }`, where `GROUP_INDEX_ATTR` is exported from
+`@open-kitty/doc-toolkit/config` and is the attribute `data-dk-group-index`:
 
 ```ts
+import { GROUP_INDEX_ATTR } from '@open-kitty/doc-toolkit/config';
+
+// ...
 sidebar: [
   {
     label: 'Handbook',
     items: [
-      { label: 'Overview', slug: 'handbook', attrs: { 'data-dk-group-index': '' } },
+      { label: 'Overview', slug: 'handbook', attrs: { [GROUP_INDEX_ATTR]: '' } },
       'handbook/method',
       {
         label: 'Sources',
         items: [
-          { label: 'About the sources', slug: 'context/sources', attrs: { 'data-dk-group-index': '' } },
+          { label: 'About the sources', slug: 'context/sources', attrs: { [GROUP_INDEX_ATTR]: '' } },
           'context/founding-brief',
         ],
       },

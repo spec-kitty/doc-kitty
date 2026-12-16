@@ -89,6 +89,9 @@ import { normaliseOpenApiOptions, type OpenApiOptions } from './openapi/options.
 import { resolvePacksOptions } from './packs/options.mjs';
 import { isChildCap } from './child-cap.js';
 import { marksGroupIndex } from './consumer-sidebar.js';
+
+/** The attribute that marks a group's index link in a sidebar you write (ADR-0091). */
+export { GROUP_INDEX_ATTR } from './route-shaping.js';
 import { materialiseOpenApiSpecs, composeSitemapPredicates, unregisterSitemapPredicate } from './openapi/materialise.mjs';
 // The sitemap seams of the plan's parallel-edit registry (`sitemapPredicates`
 // and `composeSitemapPredicates`) live in materialise.mjs, dependency-light, so
