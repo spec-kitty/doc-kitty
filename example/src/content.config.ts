@@ -6,7 +6,7 @@ import {
   docKittyBibliographyLoader,
   docKittyToolsSchema,
   docKittyToolsLoader,
-} from '@spec-kitty/doc-toolkit/schema';
+} from '@open-kitty/doc-toolkit/schema';
 import { fileURLToPath } from 'node:url';
 import { withRepoChangelog } from './changelog-loader';
 

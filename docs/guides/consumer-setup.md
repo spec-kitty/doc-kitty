@@ -1,6 +1,6 @@
 ---
 title: Consumer setup — build a docsite from the published toolkit
-description: The install → configure → theme → build path for a net-new adopter, using only the published @spec-kitty/doc-toolkit surface.
+description: The install → configure → theme → build path for a net-new adopter, using only the published @open-kitty/doc-toolkit surface.
 doc_status: active
 updated: 2026-12-13T00:00:00Z
 type: Guide
@@ -19,7 +19,7 @@ related:
 # Consumer setup — build a docsite from the published toolkit
 
 **Audience.** An engineer standing up a net-new documentation site who has
-`@spec-kitty/doc-toolkit` from the **GitHub Packages** registry and wants to wire
+`@open-kitty/doc-toolkit` from the **GitHub Packages** registry and wants to wire
 it exactly as an external adopter would — through the package's published entry
 points only, with no reach into the toolkit's own source tree. If you are
 migrating an *existing* Common Docs `docs/` tree instead, start at
@@ -27,8 +27,8 @@ migrating an *existing* Common Docs `docs/` tree instead, start at
 and theming detail.
 
 Every step below references either a **published toolkit entry point**
-(`@spec-kitty/doc-toolkit/*`) or a **file you own** in your own project
-(`src/…`, `astro.config.mjs`). No step points at `@spec-kitty/doc-toolkit`
+(`@open-kitty/doc-toolkit/*`) or a **file you own** in your own project
+(`src/…`, `astro.config.mjs`). No step points at `@open-kitty/doc-toolkit`
 package internals or a repository-internal toolkit path — that constraint is the
 reuse contract (SC-005) and is machine-checked by
 `tests/consumption/scripts/assert-guide-no-internal-paths.mjs`.
@@ -54,7 +54,7 @@ The package is public, so any such token works: your account needs no access to
 
 ```ini
 # <project>/.npmrc   — maps the scope to the registry; no secret, commit it
-@spec-kitty:registry=https://npm.pkg.github.com
+@open-kitty:registry=https://npm.pkg.github.com
 ```
 
 ```ini
@@ -64,7 +64,7 @@ The package is public, so any such token works: your account needs no access to
 
 ```sh
 export GITHUB_TOKEN=<your read:packages token>
-pnpm add @spec-kitty/doc-toolkit@0.8.1 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3 @astrojs/sitemap
+pnpm add @open-kitty/doc-toolkit@0.8.2 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3 @astrojs/sitemap
 ```
 
 Getting `401 Unauthorized` from `pnpm add`? The usual causes: the `_authToken`
@@ -88,7 +88,7 @@ configure, theme, and build the site.
 
 ## 1. Authenticate to GitHub Packages
 
-`@spec-kitty/doc-toolkit` is published to the **GitHub Packages** npm registry
+`@open-kitty/doc-toolkit` is published to the **GitHub Packages** npm registry
 (`npm.pkg.github.com`), not the public npm registry, and GitHub Packages never
 serves a package anonymously. Authentication has two parts that belong in two
 different files: **map the scope to the registry**, and **supply a
@@ -99,7 +99,7 @@ it with the repo:
 
 ```ini
 # .npmrc  (project root — safe to commit)
-@spec-kitty:registry=https://npm.pkg.github.com
+@open-kitty:registry=https://npm.pkg.github.com
 ```
 
 Put the **token** in your *user-level* `~/.npmrc`, not the project file. pnpm
@@ -127,7 +127,7 @@ there — but this toolkit installs with pnpm.)
 Create the token as a
 [classic PAT with `read:packages`](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages).
 In GitHub Actions, use `actions/setup-node` with
-`registry-url: https://npm.pkg.github.com` and `scope: '@spec-kitty'`, pass the
+`registry-url: https://npm.pkg.github.com` and `scope: '@open-kitty'`, pass the
 workflow's built-in token as `NODE_AUTH_TOKEN`, and grant
 `permissions: packages: read` — setup-node writes the credential to a
 runner-level npmrc, so the env expansion works there too. GitHub's reference is
@@ -161,7 +161,7 @@ steps:
       node-version: 22
       cache: pnpm
       registry-url: https://npm.pkg.github.com
-      scope: '@spec-kitty'
+      scope: '@open-kitty'
   - run: pnpm install --frozen-lockfile
     env:
       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -184,7 +184,7 @@ it explicit, as the consumption-test fixture does. Pin the version you want to
 track:
 
 ```sh
-pnpm add @spec-kitty/doc-toolkit@0.8.1 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3 @astrojs/sitemap
+pnpm add @open-kitty/doc-toolkit@0.8.2 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3 @astrojs/sitemap
 ```
 
 Pin a real release (as above, 0.4.0) rather than a floating range so your build
@@ -200,7 +200,7 @@ the feed/agent-API generators need:
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 import { myTheme } from './src/theme/index.ts'; // your consumer theme — see step 6
 
 const SITE = 'https://you.example.com';
@@ -318,7 +318,7 @@ import {
   docKittyBibliographyLoader,
   docKittyToolsSchema,
   docKittyToolsLoader,
-} from '@spec-kitty/doc-toolkit/schema';
+} from '@open-kitty/doc-toolkit/schema';
 
 export const collections = {
   docs: defineCollection({
@@ -354,19 +354,19 @@ published `/routes` factory. Add these files under `src/pages/`:
 
 ```ts
 // src/pages/rss.xml.ts
-import { rssRoute } from '@spec-kitty/doc-toolkit/routes';
+import { rssRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = rssRoute({ title: 'My Docs', description: 'Documentation updates.' });
 ```
 
 ```ts
 // src/pages/llms.txt.ts
-import { llmsTxtRoute } from '@spec-kitty/doc-toolkit/routes';
+import { llmsTxtRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = llmsTxtRoute({ title: 'My Docs', description: 'What this documentation set is.' });
 ```
 
 ```ts
 // src/pages/api/index.json.ts
-import { agentIndexRoute } from '@spec-kitty/doc-toolkit/routes';
+import { agentIndexRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = agentIndexRoute({ title: 'My Docs' });
 ```
 
@@ -434,7 +434,7 @@ lists every relation.
 
 ```ts
 // src/pages/api/bibliography.json.ts
-import { bibliographyRoute } from '@spec-kitty/doc-toolkit/routes';
+import { bibliographyRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = bibliographyRoute();
 ```
 
@@ -454,8 +454,8 @@ slug helper from their published entry points:
 // src/pages/presentations/[...slug].astro
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import DeckLayout from '@spec-kitty/doc-toolkit/layouts/DeckLayout.astro';
-import { deckRouteParams } from '@spec-kitty/doc-toolkit/deck/deck-slug';
+import DeckLayout from '@open-kitty/doc-toolkit/layouts/DeckLayout.astro';
+import { deckRouteParams } from '@open-kitty/doc-toolkit/deck/deck-slug';
 
 export const prerender = true;
 
@@ -492,8 +492,8 @@ inverting consumer precedence.
 
 ```ts
 // src/theme/index.ts
-import { specKittyTheme } from '@spec-kitty/doc-toolkit/themes/spec-kitty/index.ts';
-import type { DocKittyOptions } from '@spec-kitty/doc-toolkit/config';
+import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.ts';
+import type { DocKittyOptions } from '@open-kitty/doc-toolkit/config';
 
 // `DocKittyTheme` is named via the one published surface that carries it — the
 // `theme` option of `defineDocKittyIntegrations` — so the theme stays on the
@@ -645,11 +645,11 @@ adds the script that scrolls the current entry into view before first paint
 through `starlight.components` is discarded. A Starlight plugin in
 `starlight.plugins` that overrides `Sidebar` does win, because plugins run after
 the user config, and the reveal is then lost. If you use such a plugin, have its
-sidebar render `@spec-kitty/doc-toolkit/components/Sidebar.astro` to keep it:
+sidebar render `@open-kitty/doc-toolkit/components/Sidebar.astro` to keep it:
 
 ```astro
 ---
-import ToolkitSidebar from '@spec-kitty/doc-toolkit/components/Sidebar.astro';
+import ToolkitSidebar from '@open-kitty/doc-toolkit/components/Sidebar.astro';
 ---
 <ToolkitSidebar {...Astro.props} />
 ```
@@ -731,7 +731,7 @@ The other binaries are `dockitty-check-redirect-coverage`,
 [Keeping .html URLs](../migrations/legacy-html-urls.md)), and
 `dockitty-generate-feature-pages` (see
 [Gherkin feature pages](#optional-gherkin-feature-pages) below). The same files are
-also importable as `@spec-kitty/doc-toolkit/scripts/<name>.mjs`.
+also importable as `@open-kitty/doc-toolkit/scripts/<name>.mjs`.
 
 ### Keep the ADR index honest
 
@@ -1015,7 +1015,7 @@ Your file **replaces** the default wholesale. There is no merge. To keep some
 default measures, write their records into your file in the shape above. The
 `transmission-protection` record in the example is the default one, written out.
 The defaults are listed in `lib/measures-default.mjs` of the installed
-`@spec-kitty/doc-toolkit` package, one row per heading:
+`@open-kitty/doc-toolkit` package, one row per heading:
 `[id, label, nature, DPV term, GDPR reference]`. Turn a row into a record like
 this:
 
@@ -2257,12 +2257,12 @@ Every entry point above is part of the toolkit's published surface:
 
 | What | Published entry point |
 |---|---|
-| Integration array | `@spec-kitty/doc-toolkit/config` |
-| Collection schemas + loaders | `@spec-kitty/doc-toolkit/schema` |
-| Feed / agent-API route factories | `@spec-kitty/doc-toolkit/routes` |
-| Deck layout + slug helper | `@spec-kitty/doc-toolkit/layouts/…`, `@spec-kitty/doc-toolkit/deck/…` |
-| Brand theme to extend | `@spec-kitty/doc-toolkit/themes/…` |
-| Docs gates (frontmatter, links, built links, …) | `dockitty-*` binaries, `@spec-kitty/doc-toolkit/scripts/…` |
+| Integration array | `@open-kitty/doc-toolkit/config` |
+| Collection schemas + loaders | `@open-kitty/doc-toolkit/schema` |
+| Feed / agent-API route factories | `@open-kitty/doc-toolkit/routes` |
+| Deck layout + slug helper | `@open-kitty/doc-toolkit/layouts/…`, `@open-kitty/doc-toolkit/deck/…` |
+| Brand theme to extend | `@open-kitty/doc-toolkit/themes/…` |
+| Docs gates (frontmatter, links, built links, …) | `dockitty-*` binaries, `@open-kitty/doc-toolkit/scripts/…` |
 
 Everything else (`astro.config.mjs`, `src/content.config.ts`, `src/pages/**`,
 `src/theme/**`, your `docs/` tree) is a file you own. Nothing reaches into the

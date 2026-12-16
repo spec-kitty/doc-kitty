@@ -19,8 +19,8 @@
  */
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
-import { specKittyTheme } from '@spec-kitty/doc-toolkit/themes/spec-kitty/index.ts';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
+import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.ts';
 
 const BASE = '/doc-kitty';
 const EXAMPLE = new URL('../../../../example/', import.meta.url);

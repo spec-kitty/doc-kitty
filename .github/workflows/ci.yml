@@ -113,9 +113,9 @@ jobs:
         run: |
           pin=$(node -p "require('./src/tests/fixtures/packs-corpus/open-packs.pin.json').commit")
           git init -q "$RUNNER_TEMP/open-packs"
-          git -C "$RUNNER_TEMP/open-packs" fetch -q --depth 1 https://github.com/spec-kitty/spec-kitty-open-packs "$pin"
+          git -C "$RUNNER_TEMP/open-packs" fetch -q --depth 1 https://github.com/open-kitty/open-packs "$pin"
           git -C "$RUNNER_TEMP/open-packs" checkout -q FETCH_HEAD
-          DK_OPEN_PACKS_DIR="$RUNNER_TEMP/open-packs" pnpm --filter @spec-kitty/doc-toolkit test:packs-corpus
+          DK_OPEN_PACKS_DIR="$RUNNER_TEMP/open-packs" pnpm --filter @open-kitty/doc-toolkit test:packs-corpus
 
   # --- Lane: doc-sanity (code || example_content || repo_docs || workflows). ---
   # BUILD-FREE: static validators only, no `astro build` (NFR-002).

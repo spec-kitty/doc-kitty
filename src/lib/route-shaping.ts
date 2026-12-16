@@ -12,7 +12,7 @@
  *
  * ## Mechanism (T018 spike outcome)
  * Route-data middleware. The spike registered a middleware through the package
- * export `@spec-kitty/doc-toolkit/route-middleware`, renamed one group and
+ * export `@open-kitty/doc-toolkit/route-middleware`, renamed one group and
  * dropped one page's `toc`, and built the example: the label changed on all 59
  * Starlight-framed pages (the 8 others are out-of-frame decks and redirect
  * stubs), `aria-current` stayed on the right entry, and the page without a `toc`

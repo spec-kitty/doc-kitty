@@ -76,7 +76,7 @@ describe('install guide (#193)', () => {
     const astroConfig = readFileSync(path.join(FIXTURE, 'astro.config.mjs'), 'utf8');
     const contentConfig = readFileSync(path.join(FIXTURE, 'src/content.config.ts'), 'utf8');
     for (const source of [astroConfig, contentConfig]) {
-      for (const [, names, from] of source.matchAll(/import \{([^}]+)\} from '(@spec-kitty\/doc-toolkit[^']*)'/g)) {
+      for (const [, names, from] of source.matchAll(/import \{([^}]+)\} from '(@open-kitty\/doc-toolkit[^']*)'/g)) {
         expect(guide(), from).toContain(`from '${from}'`);
         for (const name of names.split(',').map((n) => n.trim()).filter(Boolean)) {
           expect(guide(), name).toContain(name);
@@ -121,7 +121,7 @@ describe('repository consumer setup guide agrees with the install guide (#193)',
 
   it('states the Node floor and names no other toolkit release to pin', () => {
     expect(setup).toContain(`\`${toolkit.engines!.node}\``);
-    for (const [, version] of setup.matchAll(/@spec-kitty\/doc-toolkit@(\d+\.\d+\.\d+)/g)) {
+    for (const [, version] of setup.matchAll(/@open-kitty\/doc-toolkit@(\d+\.\d+\.\d+)/g)) {
       expect(version).toBe(toolkit.version);
     }
   });

@@ -77,7 +77,7 @@ describe('served surfaces in a real build (FR-002)', () => {
         files: {
           ...PROBE,
           'src/pages/rss.xml.ts': null,
-          'src/pages/api/index.json.ts': `import { agentIndexRoute } from '@spec-kitty/doc-toolkit/routes';
+          'src/pages/api/index.json.ts': `import { agentIndexRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = agentIndexRoute({ title: 'Chrome fixture', links: { rss: true } });
 `,
         },

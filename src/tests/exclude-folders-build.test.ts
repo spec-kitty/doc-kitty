@@ -47,7 +47,7 @@ const hidden = (name: string) => page({ doc_status: 'active' }, `# ${SENTINEL} $
 
 const FILES: Record<string, string> = {
   'astro.config.mjs': `import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 export default defineConfig({
   site: 'https://example.test',
   base: '/site',
@@ -55,19 +55,19 @@ export default defineConfig({
 });
 `,
   'src/content.config.ts': `import { defineCollection } from 'astro:content';
-import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';
+import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';
 export const collections = { docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }) };
 `,
-  'src/pages/llms.txt.ts': `import { llmsTxtRoute } from '@spec-kitty/doc-toolkit/routes';
+  'src/pages/llms.txt.ts': `import { llmsTxtRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = llmsTxtRoute({ title: 'Exclude fixture', description: 'Fixture.' });
 `,
-  'src/pages/rss.xml.ts': `import { rssRoute } from '@spec-kitty/doc-toolkit/routes';
+  'src/pages/rss.xml.ts': `import { rssRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = rssRoute({ title: 'Exclude fixture', description: 'Fixture.' });
 `,
-  'src/pages/api/index.json.ts': `import { agentIndexRoute } from '@spec-kitty/doc-toolkit/routes';
+  'src/pages/api/index.json.ts': `import { agentIndexRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = agentIndexRoute({ title: 'Exclude fixture' });
 `,
-  'src/pages/api/pages/[...slug].json.ts': `import { agentPageRoute } from '@spec-kitty/doc-toolkit/routes';
+  'src/pages/api/pages/[...slug].json.ts': `import { agentPageRoute } from '@open-kitty/doc-toolkit/routes';
 const route = agentPageRoute();
 export const getStaticPaths = route.getStaticPaths;
 export const GET = route.GET;

@@ -10,7 +10,7 @@ import { registerSitemapPredicate, unregisterSitemapPredicate } from '../openapi
 export const PRINT_ROUTE_MODULE_ID = 'virtual:doc-kitty/print-route';
 
 /** The injected route's entrypoint, a package export so a consuming site resolves it. */
-const PRINT_ROUTE_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/print-injected';
+const PRINT_ROUTE_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/print-injected';
 
 /** The route pattern: `/print/` (whole site) and `/print/<section>/`. */
 export const PRINT_ROUTE_PATTERN = '/print/[...name]';

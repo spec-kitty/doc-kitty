@@ -318,7 +318,7 @@ describe('stylesheet filter (FR-005)', () => {
   });
 
   it('the chrome sheet is shipped in the package and kept out of the shared component sheet (SC-004)', () => {
-    expect(CHROME).toBe('@spec-kitty/doc-toolkit/styles/dk-openapi.css');
+    expect(CHROME).toBe('@open-kitty/doc-toolkit/styles/dk-openapi.css');
     expect(read('../styles/dk-openapi.css')).toContain('.dk-openapi-nav');
     expect(read('../styles/dk-components.css')).not.toMatch(/openapi/i);
   });

@@ -19,7 +19,7 @@ import { hasPublishedClassifiedPages } from '../tom-annex/scan.mjs';
 
 export const TOM_ANNEX_MODULE_ID = 'virtual:doc-kitty/tom-annex';
 
-const TOM_ANNEX_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/tom-annex-injected';
+const TOM_ANNEX_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/tom-annex-injected';
 
 export function tomAnnexIntegration(docsDir: string, indexBasename: IndexBasenameOption | undefined): AstroIntegration {
   return {

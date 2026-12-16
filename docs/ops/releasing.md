@@ -1,6 +1,6 @@
 ---
 title: Releasing the toolkit to GitHub Packages
-description: How a maintainer publishes @spec-kitty/doc-toolkit to the GitHub Packages npm registry by pushing a version tag, and why it needs no publish secret.
+description: How a maintainer publishes @open-kitty/doc-toolkit to the GitHub Packages npm registry by pushing a version tag, and why it needs no publish secret.
 doc_status: active
 updated: 2026-12-12T00:00:00Z
 type: Operations
@@ -15,7 +15,7 @@ related:
 
 # Releasing the toolkit to GitHub Packages
 
-For a maintainer. The toolkit package in `src/` (`@spec-kitty/doc-toolkit`) is
+For a maintainer. The toolkit package in `src/` (`@open-kitty/doc-toolkit`) is
 published to the **GitHub Packages npm registry** (`npm.pkg.github.com`) by the
 release workflow, `.github/workflows/release.yml`, when you push a `v<version>`
 tag. This page covers the one-time setup and the steps for each release.
@@ -42,9 +42,11 @@ GitHub's own reference is
 
 1. **Scope matches the owner.** GitHub Packages requires the package scope to
    match the repository owner, and the `repository` field in `src/package.json`
-   to point at this repository — both link the package to `spec-kitty/doc-kitty`
-   and let it inherit the repo's visibility and permissions. `@spec-kitty` already
-   matches. Change the `repository` field only if the repository moves.
+   to point at this repository — both link the package to `open-kitty/doc-kitty`
+   and let it inherit the repo's visibility and permissions. `@open-kitty` matches
+   since 0.8.2; up to 0.8.1 the package was `@spec-kitty/doc-toolkit`, under the
+   repository's former owner. Change the scope and the `repository` field together
+   if the repository moves again.
 2. **No publish secret.** Nothing to add. `GITHUB_TOKEN` is injected into every
    run; the workflow widens it to `packages: write` for the `publish` job alone,
    and fork PRs never trigger the release workflow.
@@ -64,7 +66,7 @@ the packages' visibility on that registry.
 
 | Package | Visibility | Decided | Reason |
 | --- | --- | --- | --- |
-| `@spec-kitty/doc-toolkit` | **public** | 2026-12-12, by the Architect (#466) | Any GitHub token with `read:packages` can install it, so consumers' CI, including pull requests from forks, can install it without access to this repository. |
+| `@open-kitty/doc-toolkit` | **public** | 2026-12-12, by the Architect (#466), for `@spec-kitty/doc-toolkit`; carried to the new name when the Architect ratified the rename on 2026-12-16 | Any GitHub token with `read:packages` can install it, so consumers' CI, including pull requests from forks, can install it without access to this repository. |
 | `@spec-kitty/doc-kitty-mcp` | not decided | — | Not published yet (#408). It is expected to follow the same rule as the toolkit, but that is the Architect's decision to make when #408 publishes it. |
 
 Public on GitHub Packages still needs a token to install: GitHub Packages never
@@ -73,9 +75,10 @@ was an option and was not chosen.
 
 The visibility is a setting on the package, not something the release workflow
 sets. Only an org owner can change it, on the package settings page reached from
-the repository's [Packages page](https://github.com/spec-kitty/doc-kitty/packages).
+the repository's [Packages page](https://github.com/open-kitty/doc-kitty/packages).
 
-**Last verified by an org owner:** 2026-12-12, by the Architect (#466). The
+**Last verified by an org owner:** 2026-12-12, by the Architect (#466), for
+`@spec-kitty/doc-toolkit`. Not yet verified for `@open-kitty/doc-toolkit`. The
 same day, the release workflow's `visibility` job read the setting back as
 public on its own
 ([rehearsal run](https://github.com/spec-kitty/doc-kitty/actions/runs/48987572371),
@@ -117,7 +120,7 @@ guide and the install page.
 1. **Bump the version.** Set `version` in `src/package.json`. Under `0.x`, use
    the minor number for breaking changes and the patch number for everything else.
    The version also appears in two places that CI checks against it. Update the
-   `pnpm add @spec-kitty/doc-toolkit@<version>` lines in
+   `pnpm add @open-kitty/doc-toolkit@<version>` lines in
    `docs/guides/consumer-setup.md` and `example/docs/guides/install.md`. The
    generated example pages (glossary, Gherkin features) need no regeneration: a
    stamp's `by` names the version that last changed a page's content, so a
@@ -152,8 +155,8 @@ guide and the install page.
    `GITHUB_TOKEN`. A prerelease version (one with a `-`, e.g. `0.2.0-rc.1`)
    publishes under the `next` dist-tag so `latest` never moves to it.
 7. **Verify** on the repository's
-   [Packages page](https://github.com/spec-kitty/doc-kitty/packages) (or with an
-   authenticated `npm view @spec-kitty/doc-toolkit@<version>` against the GitHub
+   [Packages page](https://github.com/open-kitty/doc-kitty/packages) (or with an
+   authenticated `npm view @open-kitty/doc-toolkit@<version>` against the GitHub
    Packages registry), then create the GitHub release for the tag with the
    CHANGELOG section as its notes.
 8. **Check the visibility.** Read the `visibility` job of the release run. If it

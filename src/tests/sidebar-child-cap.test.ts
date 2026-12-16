@@ -382,8 +382,8 @@ describe('relabelling and icons skip the capped entry', () => {
 });
 
 describe('the package export (FR-009)', () => {
-  it('serves the cap API at @spec-kitty/doc-toolkit/child-cap', async () => {
-    const api = await import('@spec-kitty/doc-toolkit/child-cap');
+  it('serves the cap API at @open-kitty/doc-toolkit/child-cap', async () => {
+    const api = await import('@open-kitty/doc-toolkit/child-cap');
     expect(api.resolveChildCap({ section: 7 })).toBe(7);
     expect(api.cappedChildHidden(8, 7)).toBe(true);
     expect(api.DEFAULT_CHILD_CAP).toBe(50);

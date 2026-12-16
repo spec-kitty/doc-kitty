@@ -519,15 +519,15 @@ export interface DocKittyOptions {
  * the current-entry reveal right after it, so the entry is in view before the
  * sidebar is first painted (FR-004). Paths are
  * package-export specifiers so a consuming site resolves the `.astro` carriers
- * from the `@spec-kitty/doc-toolkit` workspace dependency.
+ * from the `@open-kitty/doc-toolkit` workspace dependency.
  */
 const carriers: NonNullable<StarlightUserConfig['components']> = {
-  Head: '@spec-kitty/doc-toolkit/components/Head.astro',
-  PageTitle: '@spec-kitty/doc-toolkit/components/PageTitle.astro',
-  MarkdownContent: '@spec-kitty/doc-toolkit/components/MarkdownContent.astro',
-  Footer: '@spec-kitty/doc-toolkit/components/Footer.astro',
-  Header: '@spec-kitty/doc-toolkit/components/Header.astro',
-  Sidebar: '@spec-kitty/doc-toolkit/components/Sidebar.astro',
+  Head: '@open-kitty/doc-toolkit/components/Head.astro',
+  PageTitle: '@open-kitty/doc-toolkit/components/PageTitle.astro',
+  MarkdownContent: '@open-kitty/doc-toolkit/components/MarkdownContent.astro',
+  Footer: '@open-kitty/doc-toolkit/components/Footer.astro',
+  Header: '@open-kitty/doc-toolkit/components/Header.astro',
+  Sidebar: '@open-kitty/doc-toolkit/components/Sidebar.astro',
 };
 
 /**

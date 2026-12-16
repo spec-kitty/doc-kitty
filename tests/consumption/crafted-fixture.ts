@@ -30,7 +30,7 @@ import { pinToolkitIntegrity } from './scripts/pin-toolkit-integrity.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)); // tests/consumption
 export const REPO_ROOT = path.resolve(HERE, '..', '..');
-export const SRC_DIR = path.join(REPO_ROOT, 'src'); // the @spec-kitty/doc-toolkit package
+export const SRC_DIR = path.join(REPO_ROOT, 'src'); // the @open-kitty/doc-toolkit package
 export const FIXTURE_DIR = path.join(HERE, 'consumer-fixture');
 
 /** Run a command, capturing combined stdout+stderr. */

@@ -131,7 +131,7 @@ pages then have no sidebar entry at all. The module is TypeScript, so run the
 generator with a TypeScript-aware runner such as `tsx`, or inside the Astro build:
 
 ```ts
-import { cappedChildHidden, resolveChildCap } from '@spec-kitty/doc-toolkit/child-cap';
+import { cappedChildHidden, resolveChildCap } from '@open-kitty/doc-toolkit/child-cap';
 
 // The hub's published pages and sub-folders one level down.
 const count = publishedChildren.length;

@@ -28,8 +28,10 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   rmSync,
   statSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
@@ -218,6 +220,8 @@ let baseDir = '';
 let mergeBaseSha = '';
 /** The merge-base toolkit's version: a release PR bumps it, and the stamps differ only by it. */
 let baseVersion = '';
+/** The merge-base toolkit's package name: differs from HEAD's only in a rename PR. */
+let baseName = '';
 let withDir = '';
 const headConfig = { original: '' };
 let withConfig = '';
@@ -252,9 +256,25 @@ function craftBaseFixture(root: string, sha: string): string {
   if (archive.status !== 0) throw new Error(`git archive failed: ${archive.stderr}`);
   const dir = craftFixtureCopy(root, 'base-fixture');
   useNoopImageService(dir);
-  baseVersion = JSON.parse(readFileSync(path.join(extractDir, 'src', 'package.json'), 'utf8')).version;
+  const basePkg = JSON.parse(readFileSync(path.join(extractDir, 'src', 'package.json'), 'utf8'));
+  baseVersion = basePkg.version;
+  baseName = basePkg.name;
   packToolkit(dir, path.join(extractDir, 'src'));
   return dir;
+}
+
+/**
+ * The merge-base toolkit resolves its injected routes by its OWN package name. When a PR
+ * renames the package (0.8.2 moved it from `@spec-kitty/doc-toolkit` to
+ * `@open-kitty/doc-toolkit`), the copy installs it under the new name, so also link the
+ * old name to the same install. The copy's sources, pages and lockfile stay as they are.
+ */
+function linkBasePackageName(fixtureDir: string): void {
+  const headName = JSON.parse(readFileSync(path.join(SRC_DIR, 'package.json'), 'utf8')).name as string;
+  if (!baseName || baseName === headName) return;
+  const link = path.join(fixtureDir, 'node_modules', ...baseName.split('/'));
+  mkdirSync(path.dirname(link), { recursive: true });
+  symlinkSync(realpathSync(path.join(fixtureDir, 'node_modules', ...headName.split('/'))), link, 'dir');
 }
 
 describe('opt-in openapi option — consumption proof (FR-010, SC-004, FR-007)', () => {
@@ -270,6 +290,7 @@ describe('opt-in openapi option — consumption proof (FR-010, SC-004, FR-007)',
     baseDir = craftBaseFixture(craftRoot, mergeBaseSha);
     const base = installFixture(baseDir);
     if (base.status !== 0) throw new Error(`merge-base fixture install failed:\n${base.output}`);
+    linkBasePackageName(baseDir);
   }, 900_000);
 
   afterAll(() => {

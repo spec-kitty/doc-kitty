@@ -17,7 +17,7 @@
  * seam suites assert over without listing them here.
  */
 import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 import starlightOpenAPI from 'starlight-openapi';
 
 const { openapi = null, ...options } = {

@@ -75,8 +75,8 @@ your site.
 ```ts
 // src/theme/index.ts  (a consumer theme, component in the site)
 import { fileURLToPath } from 'node:url';
-import { specKittyTheme } from '@spec-kitty/doc-toolkit/themes/spec-kitty/index.ts';
-import type { DocKittyOptions } from '@spec-kitty/doc-toolkit/config';
+import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.ts';
+import type { DocKittyOptions } from '@open-kitty/doc-toolkit/config';
 
 type DocKittyTheme = NonNullable<DocKittyOptions['theme']>;
 

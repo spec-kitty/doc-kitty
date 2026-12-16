@@ -9,7 +9,7 @@
  *
  * Mount as `src/pages/api/bibliography.json.ts`:
  *
- *   import { bibliographyRoute } from '@spec-kitty/doc-toolkit/routes';
+ *   import { bibliographyRoute } from '@open-kitty/doc-toolkit/routes';
  *   export const GET = bibliographyRoute();
  */
 import type { APIRoute } from 'astro';

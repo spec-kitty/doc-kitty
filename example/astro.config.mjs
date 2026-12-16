@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 import starlightOpenAPI from 'starlight-openapi';
-import { specKittyTheme } from '@spec-kitty/doc-toolkit/themes/spec-kitty/index.ts';
+import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.ts';
 
 // GitHub Pages: set these to your repo. For a project page the site is
 // https://<owner>.github.io and the base is /<repo>. For a user/org page or a

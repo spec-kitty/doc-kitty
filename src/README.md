@@ -1,4 +1,4 @@
-# `@spec-kitty/doc-toolkit`
+# `@open-kitty/doc-toolkit`
 
 The reusable core of DocKitty. A **library** (not a runnable site) that a docs
 repository installs or copies in. See the runnable
@@ -54,5 +54,5 @@ src/
 ## Tests
 
 ```sh
-pnpm --filter @spec-kitty/doc-toolkit test
+pnpm --filter @open-kitty/doc-toolkit test
 ```

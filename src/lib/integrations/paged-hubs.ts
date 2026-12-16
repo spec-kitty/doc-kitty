@@ -6,7 +6,7 @@
  */
 
 /** The injected route's entrypoint, a package export so a consuming site resolves it. */
-export const PAGED_HUB_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/paged-hub';
+export const PAGED_HUB_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/paged-hub';
 
 /** The injected route pattern: listing page N (2 and up) of the hub at `hub`. */
 export const PAGED_HUB_PATTERN = '/[...hub]/page/[page]';

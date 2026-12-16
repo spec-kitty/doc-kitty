@@ -1,17 +1,17 @@
 {
-  "name": "@spec-kitty/doc-toolkit",
-  "version": "0.8.1",
+  "name": "@open-kitty/doc-toolkit",
+  "version": "0.8.2",
   "description": "Reusable Astro + Starlight toolkit for DocKitty — a documentation convention based on Common Docs: schema, README-as-index loader, and rss/llms.txt/agent-API route handlers.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/spec-kitty/doc-kitty.git",
+    "url": "git+https://github.com/open-kitty/doc-kitty.git",
     "directory": "src"
   },
   "homepage": "https://spec-kitty.github.io/doc-kitty/",
   "bugs": {
-    "url": "https://github.com/spec-kitty/doc-kitty/issues"
+    "url": "https://github.com/open-kitty/doc-kitty/issues"
   },
   "keywords": [
     "astro",

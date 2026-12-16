@@ -2,7 +2,7 @@
  * The toolkit's Starlight route-data middleware (T022; research R5/R7).
  *
  * Registered by `defineDocKittyIntegrations` as the package-export specifier
- * `@spec-kitty/doc-toolkit/route-middleware`, ahead of any middleware the
+ * `@open-kitty/doc-toolkit/route-middleware`, ahead of any middleware the
  * consumer lists under `starlight.routeMiddleware` (C-004: the consumer runs
  * after and has the last word). For each Starlight page it:
  *

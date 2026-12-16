@@ -51,7 +51,7 @@ function injected(n: number, hubExtra: string): unknown[] {
 describe('the paged hub listing route (T017)', () => {
   it('is injected, prerendered, when a hub is paged', () => {
     expect(injected(5, 'sidebar_child_cap: 2\nhub_page_size: 2\n')).toEqual([
-      { pattern: '/[...hub]/page/[page]', entrypoint: '@spec-kitty/doc-toolkit/routes/paged-hub', prerender: true },
+      { pattern: '/[...hub]/page/[page]', entrypoint: '@open-kitty/doc-toolkit/routes/paged-hub', prerender: true },
     ]);
   });
 
@@ -67,7 +67,7 @@ describe('the paged hub listing route (T017)', () => {
 
   it('exports the entrypoint to an existing route file', () => {
     const pkg = JSON.parse(readFileSync(path.join(SRC, 'package.json'), 'utf8')) as { exports: Record<string, string> };
-    const target = pkg.exports[PAGED_HUB_ENTRYPOINT.replace('@spec-kitty/doc-toolkit', '.')];
+    const target = pkg.exports[PAGED_HUB_ENTRYPOINT.replace('@open-kitty/doc-toolkit', '.')];
     expect(target).toBe('./lib/routes/paged-hub.astro');
     expect(existsSync(path.join(SRC, target!))).toBe(true);
     expect(PAGED_HUB_ROUTE.entrypoint).toBe(PAGED_HUB_ENTRYPOINT);

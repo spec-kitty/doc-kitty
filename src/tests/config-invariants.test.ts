@@ -149,7 +149,7 @@ describe('defineDocKittyIntegrations components map (seam 3)', () => {
       (i) => typeof i === 'object' && i !== null && '__starlightConfig' in i,
     ) as unknown as { __starlightConfig: { components?: Record<string, unknown> } };
     expect(componentsOf(starlightEntry).Header).toBe(
-      '@spec-kitty/doc-toolkit/components/Header.astro',
+      '@open-kitty/doc-toolkit/components/Header.astro',
     );
   });
 
@@ -163,7 +163,7 @@ describe('defineDocKittyIntegrations components map (seam 3)', () => {
       (i) => typeof i === 'object' && i !== null && '__starlightConfig' in i,
     ) as unknown as { __starlightConfig: { components?: Record<string, unknown> } };
     expect(componentsOf(starlightEntry).Sidebar).toBe(
-      '@spec-kitty/doc-toolkit/components/Sidebar.astro',
+      '@open-kitty/doc-toolkit/components/Sidebar.astro',
     );
   });
 });
@@ -342,7 +342,7 @@ describe('defineDocKittyIntegrations gherkin opt-in seam (ADR-0046)', () => {
       expect.objectContaining({ pattern: '/api/content-graph.json', prerender: true }),
     ]);
     // The entrypoint is a package specifier a consuming site resolves, not a file path.
-    const subpath = injected[0].entrypoint.replace('@spec-kitty/doc-toolkit/', './');
+    const subpath = injected[0].entrypoint.replace('@open-kitty/doc-toolkit/', './');
     expect(exportsMap[subpath]).toBe('./lib/routes/content-graph-injected.ts');
   });
 

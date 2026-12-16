@@ -18,7 +18,7 @@ const DRAFT_PAGE = 'adr/template/index.html';
 const NESTED_INDEX = 'guides/authoring/index.html';
 const LINK_GATE = path.join(REPO_ROOT, 'src/scripts/assert-no-broken-links.mjs');
 const BIBLIOGRAPHY = {
-  'src/pages/api/bibliography.json.ts': "import { bibliographyRoute } from '@spec-kitty/doc-toolkit/routes';\nexport const GET = bibliographyRoute();\n",
+  'src/pages/api/bibliography.json.ts': "import { bibliographyRoute } from '@open-kitty/doc-toolkit/routes';\nexport const GET = bibliographyRoute();\n",
 };
 const REPOSITORY = { provider: 'gitlab', repo: 'acme/docs', branch: 'main', siteDir: 'site' };
 /** What FR-001 names. The fixture needs its bibliography mounted, and has no scenarios. */

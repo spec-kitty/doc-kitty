@@ -1,7 +1,7 @@
 /**
  * The open-packs corpus (#330, SC-002, NFR-001): every pack of
  * spec-kitty-open-packs at the pinned commit reads with no error, in under 5 s in
- * total. Run by `pnpm --filter @spec-kitty/doc-toolkit test:packs-corpus` with
+ * total. Run by `pnpm --filter @open-kitty/doc-toolkit test:packs-corpus` with
  * `DK_OPEN_PACKS_DIR` pointing at a checkout of the pinned commit; CI fetches it
  * (`.github/workflows/ci.yml`, code-quality). It FAILS without the checkout,
  * never skips: the proof must not pass by not running.

@@ -25,7 +25,7 @@ This repository is both the **toolkit** and its own **worked example**.
 
 | Path            | What it is                                                                                     |
 | --------------- | ---------------------------------------------------------------------------------------------- |
-| [`src/`](./src)         | The **toolkit** (`@spec-kitty/doc-toolkit`) — a library you install or copy into a docs repo. Exports the Starlight config preset, the metadata schema + README-as-index loader, the `rss` / `llms.txt` / agent-index route handlers, and builder scripts + tests. |
+| [`src/`](./src)         | The **toolkit** (`@open-kitty/doc-toolkit`) — a library you install or copy into a docs repo. Exports the Starlight config preset, the metadata schema + README-as-index loader, the `rss` / `llms.txt` / agent-index route handlers, and builder scripts + tests. |
 | [`example/`](./example) | A **minimal docsite** that consumes the toolkit and deploys to GitHub Pages. Start here to see the convention in practice; its README has installation instructions. |
 | [`docs/`](./docs)       | Documentation **about the toolkit itself**, written in the convention it describes — see [the spec](./docs/context/convention.md). (Not the deliverable docsite.) |
 | [`agents/`](./agents)   | Minimal **agent skills** (scaffold / write / find / convert), mirroring and extending the Common Docs skills. To be recast as Spec Kitty charter/doctrine later. |
@@ -41,7 +41,7 @@ first-class — it drives navigation, the RSS feed, and the agent-API. See
 
 ## Install the published toolkit
 
-`@spec-kitty/doc-toolkit` is published to the **GitHub Packages** npm registry
+`@open-kitty/doc-toolkit` is published to the **GitHub Packages** npm registry
 (`npm.pkg.github.com`), not the public npm registry. The package is **public**
 there, but GitHub Packages never serves a package anonymously, so installing it
 needs a GitHub token with the `read:packages` scope. Any such token works: you
@@ -51,12 +51,12 @@ which would also cover pull requests from forks (they get no repository secrets)
 That has **not been verified yet**; until it is, keep a `read:packages` PAT secret
 as the fallback. See
 [Package visibility](./docs/ops/releasing.md#package-visibility) for the status.
-Map the `@spec-kitty` scope to the registry in a
+Map the `@open-kitty` scope to the registry in a
 project-root `.npmrc` (no secret — commit it):
 
 ```ini
 # .npmrc  (project root)
-@spec-kitty:registry=https://npm.pkg.github.com
+@open-kitty:registry=https://npm.pkg.github.com
 ```
 
 Put the token in your **user-level** `~/.npmrc`, not the project file — pnpm does
@@ -70,7 +70,7 @@ ignored and the install fails with `401`:
 
 ```sh
 export GITHUB_TOKEN=ghp_your_read_packages_token
-pnpm add @spec-kitty/doc-toolkit astro @astrojs/starlight @astrojs/sitemap
+pnpm add @open-kitty/doc-toolkit astro @astrojs/starlight @astrojs/sitemap
 ```
 
 The full install → configure → theme → build path is in

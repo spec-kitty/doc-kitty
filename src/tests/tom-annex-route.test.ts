@@ -170,7 +170,7 @@ describe('tomAnnexIntegration mounts the route only for a classified site (WP03 
       'security/audit.md': page('tom_classification:\n  - measure: events-logging\n'),
     });
     expect(injected).toEqual([
-      { pattern: '/api/tom-annex.json', entrypoint: '@spec-kitty/doc-toolkit/routes/tom-annex-injected', prerender: true },
+      { pattern: '/api/tom-annex.json', entrypoint: '@open-kitty/doc-toolkit/routes/tom-annex-injected', prerender: true },
     ]);
     expect(plugins).toHaveLength(1);
     // The route gets the site root, so the stamp's digest does not depend on the build's working directory.

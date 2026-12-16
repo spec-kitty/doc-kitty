@@ -14,7 +14,7 @@ import { generateManifestSource } from '../lib/manifest.js';
 import { resolveTheme } from '../lib/theme.js';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PRINT_LAYER_PATH = '@spec-kitty/doc-toolkit/components/print/PrintLayer.astro';
+const PRINT_LAYER_PATH = '@open-kitty/doc-toolkit/components/print/PrintLayer.astro';
 
 describe('resolvePrintLayer', () => {
   it('is off by default', () => {

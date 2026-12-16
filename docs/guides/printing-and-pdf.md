@@ -83,7 +83,7 @@ There are two limits to know about:
 
 ## Change how a page prints
 
-The print rules live in `@spec-kitty/doc-toolkit/styles/print.css`. A theme
+The print rules live in `@open-kitty/doc-toolkit/styles/print.css`. A theme
 overrides them with a later sheet in its `customCss`, as it overrides any other
 rule ([ADR-0008](../adr/0008-swappable-theme-layer.md)).
 

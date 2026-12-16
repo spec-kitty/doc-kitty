@@ -9,7 +9,7 @@
  *      `export ... from`, so no module graph exists to regress.
  *   2. A compile proof: a scratch project (written on the fly, not committed —
  *      its node_modules member is a machine-specific symlink) that imports
- *      ONLY types from `@spec-kitty/doc-toolkit/contract` through the real
+ *      ONLY types from `@open-kitty/doc-toolkit/contract` through the real
  *      `package.json` exports entry passes `tsc --noEmit` outside Astro. If a
  *      future edit adds an Astro-coupled import to contract.ts, this fails CI
  *      on the spot, in the toolkit lane, instead of surfacing in the mcp
@@ -44,17 +44,17 @@ describe('contract module purity (WP01/T001)', () => {
     ).toBeNull();
   });
 
-  it('a types-only import from "@spec-kitty/doc-toolkit/contract" compiles under plain tsc, outside Astro', () => {
+  it('a types-only import from "@open-kitty/doc-toolkit/contract" compiles under plain tsc, outside Astro', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'contract-import-proof-'));
     scratchDirs.push(dir);
     writeFileSync(
       path.join(dir, 'package.json'),
       JSON.stringify({ name: 'contract-import-proof', private: true, type: 'module' }, null, 2),
     );
-    // Satisfy the `@spec-kitty/doc-toolkit/contract` specifier through the
+    // Satisfy the `@open-kitty/doc-toolkit/contract` specifier through the
     // package's REAL exports map — no tsconfig path alias, so the proof reports
     // on the wiring a published consumer gets.
-    const scope = path.join(dir, 'node_modules', '@spec-kitty');
+    const scope = path.join(dir, 'node_modules', '@open-kitty');
     mkdirSync(scope, { recursive: true });
     symlinkSync(SRC_ROOT, path.join(scope, 'doc-toolkit'), 'dir');
     writeFileSync(
@@ -67,7 +67,7 @@ describe('contract module purity (WP01/T001)', () => {
         '  McpWiringPointer,',
         '  ScenarioIndex,',
         '  SectionRecord,',
-        "} from '@spec-kitty/doc-toolkit/contract';",
+        "} from '@open-kitty/doc-toolkit/contract';",
         '',
         'export function buildIdOf(index: AgentIndex): string {',
         '  return index.buildId;',

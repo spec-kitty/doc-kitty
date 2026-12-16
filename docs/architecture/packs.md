@@ -329,7 +329,7 @@ Slice 2 (#330) built the reader and the registry. Pages are not generated yet.
 - A `packs-corpus` test project reads every spec-kitty-open-packs pack at a
   pinned commit in CI. At that commit all 19 packs read, and every manifest
   verifies. Run it with `DK_OPEN_PACKS_DIR=<checkout> pnpm --filter
-  @spec-kitty/doc-toolkit test:packs-corpus`. The script sets `DK_PACKS_CORPUS=1`
+  @open-kitty/doc-toolkit test:packs-corpus`. The script sets `DK_PACKS_CORPUS=1`
   with POSIX shell syntax; in a Windows shell, set both variables first and run
   `vitest run --project packs-corpus` from `src/`.
 

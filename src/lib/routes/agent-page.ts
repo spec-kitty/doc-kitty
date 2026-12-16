@@ -13,7 +13,7 @@
  *
  * Mount as `src/pages/api/pages/[...slug].json.ts`:
  *
- *   import { agentPageRoute } from '@spec-kitty/doc-toolkit/routes';
+ *   import { agentPageRoute } from '@open-kitty/doc-toolkit/routes';
  *   const route = agentPageRoute();
  *   export const getStaticPaths = route.getStaticPaths;
  *   export const GET = route.GET;

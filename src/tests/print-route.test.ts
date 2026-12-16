@@ -26,7 +26,7 @@ describe('printRouteIntegration', () => {
       updateConfig: () => {},
     } as never);
     expect(routes).toEqual([
-      { pattern: PRINT_ROUTE_PATTERN, entrypoint: '@spec-kitty/doc-toolkit/routes/print-injected', prerender: true },
+      { pattern: PRINT_ROUTE_PATTERN, entrypoint: '@open-kitty/doc-toolkit/routes/print-injected', prerender: true },
     ]);
     const filter = composeSitemapPredicates(() => true);
     expect(filter('https://x.org/doc-kitty/print/architecture/')).toBe(false);

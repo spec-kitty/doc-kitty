@@ -1,7 +1,7 @@
 # DocKitty — Example Site
 
 A minimal, deployable docsite built with
-[`@spec-kitty/doc-toolkit`](../src). Use it as the starting point for your own
+[`@open-kitty/doc-toolkit`](../src). Use it as the starting point for your own
 documentation, or just to see the [convention](../docs/conventions) in action.
 
 ## Installation
@@ -20,7 +20,7 @@ pnpm --filter example dev
 2. Depend on the toolkit — either publish/install it:
 
    ```sh
-   pnpm add -D @spec-kitty/doc-toolkit
+   pnpm add -D @open-kitty/doc-toolkit
    ```
 
    or vendor `src/` from this repo as a local workspace package.

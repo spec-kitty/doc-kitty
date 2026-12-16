@@ -6,7 +6,7 @@ import type { IndexBasenameOption } from '../metadata.js';
 export const CONTENT_GRAPH_MODULE_ID = 'virtual:doc-kitty/content-graph';
 
 /** The injected route's entrypoint, a package export so a consuming site resolves it. */
-const CONTENT_GRAPH_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/content-graph-injected';
+const CONTENT_GRAPH_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/content-graph-injected';
 
 /**
  * Inject `/api/content-graph.json` (#176, FR-010) on every site, so no adopter adds

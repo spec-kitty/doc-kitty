@@ -5,7 +5,7 @@
  *
  * Mount as `src/pages/api/index.json.ts`:
  *
- *   import { agentIndexRoute } from '@spec-kitty/doc-toolkit/routes';
+ *   import { agentIndexRoute } from '@open-kitty/doc-toolkit/routes';
  *   export const GET = agentIndexRoute({ title: 'My Docs' });
  */
 import process from 'node:process';

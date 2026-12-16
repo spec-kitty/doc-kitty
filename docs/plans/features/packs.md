@@ -158,7 +158,7 @@ A strangler. Steps 2 and 3 are open-packs work and happen in one pull request
 after the upgrade.
 
 1. doc-kitty releases slices 2 and 3.
-2. open-packs upgrades `@spec-kitty/doc-toolkit` from 0.3.0 to that release, which
+2. open-packs upgrades `@open-kitty/doc-toolkit` from 0.3.0 to that release, which
    also brings four minor releases of other changes.
 3. The switch:
    - record the built site's URL list (sitemap) before the change;
@@ -196,7 +196,7 @@ open.
 
 | Repository | Item | Needed by |
 |---|---|---|
-| open-packs | **approved**: Upgrade `@spec-kitty/doc-toolkit` 0.3.0 to the packs release and make the switch (migration steps 2 and 3, including the CI, test and link changes). Filed as spec-kitty-open-packs#254 | Retiring the generator |
+| open-packs | **approved**: Upgrade `@open-kitty/doc-toolkit` 0.3.0 to the packs release and make the switch (migration steps 2 and 3, including the CI, test and link changes). Filed as spec-kitty-open-packs#254 | Retiring the generator |
 | open-packs | Decide on ADR 2026-07-18-2 and 2026-07-18-3 and the download checksum (migration step 4) | Retiring the generator |
 | open-packs | **approved**: Generate `pack-manifest.yaml` for every pack, org packs included, and regenerate `built-in`'s. Charter ADR-0042 (amended 2026-11-12) lets open-packs regenerate or drop a manifest, since the service generates one where a pack holds none; only `built-in`'s stale one conflicts. Committed manifests give doc-kitty, which reads files, a verified hash. Filed as spec-kitty-open-packs#255 | A verified hash and an exact inventory on every page |
 | spec-kitty-charter | **approved**: Publish the packs contract (`file-kinds.yaml`, schemas and classifier conformance cases) as a versioned release, so doc-kitty pins a release, not a commit (extends charter #45). Filed as spec-kitty-charter#559 | Slice 2: the conformance cases as data (transcribed by hand until then), and release pinning |

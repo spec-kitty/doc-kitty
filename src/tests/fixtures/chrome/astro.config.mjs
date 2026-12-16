@@ -14,8 +14,8 @@
  * base path matches `tests/a11y/serve-dist.mjs`, which mounts every dist under it.
  */
 import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
-import { specKittyTheme } from '@spec-kitty/doc-toolkit/themes/spec-kitty/index.ts';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
+import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.ts';
 
 const BASE = '/doc-kitty';
 const { site = 'https://spec-kitty.github.io', theme = specKittyTheme, ...options } = {

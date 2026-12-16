@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.22.0",
-  "description": "Clean-room consumer docsite that installs the PACKED @spec-kitty/doc-toolkit tarball (never the workspace symlink) to prove the published package builds a net-new site. Test resource — excluded from the toolkit tarball and the repo pnpm workspace.",
+  "description": "Clean-room consumer docsite that installs the PACKED @open-kitty/doc-toolkit tarball (never the workspace symlink) to prove the published package builds a net-new site. Test resource — excluded from the toolkit tarball and the repo pnpm workspace.",
   "scripts": {
     "build": "astro build",
     "typecheck": "astro check"
@@ -12,7 +12,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.3",
     "@astrojs/sitemap": "^3.7.4",
-    "@spec-kitty/doc-toolkit": "file:./toolkit.tgz",
+    "@open-kitty/doc-toolkit": "file:./toolkit.tgz",
     "astro": "^7.4.0"
   },
   "devDependencies": {
