@@ -51,7 +51,10 @@ renderer already finds a generated group's index by the attribute
    link with `attrs: { 'data-dk-group-index': '' }` that is the first item of a
    group is that group's index. The group's label becomes the link to it, the
    link is not listed again, and the group gets the chevron of ADR-0075. The
-   attribute is now part of the public contract.
+   attribute is now part of the public contract, and the toolkit exports its
+   name as `GROUP_INDEX_ATTR` from `@open-kitty/doc-toolkit/config`, so a
+   consumer writes `attrs: { [GROUP_INDEX_ATTR]: '' }` and a rename is a type
+   error, not a silent miss.
 2. **The mark is the opt-in.** A sidebar with at least one mark is rendered by
    the toolkit's sublist. A sidebar with none is rendered by Starlight, with
    the same bytes and CSS as before. This holds for `sidebar: [...]` and for
@@ -82,7 +85,8 @@ renderer already finds a generated group's index by the attribute
 ### Negative
 
 - An internal attribute becomes public, so it cannot be renamed without a
-  migration.
+  migration. The exported constant keeps a consumer who uses it from retyping
+  the string.
 - A marked link's own label is not shown in the sidebar. It still names the
   page in previous and next links.
 - An `autogenerate` item inside a consumer's group is not shaped, so the pages
@@ -106,5 +110,8 @@ renderer already finds a generated group's index by the attribute
 - **A wrapper or a new `sidebar` object form with `items` and options.** More
   surface than the need: the mark already exists in the renderer, and
   Starlight carries `attrs` for us.
+- **Tell consumers to type the attribute name** and keep the constant
+  internal. A misspelling is then silent: the sidebar is rendered by
+  Starlight, unmarked. Exporting `GROUP_INDEX_ATTR` costs one line.
 - **Leave it to each consumer to override `Sidebar`.** Every such site would
   copy Starlight's internals without the parity test that guards this copy.

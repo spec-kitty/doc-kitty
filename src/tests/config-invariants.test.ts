@@ -58,6 +58,7 @@ it('pins the runtime export list of ./config', async () => {
     'DIAGRAM_SENTINELS',
     'DK_DOCS_ROOT_ENV',
     'DK_INDEX_BASENAME_ENV',
+    'GROUP_INDEX_ATTR',
     'ROUTE_MIDDLEWARE',
     'ROUTE_SHAPING_MODULE_ID',
     'SCENARIO_INDEX_MODULE_ID',
