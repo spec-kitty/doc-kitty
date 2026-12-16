@@ -1,7 +1,7 @@
 ---
 title: "ADR-0091: A consumer-written sidebar can mark a group's index"
 description: In a sidebar the consumer writes, a marked first link makes its group's label the link to that page. An unmarked sidebar is still rendered exactly as written.
-doc_status: draft
+doc_status: active
 updated: 2026-12-16T00:00:00Z
 type: ADR
 kind: ADR
@@ -58,13 +58,16 @@ renderer already finds a generated group's index by the attribute
 2. **The mark is the opt-in.** A sidebar with at least one mark is rendered by
    the toolkit's sublist. A sidebar with none is rendered by Starlight, with
    the same bytes and CSS as before. This holds for `sidebar: [...]` and for
-   `starlight.sidebar`.
+   `starlight.sidebar`. A marked consumer sidebar turns the title-as-index
+   rendering on whatever `sidebar: { titleIsIndex: false }` says, because
+   shaping is off for a sidebar the consumer wrote.
 3. **Nothing is inferred and nothing is reshaped.** The toolkit does not guess
    an index from a folder, a label or an address. Order, labels, nesting and
    `collapsed` stay as written. The marked page need not be a folder's index,
    because a consumer's group need not be a folder.
 4. **A misplaced mark stops the build.** On an item that is not first in a
-   group, on a top-level item or on a group, the renderer would drop the mark
+   group, on a top-level item, on a group, on an `autogenerate` item or in its
+   `autogenerate.attrs`, the renderer would drop the mark
    silently. Config validation throws a `[dk-config]` error that names the
    item.
 5. **The group's `details` id comes from the index page's address** when the
