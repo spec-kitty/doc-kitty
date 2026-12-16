@@ -12,7 +12,7 @@
  *
  * The fixture is a minimal toolkit site (one index page, one guide page,
  * `gherkin: true`) written at test time into `example/.dk-test-gherkin-fence/`:
- * inside `example/` so `@spec-kitty/doc-toolkit`, `astro` and Starlight resolve
+ * inside `example/` so `@open-kitty/doc-toolkit`, `astro` and Starlight resolve
  * through `example/node_modules` exactly as for an adopter (a root outside the
  * repository trips Astro's out-of-root path handling). It has its own `dist/`
  * and content cache, so it never touches the shared `example/dist` or
@@ -59,7 +59,7 @@ const ASTRO_BIN = path.join(REPO_ROOT, 'example', 'node_modules', 'astro', 'bin'
 const FILES: Record<string, string> = {
   'astro.config.mjs': [
     "import { defineConfig } from 'astro/config';",
-    "import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';",
+    "import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';",
     '',
     'export default defineConfig({',
     "  integrations: defineDocKittyIntegrations({ title: 'Gherkin fence fixture', gherkin: { includeRoots: ['features'] } }),",
@@ -68,7 +68,7 @@ const FILES: Record<string, string> = {
   ].join('\n'),
   'src/content.config.ts': [
     "import { defineCollection } from 'astro:content';",
-    "import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';",
+    "import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';",
     '',
     'export const collections = {',
     "  docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }),",
@@ -77,7 +77,7 @@ const FILES: Record<string, string> = {
   ].join('\n'),
   // The agent page route (02 §Agent surface): its payload must expand includes.
   'src/pages/api/pages/[...slug].json.ts': [
-    "import { agentPageRoute } from '@spec-kitty/doc-toolkit/routes';",
+    "import { agentPageRoute } from '@open-kitty/doc-toolkit/routes';",
     'const route = agentPageRoute();',
     'export const getStaticPaths = route.getStaticPaths;',
     'export const GET = route.GET;',
@@ -215,7 +215,7 @@ describe('a malformed gherkin fence in a collection NOT on docKittyDocsLoader', 
   const plainGlobConfig = [
     "import { defineCollection } from 'astro:content';",
     "import { glob } from 'astro/loaders';",
-    "import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';",
+    "import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';",
     '',
     'export const collections = {',
     "  docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }),",

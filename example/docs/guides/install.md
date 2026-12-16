@@ -1,6 +1,6 @@
 ---
 title: Install the toolkit
-description: Install @spec-kitty/doc-toolkit from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.
+description: Install @open-kitty/doc-toolkit from GitHub Packages with its Astro 7 and Starlight 0.42 peers, wire it into a new site, and build it.
 doc_status: active
 updated: 2026-12-12T00:00:00Z
 type: Guide
@@ -14,7 +14,7 @@ related:
 # Install the toolkit
 
 This guide is for a project that **uses** DocKitty: you want your own
-documentation site built from the published `@spec-kitty/doc-toolkit` package.
+documentation site built from the published `@open-kitty/doc-toolkit` package.
 It covers release 0.4.0. Every step matches the consumption-test fixture that CI
 builds from the packed package on every change, and a test keeps this page in
 line with that fixture and with the package's declared requirements.
@@ -52,14 +52,14 @@ only to publish OpenAPI reference pages
 (see the consumer setup guide's render modes). The install command below
 leaves all three out.
 
-## 1. Point the `@spec-kitty` scope at GitHub Packages
+## 1. Point the `@open-kitty` scope at GitHub Packages
 
 Two `.npmrc` files, because pnpm expands `${GITHUB_TOKEN}` only in the
 user-level one. The project file holds no secret; commit it:
 
 ```ini
 # <project>/.npmrc — commit this
-@spec-kitty:registry=https://npm.pkg.github.com
+@open-kitty:registry=https://npm.pkg.github.com
 ```
 
 ```ini
@@ -68,7 +68,7 @@ user-level one. The project file holds no secret; commit it:
 ```
 
 In GitHub Actions, use `actions/setup-node` with
-`registry-url: https://npm.pkg.github.com` and `scope: '@spec-kitty'`, pass the
+`registry-url: https://npm.pkg.github.com` and `scope: '@open-kitty'`, pass the
 workflow token as `NODE_AUTH_TOKEN`, and grant `permissions: packages: read`.
 Because the package is public, that token is expected to be enough, which would
 also cover pull requests from forks (they get no repository secrets). This is
@@ -79,7 +79,7 @@ fallback. The status is recorded in the toolkit's
 ## 2. Install the toolkit and its peers
 
 ```sh
-pnpm add @spec-kitty/doc-toolkit@0.8.1 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3
+pnpm add @open-kitty/doc-toolkit@0.8.2 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3
 ```
 
 `@astrojs/sitemap` comes with the toolkit as a regular dependency, so you do
@@ -92,7 +92,7 @@ A `401 Unauthorized` usually means the `_authToken` line sits in the project
 
 ```js
 import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 
 const SITE = 'https://you.example.com';
 const BASE = '/docs'; // drop `base` when you deploy at the domain root
@@ -123,7 +123,7 @@ import {
   docKittyBibliographyLoader,
   docKittyToolsSchema,
   docKittyToolsLoader,
-} from '@spec-kitty/doc-toolkit/schema';
+} from '@open-kitty/doc-toolkit/schema';
 
 export const collections = {
   docs: defineCollection({

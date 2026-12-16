@@ -178,7 +178,7 @@ The message names the source: `process environment` or `env file`.
 ## If your site does not use the toolkit's docs loader
 
 Drafts are removed where the docs collection is loaded, by `docKittyDocsLoader`
-from `@spec-kitty/doc-toolkit/schema` (step 4 of
+from `@open-kitty/doc-toolkit/schema` (step 4 of
 [Consumer setup](./consumer-setup.md)). A site that loads its `docs` collection
 some other way is not filtered. With the setting off, such a build still writes
 its draft pages and ends with a warning:

@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const ENTRY =
-  /^( {2}'@spec-kitty\/doc-toolkit@file:toolkit\.tgz':\n {4}resolution: \{integrity: )(sha512-[A-Za-z0-9+/=]+)(, tarball: file:toolkit\.tgz\})$/gm;
+  /^( {2}'@open-kitty\/doc-toolkit@file:toolkit\.tgz':\n {4}resolution: \{integrity: )(sha512-[A-Za-z0-9+/=]+)(, tarball: file:toolkit\.tgz\})$/gm;
 
 /**
  * Rewrite `<fixtureDir>/pnpm-lock.yaml` so the toolkit entry carries the sha512
@@ -36,7 +36,7 @@ export function pinToolkitIntegrity(fixtureDir) {
   const matches = original.match(ENTRY) ?? [];
   if (matches.length !== 1) {
     throw new Error(
-      `expected exactly one '@spec-kitty/doc-toolkit@file:toolkit.tgz' resolution in ${lockPath}, found ${matches.length}`,
+      `expected exactly one '@open-kitty/doc-toolkit@file:toolkit.tgz' resolution in ${lockPath}, found ${matches.length}`,
     );
   }
   writeFileSync(lockPath, original.replace(ENTRY, `$1${integrity}$3`));

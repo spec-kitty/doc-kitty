@@ -445,7 +445,7 @@ describe('doc-kitty:gherkin injects the scenario index (#126)', () => {
     expect(ctx.injectRoute).toHaveBeenCalledTimes(1);
     expect(ctx.injectRoute).toHaveBeenCalledWith({
       pattern: '/api/scenarios.json',
-      entrypoint: '@spec-kitty/doc-toolkit/routes/scenario-index-injected',
+      entrypoint: '@open-kitty/doc-toolkit/routes/scenario-index-injected',
       prerender: true,
     });
     const plugin = ctx.updateConfig.mock.calls[0][0].vite.plugins[0];

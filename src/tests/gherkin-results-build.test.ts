@@ -35,13 +35,13 @@ const FIX = fileURLToPath(new URL('./fixtures/gherkin/results/', import.meta.url
 const doc = (title: string, body = '') => `---\ntitle: ${title}\ndescription: Fixture.\n---\n\n# ${title}\n\n${body}\n`;
 const FILES: Record<string, string> = {
   'astro.config.mjs': `import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 export default defineConfig({
   integrations: defineDocKittyIntegrations({ title: 'Results fixture', gherkin: { sources: ['features'], results: 'reports/cucumber.ndjson' } }),
 });
 `,
   'src/content.config.ts': `import { defineCollection } from 'astro:content';
-import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';
+import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';
 export const collections = { docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }) };
 `,
   'docs/guide.md': doc('Guide', '::gherkin{src="features/checkout.feature"}'),

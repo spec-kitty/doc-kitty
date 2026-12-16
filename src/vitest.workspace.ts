@@ -16,7 +16,7 @@ import { defineWorkspace } from 'vitest/config';
 //     never overlap each other (mirrors the previous blanket setting, now
 //     scoped to just the files that need it).
 //
-// `vitest run` (invoked by `pnpm test` → `pnpm --filter @spec-kitty/doc-toolkit
+// `vitest run` (invoked by `pnpm test` → `pnpm --filter @open-kitty/doc-toolkit
 // test`) picks up this workspace file automatically when present alongside
 // vitest.config.ts, and runs BOTH projects — so the full 884-test count is
 // unchanged, just redistributed across the two projects.
@@ -109,7 +109,7 @@ const BUILD_SUITES = [
 // commit, read from DK_OPEN_PACKS_DIR. It needs a checkout CI fetches, so it is
 // registered only when DK_PACKS_CORPUS=1, which `test:packs-corpus` sets: a plain
 // `vitest run` (and `pnpm test`) stays offline. CI runs
-// `pnpm --filter @spec-kitty/doc-toolkit test:packs-corpus` after the fetch.
+// `pnpm --filter @open-kitty/doc-toolkit test:packs-corpus` after the fetch.
 // The script sets the variable with POSIX shell syntax, as `build:a11y` does; in
 // a Windows shell, set DK_PACKS_CORPUS=1 and DK_OPEN_PACKS_DIR first, then run
 // `vitest run --project packs-corpus` from src/.

@@ -22,7 +22,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Loader, LoaderContext } from 'astro/loaders';
-import { readFragments, withUnreleased } from '@spec-kitty/doc-toolkit/scripts/changelog.mjs';
+import { readFragments, withUnreleased } from '@open-kitty/doc-toolkit/scripts/changelog.mjs';
 
 export const CHANGELOG_MARKER = '<!-- dk:repo-changelog -->';
 

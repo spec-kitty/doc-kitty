@@ -67,7 +67,7 @@ or as fabricated content. All seven codes:
 ## Publishing status
 
 Not published to any registry yet. The operator ruled on 2026-11-21 to publish
-it to GitHub Packages with `@spec-kitty/doc-toolkit`; that work is tracked in
+it to GitHub Packages with `@open-kitty/doc-toolkit`; that work is tracked in
 [#408](https://github.com/spec-kitty/doc-kitty/issues/408). The GitHub Packages
 npm registry requires a token even to install public packages. Until #408
 ships, the tarball form above is the only supported installation, and the

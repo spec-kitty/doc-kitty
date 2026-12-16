@@ -342,7 +342,7 @@ Three fields in `/api/*.json` come from the build, not from page frontmatter:
   [MCP server quickstart](../guides/mcp-server-quickstart.md#build-from-source)
   and its `title` says the server must be built from source.
 
-The shapes are published as types in `@spec-kitty/doc-toolkit/contract`; see
+The shapes are published as types in `@open-kitty/doc-toolkit/contract`; see
 [ADR-0073](../adr/0073-generic-mcp-server-over-published-artifacts.md).
 
 ## Planning metadata

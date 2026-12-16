@@ -1,4 +1,4 @@
-# Release — publish @spec-kitty/doc-toolkit (src/) to GitHub Packages on a version tag.
+# Release — publish @open-kitty/doc-toolkit (src/) to GitHub Packages on a version tag.
 #
 # Runbook: docs/ops/releasing.md. Tag convention matches the existing v0.1.0 tag:
 # `v<semver>`. Three jobs:
@@ -138,7 +138,7 @@ jobs:
       contents: read
       packages: write # publish to this repo's GitHub Packages registry
     steps:
-      # registry-url + scope writes an .npmrc that points @spec-kitty at GitHub
+      # registry-url + scope writes an .npmrc that points @open-kitty at GitHub
       # Packages and authenticates it from NODE_AUTH_TOKEN. The package.json inside
       # the tarball already carries publishConfig.registry, so the publish target
       # is pinned from both sides.
@@ -147,7 +147,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
-          scope: '@spec-kitty'
+          scope: '@open-kitty'
       - name: Download the verified tarball
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:

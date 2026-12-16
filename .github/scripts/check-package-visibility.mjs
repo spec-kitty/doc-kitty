@@ -29,7 +29,7 @@
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const ORG = 'spec-kitty';
+export const ORG = 'open-kitty';
 
 // Recorded intent (docs/ops/releasing.md, "Package visibility"). Only packages
 // with a recorded decision belong here. `doc-kitty-mcp` (#408) is not listed:

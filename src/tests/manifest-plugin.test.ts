@@ -30,9 +30,9 @@ describe('docKittyManifest theme.css module', () => {
 
 // gherkin-authoring-aids WP06 (FR-017): `Specification` is a base kind beside
 // `Hub`, on by default; a theme maps it to Default to opt out.
-const SPEC_LAYOUT = '@spec-kitty/doc-toolkit/layouts/Specification.astro';
-const HUB_LAYOUT = '@spec-kitty/doc-toolkit/layouts/Hub.astro';
-const DEFAULT_LAYOUT = '@spec-kitty/doc-toolkit/layouts/Default.astro';
+const SPEC_LAYOUT = '@open-kitty/doc-toolkit/layouts/Specification.astro';
+const HUB_LAYOUT = '@open-kitty/doc-toolkit/layouts/Hub.astro';
+const DEFAULT_LAYOUT = '@open-kitty/doc-toolkit/layouts/Default.astro';
 
 /** The `kind → import identifier` table and `identifier → specifier` imports. */
 function layoutTable(source: string): Record<string, string> {

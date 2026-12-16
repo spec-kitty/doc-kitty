@@ -16,7 +16,7 @@
  * never from slug arithmetic (research.md R4: the home page has slug "" and
  * maps to api/pages/home.json - naive slug joining provably 404s).
  */
-import type { AgentIndex, AgentPagePayload, ScenarioIndex } from '@spec-kitty/doc-toolkit/contract';
+import type { AgentIndex, AgentPagePayload, ScenarioIndex } from '@open-kitty/doc-toolkit/contract';
 import { MalformedCorpusError } from '../errors.js';
 
 /**

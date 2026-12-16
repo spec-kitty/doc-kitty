@@ -58,7 +58,7 @@ Import the renderer, and pass it as `renderer`. List one entry per version.
 ```js
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 import starlightOpenAPI from 'starlight-openapi';
 
 export default defineConfig({

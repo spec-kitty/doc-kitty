@@ -12,7 +12,7 @@ authors:
 # DocKitty Example
 
 A minimal, deployable docsite that renders a **DocKitty**
-`docs/` tree with [`@spec-kitty/doc-toolkit`](https://github.com/spec-kitty/doc-kitty).
+`docs/` tree with [`@open-kitty/doc-toolkit`](https://github.com/spec-kitty/doc-kitty).
 It exists to show the convention in practice and to prove the generated
 artifacts:
 

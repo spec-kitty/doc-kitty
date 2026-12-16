@@ -15,9 +15,9 @@
  *      `<fixture>/toolkit.tgz`.
  *   2. Install into the fixture in genuine isolation:
  *      `pnpm install --frozen-lockfile --ignore-workspace`, resolving
- *      `@spec-kitty/doc-toolkit` from `file:./toolkit.tgz`.
+ *      `@open-kitty/doc-toolkit` from `file:./toolkit.tgz`.
  *   3. Isolation assertions (contract C-0 / NFR-001, NON-FAKEABLE):
- *        - realpath(node_modules/@spec-kitty/doc-toolkit) is INSIDE the fixture,
+ *        - realpath(node_modules/@open-kitty/doc-toolkit) is INSIDE the fixture,
  *        - is NOT under the repo `src/`,
  *        - is NOT a symlink (the fully-resolved target is a concrete dir),
  *        - its package.json version === the version in src/package.json,
@@ -32,7 +32,7 @@
  *      read from an env file (into `dist-nodrafts/`, what a live deployment
  *      builds), so `assert-consumer-surfaces.mjs` can compare the two.
  *   5. Run the four tarball-portable gate scripts from the INSTALLED package
- *      (node_modules/@spec-kitty/doc-toolkit/scripts/*.mjs) against the
+ *      (node_modules/@open-kitty/doc-toolkit/scripts/*.mjs) against the
  *      fixture's docs/ and dist/.
  *   5b. Run `dockitty-adr-index` through the fixture's `node_modules/.bin`
  *      shim on a throwaway ADR tree (#464): --check on a stale index, and a
@@ -78,7 +78,7 @@ const NODRAFTS_DIST_DIR = path.join(FIXTURE_DIR, NODRAFTS_DIST_NAME);
 const NODRAFTS_ENV_FILE = path.join(FIXTURE_DIR, '.env.production.local');
 const DOCS_DIR = path.join(FIXTURE_DIR, 'docs');
 const BASELINE = path.join(FIXTURE_DIR, 'url-baseline.txt');
-const PKG_SCRIPTS = path.join(FIXTURE_DIR, 'node_modules', '@spec-kitty', 'doc-toolkit', 'scripts');
+const PKG_SCRIPTS = path.join(FIXTURE_DIR, 'node_modules', '@open-kitty', 'doc-toolkit', 'scripts');
 
 // MUST match `base` in the fixture's astro.config.mjs (INV-2).
 const BASE = '/consumer-fixture';
@@ -86,7 +86,7 @@ const BASE = '/consumer-fixture';
 // startup (before src/ is hidden in step 4) so a version bump never needs a
 // matching edit here.
 const EXPECTED_VERSION = JSON.parse(readFileSync(path.join(SRC_DIR, 'package.json'), 'utf8')).version;
-const TOOLKIT_MODULE = path.join(FIXTURE_DIR, 'node_modules', '@spec-kitty', 'doc-toolkit');
+const TOOLKIT_MODULE = path.join(FIXTURE_DIR, 'node_modules', '@open-kitty', 'doc-toolkit');
 
 // Optional peers of the toolkit that only the `openapi` option needs.
 const OPTIONAL_PEERS = ['starlight-openapi', '@astrojs/markdown-satteri'];
@@ -272,7 +272,7 @@ function install() {
 function assertIsolation() {
   log('Step 3/6: isolation assertions (contract C-0 / NFR-001)');
   if (!existsSync(TOOLKIT_MODULE)) {
-    die(`@spec-kitty/doc-toolkit is not installed at ${TOOLKIT_MODULE}`);
+    die(`@open-kitty/doc-toolkit is not installed at ${TOOLKIT_MODULE}`);
   }
   const resolved = realpathSync(TOOLKIT_MODULE);
   const fixtureReal = realpathSync(FIXTURE_DIR);
@@ -318,7 +318,7 @@ function assertIsolation() {
       '--include=*.mjs',
       '--include=*.js',
       '--include=*.md',
-      '(\\.\\./)+src(/|\'|")|@spec-kitty/doc-toolkit/src',
+      '(\\.\\./)+src(/|\'|")|@open-kitty/doc-toolkit/src',
       ...grepTargets,
     ],
     { cwd: REPO_ROOT, encoding: 'utf8' },

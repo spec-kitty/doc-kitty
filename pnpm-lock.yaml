@@ -63,7 +63,7 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.4
         version: 3.7.4
-      '@spec-kitty/doc-toolkit':
+      '@open-kitty/doc-toolkit':
         specifier: workspace:*
         version: link:../src
       astro:
@@ -89,7 +89,7 @@ importers:
         specifier: 2.4.0
         version: 2.4.0
     devDependencies:
-      '@spec-kitty/doc-toolkit':
+      '@open-kitty/doc-toolkit':
         specifier: workspace:*
         version: link:../src
       '@types/node':

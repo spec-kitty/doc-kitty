@@ -49,7 +49,7 @@ test('200 without a visibility field → warning, not ok', () => {
 test('releasing.md records the same visibility the script checks', () => {
   const doc = readFileSync(new URL('../../docs/ops/releasing.md', import.meta.url), 'utf8');
   for (const [name, visibility] of Object.entries(PACKAGES)) {
-    assert.match(doc, new RegExp(`\\| \`@spec-kitty/${name}\` \\| \\*\\*${visibility}\\*\\*`));
+    assert.match(doc, new RegExp(`\\| \`@open-kitty/${name}\` \\| \\*\\*${visibility}\\*\\*`));
   }
 });
 

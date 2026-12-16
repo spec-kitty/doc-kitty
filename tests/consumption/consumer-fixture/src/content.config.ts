@@ -6,7 +6,7 @@ import {
   docKittyBibliographyLoader,
   docKittyToolsSchema,
   docKittyToolsLoader,
-} from '@spec-kitty/doc-toolkit/schema';
+} from '@open-kitty/doc-toolkit/schema';
 
 // The `docs` collection Starlight expects plus the two citation-catalog data
 // collections (ADR-0018), wired from the toolkit's public `/schema` export —

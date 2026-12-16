@@ -1,12 +1,27 @@
 # Changelog
 
-All notable changes to `@spec-kitty/doc-toolkit` are recorded here. The format
+All notable changes to `@open-kitty/doc-toolkit` (published as
+`@spec-kitty/doc-toolkit` up to 0.8.1) are recorded here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 <!-- Unreleased entries live in docs/changelog/unreleased/ as one file per change and are written here at release time. Do not add entries here. -->
+
+## [0.8.2] — 2026-12-16
+
+### Changed
+
+- **The package is now `@open-kitty/doc-toolkit`.** The repository moved from the
+  `spec-kitty` GitHub organisation to `open-kitty`, and GitHub Packages ties an
+  npm scope to the organisation that owns it, so the toolkit is published under
+  the new scope from this release on. The code is the same as 0.8.1. To upgrade,
+  point the `@open-kitty` scope at `https://npm.pkg.github.com` in your `.npmrc`,
+  replace `@spec-kitty/doc-toolkit` with `@open-kitty/doc-toolkit` in
+  `package.json` and in every import and asset path (for example
+  `@open-kitty/doc-toolkit/config`), and reinstall. Releases up to 0.8.1 stay
+  under the old name.
 
 ## [0.8.1] — 2026-12-13
 

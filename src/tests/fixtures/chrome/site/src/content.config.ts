@@ -6,7 +6,7 @@ import {
   docKittyDocsSchema,
   docKittyToolsLoader,
   docKittyToolsSchema,
-} from '@spec-kitty/doc-toolkit/schema';
+} from '@open-kitty/doc-toolkit/schema';
 
 export const collections = {
   docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }),

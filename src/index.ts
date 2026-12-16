@@ -1,4 +1,4 @@
-/** Public API for `@spec-kitty/doc-toolkit`. */
+/** Public API for `@open-kitty/doc-toolkit`. */
 
 // Config preset
 export { defineDocKittyIntegrations } from './lib/config.js';

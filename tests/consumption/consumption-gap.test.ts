@@ -61,7 +61,7 @@ import { checkOkfBundle } from '../../src/lib/okf-export/conformance.mjs';
 
 // ── repository layout (derived from this file's location) ────────────────────
 const TOOLKIT_PKG = JSON.parse(readFileSync(path.join(SRC_DIR, 'package.json'), 'utf8'));
-const TOOLKIT_NAME: string = TOOLKIT_PKG.name; // '@spec-kitty/doc-toolkit'
+const TOOLKIT_NAME: string = TOOLKIT_PKG.name; // '@open-kitty/doc-toolkit'
 
 // Static-import module kinds that MUST fail closed when absent (contract C-2).
 const STATIC_KINDS = ['.ts', '.astro', '.css'];
@@ -153,7 +153,7 @@ function fixtureStaticImports(): Map<string, number> {
 
 interface GapCandidate {
   subpath: string; // e.g. 'routes'
-  specifier: string; // e.g. '@spec-kitty/doc-toolkit/routes'
+  specifier: string; // e.g. '@open-kitty/doc-toolkit/routes'
   file: string; // package-relative, e.g. 'lib/routes/index.ts'
   importerCount: number;
 }

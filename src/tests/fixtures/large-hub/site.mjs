@@ -118,7 +118,7 @@ export function siteFiles({
     : '';
   const files = {
     'astro.config.mjs': `import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 export default defineConfig({
   site: 'https://example.test',
   base: '${BASE}',
@@ -126,7 +126,7 @@ export default defineConfig({
 });
 `,
     'src/content.config.ts': `import { defineCollection } from 'astro:content';
-import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';
+import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';
 export const collections = { docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }) };
 `,
     'docs/_meta/sections.yaml': `version: 1
@@ -143,7 +143,7 @@ ${missions ? '  - id: missions\n    label: Missions\n    order: 20\n' : ''}  - i
           'src/content.config.ts': `import { defineCollection } from 'astro:content';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { i18nSchema } from '@astrojs/starlight/schema';
-import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';
+import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';
 export const collections = {
   docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }),
   i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),

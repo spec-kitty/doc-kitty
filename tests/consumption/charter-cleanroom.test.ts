@@ -9,8 +9,8 @@
  * a charter with NO Spec Kitty on PATH. The guard is PRECISE, not a substring grep: the
  * toolkit legitimately SHIPS a self-contained `spec-kitty` BRAND theme
  * (`themes/spec-kitty/**`, `specKittyTheme`, the wordmark "Spec Kitty"), and — since the
- * package itself now ships UNDER the `@spec-kitty` scope as `@spec-kitty/doc-toolkit`
- * (ADR-0043) — its OWN self-reference (the package name + its subpath exports) is a
+ * package itself shipped under the `@spec-kitty` scope up to 0.8.1 and now ships as
+ * `@open-kitty/doc-toolkit` (ADR-0043) — its OWN self-reference (the package name + its subpath exports) is a
  * self-import, not runtime coupling, and is exempt. A naive `grep spec-kitty` would
  * false-positive on all of those, forcing a weakened or fake guard. So the guard matches
  * import/require STATEMENT forms whose specifier is a NON-self spec-kitty PACKAGE, plus
@@ -60,13 +60,13 @@ const IMPORT_FORMS: RegExp[] = [
 ];
 const DOCTRINE = /\bDoctrineService\b/;
 
-// The toolkit ships UNDER the `@spec-kitty` npm scope as `@spec-kitty/doc-toolkit`
-// (ADR-0043). Its OWN self-reference — the package name and the subpath exports that
+// The toolkit ships as `@open-kitty/doc-toolkit` (`@spec-kitty/doc-toolkit` up to 0.8.1,
+// ADR-0043). Its OWN self-reference — the package name and the subpath exports that
 // resolve in a consumer's `node_modules` — is a self-import, NOT Spec Kitty *runtime*
 // coupling, so it is exempt. Every OTHER `@spec-kitty/*` package (e.g. `@spec-kitty/core`),
 // a differently-named look-alike (`@spec-kitty/doc-toolkit-internals`), bare `spec-kitty`,
 // and the `DoctrineService` symbol remain forbidden.
-const SELF_PKG = '@spec-kitty/doc-toolkit';
+const SELF_PKG = '@open-kitty/doc-toolkit';
 const isSelfRef = (spec: string): boolean =>
   spec === SELF_PKG || spec.startsWith(`${SELF_PKG}/`);
 
@@ -154,7 +154,7 @@ describe('T025 — the packed tarball carries ZERO Spec Kitty coupling (NFR-001)
   it('the guard BITES: every forbidden form is caught, the brand theme is not', () => {
     // Forbidden couplings — MUST be flagged (the guard is not vacuous). This includes
     // every `@spec-kitty/*` package that is NOT the toolkit itself, and a look-alike
-    // that merely shares the `@spec-kitty/doc-toolkit` prefix (ADR-0043).
+    // that merely shares the old `@spec-kitty/doc-toolkit` prefix (ADR-0043).
     for (const planted of [
       `import { DoctrineService } from 'spec-kitty';`,
       `import 'spec-kitty/runtime';`,
@@ -166,15 +166,15 @@ describe('T025 — the packed tarball carries ZERO Spec Kitty coupling (NFR-001)
       expect(scanText(planted), `should flag: ${planted}`).not.toEqual([]);
     }
     // Legitimate brand-theme + prose + the toolkit's OWN self-reference — MUST stay
-    // clean (the guard is precise; the package ships under @spec-kitty, ADR-0043).
+    // clean (the guard is precise; the package ships as @open-kitty/doc-toolkit, ADR-0043).
     for (const benign of [
-      `import { specKittyTheme } from '@spec-kitty/doc-toolkit/themes/spec-kitty';`,
-      `import toolkit from '@spec-kitty/doc-toolkit';`,
+      `import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty';`,
+      `import toolkit from '@open-kitty/doc-toolkit';`,
       "// Self-contained (no `@spec-kitty/*` runtime).",
       `const { wordmark = 'Spec Kitty' } = Astro.props;`,
       `background: url('/themes/spec-kitty/assets/logo.svg');`,
       "* references `@spec-kitty/*`, a CDN, or the spec-kitty-design repo",
-      `import { resolveGovernance } from '@spec-kitty/doc-toolkit/schema';`,
+      `import { resolveGovernance } from '@open-kitty/doc-toolkit/schema';`,
     ]) {
       expect(scanText(benign), `should NOT flag: ${benign}`).toEqual([]);
     }

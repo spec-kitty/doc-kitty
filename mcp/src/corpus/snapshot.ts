@@ -23,7 +23,7 @@
  *
  * Transport lives in the adapters; shape guards live in source.ts.
  */
-import type { AgentIndex, AgentPagePayload, ScenarioIndex } from '@spec-kitty/doc-toolkit/contract';
+import type { AgentIndex, AgentPagePayload, ScenarioIndex } from '@open-kitty/doc-toolkit/contract';
 import {
   BuildIdentityMismatchError,
   MalformedCorpusError,

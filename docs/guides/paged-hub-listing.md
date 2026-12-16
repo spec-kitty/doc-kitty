@@ -241,7 +241,7 @@ browsers compute it. It changes only when the toolkit changes those styles.
 
 ## For tools: the paging API
 
-`@spec-kitty/doc-toolkit/child-cap` exports the rules the build uses, so a page
+`@open-kitty/doc-toolkit/child-cap` exports the rules the build uses, so a page
 generator or a tool can predict a hub's listing pages exactly:
 
 | Export | What it does |

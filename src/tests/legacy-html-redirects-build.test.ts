@@ -52,7 +52,7 @@ function files(
     'astro.config.mjs': [
       "import { defineConfig } from 'astro/config';",
       "import sitemap from '@astrojs/sitemap';",
-      "import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';",
+      "import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';",
       '',
       'export default defineConfig({',
       "  site: 'https://docs.example.test',",
@@ -72,19 +72,19 @@ function files(
     ].join('\n'),
     'src/content.config.ts': [
       "import { defineCollection } from 'astro:content';",
-      "import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';",
+      "import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';",
       'export const collections = {',
       "  docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }),",
       '};',
       '',
     ].join('\n'),
     'src/pages/llms.txt.ts': [
-      "import { llmsTxtRoute } from '@spec-kitty/doc-toolkit/routes';",
+      "import { llmsTxtRoute } from '@open-kitty/doc-toolkit/routes';",
       "export const GET = llmsTxtRoute({ title: 'Legacy fixture', description: 'Fixture.' });",
       '',
     ].join('\n'),
     'src/pages/api/index.json.ts': [
-      "import { agentIndexRoute } from '@spec-kitty/doc-toolkit/routes';",
+      "import { agentIndexRoute } from '@open-kitty/doc-toolkit/routes';",
       "export const GET = agentIndexRoute({ title: 'Legacy fixture' });",
       '',
     ].join('\n'),

@@ -52,7 +52,7 @@ open-packs ships it.
 ## Repository conventions
 
 - Package manager: **pnpm** (via `corepack enable`).
-- The toolkit source is `src/` (`@spec-kitty/doc-toolkit`); the runnable site
+- The toolkit source is `src/` (`@open-kitty/doc-toolkit`); the runnable site
   is `example/`.
 - Follow the convention when editing any `docs/` tree: `README.md` is the
   section index and carries frontmatter. The required frontmatter fields are

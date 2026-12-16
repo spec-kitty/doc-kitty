@@ -25,7 +25,7 @@
     "@modelcontextprotocol/server": "2.4.0"
   },
   "devDependencies": {
-    "@spec-kitty/doc-toolkit": "workspace:*",
+    "@open-kitty/doc-toolkit": "workspace:*",
     "@types/node": "^24.13.3",
     "typescript": "^5.9.3",
     "vitest": "^2.1.0"

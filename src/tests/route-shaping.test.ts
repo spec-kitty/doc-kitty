@@ -866,7 +866,7 @@ describe('integration wiring (T022, C-004)', () => {
 
   it('registers the Sidebar carrier that ships it (ADR-0063)', () => {
     const components = starlightOf(defineDocKittyIntegrations({ title: 'Docs' })).components ?? {};
-    expect(components.Sidebar).toBe('@spec-kitty/doc-toolkit/components/Sidebar.astro');
+    expect(components.Sidebar).toBe('@open-kitty/doc-toolkit/components/Sidebar.astro');
     const carrier = readFileSync(new URL('../components/Sidebar.astro', import.meta.url), 'utf8');
     expect(carrier).toContain("import { REVEAL_CURRENT_SCRIPT } from '../lib/route-shaping.js'");
     expect(carrier).toMatch(/<script is:inline[^>]*data-dk-sidebar-reveal[^>]*set:html=\{REVEAL_CURRENT_SCRIPT\}/);

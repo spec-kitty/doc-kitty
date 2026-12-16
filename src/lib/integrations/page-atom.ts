@@ -5,7 +5,7 @@ import type { AstroIntegration } from 'astro';
 export const PAGE_ATOM_MODULE_ID = 'virtual:doc-kitty/page-atom';
 
 /** The injected route's entrypoint, a package export so a consuming site resolves it. */
-const PAGE_ATOM_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/page-atom-injected';
+const PAGE_ATOM_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/page-atom-injected';
 
 /**
  * Inject `/api/pages/[...slug].atom.xml` on every site that sets `site`, unless `pageFormats.atom` is

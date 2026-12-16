@@ -157,7 +157,7 @@ export function gherkinIntegration(
 export const SCENARIO_INDEX_MODULE_ID = 'virtual:doc-kitty/gherkin-scenario-index';
 
 /** The injected route's entrypoint, a package export so a consuming site resolves it. */
-const SCENARIO_INDEX_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/scenario-index-injected';
+const SCENARIO_INDEX_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/scenario-index-injected';
 
 /** Page extensions Astro treats as an endpoint file. */
 const ENDPOINT_EXTENSIONS = ['ts', 'js', 'mts', 'mjs', 'cts', 'cjs', 'tsx', 'jsx'];

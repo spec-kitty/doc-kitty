@@ -11,4 +11,4 @@ kind: Hub
 # Changelog
 
 - [Release history](/changelog/releases/) — every release of
-  `@spec-kitty/doc-toolkit`, rendered from the repository's `CHANGELOG.md`.
+  `@open-kitty/doc-toolkit`, rendered from the repository's `CHANGELOG.md`.

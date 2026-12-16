@@ -3,7 +3,7 @@
  * C-004): who produced a page, when its content last changed, and a hash of that
  * content. Owns the stamp shape and its detection; the pure instant/actor rules
  * live in `vocabulary-core.mjs`. This module imports `src/package.json` (the
- * published `@spec-kitty/doc-toolkit` manifest — never the repo root manifest),
+ * published `@open-kitty/doc-toolkit` manifest — never the repo root manifest),
  * so it is not part of the fs-free core.
  *
  * @module generator-stamp

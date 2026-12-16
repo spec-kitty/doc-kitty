@@ -61,7 +61,7 @@ const OPENAPI_STYLESHEET = 'starlight-openapi/styles';
  * DocKitty's own OpenAPI chrome styles. Added to `customCss` only when the option is
  * set, so a site without it ships the same CSS as before (SC-004).
  */
-export const OPENAPI_CHROME_SHEET = '@spec-kitty/doc-toolkit/styles/dk-openapi.css';
+export const OPENAPI_CHROME_SHEET = '@open-kitty/doc-toolkit/styles/dk-openapi.css';
 
 /** Mirrors `DESCRIPTION_MAX` in `schema.ts` (which cannot be imported at render time). */
 const DESCRIPTION_MAX = 180;

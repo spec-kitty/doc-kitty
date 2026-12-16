@@ -49,7 +49,7 @@ function files(variant: Variant): Record<string, string> {
   const optIn = variant === 'optout' ? '' : ', tomAnnex: true';
   return {
     'astro.config.mjs': `import { defineConfig } from 'astro/config';
-import { defineDocKittyIntegrations } from '@spec-kitty/doc-toolkit/config';
+import { defineDocKittyIntegrations } from '@open-kitty/doc-toolkit/config';
 export default defineConfig({
   site: '${SITE_URL}',
   base: '${BASE}',
@@ -57,10 +57,10 @@ export default defineConfig({
 });
 `,
     'src/content.config.ts': `import { defineCollection } from 'astro:content';
-import { docKittyDocsLoader, docKittyDocsSchema } from '@spec-kitty/doc-toolkit/schema';
+import { docKittyDocsLoader, docKittyDocsSchema } from '@open-kitty/doc-toolkit/schema';
 export const collections = { docs: defineCollection({ loader: docKittyDocsLoader({ base: 'docs' }), schema: docKittyDocsSchema() }) };
 `,
-    'src/pages/api/index.json.ts': `import { agentIndexRoute } from '@spec-kitty/doc-toolkit/routes';
+    'src/pages/api/index.json.ts': `import { agentIndexRoute } from '@open-kitty/doc-toolkit/routes';
 export const GET = agentIndexRoute({ title: 'Evidence fixture' });
 `,
     'docs/README.md': page(meta('Evidence fixture', 'Hub'), '# Evidence fixture'),
