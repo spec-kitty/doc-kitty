@@ -17,10 +17,21 @@ export function marksGroupIndex(sidebar: unknown, where: string): boolean {
     if (!Array.isArray(items)) return;
     items.forEach((item, position) => {
       if (typeof item !== 'object' || item === null) return;
-      const { attrs, items: children, label } = item as { attrs?: unknown; items?: unknown; label?: unknown };
+      const { attrs, items: children, label, autogenerate } = item as {
+        attrs?: unknown;
+        items?: unknown;
+        label?: unknown;
+        autogenerate?: unknown;
+      };
       const here = `${at}[${position}]`;
+      // An `autogenerate` item is a group whose links Starlight makes: a mark on it, or in
+      // its `attrs`, would land on the group or on every generated link.
+      const generatedAttrs = typeof autogenerate === 'object' && autogenerate !== null ? (autogenerate as { attrs?: unknown }).attrs : undefined;
+      if (typeof generatedAttrs === 'object' && generatedAttrs !== null && GROUP_INDEX_ATTR in generatedAttrs) {
+        throw new Error(`[dk-config] ${here}.autogenerate.attrs: "${GROUP_INDEX_ATTR}" would mark every generated link, not one group index`);
+      }
       if (typeof attrs === 'object' && attrs !== null && GROUP_INDEX_ATTR in attrs) {
-        if (Array.isArray(children)) {
+        if (Array.isArray(children) || (typeof autogenerate === 'object' && autogenerate !== null)) {
           throw new Error(`[dk-config] ${here}: "${GROUP_INDEX_ATTR}" marks a link, not a group`);
         }
         if (!inGroup || position !== 0) {
