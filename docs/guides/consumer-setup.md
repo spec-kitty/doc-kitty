@@ -1091,7 +1091,8 @@ hub: { pageSize: 25 },
 `collapsed`, `titleIsIndex`, `childCap` and `cappedLabel` shape the sidebar the toolkit generates. A
 sidebar you write yourself, through `sidebar: [...]` or `starlight.sidebar`, is
 not reshaped: its groups, labels and order stay as you wrote them, and its
-groups render with Starlight's plain toggle.
+groups render with Starlight's plain toggle, unless you mark a group index
+([below](#a-group-index-in-a-sidebar-you-write)).
 
 ### A group index in a sidebar you write
 

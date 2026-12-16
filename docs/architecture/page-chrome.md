@@ -2,7 +2,7 @@
 title: Page chrome
 description: How the toolkit detects the surfaces a site serves, renders its own sidebar only on opt-in, places a hub's blocks after its cards, and shares one disclosure control.
 doc_status: active
-updated: 2026-11-06T00:00:00Z
+updated: 2026-12-16T00:00:00Z
 type: Architecture
 kind: Explanation
 authors:
@@ -54,7 +54,9 @@ features can't come through route data: a group label that is a link, and an
 icon on a group. In Starlight 0.42.6 a group's label is escaped text, and only
 a link has `attrs`.
 
-So a site that opts in, with `sidebar.titleIsIndex` or any authored icon, gets
+So a site that opts in, with `sidebar.titleIsIndex`, any authored icon, or a
+group-index mark in a sidebar it wrote
+([ADR-0091](../adr/0091-group-index-in-a-consumer-written-sidebar.md)), gets
 a DocKitty sublist. `SidebarSublist.astro` is a copy of Starlight's component
 with the same markup and the same layered styles, plus the two extras. The
 copy renders inside Starlight's own persister, so the restore points and scroll
