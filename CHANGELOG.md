@@ -22,6 +22,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `package.json` and in every import and asset path (for example
   `@open-kitty/doc-toolkit/config`), and reinstall. Releases up to 0.8.1 stay
   under the old name.
+- **Open Kitty Community is the copyright holder.** Before, `LICENSE` and
+  `NOTICE` (in the repository and in the published `src/` package) named
+  Spec Kitty, Inc. Now they name Open Kitty Community, because Spec Kitty, Inc.
+  is shutting down and the Open Kitty community takes the project over. The
+  licence stays MIT, the Common Docs and third-party notices are unchanged, and
+  contributors keep the copyright in their own contributions.
 
 ## [0.8.1] — 2026-12-13
 
