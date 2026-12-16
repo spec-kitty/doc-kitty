@@ -3,10 +3,7 @@
  * kept out of the `.astro` file. Starlight's `utils/` is not exported, so
  * `groupHasCurrent` stands in for its `sidebarGroupHasCurrent`.
  */
-import type { SidebarEntry } from '../../lib/route-shaping.js';
-
-/** The marker `shapeSidebar` puts on a group's index link. Never reaches the output. */
-const GROUP_INDEX_ATTR = 'data-dk-group-index';
+import { GROUP_INDEX_ATTR, type SidebarEntry } from '../../lib/route-shaping.js';
 
 type Link = Extract<SidebarEntry, { type: 'link' }>;
 type Group = Extract<SidebarEntry, { type: 'group' }>;
@@ -63,10 +60,15 @@ export interface TitleAsIndexGroup {
   id: string;
 }
 
-/** The title-as-index reading of a group, or null when it takes Starlight's plain toggle. */
+/**
+ * The title-as-index reading of a group, or null when it takes Starlight's plain toggle.
+ * A generated group is named by its directory. A group the consumer wrote has none
+ * (ADR-0091), so it is named by its index page's address, which no two groups share
+ * unless the consumer lists that page twice.
+ */
 export function asTitleIndexGroup(group: Group): TitleAsIndexGroup | null {
   const [first, ...rest] = group.entries;
+  if (first?.type !== 'link' || !(GROUP_INDEX_ATTR in first.attrs)) return null;
   const dir = extrasOf(group).dkDir;
-  if (first?.type !== 'link' || !(GROUP_INDEX_ATTR in first.attrs) || dir === undefined) return null;
-  return { index: first, rest, id: groupElementId(dir) };
+  return { index: first, rest, id: groupElementId(dir ?? `at${first.href}`) };
 }

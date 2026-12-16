@@ -251,6 +251,14 @@ function normaliseBase(base: string | undefined): string {
 }
 
 /**
+ * The attribute that marks a group's index link. `shapeSidebar` puts it on a generated
+ * group's index when the renderer asks (`annotate`), and a sidebar the consumer wrote
+ * may carry it on a group's first link (ADR-0091). The renderer reads it and never
+ * writes it out.
+ */
+export const GROUP_INDEX_ATTR = 'data-dk-group-index';
+
+/**
  * Shape a resolved sidebar tree (T020).
  *
  * For every group that corresponds to a directory:
@@ -445,7 +453,7 @@ export function shapeSidebar(
     const entries = ordered.map((c) =>
       // The capped entry shares the index link's href but is not the group's index.
       annotate && isIndex(c) && c.entry.type === 'link' && !isCappedEntry(c.entry)
-        ? { ...c.entry, attrs: { ...c.entry.attrs, 'data-dk-group-index': '' } }
+        ? { ...c.entry, attrs: { ...c.entry.attrs, [GROUP_INDEX_ATTR]: '' } }
         : c.entry,
     );
     return {
@@ -496,7 +504,7 @@ export function decorateSidebarIcons(
       const { dkDir } = entry as SidebarEntry & { dkDir?: string };
       return withIcon({ ...entry, entries: entry.entries.map(decorate) }, dkDir === undefined ? undefined : groups.get(dkDir));
     }
-    if ('data-dk-group-index' in entry.attrs || isCappedEntry(entry)) return entry;
+    if (GROUP_INDEX_ATTR in entry.attrs || isCappedEntry(entry)) return entry;
     const slug = slugOfHref(entry.href, base);
     return withIcon(entry, slug === undefined ? undefined : links.get(slug));
   };
