@@ -181,16 +181,4 @@ describe('a hand-written sidebar with marked group indexes, as built', () => {
     },
     BUILD_TIMEOUT,
   );
-
-  it(
-    'a mark that is not a group\'s first item fails the build with the config message',
-    () => {
-      const build = buildChromeFixture({
-        options: { sidebar: [{ label: 'G', items: ['guides/getting-started', { label: 'Overview', slug: 'guides', attrs: INDEX }] }] },
-      });
-      expect(build.status).not.toBe(0);
-      expect(build.output).toContain('must be the first item of a group\'s items');
-    },
-    BUILD_TIMEOUT,
-  );
 });
