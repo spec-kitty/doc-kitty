@@ -180,6 +180,18 @@ describe('chromeOptions()', () => {
     expect(chromeOptions()).toEqual(DEFAULTS);
   });
 
+  it('reads a group-index mark from the sidebar Starlight renders (ADR-0091)', () => {
+    const marked = [{ label: 'G', items: [{ label: 'Overview', link: '/g/', attrs: { 'data-dk-group-index': '' } }] }];
+    const unmarked = [{ label: 'G', items: [{ label: 'Overview', link: '/g/' }] }];
+    define({ sidebar: marked });
+    expect(chromeOptions().sidebar.titleIsIndex).toBe(true);
+    define({ starlight: { sidebar: marked } });
+    expect(chromeOptions().sidebar.titleIsIndex).toBe(true);
+    // The `starlight.sidebar` override is what renders, so it decides.
+    define({ sidebar: marked, starlight: { sidebar: unmarked } });
+    expect(chromeOptions().sidebar.titleIsIndex).toBe(false);
+  });
+
   it('round-trips every option from defineDocKittyIntegrations', () => {
     define({
       sidebar: { collapsed: false, titleIsIndex: true },

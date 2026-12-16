@@ -194,8 +194,7 @@ function splitSidebarOption(sidebar: DocKittyOptions['sidebar']): {
       indexLabel: undefined,
       childCap: undefined,
       cappedLabel: undefined,
-      // ADR-0091: a sidebar the consumer wrote says which link is a group's index.
-      chrome: marksGroupIndex(sidebar, 'sidebar') ? { titleIsIndex: true } : {},
+      chrome: {},
     };
   }
   if (typeof sidebar !== 'object' || sidebar === null) {
@@ -717,8 +716,10 @@ export function defineDocKittyIntegrations(options: DocKittyOptions) {
   const { starlightSidebar: sidebar, indexLabel, childCap, cappedLabel, chrome: sidebarChrome } =
     splitSidebarOption(sidebarOption);
   const { pageSize } = parseHubOption(hubOption);
-  // The `starlight` escape hatch can carry the consumer's sidebar too (ADR-0091).
-  const sidebarChromeInput: ChromeSidebarInput = marksGroupIndex(overrides?.sidebar, 'starlight.sidebar')
+  // ADR-0091: a sidebar the consumer wrote says which link is a group's index. Read the one
+  // Starlight renders: the `starlight.sidebar` escape hatch wins over the `sidebar` array.
+  const writtenSidebar = overrides?.sidebar !== undefined ? { sidebar: overrides.sidebar, where: 'starlight.sidebar' } : { sidebar, where: 'sidebar' };
+  const sidebarChromeInput: ChromeSidebarInput = marksGroupIndex(writtenSidebar.sidebar, writtenSidebar.where)
     ? { ...sidebarChrome, titleIsIndex: true }
     : sidebarChrome;
 
