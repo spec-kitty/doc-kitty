@@ -2,7 +2,7 @@
 title: Consumer setup — build a docsite from the published toolkit
 description: The install → configure → theme → build path for a net-new adopter, using only the published @open-kitty/doc-toolkit surface.
 doc_status: active
-updated: 2026-12-13T00:00:00Z
+updated: 2026-12-16T00:00:00Z
 type: Guide
 kind: How-To
 tags: [adoption, setup, consumer, theming, release]
@@ -1090,8 +1090,45 @@ hub: { pageSize: 25 },
 
 `collapsed`, `titleIsIndex`, `childCap` and `cappedLabel` shape the sidebar the toolkit generates. A
 sidebar you write yourself, through `sidebar: [...]` or `starlight.sidebar`, is
-not reshaped. With `titleIsIndex` on, its groups render with the plain
-toggle. Starlight keeps its own group behaviour there.
+not reshaped: its groups, labels and order stay as you wrote them, and its
+groups render with Starlight's plain toggle.
+
+### A group index in a sidebar you write
+
+In a sidebar you write yourself, a group's label can link to the group's index
+page too. Put the index page first in the group's `items` and mark it with
+`attrs: { 'data-dk-group-index': '' }`:
+
+```ts
+sidebar: [
+  {
+    label: 'Handbook',
+    items: [
+      { label: 'Overview', slug: 'handbook', attrs: { 'data-dk-group-index': '' } },
+      'handbook/method',
+      {
+        label: 'Sources',
+        items: [
+          { label: 'About the sources', slug: 'context/sources', attrs: { 'data-dk-group-index': '' } },
+          'context/founding-brief',
+        ],
+      },
+    ],
+  },
+],
+```
+
+The label "Handbook" then opens the `handbook` page, that page is not listed
+again below it, and a separate chevron opens and closes the group, as with
+`titleIsIndex`. The marked page need not be a folder's index: a group is what
+you say it is. Nothing else in your sidebar changes. A group with no marked
+item keeps the plain toggle, and previous and next links still pass through
+the index page, with the label you gave the item.
+
+The mark is read only on the first item of a group. On any other item, on a
+top-level item or on a group, the build stops with a `[dk-config]` message that
+names the item. See
+[ADR-0091](../adr/0091-group-index-in-a-consumer-written-sidebar.md).
 
 ### Sidebar icons
 

@@ -88,6 +88,7 @@ import { writePublication } from './openapi/publication.js';
 import { normaliseOpenApiOptions, type OpenApiOptions } from './openapi/options.mjs';
 import { resolvePacksOptions } from './packs/options.mjs';
 import { isChildCap } from './child-cap.js';
+import { marksGroupIndex } from './consumer-sidebar.js';
 import { materialiseOpenApiSpecs, composeSitemapPredicates, unregisterSitemapPredicate } from './openapi/materialise.mjs';
 // The sitemap seams of the plan's parallel-edit registry (`sitemapPredicates`
 // and `composeSitemapPredicates`) live in materialise.mjs, dependency-light, so
@@ -193,7 +194,8 @@ function splitSidebarOption(sidebar: DocKittyOptions['sidebar']): {
       indexLabel: undefined,
       childCap: undefined,
       cappedLabel: undefined,
-      chrome: {},
+      // ADR-0091: a sidebar the consumer wrote says which link is a group's index.
+      chrome: marksGroupIndex(sidebar, 'sidebar') ? { titleIsIndex: true } : {},
     };
   }
   if (typeof sidebar !== 'object' || sidebar === null) {
@@ -253,7 +255,9 @@ export interface DocKittyOptions {
   social?: StarlightUserConfig['social'];
   /**
    * Sidebar config. An ARRAY is a Starlight sidebar written by the consumer and
-   * is used as written (never reshaped). Omit it to let Starlight autogenerate
+   * is used as written (never reshaped). In it, a group's first link marked with
+   * `attrs: { 'data-dk-group-index': '' }` is shown as the group's label, linking
+   * to that page (ADR-0091). Omit it to let Starlight autogenerate
    * from the tree. An OBJECT configures the generated sidebar instead:
    * `indexLabel` sets the label of a group's index entry that repeats the group
    * label (#161) and wins over the `dockitty.sidebar.indexLabel` UI string
@@ -713,11 +717,15 @@ export function defineDocKittyIntegrations(options: DocKittyOptions) {
   const { starlightSidebar: sidebar, indexLabel, childCap, cappedLabel, chrome: sidebarChrome } =
     splitSidebarOption(sidebarOption);
   const { pageSize } = parseHubOption(hubOption);
+  // The `starlight` escape hatch can carry the consumer's sidebar too (ADR-0091).
+  const sidebarChromeInput: ChromeSidebarInput = marksGroupIndex(overrides?.sidebar, 'starlight.sidebar')
+    ? { ...sidebarChrome, titleIsIndex: true }
+    : sidebarChrome;
 
   // The page-chrome options: validated EAGERLY, so a bad value throws before any hook
   // runs, and published for the carriers and routes, which must not import this
   // module. `chromeOptions()` is the one reader, and it owns the defaults.
-  const chromeInput = validateChromeOptions({ sidebar: sidebarChrome, metadataBlocks, footer, pageFormats, repository, printControl });
+  const chromeInput = validateChromeOptions({ sidebar: sidebarChromeInput, metadataBlocks, footer, pageFormats, repository, printControl });
   setInternalEnv(DK_CHROME_OPTIONS_ENV, JSON.stringify(chromeInput));
 
   // Opt-in gherkin seam (ADR-0046/0051): normalised + validated EAGERLY here, so a
