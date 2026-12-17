@@ -25,7 +25,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { CONTRACT_LOCK_FILE, VENDORED_CONTRACT_DIR, lockKeyProblem } from '../lib/packs/contract.mjs';
 
-export const CHARTER_REPOSITORY = 'https://github.com/spec-kitty/spec-kitty-charter';
+export const CHARTER_REPOSITORY = 'https://github.com/open-kitty/spec-kitty-charter';
 const CONTRACT_PATH = 'contracts/packs';
 
 /** The files a snapshot holds when it has no lock yet. */

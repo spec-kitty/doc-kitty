@@ -4,10 +4,10 @@
   "label": "Evidence index, not the contractual annex.",
   "notice": "Not legal advice: this index lists documentation that evidences each measure; the annex of a data processing agreement remains the parties' own document.",
   "generated": {
-    "by": "doc-kitty-tom-annex/0.7.1",
+    "by": "doc-kitty-tom-annex/0.8.3",
     "at": "2026-11-22T00:00:00Z",
-    "source_digest": "sha256:8d986840d173932f9b582699c6f614683bef0c1d3f82394987a80755398c8143",
-    "content_hash": "sha256:5edd5c42e809"
+    "source_digest": "sha256:ab1ce501ab3f8148a2c70e9410874d8a0b48adeb695760d5bc7b89f2d604e328",
+    "content_hash": "sha256:14ce5cc1d443"
   },
   "catalog": {
     "source": "the shipped default catalog",
@@ -30,7 +30,7 @@
           {
             "title": "Audit logging",
             "description": "How the example product records administrative actions, with the technical measures this page provides evidence for.",
-            "url": "https://spec-kitty.github.io/doc-kitty/architecture/audit-logging/",
+            "url": "https://open-kitty.github.io/doc-kitty/architecture/audit-logging/",
             "updated": "2026-11-22T00:00:00Z",
             "doc_status": "active",
             "verified": [],
@@ -53,7 +53,7 @@
           {
             "title": "Audit logging",
             "description": "How the example product records administrative actions, with the technical measures this page provides evidence for.",
-            "url": "https://spec-kitty.github.io/doc-kitty/architecture/audit-logging/",
+            "url": "https://open-kitty.github.io/doc-kitty/architecture/audit-logging/",
             "updated": "2026-11-22T00:00:00Z",
             "doc_status": "active",
             "verified": [],
@@ -78,7 +78,7 @@
           {
             "title": "Incident handling",
             "description": "How the example organisation handles an incident, written once for every product and classified as organisation-wide measures.",
-            "url": "https://spec-kitty.github.io/doc-kitty/context/incident-handling/",
+            "url": "https://open-kitty.github.io/doc-kitty/context/incident-handling/",
             "updated": "2026-11-22T00:00:00Z",
             "doc_status": "active",
             "verified": [],
@@ -105,7 +105,7 @@
           {
             "title": "Incident handling",
             "description": "How the example organisation handles an incident, written once for every product and classified as organisation-wide measures.",
-            "url": "https://spec-kitty.github.io/doc-kitty/context/incident-handling/",
+            "url": "https://open-kitty.github.io/doc-kitty/context/incident-handling/",
             "updated": "2026-11-22T00:00:00Z",
             "doc_status": "active",
             "verified": [],

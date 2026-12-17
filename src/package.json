@@ -9,7 +9,7 @@
     "url": "git+https://github.com/open-kitty/doc-kitty.git",
     "directory": "src"
   },
-  "homepage": "https://spec-kitty.github.io/doc-kitty/",
+  "homepage": "https://open-kitty.github.io/doc-kitty/",
   "bugs": {
     "url": "https://github.com/open-kitty/doc-kitty/issues"
   },

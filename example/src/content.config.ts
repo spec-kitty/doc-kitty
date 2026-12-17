@@ -25,8 +25,8 @@ export const collections = {
     loader: withRepoChangelog(docKittyDocsLoader({ base: 'docs' }), {
       changelogPath: fileURLToPath(new URL('../../CHANGELOG.md', import.meta.url)),
       entryId: 'changelog/releases',
-      repoBlobBase: 'https://github.com/spec-kitty/doc-kitty/blob/main/',
-      repoRawBase: 'https://raw.githubusercontent.com/spec-kitty/doc-kitty/main/',
+      repoBlobBase: 'https://github.com/open-kitty/doc-kitty/blob/main/',
+      repoRawBase: 'https://raw.githubusercontent.com/open-kitty/doc-kitty/main/',
       // Pending entries are fragments (ADR-0072), shown as [Unreleased].
       fragmentsDir: fileURLToPath(new URL('../../docs/changelog/unreleased', import.meta.url)),
     }),
