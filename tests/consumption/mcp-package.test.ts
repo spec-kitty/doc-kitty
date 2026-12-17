@@ -431,7 +431,7 @@ describe('mcp package clean-room consumption (WP06, NFR-003/C-002/US-3)', () => 
     // Assert the raw BUILT index (pre-rewrite), so the advertised URL is the
     // site's real baked base URL - exactly what a visiting agent would read.
     const buildFromSource =
-      'https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/mcp-server-quickstart.md#build-from-source';
+      'https://github.com/open-kitty/doc-kitty/blob/main/docs/guides/mcp-server-quickstart.md#build-from-source';
     expect(builtIndex._links.mcp).toEqual({
       href: buildFromSource,
       title: 'Doc-Kitty MCP server (not published yet: build it from source, see href)',

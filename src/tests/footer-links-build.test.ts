@@ -123,8 +123,8 @@ describe('the built example', () => {
   });
 
   it('FR-023: the example shows its source link', () => {
-    expect(sourceHref(read(dist, 'guides/getting-started/index.html'))).toBe('https://github.com/spec-kitty/doc-kitty/blob/main/example/docs/guides/getting-started.md');
-    expect(sourceHref(read(dist, 'guides/index.html'))).toBe('https://github.com/spec-kitty/doc-kitty/blob/main/example/docs/guides/README.md');
+    expect(sourceHref(read(dist, 'guides/getting-started/index.html'))).toBe('https://github.com/open-kitty/doc-kitty/blob/main/example/docs/guides/getting-started.md');
+    expect(sourceHref(read(dist, 'guides/index.html'))).toBe('https://github.com/open-kitty/doc-kitty/blob/main/example/docs/guides/README.md');
   });
 });
 
