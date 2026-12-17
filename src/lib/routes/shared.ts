@@ -149,8 +149,8 @@ export function mcpLaunchUsage(site: URL | undefined): string {
 
 /**
  * Where `links.mcp` sends a reader to get the server (#307). The
- * `@spec-kitty/doc-kitty-mcp` package is not published (`private: true`;
- * publishing is #408), so an `npm:` name would point at nothing installable.
+ * `@open-kitty/doc-kitty-mcp` package has not been published yet (publishing
+ * is #408), so an `npm:` name would point at nothing installable.
  * Until it ships, both surfaces point here: the build-from-source steps in the
  * MCP quickstart. #408 swaps this for the registry form.
  */

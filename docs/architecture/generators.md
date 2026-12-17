@@ -65,7 +65,7 @@ short endpoint file. This page expands the surfaces the
   that is advisory rather than emitted content. A site that passes
   `links: { mcp: true }` to `agentIndexRoute` (and `llmsTxtRoute` for the
   one-line human-facing mention) advertises in `/api/index.json` (`_links.mcp`)
-  and `llms.txt` how to launch the generic `@spec-kitty/doc-kitty-mcp` server
+  and `llms.txt` how to launch the generic `@open-kitty/doc-kitty-mcp` server
   over the agent-API artifacts above. The package is not published yet, so
   both surfaces say so and point at the build-from-source steps in the
   [MCP server quickstart](../guides/mcp-server-quickstart.md#build-from-source)

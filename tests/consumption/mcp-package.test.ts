@@ -1,6 +1,6 @@
 /**
  * mcp-package.test.ts - clean-room consumption proof for the PACKED
- * `@spec-kitty/doc-kitty-mcp` tarball (mission doc-kitty-mcp-server WP06;
+ * `@open-kitty/doc-kitty-mcp` tarball (mission doc-kitty-mcp-server WP06;
  * T024 lane wiring, T025 consumption, T026 pointer e2e; NFR-003, C-002,
  * FR-009, US-3/SC-001).
  *
@@ -157,11 +157,11 @@ function pinMcpTarballIntegrity(fixtureDir: string): void {
   const tarball = readFileSync(path.join(fixtureDir, 'doc-kitty-mcp.tgz'));
   const integrity = `sha512-${createHash('sha512').update(tarball).digest('base64')}`;
   const ENTRY =
-    /^( {2}'@spec-kitty\/doc-kitty-mcp@file:doc-kitty-mcp\.tgz':\n {4}resolution: \{integrity: )(sha512-[A-Za-z0-9+/=]+)(, tarball: file:doc-kitty-mcp\.tgz\})$/gm;
+    /^( {2}'@open-kitty\/doc-kitty-mcp@file:doc-kitty-mcp\.tgz':\n {4}resolution: \{integrity: )(sha512-[A-Za-z0-9+/=]+)(, tarball: file:doc-kitty-mcp\.tgz\})$/gm;
   const matches = original.match(ENTRY) ?? [];
   if (matches.length !== 1) {
     throw new Error(
-      `expected exactly one '@spec-kitty/doc-kitty-mcp@file:doc-kitty-mcp.tgz' resolution in ${lockPath}, found ${matches.length}`,
+      `expected exactly one '@open-kitty/doc-kitty-mcp@file:doc-kitty-mcp.tgz' resolution in ${lockPath}, found ${matches.length}`,
     );
   }
   writeFileSync(lockPath, original.replace(ENTRY, `$1${integrity}$3`));
@@ -382,12 +382,12 @@ describe('mcp package clean-room consumption (WP06, NFR-003/C-002/US-3)', () => 
     // The packed entry the shim dispatches to carries the shebang (the header
     // comment of mcp/src/cli.ts documents tsc preserving but never creating
     // it, and the mandate here is to prove the launch chain end to end).
-    const entry = path.join(fixture, 'node_modules', '@spec-kitty', 'doc-kitty-mcp', 'dist', 'cli.js');
+    const entry = path.join(fixture, 'node_modules', '@open-kitty', 'doc-kitty-mcp', 'dist', 'cli.js');
     expect(readFileSync(entry, 'utf8').startsWith('#!/usr/bin/env node')).toBe(true);
     // Reviewer gate ("the clean room must not see workspace hoisting"): the
     // installed package must resolve into the pnpm store path of the FILE
     // TARBALL, never into the repo's mcp/ source tree.
-    const installedReal = realpathSync(path.join(fixture, 'node_modules', '@spec-kitty', 'doc-kitty-mcp'));
+    const installedReal = realpathSync(path.join(fixture, 'node_modules', '@open-kitty', 'doc-kitty-mcp'));
     expect(installedReal).toContain(`node_modules${path.sep}.pnpm`);
     expect(installedReal).toContain('file+doc-kitty-mcp.tgz');
     expect(installedReal.startsWith(REPO_ROOT)).toBe(false);
@@ -439,7 +439,7 @@ describe('mcp package clean-room consumption (WP06, NFR-003/C-002/US-3)', () => 
     });
 
     const llmsTxt = readFileSync(path.join(EXAMPLE_DIST, 'llms.txt'), 'utf8');
-    expect(llmsTxt).not.toContain('npm:@spec-kitty/doc-kitty-mcp');
+    expect(llmsTxt).not.toContain('npm:@open-kitty/doc-kitty-mcp');
     const mcpLines = llmsTxt.split('\n').filter((line) => line.startsWith('MCP server'));
     expect(mcpLines).toEqual([
       `MCP server (not published yet, build it from source: ${buildFromSource}): ` +

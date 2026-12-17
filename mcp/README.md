@@ -1,4 +1,4 @@
-# @spec-kitty/doc-kitty-mcp
+# @open-kitty/doc-kitty-mcp
 
 Generic MCP server over any published DocKitty corpus. One server, pointed at a
 site at launch time, serves that site's published machine artifacts
@@ -30,7 +30,7 @@ client, the two input modes, Windows notes) lives in the docs guide:
 - the guide is the single owner so the story cannot drift between surfaces.
 
 In short: the package is not published yet (#408), so build it from source.
-`pnpm pack --filter @spec-kitty/doc-kitty-mcp` builds and packs it; install the
+`pnpm pack --filter @open-kitty/doc-kitty-mcp` builds and packs it; install the
 tarball, then launch `doc-kitty-mcp --site <url>` or `--dir <path>`. The launch
 line is exactly the one the toolkit emits into `_links.mcp.usage` and
 `llms.txt` when a site opts in with `links.mcp`; both surfaces point at the
@@ -72,14 +72,14 @@ it to GitHub Packages with `@open-kitty/doc-toolkit`; that work is tracked in
 npm registry requires a token even to install public packages. Until #408
 ships, the tarball form above is the only supported installation, and the
 advertised launch line names the installed bin - never an
-`npx -y @spec-kitty/...` registry form.
+`npx -y @open-kitty/...` registry form.
 
 ## Development
 
 ```bash
-pnpm --filter @spec-kitty/doc-kitty-mcp build       # tsc emit to dist/
-pnpm --filter @spec-kitty/doc-kitty-mcp test        # vitest (unit, surface, conformance, perf lanes)
-pnpm --filter @spec-kitty/doc-kitty-mcp typecheck   # tsc --noEmit over src and tests
+pnpm --filter @open-kitty/doc-kitty-mcp build       # tsc emit to dist/
+pnpm --filter @open-kitty/doc-kitty-mcp test        # vitest (unit, surface, conformance, perf lanes)
+pnpm --filter @open-kitty/doc-kitty-mcp typecheck   # tsc --noEmit over src and tests
 pnpm assert:supply-chain                            # NFR-003 closure audit (mcp/scripts/audit-closure.mjs)
 ```
 

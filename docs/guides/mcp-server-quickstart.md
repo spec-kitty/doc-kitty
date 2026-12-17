@@ -13,7 +13,7 @@ related:
 
 # MCP server quickstart
 
-One generic MCP server, `@spec-kitty/doc-kitty-mcp`, serves any DocKitty
+One generic MCP server, `@open-kitty/doc-kitty-mcp`, serves any DocKitty
 site's published discovery artifacts (`/api/index.json`, `/api/pages/*.json`,
 `/api/scenarios.json`) to MCP clients over stdio. You never generate or host a
 server per site; you launch the one server with a site URL or a build
@@ -25,19 +25,19 @@ VS Code, opencode...).
 ## Build from source
 
 The package is not published to any registry yet, so
-`npm install @spec-kitty/doc-kitty-mcp` fails. Publishing it is tracked in
+`npm install @open-kitty/doc-kitty-mcp` fails. Publishing it is tracked in
 [#408](https://github.com/spec-kitty/doc-kitty/issues/408). Until then, build
 the server from a doc-kitty checkout and install the packed tarball:
 
 ```bash
 git clone https://github.com/spec-kitty/doc-kitty.git && cd doc-kitty
 corepack enable && pnpm install
-pnpm pack --filter @spec-kitty/doc-kitty-mcp        # builds dist/, writes spec-kitty-doc-kitty-mcp-<version>.tgz
-npm i -g ./spec-kitty-doc-kitty-mcp-<version>.tgz   # or: npx ./spec-kitty-doc-kitty-mcp-<version>.tgz
+pnpm pack --filter @open-kitty/doc-kitty-mcp        # builds dist/, writes open-kitty-doc-kitty-mcp-<version>.tgz
+npm i -g ./open-kitty-doc-kitty-mcp-<version>.tgz   # or: npx ./open-kitty-doc-kitty-mcp-<version>.tgz
 ```
 
 `npm i -g` puts the `doc-kitty-mcp` bin on your `PATH`. The `npx` form runs it
-once without installing it. Once the package is published, the registry form will be `npx -y @spec-kitty/doc-kitty-mcp ...`.
+once without installing it. Once the package is published, the registry form will be `npx -y @open-kitty/doc-kitty-mcp ...`.
 
 ## Against a deployed site
 

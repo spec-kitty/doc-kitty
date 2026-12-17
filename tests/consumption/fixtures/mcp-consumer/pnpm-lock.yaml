@@ -8,7 +8,7 @@ importers:
 
   .:
     dependencies:
-      '@spec-kitty/doc-kitty-mcp':
+      '@open-kitty/doc-kitty-mcp':
         specifier: file:./doc-kitty-mcp.tgz
         version: file:doc-kitty-mcp.tgz
 
@@ -22,9 +22,9 @@ packages:
     resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
     engines: {node: '>=20'}
 
-  '@spec-kitty/doc-kitty-mcp@file:doc-kitty-mcp.tgz':
+  '@open-kitty/doc-kitty-mcp@file:doc-kitty-mcp.tgz':
     resolution: {integrity: sha512-NMHAiwF6aIASVh8ctIsVut47dqbAwE1V33PTek08nXofqFrh9cXnFJ+Gp3vu5nkxHHT7mLMDAPut8O/E+IqxcQ==, tarball: file:doc-kitty-mcp.tgz}
-    version: 0.0.0
+    version: 0.8.3
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -42,7 +42,7 @@ snapshots:
       '@modelcontextprotocol/core': 2.4.0
       zod: 4.6.7
 
-  '@spec-kitty/doc-kitty-mcp@file:doc-kitty-mcp.tgz':
+  '@open-kitty/doc-kitty-mcp@file:doc-kitty-mcp.tgz':
     dependencies:
       '@modelcontextprotocol/server': 2.4.0
 

@@ -1,16 +1,19 @@
-# Release — publish @open-kitty/doc-toolkit (src/) to GitHub Packages on a version tag.
+# Release — publish @open-kitty/doc-toolkit (src/) and @open-kitty/doc-kitty-mcp
+# (mcp/) to GitHub Packages on a version tag. Both packages share one version
+# (#408), so one tag releases both.
 #
 # Runbook: docs/ops/releasing.md. Tag convention matches the existing v0.1.0 tag:
 # `v<semver>`. Three jobs:
 #
 #   verify  — read-only. Fails closed unless the tag equals `src/package.json`
-#             `version`, the tagged commit is on `main`, and the CHANGELOG has a
-#             section for the version. Re-runs typecheck, lint, unit tests, and the
-#             clean-room consumption test, then packs the tarball it verified and
-#             uploads it as an artifact.
+#             `version`, `mcp/package.json` carries the same version, the
+#             tagged commit is on `main`, and the CHANGELOG has a section for
+#             the version. Re-runs typecheck, lint, unit tests, and the
+#             clean-room consumption test, then packs the tarballs it verified and
+#             uploads them as one artifact.
 #   publish — the ONLY job holding `packages: write`. It installs nothing (so no
 #             dependency lifecycle script ever sees the token), downloads the
-#             verified tarball, and publishes exactly it to the GitHub Packages
+#             verified tarballs, and publishes exactly them to the GitHub Packages
 #             npm registry (npm.pkg.github.com) with the run's built-in
 #             GITHUB_TOKEN. No external publish secret is needed.
 #   visibility — `packages: read` only. Checks that each published package's
@@ -73,7 +76,15 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           VERSION=$(node -p "require('./src/package.json').version")
+          MCP_VERSION=$(node -p "require('./mcp/package.json').version")
           echo "src/package.json version: $VERSION"
+          echo "mcp/package.json version: $MCP_VERSION"
+          # One version for both packages (#408): a release that bumps one and
+          # not the other is a mistake, so fail before anything is packed.
+          if [ "$MCP_VERSION" != "$VERSION" ]; then
+            echo "::error::mcp/package.json version $MCP_VERSION does not match src/package.json version $VERSION"
+            exit 1
+          fi
           if [ "$EVENT_NAME" = "push" ]; then
             if [ "$REF_TYPE" != "tag" ] || [ "$REF_NAME" != "v$VERSION" ]; then
               echo "::error::tag $REF_NAME does not match src/package.json version v$VERSION"
@@ -108,20 +119,30 @@ jobs:
       # source hidden (same orchestrator as consumption-test.yml).
       - name: Consumption test (packed tarball, src/ hidden)
         run: node tests/consumption/scripts/run-consumption-test.mjs
-      - name: Consumption packaging-gap + charter self-test
+      # This suite includes mcp-package.test.ts, the MCP server's clean-room
+      # proof: it packs mcp/, installs the tarball and drives its bin over stdio.
+      - name: Consumption packaging-gap + charter self-test + MCP server
         run: ( cd src && ./node_modules/.bin/vitest run --root ../tests/consumption )
 
-      - name: Pack the verified tarball
+      # Pack order is publish order: the toolkit first, then the MCP server.
+      # `npm pack` in mcp/ runs its `prepack` (tsc) to emit dist/.
+      - name: Pack the verified tarballs
         run: |
           mkdir -p "$RUNNER_TEMP/release"
           ( cd src && npm pack --pack-destination "$RUNNER_TEMP/release" )
+          ( cd mcp && npm pack --pack-destination "$RUNNER_TEMP/release" )
           ls -l "$RUNNER_TEMP/release"
+          test "$(ls "$RUNNER_TEMP"/release/*.tgz | wc -l)" -eq 2
       - name: Publish rehearsal (dry run, never publishes)
         if: github.event_name != 'push'
         env:
           DIST_TAG: ${{ steps.meta.outputs.dist_tag }}
-        run: npm publish "$RUNNER_TEMP"/release/*.tgz --dry-run --access public --tag "$DIST_TAG"
-      - name: Upload the verified tarball
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          for pkg in doc-toolkit doc-kitty-mcp; do
+            npm publish "$RUNNER_TEMP/release/open-kitty-$pkg-$VERSION.tgz" --dry-run --access public --tag "$DIST_TAG"
+          done
+      - name: Upload the verified tarballs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: npm-tarball
@@ -148,19 +169,26 @@ jobs:
           node-version: 22
           registry-url: https://npm.pkg.github.com
           scope: '@open-kitty'
-      - name: Download the verified tarball
+      - name: Download the verified tarballs
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: npm-tarball
           path: release
+      # The toolkit publishes first. If the MCP server's publish then fails, the
+      # toolkit version is already out: releasing.md ("When a release fails")
+      # says how to recover. Names are explicit so a stray tarball never ships.
       - name: Publish to GitHub Packages
         env:
           # The run's built-in token; `packages: write` above scopes it to publish.
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIST_TAG: ${{ needs.verify.outputs.dist_tag }}
-        # The leading `./` forces npm to read a local tarball; `release/*.tgz`
+          VERSION: ${{ needs.verify.outputs.version }}
+        # The leading `./` forces npm to read a local tarball; `release/x.tgz`
         # without it is parsed as a GitHub `owner/repo` shorthand and fails.
-        run: npm publish ./release/*.tgz --access public --tag "$DIST_TAG"
+        run: |
+          for pkg in doc-toolkit doc-kitty-mcp; do
+            npm publish "./release/open-kitty-$pkg-$VERSION.tgz" --access public --tag "$DIST_TAG"
+          done
 
   # Package visibility (#466). The recorded visibility lives in
   # docs/ops/releasing.md ("Package visibility") and in PACKAGES in the script.

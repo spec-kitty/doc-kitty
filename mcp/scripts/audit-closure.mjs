@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * audit-closure.mjs - the NFR-003 supply-chain hard gate for
- * `@spec-kitty/doc-kitty-mcp` (mission doc-kitty-mcp-server WP06/T024).
+ * `@open-kitty/doc-kitty-mcp` (mission doc-kitty-mcp-server WP06/T024).
  *
  * Runs AFTER `pnpm install` (the workspace install is its input). Call site:
  * root `pnpm assert:supply-chain` (wired in WP02); the consumption lane
@@ -41,7 +41,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const MCP_PACKAGE = '@spec-kitty/doc-kitty-mcp';
+const MCP_PACKAGE = '@open-kitty/doc-kitty-mcp';
 const SDK_NAME = '@modelcontextprotocol/server';
 /** NFR-003 squad ruling, V5: the budget of record. NEVER widen silently. */
 const BUDGET = 5;

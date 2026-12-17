@@ -1,8 +1,8 @@
 ---
 title: Releasing the toolkit to GitHub Packages
-description: How a maintainer publishes @open-kitty/doc-toolkit to the GitHub Packages npm registry by pushing a version tag, and why it needs no publish secret.
+description: How a maintainer publishes @open-kitty/doc-toolkit and @open-kitty/doc-kitty-mcp to the GitHub Packages npm registry by pushing a version tag, and why it needs no publish secret.
 doc_status: active
-updated: 2026-12-12T00:00:00Z
+updated: 2026-12-17T00:00:00Z
 type: Operations
 kind: How-To
 authors:
@@ -15,10 +15,16 @@ related:
 
 # Releasing the toolkit to GitHub Packages
 
-For a maintainer. The toolkit package in `src/` (`@open-kitty/doc-toolkit`) is
-published to the **GitHub Packages npm registry** (`npm.pkg.github.com`) by the
-release workflow, `.github/workflows/release.yml`, when you push a `v<version>`
-tag. This page covers the one-time setup and the steps for each release.
+For a maintainer. Two packages are published to the **GitHub Packages npm
+registry** (`npm.pkg.github.com`) by the release workflow,
+`.github/workflows/release.yml`, when you push a `v<version>` tag:
+
+| Package | Source | What it is |
+| --- | --- | --- |
+| `@open-kitty/doc-toolkit` | `src/` | The toolkit library. |
+| `@open-kitty/doc-kitty-mcp` | `mcp/` | The generic MCP server; installs the `doc-kitty-mcp` bin. |
+
+Both carry the same version, so one tag releases both (#408). This page covers the one-time setup and the steps for each release.
 
 ## Why GitHub Packages, and what it costs
 
@@ -67,7 +73,7 @@ the packages' visibility on that registry.
 | Package | Visibility | Decided | Reason |
 | --- | --- | --- | --- |
 | `@open-kitty/doc-toolkit` | **public** | 2026-12-12, by the Architect (#466), for `@spec-kitty/doc-toolkit`; carried to the new name when the Architect ratified the rename on 2026-12-16 | Any GitHub token with `read:packages` can install it, so consumers' CI, including pull requests from forks, can install it without access to this repository. |
-| `@spec-kitty/doc-kitty-mcp` | not decided | — | Not published yet (#408). It is expected to follow the same rule as the toolkit, but that is the Architect's decision to make when #408 publishes it. |
+| `@open-kitty/doc-kitty-mcp` | not decided | — | Publishable since #408; first published by the first tag after it. It is expected to follow the same rule as the toolkit, but that is the Architect's decision. Until it is recorded here and in the script, the `visibility` job does not check it. |
 
 Public on GitHub Packages still needs a token to install: GitHub Packages never
 serves npm packages anonymously. Publishing to the public npm registry as well
@@ -117,7 +123,8 @@ guide and the install page.
 
 ## Cutting a release
 
-1. **Bump the version.** Set `version` in `src/package.json`. Under `0.x`, use
+1. **Bump the version.** Set `version` in `src/package.json` and the same
+   value in `mcp/package.json`; the workflow fails if they differ. Under `0.x`, use
    the minor number for breaking changes and the patch number for everything else.
    The version also appears in two places that CI checks against it. Update the
    `pnpm add @open-kitty/doc-toolkit@<version>` lines in
@@ -129,7 +136,10 @@ guide and the install page.
    tarball, so regenerate the fixture lockfile:
    `DK_CONSUMPTION_BOOTSTRAP=1 node tests/consumption/scripts/run-consumption-test.mjs`.
    Commit the resulting `tests/consumption/consumer-fixture/pnpm-lock.yaml` change,
-   which should touch only the toolkit's `integrity` and `version` lines.
+   which should touch only the toolkit's `integrity` and `version` lines. Also
+   set the `version:` line of the `@open-kitty/doc-kitty-mcp@file:doc-kitty-mcp.tgz`
+   entry in `tests/consumption/fixtures/mcp-consumer/pnpm-lock.yaml` to the new
+   version (its integrity is re-pinned by the test at run time).
 3. **Write the release into the CHANGELOG.** Run
    `pnpm changelog:release <version>`. It writes every fragment under
    `docs/changelog/unreleased/` into a `## [<version>] — <date>` section, moves the compare
@@ -151,12 +161,14 @@ guide and the install page.
 
    The workflow checks that the tag equals `src/package.json` `version`, re-runs
    typecheck, lint, unit tests, and the clean-room consumption test with its
-   self-test, then publishes the verified tarball to GitHub Packages with
-   `GITHUB_TOKEN`. A prerelease version (one with a `-`, e.g. `0.2.0-rc.1`)
+   self-test (which includes the MCP server's packed-tarball test), then
+   publishes the two verified tarballs to GitHub Packages with `GITHUB_TOKEN`,
+   the toolkit first. A prerelease version (one with a `-`, e.g. `0.2.0-rc.1`)
    publishes under the `next` dist-tag so `latest` never moves to it.
-7. **Verify** on the repository's
+7. **Verify** both packages on the repository's
    [Packages page](https://github.com/open-kitty/doc-kitty/packages) (or with an
-   authenticated `npm view @open-kitty/doc-toolkit@<version>` against the GitHub
+   authenticated `npm view @open-kitty/doc-toolkit@<version>` and
+   `npm view @open-kitty/doc-kitty-mcp@<version>` against the GitHub
    Packages registry), then create the GitHub release for the tag with the
    CHANGELOG section as its notes.
 8. **Check the visibility.** Read the `visibility` job of the release run. If it
@@ -170,6 +182,12 @@ guide and the install page.
   the version on `main` through a PR, and tag again.
 - **A gate fails.** Nothing was published. Fix forward through a PR and tag the
   fixed commit. Delete and recreate the tag only when no publish happened.
+- **Only the toolkit published.** The toolkit publishes first; if the MCP
+  server's publish then fails, that toolkit version is out and cannot be
+  republished, so a re-run of the tag fails on it. Publish the verified MCP
+  tarball from the run's `npm-tarball` artifact by hand
+  (`npm publish ./open-kitty-doc-kitty-mcp-<version>.tgz`, with a token that has
+  `write:packages`), or release the next patch for both.
 - **Published by mistake.** A published version number cannot be reused. Delete
   the bad version from the repository's Packages page and release the next patch
   instead.
