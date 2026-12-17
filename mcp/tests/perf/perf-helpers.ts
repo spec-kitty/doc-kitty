@@ -34,8 +34,15 @@ export const REPO_ROOT = path.resolve(MCP_ROOT, '..');
 export const MCP_BIN = path.join(MCP_ROOT, 'dist', 'cli.js');
 export const CORPUS_FIXTURES = path.join(MCP_ROOT, 'tests', 'corpus', 'fixtures');
 
-/** The origin the example site bakes into its published artifacts. */
+/** The origin baked into the committed example fixture corpus (tests/corpus/fixtures/example). */
 export const EXAMPLE_BAKED_ORIGIN = 'https://spec-kitty.github.io/doc-kitty';
+
+/**
+ * The origin a fresh build of example/ bakes into its artifacts: the published
+ * site, https://open-kitty.github.io/doc-kitty. The committed fixtures predate the
+ * move to open-kitty and keep EXAMPLE_BAKED_ORIGIN.
+ */
+export const EXAMPLE_SITE_ORIGIN = 'https://open-kitty.github.io/doc-kitty';
 
 /**
  * `pnpm build` (tsc emit) for the mcp package, asserted. Every test file that

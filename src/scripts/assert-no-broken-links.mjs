@@ -6,7 +6,7 @@
  * Usage:
  *   node src/scripts/assert-no-broken-links.mjs <distDir> [--base <prefix>] [--site <origin>]
  *        [--no-external-images [--allow-image-host <host>]...]
- *   pnpm assert:no-broken-links   # wired to `example/dist --base /doc-kitty --site https://spec-kitty.github.io`
+ *   pnpm assert:no-broken-links   # wired to `example/dist --base /doc-kitty --site https://open-kitty.github.io`
  *
  * ## Why this exists (research.md D4)
  *

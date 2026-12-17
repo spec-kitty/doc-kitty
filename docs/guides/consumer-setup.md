@@ -42,14 +42,14 @@ reuse contract (SC-005) and is machine-checked by
 ## Quick install
 
 The short version of this page is published on the docsite as
-[Install the toolkit](https://spec-kitty.github.io/doc-kitty/guides/install/).
+[Install the toolkit](https://open-kitty.github.io/doc-kitty/guides/install/).
 
 If you just want the commands, this is the whole of
 [step 1](#1-authenticate-to-github-packages) and
 [step 2](#2-install-the-toolkit-and-its-peers) in one place. The toolkit lives on
 the **GitHub Packages** registry, so you need a GitHub token with `read:packages`.
 The package is public, so any such token works: your account needs no access to
-`spec-kitty/doc-kitty`. It takes **two** `.npmrc` files, because pnpm expands
+`open-kitty/doc-kitty`. It takes **two** `.npmrc` files, because pnpm expands
 `${ENV_VAR}` only in the user-level one:
 
 ```ini
@@ -70,7 +70,7 @@ pnpm add @open-kitty/doc-toolkit@0.8.3 astro@^7.4.0 @astrojs/starlight@^0.42.6 @
 Getting `401 Unauthorized` from `pnpm add`? The usual causes: the `_authToken`
 line is in the project `.npmrc` instead of `~/.npmrc` (pnpm ignores it there),
 or the token has no `read:packages` scope. The package is public, so a missing
-grant on `spec-kitty/doc-kitty` should not be the cause; if a correct token
+grant on `open-kitty/doc-kitty` should not be the cause; if a correct token
 still fails, open an issue. The sections below walk through each step and then
 configure, theme, and build the site.
 
@@ -80,7 +80,7 @@ configure, theme, and build the site.
 - A GitHub account with a **personal access token** that has the `read:packages`
   scope. GitHub Packages never serves npm packages anonymously, even public ones,
   so you need this to install — see [step 1](#1-authenticate-to-github-packages).
-  The toolkit is public, so the token needs no access to `spec-kitty/doc-kitty`.
+  The toolkit is public, so the token needs no access to `open-kitty/doc-kitty`.
 - A project directory with a `docs/` tree that follows the
   [DocKitty](/context/convention/) (section folders, a
   `README.md` section index per folder, required frontmatter). An empty tree is
@@ -170,7 +170,7 @@ steps:
 `pnpm/action-setup` reads the pnpm version from your `packageManager` field.
 The visibility decision, the date an org owner last verified it, and whether the
 `GITHUB_TOKEN` path is verified are recorded in
-[Releasing, Package visibility](https://github.com/spec-kitty/doc-kitty/blob/main/docs/ops/releasing.md#package-visibility)
+[Releasing, Package visibility](https://github.com/open-kitty/doc-kitty/blob/main/docs/ops/releasing.md#package-visibility)
 (#466).
 
 ## 2. Install the toolkit and its peers
