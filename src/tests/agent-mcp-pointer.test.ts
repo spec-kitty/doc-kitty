@@ -47,7 +47,7 @@ async function getLlmsTxt(links?: { mcp?: boolean }) {
 // Pinned independently of the exported constant so a change to it is a
 // deliberate, visible test edit (deployed sites bake this URL in).
 const BUILD_FROM_SOURCE =
-  'https://github.com/spec-kitty/doc-kitty/blob/main/docs/guides/mcp-server-quickstart.md#build-from-source';
+  'https://github.com/open-kitty/doc-kitty/blob/main/docs/guides/mcp-server-quickstart.md#build-from-source';
 
 describe('links.mcp (FR-009)', () => {
   it('is off by default: no _links.mcp and no llms.txt mention', async () => {
