@@ -11,7 +11,7 @@
  *   2. build the mcp binary (tsc) so the spawned process is the SHIPPED code;
  *   3. serve the fresh dist statically on 127.0.0.1 with the deploy-style
  *      origin rewrite (the same mechanism http-source.test.ts uses: baked
- *      https://spec-kitty.github.io/doc-kitty -> this server);
+ *      https://open-kitty.github.io/doc-kitty -> this server);
  *   4. spawn the freshly built binary with --site <server base> and drive a
  *      hand-rolled stdio MCP client through a smoke of the conformance
  *      surface: tools/list (all five tools), then one call per tool;
@@ -35,7 +35,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   ChildStdioMcpClient,
-  EXAMPLE_BAKED_ORIGIN,
+  EXAMPLE_SITE_ORIGIN,
   MCP_BIN,
   REPO_ROOT,
   ensureMcpDistBuilt,
@@ -94,7 +94,7 @@ function keyPaths(value: unknown, prefix = '', out = new Set<string>()): Set<str
 /** The bytes exactly as the static server sends them for a dist-relative file. */
 function servedJson(relPath: string): unknown {
   let body = readFileSync(path.join(EXAMPLE_DIST, relPath), 'utf8');
-  body = body.replaceAll(EXAMPLE_BAKED_ORIGIN, server.base);
+  body = body.replaceAll(EXAMPLE_SITE_ORIGIN, server.base);
   return JSON.parse(body);
 }
 
@@ -116,7 +116,7 @@ beforeAll(async () => {
   expect(build.status, `example build failed:\n${build.stderr.slice(-4000)}`).toBe(0);
   expect(existsSync(path.join(EXAMPLE_DIST, 'api', 'index.json'))).toBe(true);
   const rawIndex = readFileSync(path.join(EXAMPLE_DIST, 'api', 'index.json'), 'utf8');
-  expect(rawIndex, 'this lane assumes the example baked origin; got a different bake').toContain(EXAMPLE_BAKED_ORIGIN);
+  expect(rawIndex, 'this lane assumes the example baked origin; got a different bake').toContain(EXAMPLE_SITE_ORIGIN);
   freshIndex = JSON.parse(rawIndex) as FreshIndex;
 
   // Plant the provenance sentinel into the home page of the SERVED corpus
@@ -133,7 +133,7 @@ beforeAll(async () => {
   expect(existsSync(MCP_BIN)).toBe(true);
 
   // 3. Serve the fresh dist statically.
-  server = await startStaticCorpusServer(EXAMPLE_DIST, { bakedOrigin: EXAMPLE_BAKED_ORIGIN });
+  server = await startStaticCorpusServer(EXAMPLE_DIST, { bakedOrigin: EXAMPLE_SITE_ORIGIN });
 
   // 4. Spawn the freshly built binary against the SERVED site.
   t = Date.now();

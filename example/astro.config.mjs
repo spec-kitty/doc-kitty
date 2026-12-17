@@ -14,7 +14,7 @@ import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.
 // deployed doc-kitty docsite — a literal `OWNER` here shipped a canonical URL, a
 // sitemap and a repo link that all 404'd on the live site (caught by the nightly
 // link smoke, which resolves the true Pages URL from the deployment).
-const OWNER = 'spec-kitty';
+const OWNER = 'open-kitty';
 const REPO = 'doc-kitty';
 const SITE = `https://${OWNER}.github.io`;
 const BASE = `/${REPO}`;
