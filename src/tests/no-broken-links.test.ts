@@ -278,6 +278,7 @@ describe('findBaselessFeedUrls — RSS/llms.txt/agent-API internal absolute URLs
 
   it('FAIL: a base-less internal <link> in rss.xml is reported', () => {
     const dist = makeTmpDir();
+    writeDistFile(dist, path.join('guides', 'markua-malformed', 'index.html'), page('Malformed', []));
     writeDistFile(
       dist,
       'rss.xml',
@@ -307,6 +308,7 @@ describe('findBaselessFeedUrls — RSS/llms.txt/agent-API internal absolute URLs
 
   it('FAIL: a base-less URL in llms.txt (the machine-index pointer) is reported', () => {
     const dist = makeTmpDir();
+    writeDistFile(dist, path.join('api', 'index.json'), '{}');
     writeDistFile(
       dist,
       'llms.txt',
@@ -335,6 +337,7 @@ describe('findBaselessFeedUrls — RSS/llms.txt/agent-API internal absolute URLs
 
   it('FAIL: a base-less url/source field nested under api/**/*.json is reported', () => {
     const dist = makeTmpDir();
+    writeDistFile(dist, path.join('guides', 'markua-malformed', 'index.html'), page('Malformed', []));
     writeDistFile(
       dist,
       path.join('api', 'pages', 'guides', 'markua-malformed.json'),
@@ -405,6 +408,87 @@ describe('findBaselessFeedUrls — RSS/llms.txt/agent-API internal absolute URLs
     expect(findBaselessFeedUrls(dist, '/doc-kitty', '')).toEqual([]);
   });
 
+  // A GitHub Pages organisation serves every project site from one origin
+  // (https://<org>.github.io/<repo>/), so a page may cite a SIBLING site on
+  // this site's origin. Such a URL names nothing this build emits; it is not
+  // a base-less self-link and is not flagged. A base-less URL that does name
+  // something this build emits still is (#61).
+  describe('sibling project sites on a shared GitHub Pages origin', () => {
+    const ORG = 'https://open-kitty.github.io';
+    const SIBLING = 'https://open-kitty.github.io/spec-kitty/simple/';
+
+    function emittedSite(): string {
+      const dist = makeTmpDir();
+      writeDistFile(dist, 'index.html', page('Home', []));
+      writeDistFile(dist, path.join('guides', 'setup', 'index.html'), page('Setup', []));
+      writeDistFile(dist, 'llms.txt', '# Docs\n');
+      writeDistFile(dist, 'rss.xml', '<rss><channel></channel></rss>');
+      return dist;
+    }
+
+    it('PASS: a sibling-site URL in page prose (agent API markdown) is not reported', () => {
+      const dist = emittedSite();
+      writeDistFile(
+        dist,
+        path.join('api', 'pages', 'guides', 'setup.json'),
+        JSON.stringify({ markdown: `Install from the release index at ${SIBLING}, then run the CLI.` }),
+      );
+
+      expect(findBaselessFeedUrls(dist, '/spec-kitty-charter', ORG)).toEqual([]);
+    });
+
+    it('PASS: a sibling-site URL as a link is not reported', () => {
+      const dist = emittedSite();
+      writeDistFile(dist, 'llms.txt', `# Docs\n\n- [Release index](${SIBLING})\n`);
+      writeDistFile(dist, 'rss.xml', `<rss><channel><item><link>${ORG}/doc-kitty/guides/install/</link></item></channel></rss>`);
+
+      expect(findBaselessFeedUrls(dist, '/spec-kitty-charter', ORG)).toEqual([]);
+    });
+
+    it('PASS: a sibling-site URL inside a code block is not reported', () => {
+      const dist = emittedSite();
+      writeDistFile(
+        dist,
+        path.join('api', 'pages', 'guides', 'setup.json'),
+        JSON.stringify({
+          markdown: '```bash\npip install --extra-index-url ' + SIBLING + ' spec-kitty-cli\n```\n',
+        }),
+      );
+
+      expect(findBaselessFeedUrls(dist, '/spec-kitty-charter', ORG)).toEqual([]);
+    });
+
+    it('FAIL: a base-less self-link to a page this build emits is still reported, beside a sibling URL', () => {
+      const dist = emittedSite();
+      writeDistFile(
+        dist,
+        path.join('api', 'pages', 'guides', 'setup.json'),
+        JSON.stringify({
+          url: `${ORG}/guides/setup/`,
+          markdown: `See ${SIBLING}.`,
+        }),
+      );
+
+      const failures = findBaselessFeedUrls(dist, '/spec-kitty-charter', ORG);
+
+      expect(failures.map((f) => f.url)).toEqual([`${ORG}/guides/setup/`]);
+      expect(failures[0].reason).toMatch(/#61/);
+    });
+
+    it('FAIL: base-less URLs of the site\'s own llms.txt and rss.xml are still reported', () => {
+      const dist = emittedSite();
+      writeDistFile(
+        dist,
+        path.join('api', 'index.json'),
+        JSON.stringify({ llms: `${ORG}/llms.txt`, feed: `${ORG}/rss.xml`, home: `${ORG}/` }),
+      );
+
+      const failures = findBaselessFeedUrls(dist, '/spec-kitty-charter', ORG);
+
+      expect(failures.map((f) => f.url).sort()).toEqual([`${ORG}/`, `${ORG}/llms.txt`, `${ORG}/rss.xml`]);
+    });
+  });
+
   it('is a no-op when rss.xml/llms.txt/api are absent (no build-artifact assumption)', () => {
     const dist = makeTmpDir();
     expect(findBaselessFeedUrls(dist, '/doc-kitty', SITE)).toEqual([]);
@@ -444,6 +528,7 @@ describe('CLI (assert-no-broken-links.mjs run directly)', () => {
 
   it('exits non-zero and names the file/url when --site is passed and a feed URL is base-less', () => {
     const dist = makeTmpDir();
+    writeDistFile(dist, path.join('guides', 'markua-malformed', 'index.html'), page('Malformed', []));
     writeDistFile(
       dist,
       'rss.xml',

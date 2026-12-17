@@ -57,10 +57,13 @@
  * SAME #61 defect class, in a surface this gate did not cover. `--site` (an
  * optional CLI flag, see `run`) opts a build into `findBaselessFeedUrls`
  * scanning those three surfaces for an absolute URL that shares the
- * configured site's origin but does NOT carry the configured `--base` —
- * reported distinctly, mirroring `stripBase`'s null signal above. An absolute
- * URL on a DIFFERENT origin (an external link embedded in page content) is
- * never flagged. `pnpm assert:no-broken-links` always passes `--site`, so CI
+ * configured site's origin but does NOT carry the configured `--base`, and
+ * that, read as a route of this site, names a page or file the build emits —
+ * reported distinctly, mirroring `stripBase`'s null signal above. A same-origin
+ * URL that names nothing in this build is a sibling project site on a shared
+ * GitHub Pages origin (`https://<org>.github.io/<other-repo>/…`) and is not
+ * flagged. An absolute URL on a DIFFERENT origin (an external link embedded in
+ * page content) is never flagged. `pnpm assert:no-broken-links` always passes `--site`, so CI
  * never runs this gate un-opted-in.
  *
  * ## Excluded folders (ADR-0070)
@@ -253,9 +256,12 @@ export function extractAbsoluteUrls(text) {
 
 /**
  * Scan `rss.xml`, `llms.txt`, and every `api/**\/*.json` file under `distDir`
- * for an absolute URL that shares `siteOrigin` but does not carry `base` (the
- * #61 defect class, in the one surface `findBrokenLinks` never covers: these
- * three routes emit absolute URLs, not root-relative `<a href>`s). An
+ * for an absolute URL that shares `siteOrigin` but does not carry `base`, and
+ * whose path names a page or file this build emits (the #61 defect class, in
+ * the one surface `findBrokenLinks` never covers: these three routes emit
+ * absolute URLs, not root-relative `<a href>`s). A same-origin URL whose path
+ * this build does not emit belongs to a sibling project site on a shared
+ * GitHub Pages origin and is not flagged. An
  * absolute URL on a different origin (an external link inside page content,
  * e.g. an image or a citation) is never flagged. With no `siteOrigin`
  * configured, this is an explicit no-op (see module doc) — `run` always opts
@@ -289,7 +295,13 @@ export function findBaselessFeedUrls(distDir, base, siteOrigin) {
       }
       if (parsed.origin !== siteOrigin) continue; // external — never flagged
 
-      if (stripBase(parsed.pathname, base) === null) {
+      // A same-origin URL outside the base is a base-less self-link (#61) only
+      // when, read as a route of THIS site, it names something this build
+      // emits. Otherwise it addresses a sibling project site on the same
+      // origin, as every GitHub Pages project site of one organisation shares
+      // `https://<org>.github.io` (e.g. https://open-kitty.github.io/spec-kitty/simple/
+      // cited from the charter docsite), and is not this gate's to judge.
+      if (stripBase(parsed.pathname, base) === null && distFileExists(distDir, decodePathname(parsed.pathname))) {
         failures.push({
           file: relPath,
           url,
