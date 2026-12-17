@@ -1,5 +1,7 @@
 # DocKitty 🐱📚
 
+![Doc Kitty: make knowledge discoverable. Bespectacled cats share an illuminated book in a tall library.](.github/assets/readme-banner.png)
+
 **DocKitty**: a reusable [Astro](https://astro.build) +
 [Starlight](https://starlight.astro.build) scaffold for **human-first,
 agent-supported** documentation sites, built on the
