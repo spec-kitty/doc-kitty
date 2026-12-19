@@ -1,135 +1,157 @@
-# Implementation Plan: [MISSION]
+# Implementation Plan: Native skills delivery
 
-**Branch**: `[###-mission-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Mission specification from `kitty-specs/[mission-slug]/spec.md`
-
-**Note**: This template is filled in by the `/spec-kitty.plan` command. See `packs/built-in/missions/mission-steps/software-dev/plan/prompt.md` for the execution workflow.
-
-The planner will not begin until all planning questions have been answered—capture those answers in this document before progressing to later phases.
+**Branch**: `kitty/mission-native-skills-delivery-01MA6E1P` (merges into `main`) | **Date**: 2026-12-19 | **Spec**: [spec.md](./spec.md)
+**Input**: Mission specification from `kitty-specs/native-skills-delivery-01MA6E1P/spec.md`; Phase 0 in [research.md](./research.md).
 
 ## Summary
 
-[Extract from mission spec: primary requirement + technical approach from research]
+Doc Kitty's four native skills move into the published package as one hand-authored tree, `src/skills/<name>/SKILL.md`. They use consumer commands (`pnpm exec dockitty-*`) and links that resolve outside this repository. A separate drift gate keeps them in step with the vocabulary, the package's `bin` and the served routes.
+
+The skills change as follows:
+- find and write are corrected;
+- scaffold becomes thin;
+- convert becomes a pointer, or is retired (P-2).
+
+Each delivered skill carries provenance. The "retired once open-packs ships" direction is replaced.
+
+Not in this Mission:
+- MCP delivery (rejected);
+- generating skill bodies from the pack generator (rejected);
+- changing the pack's content (C-002).
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
+**Language/Version**: Node.js >=22.22.0 (ESM `.mjs` scripts); Markdown for the skills
+**Primary Dependencies**: None new. The gate reads `src/lib/vocabulary-core.mjs` and `src/package.json`.
+**Storage**: Files in the repository and the npm tarball
+**Testing**: Vitest (`src/tests/`), plus the consumption suite (`tests/consumption/`, which uses `npm pack --dry-run`)
+**Target Platform**: Consumer projects with `@open-kitty/doc-toolkit` installed; harnesses that read Agent Skills `SKILL.md` from `.claude/skills/` or `.agents/skills/`
+**Project Type**: single (the pnpm workspace's toolkit package `src/`)
+**Performance Goals**: The drift gate adds at most 5 s to `pnpm test` (NFR-003)
+**Constraints**:
+- no Spec Kitty or Charter runtime (NFR-001, ADR-0042);
+- no change to `doctrine/` or `PACK_RELEASES` (C-002);
+- implementation after #503 (C-001);
+- frontmatter limited to `name` and `description` (S-12).
 
-  If multiple developers/agents will work on this mission, add an "Implementation
-  Concern Map" section below to decompose architectural intent into IC-## concerns
-  before generating tasks.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
-**Testing**: [Project-specific test approach or NEEDS CLARIFICATION]
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: 4 skills, about 11 KB (+0.35% of the tarball as measured in Phase 0); 3 to 4 work packages, or 4 to 5 with the optional install command
 
 ## Charter Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+The charter context (`spec-kitty charter context --action plan`) loads the built-in catalogue default with 38 directives; no project charter selects a template set. The gates that apply:
 
-[Gates determined based on charter file]
+| Gate | Status |
+|---|---|
+| DIRECTIVE_053, unit of work | Pass. This is a Mission: it needs a delivery decision, touches the release surface (`files`), and is sequenced with #503. |
+| Research before substantial design | Pass. A profile-loaded squad with an opposed lens ran; its findings are checked and dispositioned in `research.md`. |
+| `tactic:supply-chain-install-safety` | Pass by design. There is no `postinstall`; any install command is opt-in and doesn't overwrite files it doesn't own (IC-05). |
+| `tactic:acceptance-criteria-non-vacuity` | Pass after the Phase 0 amendments: seeded positive controls for FR-007 and SC-001, and a discovery-path check for FR-001. |
+| DIRECTIVE_018, doctrine versioning | Not triggered. The pack's content and version are unchanged (C-002). |
+| Outward actions need the Operator | Pass. Nothing is pushed or posted without confirmation (C-005). |
+
+No violations, so the Complexity Tracking table is empty.
 
 ## Project Structure
 
 ### Documentation (this mission)
 
 ```
-kitty-specs/[###-mission]/
-├── plan.md              # This file (/spec-kitty.plan command output)
-├── research.md          # Phase 0 output (/spec-kitty.plan command)
-├── data-model.md        # Phase 1 output (/spec-kitty.plan command)
-├── quickstart.md        # Phase 1 output (/spec-kitty.plan command)
-├── contracts/           # Phase 1 output (/spec-kitty.plan command)
-└── tasks.md             # Phase 2 output (/spec-kitty.tasks command - NOT created by /spec-kitty.plan)
+kitty-specs/native-skills-delivery-01MA6E1P/
+├── spec.md
+├── plan.md            # this file
+├── research.md        # discovery + Phase 0 squad
+├── research/assessment-2026-12-19.md
+├── data-model.md
+├── quickstart.md
+└── checklists/requirements.md
 ```
+
+There is no `contracts/`: the Mission defines no API (see `meta.json` `contracts: none`).
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this mission. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── skills/                         # NEW: the single skill tree, shipped
+│   ├── doc-kitty-find/SKILL.md
+│   ├── doc-kitty-write/SKILL.md
+│   ├── doc-kitty-scaffold/SKILL.md
+│   └── doc-kitty-convert/SKILL.md  # or removed (P-2)
+├── package.json                    # files += "skills"
+└── tests/native-skills.test.ts     # NEW: the drift gate (FR-007)
+tests/consumption/scripts/assert-consumer-skills.mjs   # NEW (FR-001, FR-002, SC-001)
+agents/README.md                    # becomes a pointer to src/skills/
+AGENTS.md, doctrine/README.md       # direction statements (FR-009; C-006)
+docs/guides/consumer-setup.md       # "Using the skills with a coding assistant" (coordinate with #501)
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure decision.** There is one tree, under the package root. `agents/` keeps only a README that points to `src/skills/`, so the generated and hand-written copies can't diverge (S-2).
 
 ## Complexity Tracking
 
-*Fill ONLY if Charter Check has violations that must be justified*
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+None.
 
 ## Implementation Concern Map
 
-*Include this section when the mission has multiple distinct architectural areas that inform how tasks are decomposed.*
+### IC-01: Ship the skills and prove a consumer can use them
 
-> **Note**: Implementation concerns are NOT work packages and are NOT executable units.
-> `/spec-kitty.tasks` translates these into executable WPs — one concern may become
-> multiple WPs; multiple small concerns may merge into one WP. Do not label concerns
-> with WP-style IDs or sequencing language.
+- **Purpose**: Make the skills part of the published package, and prove that they can be placed in a harness skill root and that everything they name resolves there.
+- **Relevant requirements**: FR-001, FR-002, SC-001, NFR-002
+- **Affected surfaces**:
+  - `src/skills/**`;
+  - `src/package.json` `files`;
+  - `tests/consumption/scripts/assert-consumer-skills.mjs` and its call from `run-consumption-test.mjs`;
+  - `docs/guides/consumer-setup.md`: a documented copy step into `.claude/skills/` or `.agents/skills/`, plus `npx skills sync` as an option, marked unverified until checked.
+- **Sequencing/depends-on**: none to start the move; implementation after #503 (C-001)
+- **Risks**:
+  - `consumer-setup.md` overlaps #501 (C-004).
+  - `assert-guide-no-internal-paths.mjs` already gates guides.
+  - Frontmatter stays `name` + `description` only.
 
-### IC-01 — [Name]
+### IC-02: Drift gate
 
-- **Purpose**: [One sentence: what this concern addresses and why it matters]
-- **Relevant requirements**: [FR-### refs from spec.md]
-- **Affected surfaces**: [File paths or module names this concern touches]
-- **Sequencing/depends-on**: [IC-## IDs this concern must follow, or "none"]
-- **Risks**: [Key coordination notes or implementation risks]
+- **Purpose**: Make a contradiction between a skill and its sources fail CI. Sources are the vocabulary, `bin`, the served `/api/*` routes and the generated indexes.
+- **Relevant requirements**: FR-007, FR-003, SC-002, NFR-003
+- **Affected surfaces**: `src/tests/native-skills.test.ts`, which imports `vocabulary-core.mjs` (not `kitty-variation.mjs`) and reads `src/package.json` `bin` and the routes module.
+- **Sequencing/depends-on**: IC-01 (the skills' location)
+- **Risks**:
+  - Vacuity: each class of check needs a seeded contradiction that fails (positive control).
+  - Keep drift (a shipped copy edited) apart from staleness (a source changed), following RC9's pattern (S-13).
+  - The skill bodies are not generated (S-1, S-3).
 
-### IC-02 — [Name]
+### IC-03: Skill content
 
-- **Purpose**: [One sentence]
-- **Relevant requirements**: [FR-### refs]
-- **Affected surfaces**: [Paths/modules]
-- **Sequencing/depends-on**: [IC-## or "none"]
-- **Risks**: [Notes]
+- **Purpose**: Correct find and write, make scaffold thin, decide convert, and add provenance.
+- **Relevant requirements**: FR-003, FR-004, FR-005, FR-006, FR-008, FR-010, NFR-001, SC-004
+- **Affected surfaces**: `src/skills/*/SKILL.md`
+- **Sequencing/depends-on**: IC-01
+- **Risks**:
+  - Links point to tag-pinned GitHub sources (`…/blob/v<version>/docs/…`) until #501 publishes; then switch (S-5).
+  - Pack ids appear only as provenance.
+  - Cite `stale_after` as "Common Docs spec v1.2 (MIT)"; never copy v1.3+ text without CC-BY attribution (S-14).
+  - The index basename, sections and ADR index defer to the registry, the charter and `dockitty-adr-index`.
+
+### IC-04: Direction statements
+
+- **Purpose**: Replace "retired once open-packs ships the pack" with the current direction: the skills and the convention material are complementary, and open-packs folds the convention into `writing`. Say "based on Common Docs", not "mirror".
+- **Relevant requirements**: FR-009, SC-003
+- **Affected surfaces**: `agents/README.md`, `AGENTS.md`, `README.md` (the `agents/` row), `doctrine/README.md`
+- **Sequencing/depends-on**: C-006. The `doctrine/README.md` hand-off section waits for the #503 session's answer through the Root Dispatcher.
+- **Risks**: Editing a section #503 also edits would conflict.
+
+### IC-05: Optional install command (P-1)
+
+- **Purpose**: An opt-in `dockitty-skills install --target <dir> | --harness claude|agents [--check]` that copies the skills, writes a provenance marker, refuses to overwrite files it doesn't own, and supports update and remove.
+- **Relevant requirements**: FR-001 (convenience only), FR-010
+- **Affected surfaces**: `src/scripts/skills-install.mjs`, `src/package.json` `bin`; covered by `bin-file-mode.test.ts` and `package-runtime-deps.test.ts`
+- **Sequencing/depends-on**: IC-01
+- **Risks**:
+  - This is environment provisioning (D3), a responsibility distinct from adaptation.
+  - Never `postinstall`.
+  - Out of scope unless the Operator says otherwise.
+
+## Questions for the Operator
+
+- **P-1.** Is the opt-in install command (IC-05) in scope for this Mission? The recommendation is to defer it: a documented copy step meets FR-001.
+- **P-2.** `doc-kitty-convert`: a thin pointer, or retired? The recommendation is a thin pointer: it keeps a triggerable entry point for "migrate our docs", and it costs little.
+- **P-3.** #501 dependency: accept tag-pinned GitHub links until #501 publishes? The recommendation is yes, with a follow-up to switch the links.
