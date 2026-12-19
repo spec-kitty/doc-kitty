@@ -148,7 +148,7 @@ setup guide.
    `doctrine/kitty-variation/`, validate its files with Charter's tools against
    a named contract release and record the result in the PR. Doc Kitty's own
    tests do not judge validity. See
-   [Qualifying against the Charter contract](../../doctrine/README.md#qualifying-against-the-charter-contract).
+   [Qualifying against the Charter contract](https://github.com/open-kitty/doc-kitty/blob/main/doctrine/README.md#qualifying-against-the-charter-contract).
 5. **Merge through a PR** with `ci-ok` and the consumption test green.
 6. **Rehearse (optional).** Run the *Release* workflow manually from the Actions
    tab. A manual run executes every gate plus `npm publish --dry-run` and never
