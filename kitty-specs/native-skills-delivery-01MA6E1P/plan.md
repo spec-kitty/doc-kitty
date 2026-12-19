@@ -10,7 +10,7 @@ Doc Kitty's four native skills move into the published package as one hand-autho
 The skills change as follows:
 - find and write are corrected;
 - scaffold becomes thin;
-- convert becomes a pointer, or is retired (P-2).
+- convert is retired; the README points to `docs/guides/adopting.md` (P-2, decided).
 
 Each delivered skill carries provenance. The "retired once open-packs ships" direction is replaced.
 
@@ -34,7 +34,7 @@ Not in this Mission:
 - implementation after #503 (C-001);
 - frontmatter limited to `name` and `description` (S-12).
 
-**Scale/Scope**: 4 skills, about 11 KB (+0.35% of the tarball as measured in Phase 0); 3 to 4 work packages, or 4 to 5 with the optional install command
+**Scale/Scope**: 3 skills, about 9 KB (the 4 current skills measured about 11 KB, +0.35% of the tarball, in Phase 0); 4 to 5 work packages including the install command
 
 ## Charter Check
 
@@ -75,8 +75,7 @@ src/
 ├── skills/                         # NEW: the single skill tree, shipped
 │   ├── doc-kitty-find/SKILL.md
 │   ├── doc-kitty-write/SKILL.md
-│   ├── doc-kitty-scaffold/SKILL.md
-│   └── doc-kitty-convert/SKILL.md  # or removed (P-2)
+│   └── doc-kitty-scaffold/SKILL.md  # convert retired (P-2)
 ├── package.json                    # files += "skills"
 └── tests/native-skills.test.ts     # NEW: the drift gate (FR-007)
 tests/consumption/scripts/assert-consumer-skills.mjs   # NEW (FR-001, FR-002, SC-001)
@@ -139,7 +138,7 @@ None.
 - **Sequencing/depends-on**: C-006. The `doctrine/README.md` hand-off section waits for the #503 session's answer through the Root Dispatcher.
 - **Risks**: Editing a section #503 also edits would conflict.
 
-### IC-05: Optional install command (P-1)
+### IC-05: Install command (P-1, decided: in scope)
 
 - **Purpose**: An opt-in `dockitty-skills install --target <dir> | --harness claude|agents [--check]` that copies the skills, writes a provenance marker, refuses to overwrite files it doesn't own, and supports update and remove.
 - **Relevant requirements**: FR-001 (convenience only), FR-010
@@ -148,10 +147,10 @@ None.
 - **Risks**:
   - This is environment provisioning (D3), a responsibility distinct from adaptation.
   - Never `postinstall`.
-  - Out of scope unless the Operator says otherwise.
+  - Included by the Operator's decision of 2026-12-19.
 
-## Questions for the Operator
+## Operator decisions (2026-12-19, in this session)
 
-- **P-1.** Is the opt-in install command (IC-05) in scope for this Mission? The recommendation is to defer it: a documented copy step meets FR-001.
-- **P-2.** `doc-kitty-convert`: a thin pointer, or retired? The recommendation is a thin pointer: it keeps a triggerable entry point for "migrate our docs", and it costs little.
-- **P-3.** #501 dependency: accept tag-pinned GitHub links until #501 publishes? The recommendation is yes, with a follow-up to switch the links.
+- **P-1.** The opt-in install command (IC-05) is **in scope**.
+- **P-2.** `doc-kitty-convert` is **retired**. `agents/README.md` and the consumer guide point to `docs/guides/adopting.md` for migrating a docs tree.
+- **P-3.** Skills use **tag-pinned GitHub links** until #501 publishes the docs. Switching them is a follow-up.
