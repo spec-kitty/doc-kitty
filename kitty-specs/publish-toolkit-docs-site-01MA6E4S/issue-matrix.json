@@ -1,5 +1,17 @@
 {
   "rows": {
+    "#192": {
+      "evidence_ref": "Context only: the single-source changelog loader (#192) is reused by site/, not changed",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "not-applicable",
+      "wp": null
+    },
     "#193": {
       "evidence_ref": "One install guide: consumer-setup.md; example install.md retired",
       "fr": null,
