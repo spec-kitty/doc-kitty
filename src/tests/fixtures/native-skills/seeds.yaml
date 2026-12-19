@@ -22,6 +22,22 @@
 - check: vocab-value
   skill: doc-kitty-write
   append: 'Required fields include `doc_status` (`retired` when replaced).'
+- check: vocab-count
+  skill: doc-kitty-find
+  append: 'The registry has 12 default doc sections.'
+# Prose forms: any sentence or list item naming statuses, sections or required fields.
+- check: vocab-value
+  skill: doc-kitty-find
+  append: 'Valid statuses are `draft`, `active` and `retired`.'
+- check: vocab-value
+  skill: doc-kitty-write
+  append: 'Required fields are `title`, `summary` and `updated`.'
+- check: vocab-value
+  skill: doc-kitty-scaffold
+  append: 'Sections: `context`, `howtos` and `guides`.'
+- check: vocab-value
+  skill: doc-kitty-write
+  append: '- Set `doc_status` to `retired` once replaced.'
 - check: index-basename
   skill: doc-kitty-find
   append: 'Each section''s link list is in its `index.md`.'
@@ -43,6 +59,9 @@
   append: 'Query `GET /api/nope.json` for the rest.'
 
 # T011: delivery rules
+- check: route-unknown
+  skill: doc-kitty-find
+  append: 'The site serves https://example.org/api/nope.json too.'
 - check: forbidden-node-src
   skill: doc-kitty-scaffold
   append: "```sh\nnode src/scripts/x.mjs\n```"
@@ -55,6 +74,9 @@
 - check: forbidden-spec-kitty
   skill: doc-kitty-find
   append: 'Run `spec-kitty next` to continue.'
+- check: forbidden-spec-kitty
+  skill: doc-kitty-find
+  append: 'Install `spec-kitty`, then continue.'
 - check: frontmatter-keys
   skill: doc-kitty-find
   replace: { from: "name: doc-kitty-find\n", to: "name: doc-kitty-find\nversion: 1\n" }
@@ -68,6 +90,10 @@
 - check: link-ref
   skill: doc-kitty-write
   append: 'See [x](https://github.com/open-kitty/doc-kitty/blob/main/docs/x.md).'
+  state: drifted
+- check: link-ref
+  skill: doc-kitty-find
+  append: 'Fetch https://raw.githubusercontent.com/open-kitty/doc-kitty/main/docs/x.md as text.'
   state: drifted
 - check: provenance-version
   skill: doc-kitty-find

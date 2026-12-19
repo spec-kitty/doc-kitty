@@ -22,6 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { CANONICAL_REQUIRED, DOC_TYPES, KINDS, SECTION_TYPE, STATUSES } from '../lib/vocabulary-core.mjs';
+import { DEFAULT_GHERKIN_SECTION } from '../lib/gherkin/options.mjs';
 
 const SRC = fileURLToPath(new URL('..', import.meta.url));
 const SKILLS_DIR = path.join(SRC, 'skills');
@@ -36,9 +37,22 @@ const FORBIDDEN: ReadonlyArray<[id: string, pattern: RegExp, shown: string]> = [
   ['forbidden-node-src', /\bnode src\//, 'node src/'],
   ['forbidden-parent-path', /\.\.\/\.\.\//, '../../'],
   ['forbidden-pnpm-generate', /\bpnpm generate:/, 'pnpm generate:'],
-  // A `spec-kitty` command, not the `@spec-kitty/…` package scope.
-  ['forbidden-spec-kitty', /(?<![\w@/.-])spec-kitty(?=[ \t]|$)/m, 'spec-kitty '],
+  // A `spec-kitty` command or name, not the `@spec-kitty/…` package scope.
+  ['forbidden-spec-kitty', /(?<![\w@/.-])spec-kitty(?=[\s`.,;:!?)'"]|$)/m, 'spec-kitty'],
 ];
+
+/**
+ * Backticked bare tokens that aren't vocabulary values when a sentence names statuses,
+ * sections or required fields: frontmatter and registry field names, options and the
+ * skills' own names. A non-canonical *field* listed as required escapes this way; one
+ * that isn't a field name at all (`summary`) is still caught.
+ */
+const NOT_VALUES = new Set([
+  'title', 'description', 'doc_status', 'updated', 'kind', 'type', 'tags', 'related', 'sources', 'resource',
+  'stale_after', 'verified', 'generated', 'agent', 'keywords', 'okf_version', 'id', 'url', 'purpose',
+  'sections', 'index_basename', 'required_fields', 'when_status', 'gherkin', 'markdown', 'includes',
+  ...EXPECTED_SKILLS,
+]);
 
 // ---------------------------------------------------------------------------
 // Sources
@@ -48,7 +62,8 @@ interface Sources {
   version: string;
   bins: ReadonlySet<string>;
   routes: readonly string[];
-  vocabulary: { sections: readonly string[]; statuses: readonly string[]; kinds: readonly string[]; types: readonly string[]; required: readonly string[] };
+  /** `sections` are the frozen defaults (their count); `sectionValues` adds the Gherkin pages' section. */
+  vocabulary: { sections: readonly string[]; sectionValues: readonly string[]; statuses: readonly string[]; kinds: readonly string[]; types: readonly string[]; required: readonly string[] };
 }
 
 /** `SURFACE_ROUTES` isn't exported, so its values are read from the module text. */
@@ -65,6 +80,7 @@ function loadSources(): Sources {
     routes: surfaceRoutes(),
     vocabulary: {
       sections: Object.keys(SECTION_TYPE),
+      sectionValues: [...Object.keys(SECTION_TYPE), DEFAULT_GHERKIN_SECTION],
       statuses: STATUSES,
       kinds: KINDS,
       types: DOC_TYPES,
@@ -86,8 +102,13 @@ interface Finding {
 const finding = (id: string, state: State, message: string): Finding => ({ id, state, message: `${state}: ${message}` });
 
 const paragraphs = (text: string) => text.split(/\n\s*\n/);
+/** Sentences, a list item never running into the next. */
 const sentences = (text: string) =>
-  paragraphs(text).flatMap((p) => p.replace(/\s*\n\s*/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z`*[(])/));
+  paragraphs(text)
+    .flatMap((p) => p.split(/\n(?=\s*(?:[-*]|\d+\.)\s)/))
+    .flatMap((p) => p.replace(/\s*\n\s*/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z`*[(])/));
+/** The prose: no frontmatter, no fenced code. */
+const prose = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^```[\s\S]*?^```/gm, '');
 const lineCount = (text: string) => text.split('\n').length - (text.endsWith('\n') ? 1 : 0);
 
 const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
@@ -110,7 +131,7 @@ function checkVocabulary(text: string, { vocabulary: v }: Sources): Finding[] {
   const sizes: Record<string, readonly string[]> = {
     sections: v.sections, statuses: v.statuses, 'status values': v.statuses, 'required fields': v.required, kinds: v.kinds, types: v.types,
   };
-  const count = new RegExp(`\\b(\\d+|${COUNT_WORDS.join('|')})\\s+(?:canonical\\s+|default\\s+|standard\\s+)?(sections|statuses|status values|required fields|kinds|types)\\b`, 'gi');
+  const count = new RegExp(`\\b(\\d+|${COUNT_WORDS.join('|')})\\s+(?:[a-z-]+\\s+){0,2}?(sections|statuses|status values|required fields|kinds|types)\\b`, 'gi');
   for (const m of text.matchAll(count)) {
     const n = /^\d+$/.test(m[1]) ? Number(m[1]) : COUNT_WORDS.indexOf(m[1].toLowerCase());
     const actual = sizes[m[2].toLowerCase()].length;
@@ -126,7 +147,22 @@ function checkVocabulary(text: string, { vocabulary: v }: Sources): Finding[] {
   for (const m of text.matchAll(/`(doc_status|kind)`\s*\(([^)]*)\)/g)) for (const t of m[2].matchAll(/`([^`]+)`/g)) value(m[1], t[1]);
   for (const m of text.matchAll(/--sections[ \t]+([a-z0-9_,-]+)/g)) {
     for (const s of m[1].split(',').filter(Boolean)) {
-      if (!v.sections.includes(s)) out.push(finding('vocab-value', 'drifted or stale', `section "${s}" is not in the vocabulary (${v.sections.join(', ')})`));
+      if (!v.sectionValues.includes(s)) out.push(finding('vocab-value', 'drifted or stale', `section "${s}" is not in the vocabulary (${v.sectionValues.join(', ')})`));
+    }
+  }
+  // Any sentence or list item naming statuses, sections or required fields: each
+  // backticked bare token is a value of one of the sets it names, or not a value at all.
+  const named: ReadonlyArray<[RegExp, string, readonly string[]]> = [
+    [/\bstatus(?:es)?\b|doc_status/i, 'status', v.statuses],
+    [/\bsections?\b/i, 'section', v.sectionValues],
+    [/\brequired\b/i, 'required field', v.required],
+  ];
+  for (const s of sentences(prose(text))) {
+    const sets = named.filter(([re]) => re.test(s));
+    if (!sets.length) continue;
+    for (const [, token] of s.matchAll(/`([a-z][a-z0-9_-]*)`/g)) {
+      if (NOT_VALUES.has(token) || sets.some(([, , values]) => values.includes(token))) continue;
+      out.push(finding('vocab-value', 'drifted or stale', `"${token}" is not a ${sets.map(([, what]) => what).join(' or ')} in the vocabulary: "${s}"`));
     }
   }
   // `Required: `a`, `b` (…), …` — the top-level fields, parentheticals dropped.
@@ -162,7 +198,7 @@ function checkCommands(text: string, { bins }: Sources): Finding[] {
 function checkRoutes(text: string, { routes }: Sources): Finding[] {
   const patterns = routes.map((r) => new RegExp(`^${r.split(/\[\.\.\.\w+\]/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^\\s]+')}$`));
   const out: Finding[] = [];
-  for (const [raw] of text.matchAll(/(?<![\w/.-])\/api\/[\w.<>[\]/-]+/g)) {
+  for (const [raw] of text.matchAll(/(?:(?<![\w/.-])|(?<=https?:\/\/[\w.-]+(?::\d+)?))\/api\/[\w.<>[\]/-]+/g)) {
     const route = raw.replace(/\.+$/, '').replace(/<[^>]+>/g, 'x');
     if (!patterns.some((p) => p.test(route))) out.push(finding('route-unknown', 'drifted or stale', `\`${raw}\` is not a served route (SURFACE_ROUTES)`));
   }
@@ -191,7 +227,7 @@ function checkDelivery(dir: string, text: string, { version }: Sources): Finding
   const keys = fm ? Object.keys(fm).sort() : [];
   if (keys.join() !== 'description,name') out.push(finding('frontmatter-keys', 'drifted', `frontmatter keys are [${keys.join(', ')}], not exactly [name, description]`));
   if (fm?.name !== dir) out.push(finding('frontmatter-name', 'drifted', `frontmatter name "${String(fm?.name)}" is not the directory name "${dir}"`));
-  for (const m of text.matchAll(/github\.com\/open-kitty\/doc-kitty\/(?:blob|tree)\/([^/\s)]+)\//g)) {
+  for (const m of text.matchAll(/(?:github\.com\/open-kitty\/doc-kitty\/(?:blob|tree)|raw\.githubusercontent\.com\/open-kitty\/doc-kitty)\/([^/\s)]+)\//g)) {
     if (m[1] !== `v${version}`) out.push(finding('link-ref', pinState(m[1], version), `a link pins ${m[1]}, not v${version} (src/package.json)`));
   }
   const at = text.indexOf(PROVENANCE);
