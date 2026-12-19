@@ -38,7 +38,7 @@ export const GROUP_GLOBS = {
     'example/*.mjs',
     'example/*.js',
     'example/*.json',
-    // The toolkit docs site's code and config (ADR-0092).
+    // The toolkit docs site's code and config (ADR-0093).
     'site/src/**',
     'site/*.ts',
     'site/*.mjs',
@@ -54,7 +54,7 @@ export const GROUP_GLOBS = {
     'vitest.config.*',
   ],
   example_content: ['example/docs/**', 'example/public/**', 'example/features/**', 'example/scenarios/**', 'example/.contextive/**'],
-  // The toolkit docs site's content (ADR-0092): deployed, so it builds the site.
+  // The toolkit docs site's content (ADR-0093): deployed, so it builds the site.
   // CHANGELOG.md is rendered at changelog/releases.
   repo_docs: ['docs/**', 'CHANGELOG.md', 'site/public/**'],
   // Repository Markdown that is not deployed: sanity checks only.

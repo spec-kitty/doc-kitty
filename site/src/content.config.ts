@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { withRepoChangelog } from '../../example/src/changelog-loader';
 
 // The docs collection Starlight expects plus the two citation-catalog data
-// collections (ADR-0018), reading the repository's `docs/` tree (ADR-0092).
+// collections (ADR-0018), reading the repository's `docs/` tree (ADR-0093).
 export const collections = {
   docs: defineCollection({
     // `changelog/releases` shows the repository's CHANGELOG.md, rendered at

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Accessibility smoke for the toolkit's own docs site (ADR-0092, NFR-004).
+// Accessibility smoke for the toolkit's own docs site (ADR-0093, NFR-004).
 //
 // The example's lane (playwright.config.ts) covers the toolkit's components in
 // depth. This one checks the deployed toolkit site itself: its hub, a guide and

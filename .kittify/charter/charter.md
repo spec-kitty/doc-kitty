@@ -62,7 +62,7 @@ load-bearing ones:
 
 ## Quality and delivery
 
-- Path-scoped CI (ADR-0007, amended by ADR-0092): a single `ci-ok` aggregate is
+- Path-scoped CI (ADR-0007, amended by ADR-0093): a single `ci-ok` aggregate is
   the only required check. A documentation-only change skips code checks, and
   each change builds only the sites it can affect. Both sites are deployed, so
   each builds when its content changes: the example (`example_content`) and the

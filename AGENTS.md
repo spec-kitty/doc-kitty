@@ -32,7 +32,7 @@ When making an architectural decision, check `docs/adr/README.md`.
 > The `example/` package has its **own** `docs/` tree — the worked example that
 > the example site renders. Don't confuse it with this repo's `docs/`, which
 > `site/` publishes as the toolkit's own docs at `/doc-kitty/`
-> ([ADR-0092](./docs/adr/0092-publish-the-toolkit-docs-site.md)).
+> ([ADR-0093](./docs/adr/0093-publish-the-toolkit-docs-site.md)).
 >
 > This repo's `docs/` is published with drafts **off**: a published page must
 > not link to a `doc_status: draft` page or list one in `related`.

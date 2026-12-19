@@ -15,7 +15,7 @@ import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.
 // sitemap and a repo link that all 404'd on the live site (caught by the nightly
 // link smoke, which resolves the true Pages URL from the deployment).
 //
-// SUBPATH is for THIS repository only (ADR-0092): its Pages artifact holds two
+// SUBPATH is for THIS repository only (ADR-0093): its Pages artifact holds two
 // sites, the toolkit's own docs at /doc-kitty/ (site/) and this example under
 // it, at /doc-kitty/example/. A site of your own lives at /<repo>/: set SUBPATH
 // to ''.

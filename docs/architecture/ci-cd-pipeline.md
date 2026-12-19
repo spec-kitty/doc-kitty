@@ -11,7 +11,7 @@ tags: [ci, cd, testing, github-actions]
 related:
   - plans/roadmap
   - architecture/overview
-  - adr/0092-publish-the-toolkit-docs-site
+  - adr/0093-publish-the-toolkit-docs-site
 ---
 
 # CI/CD Pipeline
@@ -22,7 +22,7 @@ documentation checks for docs, a build for deployed content. One aggregate check
 gates the merge. The [lane matrix](#lane-matrix) is the core of the design, and a
 nightly smoke flow covers the deployed sites. The decisions behind it are in
 [ADR-0007](../adr/0007-ci-cd-path-scoped-lanes.md), and
-[ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md) makes `docs/` deployed
+[ADR-0093](../adr/0093-publish-the-toolkit-docs-site.md) makes `docs/` deployed
 content.
 
 ## Problem
@@ -57,7 +57,7 @@ exactly one group (first match wins, top to bottom):
 | `workflows` | `.github/workflows/**` | CI logic itself changed → run **everything** (can't trust selective skips). |
 | `code` | `src/**`, `example/src/**`, `example/*.{ts,mjs,js,json}` (astro/config), `site/src/**`, `site/*.{ts,mjs,js,json}` (the toolkit docs site's config), root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig*.json`, `vitest.config.*` | Toolkit or site code / build config. |
 | `example_content` | `example/docs/**`, `example/public/**` | The **deployed** example site's content/assets. |
-| `repo_docs` | `docs/**`, root `CHANGELOG.md` | The **deployed** toolkit docs site's content ([ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md)). |
+| `repo_docs` | `docs/**`, root `CHANGELOG.md` | The **deployed** toolkit docs site's content ([ADR-0093](../adr/0093-publish-the-toolkit-docs-site.md)). |
 | `repo_meta` | `agents/**`, other root `*.md` (README, AGENTS) | Repository documentation that is **not** deployed. |
 | `ignored` | `research/**`, `**/*.excalidraw`, editor cruft | No CI. |
 
@@ -67,7 +67,7 @@ still builds, and the rest needs only pass sanity checks. Each deployed group
 builds only its own site, so a toolkit-docs change does not build the example and
 an example-content change does not build the toolkit site.
 
-Until [ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md), `repo_docs` was not
+Until [ADR-0093](../adr/0093-publish-the-toolkit-docs-site.md), `repo_docs` was not
 deployed. The `repo_meta` split and the `build-site` lane implement that ADR; the
 group names in `.github/filters.yml` are the source of truth once it lands.
 
@@ -196,7 +196,7 @@ Build-free, ordered cheap→thorough:
 - Assemble one Pages artifact: the toolkit site at the root, the example under
   `example/`. The assembly fails if the toolkit site emits an `example/` route.
   Old example URLs are not redirected
-  ([ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md)).
+  ([ADR-0093](../adr/0093-publish-the-toolkit-docs-site.md)).
 - Print the PDFs into `dist/pdf/` with `dockitty-pdf` and gate them, before the
   upload (ADR-0081), for each site at its own base. A failed print fails the
   deploy, so no published page links a missing PDF.

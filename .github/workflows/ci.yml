@@ -520,7 +520,7 @@ jobs:
           path: test-results
           retention-days: 7
 
-  # --- Lane: build-site (code || repo_docs || workflows), ADR-0092. -----------
+  # --- Lane: build-site (code || repo_docs || workflows), ADR-0093. -----------
   # The toolkit's own docs site (site/, rendering docs/ at /doc-kitty/). It builds
   # with the SAME composite the deploy uses (./.github/actions/build-site), with
   # drafts on (the gates see every page) and drafts off (what ships), and checks

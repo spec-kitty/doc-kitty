@@ -4,7 +4,7 @@
  * and configures (tests/consumption/consumer-fixture).
  *
  * There is ONE install guide: docs/guides/consumer-setup.md, published on the
- * toolkit's own docs site (ADR-0092). The example used to carry a shorter copy
+ * toolkit's own docs site (ADR-0093). The example used to carry a shorter copy
  * (#193); it drifted, so it was retired, and the example links the guide.
  */
 import { describe, it, expect } from 'vitest';

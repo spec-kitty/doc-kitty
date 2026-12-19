@@ -127,7 +127,7 @@ export function sourceLink(entry: PageEntry | undefined, repository: RepositoryS
   // A docs tree outside the site's folder (`docsDir: '../docs'`) gives a file
   // path that climbs out of `siteDir`. Resolve it to the repo-relative path, so
   // the URL names the file as the host does when it is copied or read by a
-  // machine, not only after a browser removes the dot segments (ADR-0092's `site/`).
+  // machine, not only after a browser removes the dot segments (ADR-0093's `site/`).
   const file = posix.normalize(siteDir === '' ? entry.filePath : `${siteDir}/${entry.filePath}`);
   if (file === '..' || file.startsWith('../')) return undefined;
   return `${SOURCE_VIEW[repository.provider](repository.repo, encodePath(repository.branch))}/${encodePath(file)}`;

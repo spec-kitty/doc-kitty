@@ -1,11 +1,11 @@
 # Mainline-only, path-gated GitHub Pages deploy of TWO sites in one artifact
-# (ADR-0092): the toolkit's own docs (site/, base /doc-kitty) at the root and the
+# (ADR-0093): the toolkit's own docs (site/, base /doc-kitty) at the root and the
 # example (example/, base /doc-kitty/example) under example/. Pages serves one
 # artifact per repository.
 #
 # Design: docs/architecture/ci-cd-pipeline.md; contracts under
 # kitty-specs/ci-cd-pipeline-01M0N1DZ/contracts/. Requirements: FR-013 (path-gated
-# mainline deploy), FR-014 (no redeploy for repo_meta-only; ADR-0092 deploys repo_docs), FR-015 (reuse the ONE
+# mainline deploy), FR-014 (no redeploy for repo_meta-only; ADR-0093 deploys repo_docs), FR-015 (reuse the ONE
 # build definition), FR-020 (base-repo-only trigger), C-003 (mainline only),
 # NFR-007 (serialize publishes; never cancel an in-flight one).
 #
@@ -57,7 +57,7 @@ jobs:
   # --- Build: only when a deployable group changed (or a manual dispatch). -----
   # Gate = code || example_content || repo_docs || workflows. A push that touches
   # only repo_meta (agents/, root Markdown other than CHANGELOG.md) skips → no
-  # redeploy (FR-014; repo_docs is deployed since ADR-0092). Reuses the shared
+  # redeploy (FR-014; repo_docs is deployed since ADR-0093). Reuses the shared
   # composite builds (FR-015) — NO second
   # astro/pnpm build authored here, and NO `assert:artifacts` (that is the PR-gate
   # step; contracts/build-example-action.contract.md).
@@ -138,7 +138,7 @@ jobs:
       - name: Build example site
         uses: ./.github/actions/build-example
 
-      # The toolkit's own docs site (ADR-0092), with the build definition the
+      # The toolkit's own docs site (ADR-0093), with the build definition the
       # build-site CI lane uses, drafts off like the example (DK_PUBLISH_DRAFTS
       # in this job's env).
       - name: Build the toolkit docs site
@@ -158,7 +158,7 @@ jobs:
           node src/scripts/assert-pdf-artifacts.mjs site/dist
 
       # One artifact: the toolkit site at the root, the example under example/.
-      # Fails when the toolkit site emits an example/ route (ADR-0092).
+      # Fails when the toolkit site emits an example/ route (ADR-0093).
       - name: Assemble the Pages artifact
         run: node .github/scripts/assemble-pages.mjs site/dist example/dist pages-dist
 

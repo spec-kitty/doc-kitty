@@ -170,7 +170,7 @@ import {
 //     guides/paged-hub/ (a hub and seven pages, all published, +8), and its three
 //     listing pages (page/2..4) each append ONE synthetic `kind: "Listing"`
 //     record after the docs records (+3): 82 -> 93.
-//   - #501 (ADR-0092) retires guides/install.md: the toolkit's own consumer
+//   - #501 (ADR-0093) retires guides/install.md: the toolkit's own consumer
 //     setup guide is the only install guide (-1): 93 -> 92.
 const EXPECTED_INDEX_ENTRY_COUNT = 92;
 
@@ -216,7 +216,7 @@ const EXPECTED_INDEX_ENTRY_COUNT = 92;
 // #342 (paged hub listing) adds guides/paged-hub/ (a hub and seven published
 // pages, +8) and its three listing pages /guides/paged-hub/page/2..4/, which the
 // sitemap lists like any page (the operator's ruling, ADR-0089) (+3): 87 -> 98.
-// #501 (ADR-0092) retires guides/install.md (-1): 98 -> 97.
+// #501 (ADR-0093) retires guides/install.md (-1): 98 -> 97.
 const EXPECTED_SITEMAP_URL_COUNT = 97;
 
 // A draft page (example/docs/adr/template.md, doc_status: draft). Its route
@@ -271,7 +271,7 @@ const SCENARIO_KNOWN = {
   outline: false,
 };
 // The example's deployed URL: site + base from example/astro.config.mjs. The
-// example lives under /doc-kitty/example/ since ADR-0092.
+// example lives under /doc-kitty/example/ since ADR-0093.
 const EXAMPLE_SITE_URL = 'https://open-kitty.github.io/doc-kitty/example';
 const SCENARIO_INDEX_LLMS_LINE = `Scenario index: ${EXAMPLE_SITE_URL}/api/scenarios.json`;
 

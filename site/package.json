@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The DocKitty toolkit's own documentation site: renders the repository's docs/ tree at /doc-kitty/ (ADR-0092).",
+  "description": "The DocKitty toolkit's own documentation site: renders the repository's docs/ tree at /doc-kitty/ (ADR-0093).",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

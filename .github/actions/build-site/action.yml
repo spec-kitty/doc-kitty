@@ -1,4 +1,4 @@
-# Shared "build the toolkit docs site" composite action (ADR-0092).
+# Shared "build the toolkit docs site" composite action (ADR-0093).
 #
 # The SINGLE build definition of the toolkit's own docs site (`site/`, which
 # renders the repository's `docs/` at /doc-kitty/). Both ci.yml's build-site job
@@ -15,7 +15,7 @@
 name: Build the toolkit docs site
 description: >-
   Enable corepack, set up Node + pnpm cache, install with a frozen lockfile, and
-  run the shared `pnpm build:site` (the toolkit docs site, ADR-0092). Pure build; runs no assertions and no checkout.
+  run the shared `pnpm build:site` (the toolkit docs site, ADR-0093). Pure build; runs no assertions and no checkout.
 
 inputs:
   node-version:

@@ -33,7 +33,7 @@ This repository is both the **toolkit** and its own **worked example**.
 | Path            | What it is                                                                                     |
 | --------------- | ---------------------------------------------------------------------------------------------- |
 | [`src/`](./src)         | The **toolkit** (`@open-kitty/doc-toolkit`) — a library you install or copy into a docs repo. Exports the Starlight config preset, the metadata schema + README-as-index loader, the `rss` / `llms.txt` / agent-index route handlers, and builder scripts + tests. |
-| [`docs/`](./docs)       | Documentation **about the toolkit itself**, written in the convention it describes — see [the spec](./docs/context/convention.md). Published as the toolkit's own site at `/doc-kitty/` ([ADR-0092](./docs/adr/0092-publish-the-toolkit-docs-site.md)). |
+| [`docs/`](./docs)       | Documentation **about the toolkit itself**, written in the convention it describes — see [the spec](./docs/context/convention.md). Published as the toolkit's own site at `/doc-kitty/` ([ADR-0093](./docs/adr/0093-publish-the-toolkit-docs-site.md)). |
 | [`site/`](./site)       | The Astro project that builds `docs/` into that site, with the toolkit. |
 | [`example/`](./example) | A **worked example**: a docsite that consumes the toolkit, published at `/doc-kitty/example/`. Copy it to start your own; install with [Consumer setup](./docs/guides/consumer-setup.md). |
 | [`src/skills/`](./src/skills) | Native **agent skills** (find / write / scaffold), based on Common Docs, shipped in the toolkit package and installed with `dockitty-skills`. They complement the convention doctrine in `doctrine/`. |

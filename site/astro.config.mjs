@@ -1,4 +1,4 @@
-// The DocKitty toolkit's own documentation site (ADR-0092).
+// The DocKitty toolkit's own documentation site (ADR-0093).
 //
 // It renders the repository's `docs/` tree, the toolkit's install, adoption,
 // architecture and decision docs, at https://open-kitty.github.io/doc-kitty/.

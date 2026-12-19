@@ -11,7 +11,7 @@
 // the exact bytes CI publishes, served from disk.
 //
 // The example builds with `base: '/doc-kitty/example'` (example/astro.config.mjs,
-// ADR-0092), so every asset and link in dist is absolute under that base while the
+// ADR-0093), so every asset and link in dist is absolute under that base while the
 // files live at the dist root. This server therefore mounts dist UNDER the base: it
 // strips the prefix and resolves the remainder inside dist. `DK_A11Y_BASE`
 // overrides it for a dist built at another base (the toolkit docs site uses

@@ -39,7 +39,7 @@ export const EXAMPLE_BAKED_ORIGIN = 'https://spec-kitty.github.io/doc-kitty';
 
 /**
  * The origin a fresh build of example/ bakes into its artifacts: the published
- * example, https://open-kitty.github.io/doc-kitty/example (ADR-0092 moved it under
+ * example, https://open-kitty.github.io/doc-kitty/example (ADR-0093 moved it under
  * the toolkit docs site). The committed fixtures predate the move to open-kitty
  * and keep EXAMPLE_BAKED_ORIGIN.
  */

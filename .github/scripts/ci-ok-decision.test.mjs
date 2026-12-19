@@ -87,7 +87,7 @@ const CASES = [
     in: { detect_changes: 'success', code_quality: 'success', doc_sanity: 'success', build_example: 'success', a11y: 'weird', build_site: 'success', site_a11y: 'success', plantuml_allowlist: 'success' },
     ok: false,
   },
-  // --- toolkit docs site lanes (ADR-0092): same skip-semantics. -------------
+  // --- toolkit docs site lanes (ADR-0093): same skip-semantics. -------------
   {
     name: 'build-site failure with all others passing → RED',
     in: { detect_changes: 'success', code_quality: 'success', doc_sanity: 'success', build_example: 'success', a11y: 'success', build_site: 'failure', site_a11y: 'skipped', plantuml_allowlist: 'success' },

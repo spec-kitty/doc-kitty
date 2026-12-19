@@ -154,7 +154,7 @@ describe('ci.yml: the PR gate builds with drafts on and asserts the drafts-off b
   });
 });
 
-// --- The toolkit docs site (ADR-0092): published with drafts off, from one
+// --- The toolkit docs site (ADR-0093): published with drafts off, from one
 // build definition, deployed with the example in one assembled artifact. ------
 
 describe('the toolkit docs site: one build definition, drafts off when it ships (NFR-002)', () => {
@@ -186,7 +186,7 @@ describe('the toolkit docs site: one build definition, drafts off when it ships 
   });
 });
 
-describe('deploy.yml: both sites, one artifact (FR-009, ADR-0092)', () => {
+describe('deploy.yml: both sites, one artifact (FR-009, ADR-0093)', () => {
   const deploy = readRepo('.github/workflows/deploy.yml');
   const build = jobLines(deploy, 'build');
   const steps = stepsOf(build);

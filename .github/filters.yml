@@ -37,13 +37,13 @@ code:
   - 'example/*.mjs'
   - 'example/*.js'
   - 'example/*.json'
-  # The toolkit docs site's code and config (ADR-0092).
+  # The toolkit docs site's code and config (ADR-0093).
   - 'site/src/**'
   - 'site/*.ts'
   - 'site/*.mjs'
   - 'site/*.js'
   - 'site/*.json'
-  # The toolkit site's accessibility smoke and its config (ADR-0092).
+  # The toolkit site's accessibility smoke and its config (ADR-0093).
   - 'tests/a11y-site/**'
   - 'playwright.site.config.ts'
   - 'package.json'
@@ -70,7 +70,7 @@ example_content:
   - 'example/.contextive/**'
 
 # repo_docs — the toolkit docs site's content, deployed at /doc-kitty/
-# (ADR-0092) → doc-sanity + build-site. CHANGELOG.md is rendered on the site.
+# (ADR-0093) → doc-sanity + build-site. CHANGELOG.md is rendered on the site.
 repo_docs:
   - 'docs/**'
   - 'CHANGELOG.md'

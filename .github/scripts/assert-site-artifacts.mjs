@@ -1,4 +1,4 @@
-// The toolkit docs site's generic artifact gate (ADR-0092, NFR-003).
+// The toolkit docs site's generic artifact gate (ADR-0093, NFR-003).
 //
 //   node .github/scripts/assert-site-artifacts.mjs <dist> --docs <docs-dir> \
 //     --site <origin> --base <base>

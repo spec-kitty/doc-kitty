@@ -1,5 +1,5 @@
 /**
- * The toolkit's own docs are published with drafts off (ADR-0092, FR-005), and
+ * The toolkit's own docs are published with drafts off (ADR-0093, FR-005), and
  * the build fails when a published page's `related` names a draft. `pnpm
  * validate:docs` catches that first: it runs check-links over docs/ in strict
  * mode with DK_PUBLISH_DRAFTS=off (`validate:docs-published`).

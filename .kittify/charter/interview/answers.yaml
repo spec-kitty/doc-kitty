@@ -36,7 +36,7 @@ answers:
     repo_meta, workflows, ignored) and runs only the affected lanes: a
     documentation-only change skips code checks, and each change builds only the
     sites it can affect. example_content and repo_docs are deployed (the example
-    and the toolkit docs site, ADR-0092), so each builds its own site; repo_meta is
+    and the toolkit docs site, ADR-0093), so each builds its own site; repo_meta is
     not deployed so it runs sanity only. Doc-sanity: frontmatter validation,
     internal link and `related` integrity (the build fails on a dangling ref),
     markdownlint, and a Vale prose stylecheck. A nightly smoke flow checks the

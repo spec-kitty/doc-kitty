@@ -1,5 +1,5 @@
 /**
- * No tracked file links an old example URL (ADR-0092, FR-003).
+ * No tracked file links an old example URL (ADR-0093, FR-003).
  *
  * The example moved from https://open-kitty.github.io/doc-kitty/ to
  * …/doc-kitty/example/, and its old URLs are not redirected. The toolkit's own
@@ -67,7 +67,7 @@ function trackedFiles(): string[] {
     .filter((f) => /\.(md|mdx|ts|tsx|mjs|js|json|ya?ml|astro|txt)$/.test(f));
 }
 
-describe('old example URLs (ADR-0092)', () => {
+describe('old example URLs (ADR-0093)', () => {
   it('finds an old example link when one is present (positive control)', () => {
     // A real example page that the toolkit docs site does not serve.
     expect(serves('guides/scenarios-in-pages', 'example/docs')).toBe(true);

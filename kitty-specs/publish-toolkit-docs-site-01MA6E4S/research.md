@@ -53,3 +53,10 @@ Research for open-kitty/doc-kitty#501, 2026-12-19. It is also posted on #501.
 - #502: the old-org links in `install.md` go away with the page.
 - #373: audience areas. Not a prerequisite.
 - #355: repo-health epic. This mission is an "own docs" slice.
+
+## Note at consolidation (2026-12-19)
+
+The decision record planned and reviewed here as ADR-0092 landed as
+**ADR-0093** (`docs/adr/0093-publish-the-toolkit-docs-site.md`): #509 took
+0092 for the native skills first. Mentions of ADR-0092 in this mission's
+planning and review records mean ADR-0093.

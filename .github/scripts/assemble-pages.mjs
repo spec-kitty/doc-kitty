@@ -1,4 +1,4 @@
-// Assemble the one GitHub Pages artifact from the two sites (ADR-0092).
+// Assemble the one GitHub Pages artifact from the two sites (ADR-0093).
 //
 //   node .github/scripts/assemble-pages.mjs <site-dist> <example-dist> <out>
 //

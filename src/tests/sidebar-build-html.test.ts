@@ -106,7 +106,7 @@ const findGroup = (nodes: Node[], label: string): Node => {
   return found;
 };
 const route = (slug: string): string => `${SITE_BASE}/${slug}/`;
-// The example builds at /doc-kitty/example (ADR-0092); the consumer-sidebar
+// The example builds at /doc-kitty/example (ADR-0093); the consumer-sidebar
 // fixture below keeps /doc-kitty.
 const EXAMPLE_BASE = '/doc-kitty/example';
 const exampleRoute = (slug: string): string => `${EXAMPLE_BASE}/${slug}/`;

@@ -40,14 +40,14 @@ const CLASSIFY_CASES = [
   ['example/scenarios/init/init.feature', 'example_content'],
   // the glossary source the build generates committed pages from (#398).
   ['example/.contextive/definitions.yaml', 'example_content'],
-  // the toolkit docs site's code and config (ADR-0092).
+  // the toolkit docs site's code and config (ADR-0093).
   ['site/astro.config.mjs', 'code'],
   ['site/package.json', 'code'],
   ['site/src/content.config.ts', 'code'],
   ['tests/a11y-site/site-smoke.spec.ts', 'code'],
   ['playwright.site.config.ts', 'code'],
   ['site/public/robots.txt', 'repo_docs'],
-  // the deployed toolkit docs site's content (ADR-0092): docs/ and CHANGELOG.md.
+  // the deployed toolkit docs site's content (ADR-0093): docs/ and CHANGELOG.md.
   ['docs/architecture/ci-cd-pipeline.md', 'repo_docs'],
   ['CHANGELOG.md', 'repo_docs'],
   // repository Markdown that is not deployed.

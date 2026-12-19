@@ -11,7 +11,7 @@ tags: [ci, cd, ops, github-actions]
 related:
   - architecture/ci-cd-pipeline
   - adr/0007-ci-cd-path-scoped-lanes
-  - adr/0092-publish-the-toolkit-docs-site
+  - adr/0093-publish-the-toolkit-docs-site
 ---
 
 # Activating and operating CI/CD
@@ -24,7 +24,7 @@ checklist to make it a real gate and the notes to operate it afterwards.
 The mechanics behind the lanes live in the
 [CI/CD pipeline design](../architecture/ci-cd-pipeline.md) and
 [ADR-0007](../adr/0007-ci-cd-path-scoped-lanes.md), amended by
-[ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md); this page does not
+[ADR-0093](../adr/0093-publish-the-toolkit-docs-site.md); this page does not
 repeat them.
 
 ## Activate the gate

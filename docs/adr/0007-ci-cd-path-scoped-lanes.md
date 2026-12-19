@@ -18,7 +18,7 @@ related:
 
 Accepted
 
-Amended by [ADR-0092](./0092-publish-the-toolkit-docs-site.md) (2026-12-19): `docs/` is deployed
+Amended by [ADR-0093](./0093-publish-the-toolkit-docs-site.md) (2026-12-19): `docs/` is deployed
 content, and a code or `docs/` change builds the toolkit docs site.
 
 ## Context

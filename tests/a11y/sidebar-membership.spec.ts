@@ -75,7 +75,7 @@ test('the guide before the malformed draft links "next" to the footnotes showcas
   page,
 }, testInfo) => {
   // GitHub alerts is the sidebar entry just before the malformed draft (the
-  // install guide that used to sit there was retired, ADR-0092).
+  // install guide that used to sit there was retired, ADR-0093).
   await page.goto(href('guides/github-alerts'), { waitUntil: 'domcontentloaded' });
   const next = page.locator('a[rel="next"]');
   await expect(next, 'non-vacuity: the page has one "next" link').toHaveCount(1);

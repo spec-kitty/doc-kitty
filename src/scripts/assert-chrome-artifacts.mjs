@@ -1635,7 +1635,7 @@ export async function assertChromeArtifacts(distDir) {
 // Appended in its own region: each check names one artifact of the footer's groups,
 // so removing a group, or one of its links, fails the gate.
 
-const WP09_BASE = '/doc-kitty/example'; // the example's base (ADR-0092)
+const WP09_BASE = '/doc-kitty/example'; // the example's base (ADR-0093)
 const WP09_PAGE = 'guides/getting-started/index.html';
 const WP09_NESTED_INDEX = 'guides/index.html';
 const WP09_DRAFT = 'adr/template/index.html';

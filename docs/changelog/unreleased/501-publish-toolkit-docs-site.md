@@ -8,4 +8,4 @@ section: Changed
   checkout. Now the toolkit docs are the site root, and the example moves to
   `/doc-kitty/example/`. Old example URLs are not redirected. The install guide
   is [Consumer setup](docs/guides/consumer-setup.md), the only one. See
-  [ADR-0092](docs/adr/0092-publish-the-toolkit-docs-site.md).
+  [ADR-0093](docs/adr/0093-publish-the-toolkit-docs-site.md).

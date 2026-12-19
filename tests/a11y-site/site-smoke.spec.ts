@@ -1,4 +1,4 @@
-// Accessibility smoke for the toolkit docs site (ADR-0092, NFR-004): no serious
+// Accessibility smoke for the toolkit docs site (ADR-0093, NFR-004): no serious
 // or critical WCAG 2.2 AA violation on the hub, a guide and an ADR, in both
 // colour schemes. The positive control runs the same axe setup on a page with a
 // known violation, so a silent axe cannot pass this lane.
@@ -11,7 +11,7 @@ const BLOCKING = new Set(['serious', 'critical']);
 const PAGES = [
   ['hub', '/doc-kitty/'],
   ['guide', '/doc-kitty/guides/consumer-setup/'],
-  ['ADR', '/doc-kitty/adr/0092-publish-the-toolkit-docs-site/'],
+  ['ADR', '/doc-kitty/adr/0093-publish-the-toolkit-docs-site/'],
 ] as const;
 
 /**

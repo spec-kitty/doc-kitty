@@ -1,5 +1,5 @@
 ---
-title: "ADR-0092: Publish the toolkit's own docs site"
+title: "ADR-0093: Publish the toolkit's own docs site"
 description: The toolkit's own docs/ tree is deployed at /doc-kitty/ and the example moves to /doc-kitty/example/, without redirects. Amends ADR-0007's deployed-content split.
 doc_status: active
 updated: 2026-12-19T00:00:00Z
@@ -13,7 +13,7 @@ related:
   - guides/consumer-setup
 ---
 
-# ADR-0092: Publish the toolkit's own docs site
+# ADR-0093: Publish the toolkit's own docs site
 
 ## Status
 

@@ -27,7 +27,7 @@ export const REQUIRED_LANES = Object.freeze([
   'doc-sanity',
   'build-example',
   'a11y',
-  // The toolkit docs site (ADR-0092): its build and gates, and its axe smoke.
+  // The toolkit docs site (ADR-0093): its build and gates, and its axe smoke.
   'build-site',
   'site-a11y',
   'plantuml-allowlist',

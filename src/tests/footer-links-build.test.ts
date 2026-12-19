@@ -12,7 +12,7 @@ import { bundlePathOf } from '../lib/okf-export/core.mjs';
 import { buildChromeFixture, emittedCss, NON_HUB_PAGE, REPO_ROOT } from './fixtures/chrome/harness.mjs';
 
 const BUILD_TIMEOUT = 240_000;
-// The chrome fixture's base; the example builds at /doc-kitty/example (ADR-0092).
+// The chrome fixture's base; the example builds at /doc-kitty/example (ADR-0093).
 const BASE = '/doc-kitty';
 const EXAMPLE_BASE = '/doc-kitty/example';
 const GENERATED_PAGE = 'reference/generated-page/index.html';
