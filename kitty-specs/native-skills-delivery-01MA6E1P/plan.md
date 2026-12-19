@@ -101,9 +101,10 @@ None.
   - `src/package.json` `files`;
   - `tests/consumption/scripts/assert-consumer-skills.mjs` and its call from `run-consumption-test.mjs`;
   - `docs/guides/consumer-setup.md`: a documented copy step into `.claude/skills/` or `.agents/skills/`, plus `npx skills sync` as an option, marked unverified until checked.
-- **Sequencing/depends-on**: none to start the move; implementation after #503 (C-001)
+- **Sequencing/depends-on**: implementation after #503 (C-001). Landing order, per the Root Dispatcher: doc-kitty#505 first, then this Mission and the #501 Mission (`kitty/mission-publish-toolkit-docs-site-01MA6E4S`) rebase onto it. The `consumer-setup.md` change is written after #505 lands and coordinated with #501, which also edits it.
 - **Risks**:
-  - `consumer-setup.md` overlaps #501 (C-004).
+  - `consumer-setup.md` is also edited by #505 and by #501 (C-004).
+  - #501 publishes `docs/` at `/doc-kitty/` and moves the example to `/doc-kitty/example/` with no redirects. The links' switch target is therefore the `/doc-kitty/` site.
   - `assert-guide-no-internal-paths.mjs` already gates guides.
   - Frontmatter stays `name` + `description` only.
 
@@ -135,8 +136,10 @@ None.
 - **Purpose**: Replace "retired once open-packs ships the pack" with the current direction: the skills and the convention material are complementary, and open-packs folds the convention into `writing`. Say "based on Common Docs", not "mirror".
 - **Relevant requirements**: FR-009, SC-003
 - **Affected surfaces**: `agents/README.md`, `AGENTS.md`, `README.md` (the `agents/` row), `doctrine/README.md`
-- **Sequencing/depends-on**: C-006. The `doctrine/README.md` hand-off section waits for the #503 session's answer through the Root Dispatcher.
-- **Risks**: Editing a section #503 also edits would conflict.
+- **Sequencing/depends-on**: C-006, resolved 2026-12-19 by the Root Dispatcher: doc-kitty#505 (#503's PR) owns `doctrine/README.md`, so this Mission leaves it alone while #505 is open. #505's diff doesn't touch the "Retiring the skills" bullet (checked: its patch to that file has no `retir`/`skills` lines). The bullet survives #505 and is either:
+  - asked of the #505 session through the Root Dispatcher; or
+  - changed here as a one-line edit after #505 merges and this branch rebases.
+- **Risks**: If both #505 and this Mission edit `doctrine/README.md`, they conflict; the sequencing above avoids that.
 
 ### IC-05: Install command (P-1, decided: in scope)
 
