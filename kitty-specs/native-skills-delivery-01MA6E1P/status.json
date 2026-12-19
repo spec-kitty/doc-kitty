@@ -154,7 +154,15 @@
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 25285,
-      "shell_pid_created_at": "1797676301.89"
+      "shell_pid_created_at": "1797676301.89",
+      "subtasks": {
+        "T022": "done",
+        "T023": "done",
+        "T024": "done",
+        "T025": "done",
+        "T026": "done",
+        "T027": "done"
+      }
     }
   }
 }
