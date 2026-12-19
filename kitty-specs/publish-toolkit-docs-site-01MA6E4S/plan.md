@@ -38,20 +38,21 @@ Build `docs/` as Doc Kitty's own documentation site at `https://open-kitty.githu
 - **Where the site lives:** a new `site/` workspace package (A1).
 - **The example's base:** `/doc-kitty/example` everywhere, in its config, gates, Playwright and tests, so the PR gate builds what ships (A2).
 - **Old example URLs:** no redirects. Links to them are updated or removed (A3).
-- **Nightly smoke:** not decided. The default is to keep checking the site root, which is now the toolkit docs. Adding the example's hub URL to the lychee/Lighthouse targets is a one-line option in IC-06, and the decision is the Operator's.
+- **Nightly smoke:** it checks both sites, the root (toolkit docs) and `/doc-kitty/example/` with its sitemap (Operator, 2026-12-19) (A4).
+- **Charter:** this Mission amends the charter line "repo docs are not deployed so they run sanity only" to match the new ADR. The Operator reviews it before merge (Operator, 2026-12-19) (A5).
 
 ## Charter Check
 
 - **Path-scoped CI, one `ci-ok`.** Kept. The site lane is path-scoped and aggregates into `ci-ok`.
 - **"repo docs are not deployed so they run sanity only"** (charter, Quality and delivery). **Conflict.** The charter restates ADR-0007's description, and this mission changes it.
   - Resolution: the new ADR (IC-01) amends it.
-  - The charter text needs the matching one-line update. The charter is the Operator's, so the update is proposed for approval, not applied silently. *Open, to be raised at review.*
+  - The charter text gets the matching one-line update in IC-01 (A5). The Operator reviews it before merge.
 - **Amend via ADR; ADRs are immutable.** ADR-0007 is not edited. A new ADR amends it, and the design doc changes with it.
 - **Doc-sanity, with the build failing on a dangling `related`.** Kept. FR-005 moves the draft case earlier, into `validate:docs`.
 - **Accessibility target WCAG 2.2 AA.** The a11y Playwright projects run on the example. Extending a11y to the toolkit site is not required by the spec. *Gap noted.* It is left to review whether it becomes a follow-up issue.
 - **Documentation policy: living docs, house style.** Every behaviour change updates its docs in the same change, and new pages carry the full frontmatter.
 
-Gate result: PASS with one open charter-text amendment for the Operator.
+Gate result: PASS. The charter-text amendment is in scope (IC-01, A5).
 
 ## Project Structure
 
@@ -106,9 +107,10 @@ package.json               # build:site, validate:site-links scripts
   - `docs/adr/README.md` (generated index);
   - `docs/architecture/ci-cd-pipeline.md` (change-surface map, lane matrix, "not deployed (yet)");
   - `docs/ops/ci-cd.md`;
+  - the charter line on deployed repo docs (`.kittify/charter/`; regenerate through `spec-kitty charter` if `charter.md` is generated);
   - a changelog fragment under `docs/changelog/unreleased/`.
 - **Sequencing/depends-on**: none. It lands first so the later concerns cite it.
-- **Risks**: The charter line (see Charter Check) needs the Operator.
+- **Risks**: The Operator reviews the charter line before merge (A5).
 
 ### IC-02 — Toolkit docs site package
 
@@ -183,7 +185,7 @@ package.json               # build:site, validate:site-links scripts
   - `.github/scripts/derive-change-groups.mjs`;
   - `.github/workflows/ci.yml`: a `build-site` lane with drafts on and drafts off, then the artifact and link gates, wired into `ci-ok`;
   - `.github/workflows/deploy.yml`: the gate includes `repo_docs`; build both sites with drafts off; assemble `site/dist` with `example/dist` under `example/`; PDFs for both; upload one artifact;
-  - `.github/workflows/nightly.yml`: smoke the root (default; see the open alignment item);
+  - `.github/workflows/nightly.yml`: smoke both the root and `/doc-kitty/example/` (A4);
   - workflow tests (`draft-publication-workflows.test.ts`, `plantuml-workflow-services.test.ts` and similar).
 - **Sequencing/depends-on**: IC-02, IC-04.
 - **Risks**:
