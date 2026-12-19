@@ -38,6 +38,7 @@ Subtask completion is event-sourced. Record it with `spec-kitty agent tasks mark
 | T028 | Deploy both sites in one artifact | WP06 | |
 | T029 | Nightly smoke checks both sites (A4) | WP06 | |
 | T030 | Prove: workflow tests and dry-run assembly | WP06 | |
+| T031 | Accessibility smoke for the toolkit site | WP06 | |
 
 ## Phase 1: Foundation
 
@@ -111,9 +112,9 @@ T024 Prove: one install guide (WP05)
 
 ### WP06 — CI and deploy for both sites
 
-Prompt: [tasks/WP06-ci-and-deploy.md](tasks/WP06-ci-and-deploy.md). Priority P1. Depends on WP02 and WP04.
+Prompt: [tasks/WP06-ci-and-deploy.md](tasks/WP06-ci-and-deploy.md). Priority P1. Depends on WP01, WP02 and WP04.
 
-- **Goal**: Docs changes build the site before merge, `main` publishes both sites in one artifact, and the nightly checks both.
+- **Goal**: Docs changes build and check the site before merge (a pinned gate set and an a11y smoke), `main` publishes both sites in one artifact, and the nightly checks both.
 - **Risks**: Merging deploys; that needs the Operator's confirmation.
 
 T025 Classifier: docs changes build the site (WP06)
@@ -122,9 +123,10 @@ T027 Collision-safe Pages assembly (WP06)
 T028 Deploy both sites in one artifact (WP06)
 T029 Nightly smoke checks both sites (WP06)
 T030 Prove: workflow tests and dry-run assembly (WP06)
+T031 Accessibility smoke for the toolkit site (WP06)
 
 ## Parallelization
 
 - WP01, WP02 and WP04 can start together.
-- WP03 follows WP02. WP05 follows WP04. WP06 follows WP02 and WP04.
+- WP03 follows WP02. WP05 follows WP04. WP06 follows WP01, WP02 and WP04.
 - MVP: WP02 + WP03 publish `docs/` locally. WP06 is needed to ship.

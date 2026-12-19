@@ -123,7 +123,8 @@ A maintainer merges a change that touches only `docs/**`. The live site updates,
 |----|-------|-------------|----------|----------|--------|
 | NFR-001 | Path efficiency kept | A PR touching only `docs/**` runs 0 code-quality jobs and builds only the toolkit docs site, not the example. | Efficiency | High | Open |
 | NFR-002 | One build definition per site | Each site's PR gate and deploy use the same build definition (ADR-0007 FR-015 kept), and the deploy job sets drafts off for both. | Reliability | High | Open |
-| NFR-003 | Gates over published output | The toolkit docs site output passes the broken-link gate with 0 failures, and the build-artifact assertions apply to it. | Quality | High | Open |
+| NFR-003 | Gates over published output | The drafts-off toolkit docs site output passes the broken-link gate with 0 failures. The site-generic artifact checks pass: `sitemap-index.xml`, `llms.txt`, `api/index.json` and `rss.xml` exist under base `/doc-kitty`, and no draft page is emitted. | Quality | High | Open |
+| NFR-004 | Accessibility of the toolkit site | An axe smoke over the toolkit hub, one guide and one ADR page reports 0 serious or critical violations (charter target WCAG 2.2 AA). | Accessibility | High | Open |
 
 ### Constraints
 
