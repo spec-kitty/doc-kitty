@@ -174,7 +174,7 @@ describe('dockitty-skills install / check', () => {
     for (const s of SKILLS) expect(existsSync(path.join(cwd, '.claude/skills', s, MARKER))).toBe(true);
   });
 
-  it('refuses a skill path that is a symlink, so nothing is written outside the root', () => {
+  it('refuses a skill path that is a symlink, so nothing is written outside the root; installs once it is gone', () => {
     const cwd = project();
     const elsewhere = path.join(cwd, 'elsewhere');
     mkdirSync(elsewhere);
@@ -182,7 +182,16 @@ describe('dockitty-skills install / check', () => {
     symlinkSync(elsewhere, path.join(cwd, 'r/doc-kitty-find'));
     const res = run(cwd, 'install', '--target', 'r');
     expect(res.status).toBe(1);
+    expect(res.stderr).toContain(`${path.join('r', 'doc-kitty-find')}: doc-kitty-find is a symlink`);
     expect(readdirSync(elsewhere)).toEqual([]);
+    expect(readdirSync(path.join(cwd, 'r'))).toEqual(['doc-kitty-find']);
+
+    // Positive control on the same fixture: the link was the only obstacle.
+    rmSync(path.join(cwd, 'r/doc-kitty-find'));
+    const ok = run(cwd, 'install', '--target', 'r');
+    expect(ok.status, ok.stderr).toBe(0);
+    expect(readdirSync(elsewhere)).toEqual([]);
+    expect(run(cwd, 'check', '--target', 'r').status).toBe(0);
   });
 
   it('--dry-run writes nothing and says what it would write', () => {
@@ -225,7 +234,126 @@ describe('dockitty-skills remove', () => {
   });
 });
 
+describe('dockitty-skills root safety', () => {
+  /** A project whose `r` is a symlink to `real`, where the skills are installed. */
+  function linkedRoot() {
+    const cwd = project();
+    expect(run(cwd, 'install', '--target', 'real').status).toBe(0);
+    symlinkSync(path.join(cwd, 'real'), path.join(cwd, 'r'));
+    return { cwd, real: path.join(cwd, 'real') };
+  }
+
+  it('install refuses a symlinked root; the real directory installs', () => {
+    const cwd = project();
+    mkdirSync(path.join(cwd, 'elsewhere'));
+    symlinkSync(path.join(cwd, 'elsewhere'), path.join(cwd, 'r'));
+    const res = run(cwd, 'install', '--target', 'r');
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('r is a symlink');
+    expect(readdirSync(path.join(cwd, 'elsewhere'))).toEqual([]);
+
+    const ok = run(cwd, 'install', '--target', 'elsewhere');
+    expect(ok.status, ok.stderr).toBe(0);
+  });
+
+  it('check refuses a symlinked root; the real directory checks current', () => {
+    const { cwd } = linkedRoot();
+    const res = run(cwd, 'check', '--target', 'r');
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('r is a symlink');
+    expect(res.stdout).toBe('');
+
+    const ok = run(cwd, 'check', '--target', 'real');
+    expect(ok.status, ok.stdout).toBe(0);
+  });
+
+  it('remove refuses a symlinked root and deletes nothing behind it; the real directory removes', () => {
+    const { cwd, real } = linkedRoot();
+    const before = snapshot(real);
+    const res = run(cwd, 'remove', '--target', 'r');
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('r is a symlink');
+    expect(snapshot(real)).toEqual(before);
+
+    const ok = run(cwd, 'remove', '--target', 'real');
+    expect(ok.status, ok.stderr).toBe(0);
+    expect(readdirSync(real)).toEqual([]);
+  });
+
+  it('--harness refuses a root that escapes the working directory through a symlinked parent; a real parent installs', () => {
+    const cwd = project();
+    const outside = project();
+    symlinkSync(outside, path.join(cwd, '.claude'));
+    const res = run(cwd, 'install', '--harness', 'claude');
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('outside the working directory');
+    expect(readdirSync(outside)).toEqual([]);
+    expect(run(cwd, 'check', '--harness', 'claude').status).toBe(1);
+    expect(run(cwd, 'remove', '--harness', 'claude').status).toBe(1);
+    expect(readdirSync(outside)).toEqual([]);
+
+    rmSync(path.join(cwd, '.claude'));
+    mkdirSync(path.join(cwd, '.claude'));
+    const ok = run(cwd, 'install', '--harness', 'claude');
+    expect(ok.status, ok.stderr).toBe(0);
+    expect(existsSync(path.join(cwd, '.claude/skills/doc-kitty-find/SKILL.md'))).toBe(true);
+  });
+
+  it('--target may point outside the working directory (an explicit choice)', () => {
+    const cwd = project();
+    const outside = project();
+    const res = run(cwd, 'install', '--target', path.join(outside, 'skills'));
+    expect(res.status, res.stderr).toBe(0);
+    expect(existsSync(path.join(outside, 'skills/doc-kitty-find/SKILL.md'))).toBe(true);
+    expect(readdirSync(cwd)).toEqual([]);
+  });
+
+  it('a symlink inside an installed copy is drifted: no crash, nothing followed, refused without --force-owned', () => {
+    const cwd = project();
+    const outside = project();
+    mkdirSync(path.join(outside, 'dir'));
+    writeFileSync(path.join(outside, 'dir/secret.txt'), 'outside\n');
+    writeFileSync(path.join(outside, 'file.md'), 'outside\n');
+    const keepOutside = snapshot(outside);
+
+    expect(run(cwd, 'install', '--target', 'r').status).toBe(0);
+    symlinkSync(path.join(outside, 'dir'), path.join(cwd, 'r/doc-kitty-find/sub'));
+    symlinkSync(path.join(outside, 'file.md'), path.join(cwd, 'r/doc-kitty-write/extra.md'));
+
+    const check = run(cwd, 'check', '--target', 'r');
+    expect(check.status).toBe(1);
+    expect(check.stderr).toBe('');
+    expect(check.stdout).toMatch(/doc-kitty-find\s+drifted \(contains a symlink/);
+    expect(check.stdout).toMatch(/doc-kitty-write\s+drifted \(contains a symlink/);
+    expect(check.stdout).toMatch(/doc-kitty-scaffold\s+current/);
+
+    const before = snapshot(path.join(cwd, 'r/doc-kitty-scaffold'));
+    for (const cmd of ['install', 'remove']) {
+      const refused = run(cwd, cmd, '--target', 'r');
+      expect(refused.status, cmd).toBe(1);
+      expect(refused.stderr).toContain('contains a symlink or other non-regular entry');
+      expect(existsSync(path.join(cwd, 'r/doc-kitty-find/sub')), cmd).toBe(true);
+    }
+    expect(snapshot(path.join(cwd, 'r/doc-kitty-scaffold'))).toEqual(before);
+
+    // Positive control: --force-owned replaces the copies and removes only the links.
+    const forced = run(cwd, 'install', '--target', 'r', '--force-owned');
+    expect(forced.status, forced.stderr).toBe(0);
+    expect(run(cwd, 'check', '--target', 'r').status).toBe(0);
+    expect(snapshot(outside)).toEqual(keepOutside);
+  });
+});
+
 describe('dockitty-skills list and usage', () => {
+  it('--help explains the states, --force-owned and the exit codes', () => {
+    const res = run(project(), '--help');
+    expect(res.status).toBe(0);
+    for (const word of ['current', 'stale', 'drifted', 'missing', 'foreign', '--force-owned', '--dry-run', 'Exit codes']) {
+      expect(res.stdout).toContain(word);
+    }
+    expect(res.stdout).toMatch(/install and remove keep it unless\s+--force-owned/);
+  });
+
   it('list prints the shipped skills', () => {
     const res = run(project(), 'list');
     expect(res.status).toBe(0);
