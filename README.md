@@ -16,10 +16,15 @@ docsite plus, out of the box:
 - 🤖 `llms.txt` + a JSON **agent-API** — optimized browsing/discovery for LLM
   agents (not a RAG index; a structured, crawlable map of the docs)
 
+**Read the documentation at
+[open-kitty.github.io/doc-kitty](https://open-kitty.github.io/doc-kitty/)**:
+install, adoption, authoring, architecture and decision records, published
+from [`docs/`](./docs) with the toolkit itself. The worked example is at
+[open-kitty.github.io/doc-kitty/example](https://open-kitty.github.io/doc-kitty/example/).
+
 The toolchain is live: `pnpm build`, `pnpm test`, and `pnpm validate` all run,
 and CI exercises build, test, frontmatter validation, and accessibility checks
-on every change. The design and the convention spec — captured across 30+
-architecture decision records — live in [`docs/`](./docs).
+on every change.
 
 ## What's in here
 
@@ -28,10 +33,11 @@ This repository is both the **toolkit** and its own **worked example**.
 | Path            | What it is                                                                                     |
 | --------------- | ---------------------------------------------------------------------------------------------- |
 | [`src/`](./src)         | The **toolkit** (`@open-kitty/doc-toolkit`) — a library you install or copy into a docs repo. Exports the Starlight config preset, the metadata schema + README-as-index loader, the `rss` / `llms.txt` / agent-index route handlers, and builder scripts + tests. |
-| [`example/`](./example) | A **minimal docsite** that consumes the toolkit and deploys to GitHub Pages. Start here to see the convention in practice; its README has installation instructions. |
-| [`docs/`](./docs)       | Documentation **about the toolkit itself**, written in the convention it describes — see [the spec](./docs/context/convention.md). (Not the deliverable docsite.) |
+| [`docs/`](./docs)       | Documentation **about the toolkit itself**, written in the convention it describes — see [the spec](./docs/context/convention.md). Published as the toolkit's own site at `/doc-kitty/` ([ADR-0092](./docs/adr/0092-publish-the-toolkit-docs-site.md)). |
+| [`site/`](./site)       | The Astro project that builds `docs/` into that site, with the toolkit. |
+| [`example/`](./example) | A **worked example**: a docsite that consumes the toolkit, published at `/doc-kitty/example/`. Copy it to start your own; install with [Consumer setup](./docs/guides/consumer-setup.md). |
 | [`src/skills/`](./src/skills) | Native **agent skills** (find / write / scaffold), based on Common Docs, shipped in the toolkit package and installed with `dockitty-skills`. They complement the convention doctrine in `doctrine/`. |
-| [`.github/`](./.github) | CI: build + test + frontmatter validation + accessibility checks, and a Pages deploy for the example. |
+| [`.github/`](./.github) | CI: build + test + frontmatter validation + accessibility checks for both sites, and a Pages deploy of the toolkit docs with the example under it. |
 
 ## The convention, in one breath
 
@@ -91,6 +97,8 @@ corepack enable
 pnpm install
 pnpm dev        # runs the example docsite
 pnpm build      # builds example/ -> static site + sitemap + rss + agent-API
+pnpm build:site # builds the toolkit's own docs (docs/ via site/) -> site/dist
+pnpm preview:site # serves that build at /doc-kitty/
 pnpm test       # toolkit unit tests
 pnpm validate   # check docs frontmatter against the convention
 pnpm build:test-dists # every dist the Playwright lane serves (drafts on, drafts off, chrome fixtures)
@@ -99,7 +107,7 @@ pnpm clean      # clear ALL build caches before a from-scratch build (see note b
 ```
 
 `pnpm build` builds draft pages and marks them `noindex` (`DK_PUBLISH_DRAFTS`
-is `on` unless you set it). The live site is deployed with
+is `on` unless you set it). Both live sites are deployed with
 `DK_PUBLISH_DRAFTS=off`, which leaves drafts out; `example/.env.example` shows
 the line and where to put it. The Playwright lane expects the drafts in every
 sidebar, as in CI. `pnpm build:a11y` states `on`, so it gives that build even

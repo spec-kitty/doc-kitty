@@ -30,7 +30,13 @@ the documentation convention, read
 When making an architectural decision, check `docs/adr/README.md`.
 
 > The `example/` package has its **own** `docs/` tree — the worked example that
-> the site renders. Don't confuse it with this repo's `docs/`.
+> the example site renders. Don't confuse it with this repo's `docs/`, which
+> `site/` publishes as the toolkit's own docs at `/doc-kitty/`
+> ([ADR-0092](./docs/adr/0092-publish-the-toolkit-docs-site.md)).
+>
+> This repo's `docs/` is published with drafts **off**: a published page must
+> not link to a `doc_status: draft` page or list one in `related`.
+> `pnpm validate:docs` fails on it. Promote the target, or drop the link.
 
 ## Agent skills
 
@@ -54,8 +60,9 @@ convention. The skills stay when open-packs ships the doctrine
 ## Repository conventions
 
 - Package manager: **pnpm** (via `corepack enable`).
-- The toolkit source is `src/` (`@open-kitty/doc-toolkit`); the runnable site
-  is `example/`.
+- The toolkit source is `src/` (`@open-kitty/doc-toolkit`). Two sites build
+  from this repo: `site/` (this repo's `docs/`, at `/doc-kitty/`) and
+  `example/` (the worked example, at `/doc-kitty/example/`).
 - Follow the convention when editing any `docs/` tree: `README.md` is the
   section index and carries frontmatter. The required frontmatter fields are
   `title`, `description`, `doc_status`, `updated`, and `kind`. `type` is
