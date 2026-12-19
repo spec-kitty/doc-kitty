@@ -113,16 +113,38 @@ const lineCount = (text: string) => text.split('\n').length - (text.endsWith('\n
 
 const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 
-function semver(ref: string): number[] | undefined {
-  const m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(ref);
-  return m ? m.slice(1).map(Number) : undefined;
+/** A full semver version, prerelease included (`0.9.0-rc.1`); build metadata isn't used. */
+const SEMVER = String.raw`\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?`;
+/** The provenance line's `v<version>`, read whole: `v0.9.0-rc.1` is not `v0.9.0`. */
+const PROVENANCE_VERSION = new RegExp(String.raw`\bv(${SEMVER})(?![\w.-]*\w)`);
+
+function semver(ref: string): { core: number[]; pre: string[] } | undefined {
+  const m = new RegExp(`^v?(${SEMVER})$`).exec(ref);
+  if (!m) return undefined;
+  const [core, ...rest] = m[1].split('-');
+  return { core: core.split('.').map(Number), pre: rest.length ? rest.join('-').split('.') : [] };
+}
+/** Semver precedence: negative when `a` is older than `b`. */
+function compareSemver(a: { core: number[]; pre: string[] }, b: { core: number[]; pre: string[] }): number {
+  for (let i = 0; i < 3; i++) if (a.core[i] !== b.core[i]) return a.core[i] - b.core[i];
+  // A prerelease is older than its release.
+  if (!a.pre.length || !b.pre.length) return b.pre.length - a.pre.length;
+  for (let i = 0; i < Math.max(a.pre.length, b.pre.length); i++) {
+    const [x, y] = [a.pre[i], b.pre[i]];
+    if (x === undefined || y === undefined) return x === undefined ? -1 : 1;
+    if (x === y) continue;
+    const [nx, ny] = [/^\d+$/.test(x), /^\d+$/.test(y)];
+    if (nx && ny) return Number(x) - Number(y);
+    if (nx !== ny) return nx ? -1 : 1;
+    return x < y ? -1 : 1;
+  }
+  return 0;
 }
 /** A pin older than the package version is stale (the source moved on); any other mismatch is drift. */
 function pinState(pinned: string, version: string): State {
   const [a, b] = [semver(pinned), semver(version)];
   if (!a || !b) return 'drifted';
-  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] < b[i] ? 'stale' : 'drifted';
-  return 'drifted';
+  return compareSemver(a, b) < 0 ? 'stale' : 'drifted';
 }
 
 /** T008: listed vocabulary values and count words agree with `vocabulary-core.mjs`. */
@@ -233,7 +255,7 @@ function checkDelivery(dir: string, text: string, { version }: Sources): Finding
   const at = text.indexOf(PROVENANCE);
   if (at === -1) out.push(finding('provenance', 'drifted', `no provenance line beginning "${PROVENANCE}"`));
   else {
-    const pinned = /\bv(\d+\.\d+\.\d+)\b/.exec(text.slice(at, at + 120))?.[1];
+    const pinned = PROVENANCE_VERSION.exec(text.slice(at, at + 120))?.[1];
     if (pinned !== version) out.push(finding('provenance-version', pinned ? pinState(pinned, version) : 'drifted', `the provenance line names v${pinned ?? '?'}, not v${version}`));
   }
   if (dir === 'doc-kitty-scaffold') {
@@ -317,6 +339,38 @@ describe('the sources the gate reads', () => {
     expect(sources.bins.has('dockitty-adr-index')).toBe(true);
     expect(sources.vocabulary.sections).toContain('adr');
     expect(sources.version).toMatch(/^\d+\.\d+\.\d+/);
+  });
+});
+
+describe('versions are read whole, prerelease included', () => {
+  // The base fixtures pinned to an arbitrary version; `src/package.json` stays put, so
+  // the package version is injected through the sources.
+  const pinnedTo = (dir: string, v: string) => read(path.join(FIXTURES, 'base', dir, 'SKILL.md')).replaceAll('{{version}}', v);
+  const at = (version: string): Sources => ({ ...sources, version });
+
+  it.each(EXPECTED_SKILLS)('%s pinned to v0.9.0-rc.1 passes when the package is 0.9.0-rc.1', (dir) => {
+    expect(show(checkSkill(dir, pinnedTo(dir, '0.9.0-rc.1'), at('0.9.0-rc.1')))).toEqual([]);
+  });
+
+  it.each(EXPECTED_SKILLS)('%s pinned to v0.9.0-rc.1 is stale when the package is 0.9.0', (dir) => {
+    const findings = checkSkill(dir, pinnedTo(dir, '0.9.0-rc.1'), at('0.9.0'));
+    // Every base fixture carries the provenance line; find and scaffold also link the convention.
+    const want = dir === 'doc-kitty-write' ? ['provenance-version'] : ['link-ref', 'provenance-version'];
+    expect([...new Set(findings.map((f) => f.id))].sort(), show(findings).join('; ')).toEqual(want);
+    expect(findings.map((f) => f.state)).toEqual(findings.map(() => 'stale'));
+  });
+
+  it('a release pin ahead of the prerelease package is drift', () => {
+    const findings = checkSkill('doc-kitty-find', pinnedTo('doc-kitty-find', '0.9.0'), at('0.9.0-rc.1'));
+    expect([...new Set(findings.map((f) => f.id))].sort()).toEqual(['link-ref', 'provenance-version']);
+    expect(findings.map((f) => f.state)).toEqual(findings.map(() => 'drifted'));
+  });
+
+  it('orders prereleases by semver precedence', () => {
+    expect(pinState('v0.9.0-rc.1', '0.9.0-rc.2')).toBe('stale');
+    expect(pinState('v0.9.0-rc.2', '0.9.0-rc.10')).toBe('stale');
+    expect(pinState('v0.9.0-rc.10', '0.9.0-rc.2')).toBe('drifted');
+    expect(pinState('v0.9.0-alpha', '0.9.0-rc.1')).toBe('stale');
   });
 });
 
