@@ -151,6 +151,13 @@ describe('sourceLink', () => {
     expect(sourceLink(entry, repository)).toBe(url);
   });
 
+  it('resolves a docs tree outside the site folder to its repo path', () => {
+    const outside = page('guides/a', '../docs/guides/a.md');
+    expect(sourceLink(outside, { provider: 'github', repo: 'o/r', branch: 'main', siteDir: 'site' })).toBe('https://github.com/o/r/blob/main/docs/guides/a.md');
+    // Same entry, no siteDir: the path would leave the repository, so there is no link.
+    expect(sourceLink(outside, { provider: 'github', repo: 'o/r', branch: 'main' })).toBeUndefined();
+  });
+
   it('encodes path segments', () => {
     expect(sourceLink(page('a', 'docs/a b#c.md'), { provider: 'github', repo: 'o/r', branch: 'main' })).toBe('https://github.com/o/r/blob/main/docs/a%20b%23c.md');
   });
