@@ -234,6 +234,117 @@ describe('dockitty-skills remove', () => {
   });
 });
 
+describe('dockitty-skills orphaned copies (a skill the package no longer ships)', () => {
+  const ORPHAN = 'doc-kitty-convert';
+  /** A copy of `name` with a valid marker from this package, as an older release would have left it. */
+  function writeMarked(dir: string, name: string, text = `---\nname: ${name}\ndescription: retired\n---\n`, pkg = PKG.name) {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, 'SKILL.md'), text);
+    const sha = createHash('sha256').update('SKILL.md\0').update(text).update('\0').digest('hex');
+    writeFileSync(path.join(dir, MARKER), JSON.stringify({ package: pkg, version: '0.0.1', skill: name, sha256: sha }));
+  }
+  const orphanLine = new RegExp(`${ORPHAN}\\s+orphaned`);
+
+  it('control: the package does not ship the orphan', () => {
+    expect(existsSync(path.join(SKILLS_SRC, ORPHAN))).toBe(false);
+  });
+
+  it('check and list report a marked copy as orphaned (check exits 1); unmarked, the same copy stays foreign and untouched', () => {
+    const cwd = project();
+    expect(run(cwd, 'install', '--target', 'r').status).toBe(0);
+    const dir = path.join(cwd, 'r', ORPHAN);
+    writeMarked(dir, ORPHAN);
+
+    const check = run(cwd, 'check', '--target', 'r');
+    expect(check.status, check.stdout).toBe(1);
+    expect(check.stdout).toMatch(orphanLine);
+    expect(check.stdout).toMatch(/no longer ships it/);
+    for (const s of SKILLS) expect(check.stdout).toMatch(new RegExp(`${s}\\s+current`));
+    const list = run(cwd, 'list', '--target', 'r');
+    expect(list.status, list.stderr).toBe(0);
+    expect(list.stdout).toMatch(orphanLine);
+
+    // Same fixture without the marker: not ours, so not orphaned, and remove leaves it alone.
+    rmSync(path.join(dir, MARKER));
+    const keep = snapshot(dir);
+    const clean = run(cwd, 'check', '--target', 'r');
+    expect(clean.status, clean.stdout).toBe(0);
+    expect(clean.stdout).not.toContain(ORPHAN);
+    expect(run(cwd, 'list', '--target', 'r').stdout).not.toContain(ORPHAN);
+    const removed = run(cwd, 'remove', '--target', 'r');
+    expect(removed.status, removed.stderr).toBe(0);
+    expect(snapshot(dir)).toEqual(keep);
+    expect(readdirSync(path.join(cwd, 'r'))).toEqual([ORPHAN]);
+  });
+
+  it('a marker from another package, or a symlinked directory, is not an orphan of ours', () => {
+    const cwd = project();
+    writeMarked(path.join(cwd, 'r', ORPHAN), ORPHAN, undefined, '@someone/else');
+    writeMarked(path.join(cwd, 'elsewhere', 'doc-kitty-gone'), 'doc-kitty-gone');
+    symlinkSync(path.join(cwd, 'elsewhere', 'doc-kitty-gone'), path.join(cwd, 'r', 'doc-kitty-gone'));
+    const keep = { ...snapshot(path.join(cwd, 'r', ORPHAN)), ...snapshot(path.join(cwd, 'elsewhere')) };
+    const check = run(cwd, 'check', '--target', 'r');
+    expect(check.stdout).not.toMatch(/orphaned/);
+    expect(run(cwd, 'remove', '--target', 'r').status).toBe(0);
+    expect({ ...snapshot(path.join(cwd, 'r', ORPHAN)), ...snapshot(path.join(cwd, 'elsewhere')) }).toEqual(keep);
+    expect(readdirSync(path.join(cwd, 'r')).sort()).toEqual([ORPHAN, 'doc-kitty-gone']);
+
+    // Positive control: the same skill marked by this package, in a real directory, is one.
+    writeMarked(path.join(cwd, 'r2', 'doc-kitty-gone'), 'doc-kitty-gone');
+    expect(run(cwd, 'check', '--target', 'r2').stdout).toMatch(/doc-kitty-gone\s+orphaned/);
+  });
+
+  it('remove deletes an untouched orphan along with the shipped skills', () => {
+    const cwd = project();
+    expect(run(cwd, 'install', '--target', 'r').status).toBe(0);
+    writeMarked(path.join(cwd, 'r', ORPHAN), ORPHAN);
+    const dry = run(cwd, 'remove', '--target', 'r', '--dry-run');
+    expect(dry.status, dry.stderr).toBe(0);
+    expect(dry.stdout).toContain(`would remove ${path.join('r', ORPHAN, 'SKILL.md')}`);
+    expect(existsSync(path.join(cwd, 'r', ORPHAN))).toBe(true);
+
+    const res = run(cwd, 'remove', '--target', 'r');
+    expect(res.status, res.stderr).toBe(0);
+    expect(res.stdout).toContain(path.join('r', ORPHAN, 'SKILL.md'));
+    expect(readdirSync(path.join(cwd, 'r'))).toEqual([]);
+  });
+
+  it('remove keeps a drifted orphan unless --force-owned, and refuses before removing anything', () => {
+    const cwd = project();
+    expect(run(cwd, 'install', '--target', 'r').status).toBe(0);
+    const dir = path.join(cwd, 'r', ORPHAN);
+    writeMarked(dir, ORPHAN);
+    writeFileSync(path.join(dir, 'SKILL.md'), 'my local notes\n');
+    expect(run(cwd, 'check', '--target', 'r').stdout).toMatch(new RegExp(`${ORPHAN}\\s+orphaned \\(.*edited locally`));
+
+    const before = snapshot(path.join(cwd, 'r'));
+    const refused = run(cwd, 'remove', '--target', 'r');
+    expect(refused.status).toBe(1);
+    expect(refused.stderr).toContain(`${ORPHAN} was edited locally; rerun with --force-owned`);
+    expect(snapshot(path.join(cwd, 'r'))).toEqual(before);
+
+    const forced = run(cwd, 'remove', '--target', 'r', '--force-owned');
+    expect(forced.status, forced.stderr).toBe(0);
+    expect(readdirSync(path.join(cwd, 'r'))).toEqual([]);
+  });
+
+  it('a symlink inside an orphan is drifted: remove refuses it without --force-owned and never follows it', () => {
+    const cwd = project();
+    const outside = project();
+    writeFileSync(path.join(outside, 'keep.md'), 'outside\n');
+    const dir = path.join(cwd, 'r', ORPHAN);
+    writeMarked(dir, ORPHAN);
+    symlinkSync(outside, path.join(dir, 'link'));
+    const refused = run(cwd, 'remove', '--target', 'r');
+    expect(refused.status).toBe(1);
+    expect(refused.stderr).toContain('contains a symlink or other non-regular entry');
+    expect(existsSync(path.join(dir, 'link'))).toBe(true);
+    expect(run(cwd, 'remove', '--target', 'r', '--force-owned').status).toBe(0);
+    expect(existsSync(dir)).toBe(false);
+    expect(readdirSync(outside)).toEqual(['keep.md']);
+  });
+});
+
 describe('dockitty-skills root safety', () => {
   /** A project whose `r` is a symlink to `real`, where the skills are installed. */
   function linkedRoot() {
@@ -348,7 +459,7 @@ describe('dockitty-skills list and usage', () => {
   it('--help explains the states, --force-owned and the exit codes', () => {
     const res = run(project(), '--help');
     expect(res.status).toBe(0);
-    for (const word of ['current', 'stale', 'drifted', 'missing', 'foreign', '--force-owned', '--dry-run', 'Exit codes']) {
+    for (const word of ['current', 'stale', 'drifted', 'missing', 'foreign', 'orphaned', '--force-owned', '--dry-run', 'Exit codes']) {
       expect(res.stdout).toContain(word);
     }
     expect(res.stdout).toMatch(/install and remove keep it unless\s+--force-owned/);
@@ -368,6 +479,8 @@ describe('dockitty-skills list and usage', () => {
     [['install', '--harness', 'vim']],
     [['install', '--target']],
     [['check', '--target', 'r', '--bogus']],
+    [['list', '--bogus']],
+    [['list', '--harness', 'claude', '--target', 'r']],
   ])('exits 2 on bad usage: %j', (args) => {
     const cwd = project();
     const res = run(cwd, ...args);
