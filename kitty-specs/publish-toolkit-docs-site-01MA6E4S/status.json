@@ -1,7 +1,7 @@
 {
-  "event_count": 25,
-  "last_event_id": "01MA6JHHC5QQYS73Y3VNRQCBSJ",
-  "materialized_at": "2026-12-19T07:16:28.955864+00:00",
+  "event_count": 26,
+  "last_event_id": "01MA6JKBTQFCN4HA6A3Q5VCC7N",
+  "materialized_at": "2026-12-19T07:17:29.047971+00:00",
   "mission_number": "",
   "mission_slug": "publish-toolkit-docs-site-01MA6E4S",
   "mission_type": "software-dev",
@@ -12,8 +12,8 @@
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 0,
-    "in_progress": 2,
+    "for_review": 1,
+    "in_progress": 1,
     "in_review": 0,
     "planned": 3
   },
@@ -59,9 +59,9 @@
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
       "implementer_of_record": "claude::node-norris",
-      "lane": "in_progress",
-      "last_event_id": "01MA6JHHC5QQYS73Y3VNRQCBSJ",
-      "last_transition_at": "2026-12-19T07:16:28.955864+00:00",
+      "lane": "for_review",
+      "last_event_id": "01MA6JKBTQFCN4HA6A3Q5VCC7N",
+      "last_transition_at": "2026-12-19T07:17:29.047971+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review. Full toolkit vitest run: 288 files, 5369 passed, 1 skipped.\n\nMeasured site build: drafts on, 229 pages, exit 0. Drafts off fails on content (related to a draft), which WP03 fixes. Diagram build-render was not run (no PlantUML server here).\n\nOut-of-map files, with rationale:\n- src/lib/page-formats.ts and its test: the toolkit source-link fix, needed for edit links of a docs tree outside the site folder.\n- docs/changelog/releases.md: the page that carries the changelog marker.\n- A Fixed changelog fragment.\n\nT007 decision: the site imports example/src/changelog-loader.ts rather than moving it into a toolkit export, which would make it a new public API. One source, no copy."
