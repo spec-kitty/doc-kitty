@@ -1,7 +1,7 @@
 {
-  "event_count": 9,
-  "last_event_id": "01MA6WWTTBVRFENDVS8467M2M7",
-  "materialized_at": "2026-12-19T10:17:25.067187+00:00",
+  "event_count": 10,
+  "last_event_id": "01MA6WYSH01ZAGG2CK2PEZBW0X",
+  "materialized_at": "2026-12-19T10:18:29.281058+00:00",
   "mission_number": "",
   "mission_slug": "native-skills-delivery-01MA6E1P",
   "mission_type": "software-dev",
@@ -10,24 +10,24 @@
     "approved": 0,
     "blocked": 0,
     "canceled": 0,
-    "claimed": 0,
+    "claimed": 1,
     "done": 0,
     "for_review": 0,
     "in_progress": 0,
     "in_review": 0,
-    "planned": 5
+    "planned": 4
   },
   "work_packages": {
     "WP01": {
       "actor": "user",
       "agent": null,
-      "agent_profile": "curator-carla",
-      "agent_profile_version": "1.0",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
       "implementer_of_record": "claude",
-      "lane": "planned",
-      "last_event_id": "01MA6WWTTBVRFENDVS8467M2M7",
-      "last_transition_at": "2026-12-19T10:17:25.067187+00:00",
+      "lane": "claimed",
+      "last_event_id": "01MA6WYSH01ZAGG2CK2PEZBW0X",
+      "last_transition_at": "2026-12-19T10:18:29.281058+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review"
