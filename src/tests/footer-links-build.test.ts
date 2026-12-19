@@ -12,7 +12,9 @@ import { bundlePathOf } from '../lib/okf-export/core.mjs';
 import { buildChromeFixture, emittedCss, NON_HUB_PAGE, REPO_ROOT } from './fixtures/chrome/harness.mjs';
 
 const BUILD_TIMEOUT = 240_000;
+// The chrome fixture's base; the example builds at /doc-kitty/example (ADR-0092).
 const BASE = '/doc-kitty';
+const EXAMPLE_BASE = '/doc-kitty/example';
 const GENERATED_PAGE = 'reference/generated-page/index.html';
 const DRAFT_PAGE = 'adr/template/index.html';
 const NESTED_INDEX = 'guides/authoring/index.html';
@@ -82,7 +84,7 @@ describe('the built example', () => {
   it('FR-001: the footer links every entry point, and each is built', () => {
     const links = hrefs(group(read(dist, 'guides/getting-started/index.html'), 'machine-links'));
     for (const surface of [...ENTRY_POINTS, '/api/scenarios.json']) {
-      expect(links).toContain(`${BASE}${surface}`);
+      expect(links).toContain(`${EXAMPLE_BASE}${surface}`);
       expect(existsSync(path.join(dist, surface)), surface).toBe(true);
     }
   });
@@ -100,17 +102,17 @@ describe('the built example', () => {
     const withGroup = new Map<string, ReturnType<typeof formatLinks>>();
     for (const rel of htmlFiles(dist)) {
       const html = read(dist, rel);
-      for (const href of hrefs(group(html, 'machine-links'))) expect(inDist(dist, href), `${rel}: ${href}`).toBe(true);
+      for (const href of hrefs(group(html, 'machine-links'))) expect(inDist(dist, href, EXAMPLE_BASE), `${rel}: ${href}`).toBe(true);
       const formats = formatLinks(html);
-      for (const { href } of formats) expect(inDist(dist, href), `${rel}: ${href}`).toBe(true);
-      for (const { href } of headLinks(html)) expect(inDist(dist, href), `${rel} head: ${href}`).toBe(true);
+      for (const { href } of formats) expect(inDist(dist, href, EXAMPLE_BASE), `${rel}: ${href}`).toBe(true);
+      for (const { href } of headLinks(html)) expect(inDist(dist, href, EXAMPLE_BASE), `${rel} head: ${href}`).toBe(true);
       expect(headLinks(html).filter((l) => l.href.includes('/api/pages/') || l.href.includes('/okf/')), `${rel}: footer and head match`).toEqual(formats);
       if (formats.length > 0) withGroup.set(`/${rel.replace(/index\.html$/, '')}`, formats);
     }
     expect([...withGroup.keys()].sort()).toEqual([...expected.keys()].sort());
     for (const [route, id] of expected) {
       const okf = withGroup.get(route)?.find((l) => l.type === 'text/markdown')?.href;
-      expect(okf, route).toBe(`${BASE}/okf/${bundlePathOf(id, ['README', 'index'])}`);
+      expect(okf, route).toBe(`${EXAMPLE_BASE}/okf/${bundlePathOf(id, ['README', 'index'])}`);
     }
   });
 

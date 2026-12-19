@@ -39,10 +39,11 @@ export const EXAMPLE_BAKED_ORIGIN = 'https://spec-kitty.github.io/doc-kitty';
 
 /**
  * The origin a fresh build of example/ bakes into its artifacts: the published
- * site, https://open-kitty.github.io/doc-kitty. The committed fixtures predate the
- * move to open-kitty and keep EXAMPLE_BAKED_ORIGIN.
+ * example, https://open-kitty.github.io/doc-kitty/example (ADR-0092 moved it under
+ * the toolkit docs site). The committed fixtures predate the move to open-kitty
+ * and keep EXAMPLE_BAKED_ORIGIN.
  */
-export const EXAMPLE_SITE_ORIGIN = 'https://open-kitty.github.io/doc-kitty';
+export const EXAMPLE_SITE_ORIGIN = 'https://open-kitty.github.io/doc-kitty/example';
 
 /**
  * `pnpm build` (tsc emit) for the mcp package, asserted. Every test file that
