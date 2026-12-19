@@ -201,6 +201,16 @@ function checkVocabulary(text: string, { vocabulary: v }: Sources): Finding[] {
       if (!v.required.includes(t[1])) out.push(finding('vocab-value', 'drifted or stale', `required field "${t[1]}" is not canonical (${v.required.join(', ')})`));
     }
   }
+  // "Required fields are/include `a`, `b` (…)": the listed fields, parentheticals dropped,
+  // are canonical. Only this sentence form, so a skill can still name a charter-required
+  // field (`stale_after`) elsewhere.
+  for (const s of sentences(prose(text))) {
+    const m = /\brequired fields (?:are|include)\b(.*)$/i.exec(s);
+    if (!m) continue;
+    for (const t of m[1].replace(/\([^)]*\)/g, '').matchAll(/`([^`]+)`/g)) {
+      if (!v.required.includes(t[1])) out.push(finding('vocab-value', 'drifted or stale', `required field "${t[1]}" is not canonical (${v.required.join(', ')}): "${s}"`));
+    }
+  }
   for (const s of sentences(text)) {
     if (/\bindex\.md\b/.test(s) && !/index_basename|indexBasename/.test(s)) {
       out.push(finding('index-basename', 'drifted', `names \`index.md\` without the index basename that sets it: "${s}"`));
@@ -379,6 +389,20 @@ describe('versions are read whole, prerelease included', () => {
     expect(pinState('v0.9.0-rc.2', '0.9.0-rc.10')).toBe('stale');
     expect(pinState('v0.9.0-rc.10', '0.9.0-rc.2')).toBe('drifted');
     expect(pinState('v0.9.0-alpha', '0.9.0-rc.1')).toBe('stale');
+  });
+});
+
+describe('the required-fields sentence form', () => {
+  // One fixture, two sentences: the same field outside the form passes, inside it fails.
+  const write = base.get('doc-kitty-write')!;
+  const ids = (extra: string) => checkSkill('doc-kitty-write', `${write.trimEnd()}\n\n${extra}\n`, sources).map((f) => f.id);
+
+  it('a charter-required field named outside "Required fields are/include" passes', () => {
+    expect(ids('A charter can make `tags` and `stale_after` required too.')).toEqual([]);
+  });
+
+  it('the same field listed in "Required fields include" fails', () => {
+    expect(ids('Required fields include `title` and `tags`.')).toEqual(['vocab-value']);
   });
 });
 
