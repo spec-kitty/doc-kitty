@@ -48,6 +48,18 @@
       "verdict": "not-applicable",
       "wp": null
     },
+    "#452": {
+      "evidence_ref": "Context only: re-minting the MCP corpus fixture stays out of scope (WP04 T018)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "not-applicable",
+      "wp": null
+    },
     "#501": {
       "evidence_ref": "The mission publishes docs/ (ADR-0092, site/, deploy)",
       "fr": null,
