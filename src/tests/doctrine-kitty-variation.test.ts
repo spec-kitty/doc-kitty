@@ -54,7 +54,7 @@ describe('the Kitty Variation doctrine', () => {
 
   it('gives the structural lint the Kitty Variation policy: its sections, required fields and a frontmatter-free log.md', () => {
     const policy = parseYaml(read(`${PACK_DIR}/assets/kitty-variation-structural-lint.config.yaml`)).structural_lint_config;
-    expect(policy.sanctioned_content_sections).toEqual(Object.keys(SECTION_TYPE));
+    expect(policy.sanctioned_content_sections).toEqual(['index', ...Object.keys(SECTION_TYPE)]);
     expect(policy.sanctioned_content_sections).toContain('presentations');
     expect(policy.frontmatter_required_fields).toEqual([...CANONICAL_REQUIRED]);
     expect(policy.frontmatter_in_scope_exclusions).toContain('**/log.md');
