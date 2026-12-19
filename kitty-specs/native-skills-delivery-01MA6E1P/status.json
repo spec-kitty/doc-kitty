@@ -99,7 +99,8 @@
       "last_transition_at": "2026-12-19T10:29:56.707917+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review"
+        "Ready for review",
+        "Ready for review: cycle-1 findings 1-4 fixed (41a5e73)"
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
