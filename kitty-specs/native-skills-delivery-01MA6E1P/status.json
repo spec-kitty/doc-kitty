@@ -1,7 +1,7 @@
 {
-  "event_count": 45,
-  "last_event_id": "01MA6Y3RR6FKQB6ZE88GC90F46",
-  "materialized_at": "2026-12-19T10:38:40.902476+00:00",
+  "event_count": 46,
+  "last_event_id": "01MA6Y3V71HB6TQXSYG0E7WW3X",
+  "materialized_at": "2026-12-19T10:38:43.426012+00:00",
   "mission_number": "",
   "mission_slug": "native-skills-delivery-01MA6E1P",
   "mission_type": "software-dev",
@@ -12,8 +12,8 @@
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 0,
-    "in_progress": 1,
+    "for_review": 1,
+    "in_progress": 0,
     "in_review": 1,
     "planned": 0
   },
@@ -156,9 +156,9 @@
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
       "implementer_of_record": "claude",
-      "lane": "in_progress",
-      "last_event_id": "01MA6Y3RR6FKQB6ZE88GC90F46",
-      "last_transition_at": "2026-12-19T10:38:40.902476+00:00",
+      "lane": "for_review",
+      "last_event_id": "01MA6Y3V71HB6TQXSYG0E7WW3X",
+      "last_transition_at": "2026-12-19T10:38:43.426012+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review: direction statements, consumer guide section, release step, changelog fragment, ADR-0092. Review note: doctrine/README.md 'What the directory holds' still says 'four procedures recast from the agents/ skills' (accurate history; candidate for that section's owner). ADR index regeneration also added the missing 0089-0091 rows and a 0040 date the base index lacked."
