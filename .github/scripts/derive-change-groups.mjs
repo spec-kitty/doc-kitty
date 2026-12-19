@@ -17,7 +17,7 @@
 // unions per data-model.md. No third-party deps: runnable under bare `node --test`.
 
 // Ordered highest → lowest precedence. Order is load-bearing: first match wins.
-export const GROUP_ORDER = ['workflows', 'code', 'example_content', 'repo_docs', 'ignored'];
+export const GROUP_ORDER = ['workflows', 'code', 'example_content', 'repo_docs', 'repo_meta', 'ignored'];
 
 // Globs per group, mirroring .github/filters.yml EXACTLY. filters.yml drives the
 // live paths-filter run; this table drives the offline path-mode classifier and
@@ -38,6 +38,12 @@ export const GROUP_GLOBS = {
     'example/*.mjs',
     'example/*.js',
     'example/*.json',
+    // The toolkit docs site's code and config (ADR-0092).
+    'site/src/**',
+    'site/*.ts',
+    'site/*.mjs',
+    'site/*.js',
+    'site/*.json',
     'package.json',
     'pnpm-lock.yaml',
     'pnpm-workspace.yaml',
@@ -45,7 +51,11 @@ export const GROUP_GLOBS = {
     'vitest.config.*',
   ],
   example_content: ['example/docs/**', 'example/public/**', 'example/features/**', 'example/scenarios/**', 'example/.contextive/**'],
-  repo_docs: ['docs/**', 'agents/**', '*.md'],
+  // The toolkit docs site's content (ADR-0092): deployed, so it builds the site.
+  // CHANGELOG.md is rendered at changelog/releases.
+  repo_docs: ['docs/**', 'CHANGELOG.md'],
+  // Repository Markdown that is not deployed: sanity checks only.
+  repo_meta: ['agents/**', '*.md'],
   ignored: ['research/**', '**/*.excalidraw'],
 };
 
@@ -134,11 +144,15 @@ export function deriveChangeGroups(input, { paused = false } = {}) {
   const code = present.has('code');
   const example_content = present.has('example_content');
   const repo_docs = present.has('repo_docs');
+  const repo_meta = present.has('repo_meta');
   const ignored = present.has('ignored');
 
   const run_code_quality = !paused && (code || workflows);
-  const run_doc_sanity = !paused && (code || example_content || repo_docs || workflows);
+  const run_doc_sanity = !paused && (code || example_content || repo_docs || repo_meta || workflows);
   const run_build_example = !paused && (code || example_content || workflows);
+  // The toolkit docs site builds for its own content, for code (a toolkit or
+  // site change can break it) and for CI changes, never for example content.
+  const run_build_site = !paused && (code || repo_docs || workflows);
 
   const primary = GROUP_ORDER.find((g) => present.has(g)) ?? null;
 
@@ -147,10 +161,12 @@ export function deriveChangeGroups(input, { paused = false } = {}) {
     code,
     example_content,
     repo_docs,
+    repo_meta,
     ignored,
     run_code_quality,
     run_doc_sanity,
     run_build_example,
+    run_build_site,
     paused: Boolean(paused),
     primary,
   };
@@ -163,10 +179,12 @@ export function formatOutputs(result) {
     'code',
     'example_content',
     'repo_docs',
+    'repo_meta',
     'ignored',
     'run_code_quality',
     'run_doc_sanity',
     'run_build_example',
+    'run_build_site',
     'paused',
   ];
   return keys.map((k) => `${k}=${result[k] === true ? 'true' : 'false'}`).join('\n');
@@ -189,6 +207,7 @@ if (isMain()) {
     code: process.env.FILTER_CODE,
     example_content: process.env.FILTER_EXAMPLE_CONTENT,
     repo_docs: process.env.FILTER_REPO_DOCS,
+    repo_meta: process.env.FILTER_REPO_META,
     ignored: process.env.FILTER_IGNORED,
   };
   const result = deriveChangeGroups(input, { paused: isTrue(process.env.CI_PAUSED) });

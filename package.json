@@ -55,7 +55,8 @@
     "build:a11y": "DK_PUBLISH_DRAFTS=on pnpm --filter example build",
     "build:chrome-dists": "node src/tests/fixtures/chrome/build-dists.mjs",
     "build:test-dists": "pnpm build:a11y && DK_PUBLISH_DRAFTS=off DK_OUTDIR=dist-nodrafts pnpm build && pnpm build:chrome-dists",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "test:a11y-site": "playwright test -c playwright.site.config.ts"
   },
   "keywords": [
     "astro",
