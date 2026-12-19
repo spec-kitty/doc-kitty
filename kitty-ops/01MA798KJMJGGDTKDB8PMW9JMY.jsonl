@@ -1,1 +1,4 @@
 {"event": "started", "invocation_id": "01MA798KJMJGGDTKDB8PMW9JMY", "profile_id": "node-norris", "action": "generate", "request_text": "Recover the approved, stranded #369/#370 diagram legibility fix onto main via an ordinary PR", "actor": "claude", "mode_of_work": "task_execution", "governance_context_hash": "2a64e6a439d3f8c9", "governance_context_available": true, "started_at": "2026-12-19T13:53:36.354706+00:00"}
+{"event": "completed", "invocation_id": "01MA798KJMJGGDTKDB8PMW9JMY", "completed_at": "2026-12-19T14:30:52.503808+00:00", "outcome": "done", "closed_by": "agent"}
+{"event": "artifact_link", "invocation_id": "01MA798KJMJGGDTKDB8PMW9JMY", "at": "2026-12-19T14:30:52.506109+00:00", "kind": "artifact", "ref": "https://github.com/open-kitty/doc-kitty/pull/511"}
+{"event": "commit_link", "invocation_id": "01MA798KJMJGGDTKDB8PMW9JMY", "at": "2026-12-19T14:30:52.506825+00:00", "sha": "8313b494"}
