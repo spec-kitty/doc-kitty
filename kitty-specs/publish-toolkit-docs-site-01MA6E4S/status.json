@@ -54,7 +54,7 @@
     },
     "WP02": {
       "actor": "claude",
-      "agent": "claude::reviewer-renata",
+      "agent": null,
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
@@ -67,6 +67,7 @@
         "Ready for review. Full toolkit vitest run: 288 files, 5369 passed, 1 skipped.\n\nMeasured site build: drafts on, 229 pages, exit 0. Drafts off fails on content (related to a draft), which WP03 fixes. Diagram build-render was not run (no PlantUML server here).\n\nOut-of-map files, with rationale:\n- src/lib/page-formats.ts and its test: the toolkit source-link fix, needed for edit links of a docs tree outside the site folder.\n- docs/changelog/releases.md: the page that carries the changelog marker.\n- A Fixed changelog fragment.\n\nT007 decision: the site imports example/src/changelog-loader.ts rather than moving it into a toolkit export, which would make it a new public API. One source, no copy."
       ],
       "provider": "__resolved_provider_absent__",
+      "review": null,
       "review_result": {
         "feedback_path": "kitty-specs/publish-toolkit-docs-site-01MA6E4S/tasks/WP02-site-package/review-cycle-1.md",
         "reference": "review-cycle://publish-toolkit-docs-site-01MA6E4S/WP02-site-package/review-cycle-1.md",
@@ -74,14 +75,14 @@
         "verdict": "changes_requested"
       },
       "role": "reviewer",
-      "shell_pid": 30804,
-      "shell_pid_created_at": "1797664321.47",
+      "shell_pid": null,
+      "shell_pid_created_at": null,
       "subtasks": {
-        "T005": "done",
-        "T006": "done",
-        "T007": "done",
-        "T008": "done",
-        "T009": "done"
+        "T005": "planned",
+        "T006": "planned",
+        "T007": "planned",
+        "T008": "planned",
+        "T009": "planned"
       }
     },
     "WP03": {
