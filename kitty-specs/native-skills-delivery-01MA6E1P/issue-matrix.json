@@ -13,15 +13,15 @@
       "wp": null
     },
     "#503": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Context: sequencing dependency, resolved by PR #505 (merged)",
       "fr": null,
       "nfr": null,
       "repo": null,
       "sc": null,
       "scope": null,
       "source_file": "spec.md",
-      "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "title": "kitty-variation styleguide vs Charter pack contract",
+      "verdict": "not-applicable",
       "wp": null
     },
     "#504": {
