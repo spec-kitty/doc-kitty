@@ -1,0 +1,37 @@
+  ✖ adr/0013-m1-chrome-substrate-single-layer/index.html → ../../.kittify/charter/charter.md (resolved: /doc-kitty/.kittify/charter/charter.md): no matching page or file in dist
+  ✖ adr/0023-diagram-render-and-metadata-seam/index.html → ../../research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md (resolved: /doc-kitty/research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md): no matching page or file in dist
+  ✖ adr/0023-diagram-render-and-metadata-seam/index.html → ../../research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md (resolved: /doc-kitty/research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md): no matching page or file in dist
+  ✖ adr/0026-glossary-source-and-generation-seam/index.html → ../../research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md (resolved: /doc-kitty/research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md): no matching page or file in dist
+  ✖ adr/0030-markua-preprocess-to-directive/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/callout-mapping.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/callout-mapping.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/figure-render.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/figure-render.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → ../../kitty-specs/markua-syntax-support-01M167JG/contracts/icon-map.md (resolved: /doc-kitty/kitty-specs/markua-syntax-support-01M167JG/contracts/icon-map.md): no matching page or file in dist
+  ✖ architecture/markua/index.html → /doc-kitty/guides/markua-showcase/ (resolved: /doc-kitty/guides/markua-showcase/): no matching page or file in dist
+  ✖ changelog/2026-08-22-architecture-design-pass/index.html → ../architecture/research/ (resolved: /doc-kitty/changelog/architecture/research/): no matching page or file in dist
+  ✖ changelog/2026-08-22-architecture-design-pass/index.html → ../plans/ (resolved: /doc-kitty/changelog/plans/): no matching page or file in dist
+  ✖ changelog/2026-08-22-markdown-extensions-research/index.html → ../architecture/research/ (resolved: /doc-kitty/changelog/architecture/research/): no matching page or file in dist
+  ✖ context/convention/index.html → ../../NOTICE (resolved: /doc-kitty/NOTICE): no matching page or file in dist
+  ✖ context/convention/index.html → ../../AGENTS.md (resolved: /doc-kitty/AGENTS.md): no matching page or file in dist
+  ✖ context/domain/index.html → ../../src (resolved: /doc-kitty/src): no matching page or file in dist
+  ✖ guides/adopting/index.html → ../../.github/workflows/deploy.yml (resolved: /doc-kitty/.github/workflows/deploy.yml): no matching page or file in dist
+  ✖ index.html → ../example (resolved: /example): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ index.html → ../src (resolved: /src): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ index.html → ../example (resolved: /example): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ index.html → ../agents (resolved: /agents): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ index.html → ../README.md (resolved: /README.md): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ index.html → ../AGENTS.md (resolved: /AGENTS.md): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ migrations/0.3-to-0.4/index.html → ../../CHANGELOG.md (resolved: /doc-kitty/CHANGELOG.md): no matching page or file in dist
+  ✖ migrations/0.4-to-0.5/index.html → ../../CHANGELOG.md (resolved: /doc-kitty/CHANGELOG.md): no matching page or file in dist
+  ✖ migrations/0.6-to-0.7/index.html → ../../CHANGELOG.md (resolved: /doc-kitty/CHANGELOG.md): no matching page or file in dist
+  ✖ migrations/index.html → ../../CHANGELOG.md (resolved: /CHANGELOG.md): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ ops/releasing/index.html → ../../docs/changelog/unreleased/README.md (resolved: /doc-kitty/docs/changelog/unreleased/README.md): no matching page or file in dist
+  ✖ plans/features/doctrine-variation/index.html → ../../../.kittify/charter/charter.md (resolved: /doc-kitty/.kittify/charter/charter.md): no matching page or file in dist
+  ✖ plans/features/index.html → ../../../kitty-specs/qol-adoption-enablers-01M1BTPE/tasks/WP02-own-corpus-correction.md (resolved: /kitty-specs/qol-adoption-enablers-01M1BTPE/tasks/WP02-own-corpus-correction.md): resolves outside the configured base "/doc-kitty" — likely a base-less internal link (#61)
+  ✖ plans/roadmap/index.html → ./features/ (resolved: /doc-kitty/plans/roadmap/features/): no matching page or file in dist
+  ✖ plans/roadmap/index.html → ../adr/ (resolved: /doc-kitty/plans/adr/): no matching page or file in dist
+  ✖ plans/roadmap/index.html → ./features/ (resolved: /doc-kitty/plans/roadmap/features/): no matching page or file in dist
+  ✖ plans/roadmap/index.html → ../../CHANGELOG.md (resolved: /doc-kitty/CHANGELOG.md): no matching page or file in dist
