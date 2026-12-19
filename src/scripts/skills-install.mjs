@@ -26,7 +26,7 @@ const USAGE = `usage:
   dockitty-skills install (--harness ${Object.keys(HARNESS_ROOTS).join('|')} | --target <dir>) [--force-owned] [--dry-run]
   dockitty-skills check   (--harness … | --target <dir>)
   dockitty-skills remove  (--harness … | --target <dir>) [--force-owned] [--dry-run]
-  dockitty-skills list
+  dockitty-skills list    [--harness … | --target <dir>]
   dockitty-skills --help`;
 const HELP = `dockitty-skills: place the skills shipped in ${PKG.name} in a harness skill root.
 Opt-in: it runs only when you invoke it, never on package install.
@@ -49,6 +49,10 @@ Ownership:
   entry, was edited locally (drifted): install and remove keep it unless
   --force-owned. Every refusal is decided before anything is written.
   --dry-run prints what install or remove would do and changes nothing.
+  A marked directory under the root for a skill this package no longer ships
+  is orphaned: check and list report it, remove deletes it (refusing a drifted
+  one unless --force-owned), install leaves it alone. An unmarked directory or
+  a symlink of that name is not ours, and is not reported or touched.
 
 check prints one state per skill:
   current   matches this package
@@ -56,9 +60,14 @@ check prints one state per skill:
   drifted   edited locally
   missing   not installed
   foreign   present but not installed by ${PKG.name}
+and one line per orphaned copy:
+  orphaned  installed by ${PKG.name}, but this package no longer ships the skill
 
-Exit codes: 0 done, or every skill current; 1 refused, or any skill not
-current (stale, drifted, missing or foreign); 2 usage error.`;
+list prints the shipped skills and, given a root, the orphaned copies under it.
+
+Exit codes: 0 done, or every skill current and nothing orphaned; 1 refused,
+or any skill not current (stale, drifted, missing or foreign) or any copy
+orphaned; 2 usage error.`;
 
 const cwd = process.cwd();
 const show = (p) => path.relative(cwd, p) || '.';
@@ -86,7 +95,7 @@ function parseArgs(argv) {
     install: ['--harness', '--target', '--force-owned', '--dry-run'],
     check: ['--harness', '--target'],
     remove: ['--harness', '--target', '--force-owned', '--dry-run'],
-    list: [],
+    list: ['--harness', '--target'],
   }[command];
   const opts = { command, forceOwned: false, dryRun: false, harness: undefined, target: undefined };
   for (let i = 0; i < rest.length; i++) {
@@ -99,8 +108,8 @@ function parseArgs(argv) {
     } else if (arg === '--force-owned') opts.forceOwned = true;
     else if (arg === '--dry-run') opts.dryRun = true;
   }
-  if (command === 'list') return opts;
   if (opts.harness !== undefined && opts.target !== undefined) usageError('give --harness or --target, not both');
+  if (command === 'list' && opts.harness === undefined && opts.target === undefined) return opts;
   if (opts.harness === undefined && opts.target === undefined) usageError('give --harness or --target');
   if (opts.harness !== undefined && !Object.hasOwn(HARNESS_ROOTS, opts.harness)) {
     usageError(`unknown harness "${opts.harness}". Known harnesses: ${Object.keys(HARNESS_ROOTS).join(', ')}`);
@@ -218,6 +227,30 @@ function stateOf(root, skill) {
   return { dest, state: 'current' };
 }
 
+/**
+ * Marked copies under the root of skills this package no longer ships. Only real
+ * directories carrying our marker for their own name; a symlink, an unmarked
+ * directory or another package's copy is not ours and is left out.
+ */
+function orphansOf(root) {
+  if (!existsSync(root)) return [];
+  const shipped = new Set(shippedSkills().map((s) => s.name));
+  const out = [];
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !SKILL_NAME.test(entry.name) || shipped.has(entry.name)) continue;
+    const dest = path.join(root, entry.name);
+    const marker = readMarker(dest, entry.name);
+    if (!marker) continue;
+    const hash = treeHash(dest);
+    const drift = hash === null ? 'contains a symlink or other non-regular entry' : hash !== marker.sha256 ? 'was edited locally' : undefined;
+    out.push({ name: entry.name, dest, version: marker.version, drift });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+const orphanLine = (o) =>
+  `${o.name}  orphaned (installed by ${PKG.name} ${o.version ?? '?'}; this package no longer ships it${o.drift ? `; ${o.drift}` : ''})`;
+
 function install(opts) {
   const root = resolveRoot(opts);
   const plan = shippedSkills().map((skill) => ({ skill, ...stateOf(root, skill) }));
@@ -258,12 +291,18 @@ function check(opts) {
     if (state !== 'current') allCurrent = false;
     console.log(`${skill.name}  ${state}${why ? ` (${why})` : ''}`);
   }
-  process.exit(allCurrent ? 0 : 1);
+  const orphans = orphansOf(root);
+  for (const o of orphans) console.log(orphanLine(o));
+  process.exit(allCurrent && !orphans.length ? 0 : 1);
 }
 
 function remove(opts) {
   const root = resolveRoot(opts);
-  const plan = shippedSkills().map((skill) => ({ skill, ...stateOf(root, skill) }));
+  const plan = [
+    ...shippedSkills().map((skill) => ({ skill, ...stateOf(root, skill) })),
+    // Orphans under the same rules: marked, real directories; drifted ones need --force-owned.
+    ...orphansOf(root).map((o) => ({ skill: o, dest: o.dest, state: o.drift ? 'drifted' : 'orphaned', why: o.drift })),
+  ];
   const problems = plan
     .filter(({ state }) => state === 'drifted' && !opts.forceOwned)
     .map(({ skill, dest, why }) => `${show(dest)}: ${skill.name} ${why}; rerun with --force-owned to remove it`);
@@ -283,9 +322,14 @@ function remove(opts) {
   }
 }
 
-function list() {
+function list(opts) {
   console.log(`${PKG.name} ${PKG.version} ships:`);
   for (const skill of shippedSkills()) console.log(`  ${skill.name}`);
+  if (opts.harness === undefined && opts.target === undefined) return;
+  const root = resolveRoot(opts);
+  const orphans = orphansOf(root);
+  if (orphans.length) console.log(`orphaned under ${show(root)}:`);
+  for (const o of orphans) console.log(`  ${orphanLine(o)}`);
 }
 
 const opts = parseArgs(process.argv.slice(2));

@@ -2257,7 +2257,7 @@ They need no Spec Kitty. Installing the package does not place them: run
 ```bash
 pnpm exec dockitty-skills install --harness claude   # .claude/skills/
 pnpm exec dockitty-skills install --harness agents   # .agents/skills/
-pnpm exec dockitty-skills check --harness claude     # current, stale, drifted, missing or foreign
+pnpm exec dockitty-skills check --harness claude     # current, stale, drifted, missing, foreign or orphaned
 pnpm exec dockitty-skills remove --harness claude
 ```
 
@@ -2266,7 +2266,9 @@ what `install` or `remove` would do. Each installed skill carries a
 `.dockitty-skill.json` marker. The command never writes over or removes a
 directory it did not install, and it keeps a copy you edited unless you pass
 `--force-owned`. After a toolkit upgrade, `check` reports `stale`; run `install`
-again. `pnpm exec dockitty-skills --help` lists every option.
+again. If the new version no longer ships a skill you installed, `check` reports
+that copy `orphaned`, and `remove` deletes it along with the others.
+`pnpm exec dockitty-skills --help` lists every option.
 
 To place them by hand instead, copy each directory from
 `node_modules/@open-kitty/doc-toolkit/skills/` into your assistant's skill
