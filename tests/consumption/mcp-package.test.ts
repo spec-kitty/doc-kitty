@@ -64,7 +64,7 @@ const FIXTURE_SOURCE = path.join(HERE, 'fixtures', 'mcp-consumer');
 const EXAMPLE_DIST_NAME = 'dist-wp06-mcp-consumption';
 const EXAMPLE_DIST = path.join(REPO_ROOT, 'example', EXAMPLE_DIST_NAME);
 /** The origin the example site bakes into its published artifacts (mirrors EXAMPLE_SITE_ORIGIN in mcp/tests/perf/perf-helpers.ts). */
-const EXAMPLE_BAKED_ORIGIN = 'https://open-kitty.github.io/doc-kitty';
+const EXAMPLE_BAKED_ORIGIN = 'https://open-kitty.github.io/doc-kitty/example';
 /** Tool order is contract-pinned (registration order; mcp/src/surface/tools.ts). */
 const EXPECTED_TOOLS = ['get_site_info', 'list_pages', 'get_page', 'search_pages', 'list_scenarios'];
 
