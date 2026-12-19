@@ -1,7 +1,7 @@
 {
-  "event_count": 5,
-  "last_event_id": "01MA6FKFZXFJ0DTPDEXGS2EXVN",
-  "materialized_at": "2026-12-19T06:25:07.581999+00:00",
+  "event_count": 6,
+  "last_event_id": "01MA6FKHRS0FPSRVYY5P3YVBTC",
+  "materialized_at": "2026-12-19T06:25:09.401158+00:00",
   "mission_number": "",
   "mission_slug": "publish-toolkit-docs-site-01MA6E4S",
   "mission_type": "software-dev",
@@ -15,7 +15,7 @@
     "for_review": 0,
     "in_progress": 0,
     "in_review": 0,
-    "planned": 5
+    "planned": 6
   },
   "work_packages": {
     "WP01": {
@@ -52,6 +52,13 @@
       "lane": "planned",
       "last_event_id": "01MA6FKFZXFJ0DTPDEXGS2EXVN",
       "last_transition_at": "2026-12-19T06:25:07.581999+00:00"
+    },
+    "WP06": {
+      "actor": "finalize-tasks",
+      "force_count": 0,
+      "lane": "planned",
+      "last_event_id": "01MA6FKHRS0FPSRVYY5P3YVBTC",
+      "last_transition_at": "2026-12-19T06:25:09.401158+00:00"
     }
   }
 }
