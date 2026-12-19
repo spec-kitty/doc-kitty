@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.spec-kitty.ai/charter/packs/preset.schema.json",
+  "$id": "urn:org.open-kitty:schema:charter/packs/preset.schema.json",
   "$defs": {
     "item": {
       "additionalProperties": false,

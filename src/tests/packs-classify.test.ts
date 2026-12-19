@@ -76,15 +76,21 @@ describe('compileGlob', () => {
   });
 });
 
-describe('case variants run the full precedence in lower case before the ignored step (PackFileKind.classifyFolded)', () => {
-  it('excludes a case variant of an excluded README: the folded run is an exclusion, so ignored applies', () => {
-    expect(classify('core/missions/plan/Templates/README.md', fileKinds)).toMatchObject({ expect: 'excluded', rule: '**/*.md' });
-    expect(classify('core/Assets/logos/README.md', fileKinds)).toMatchObject({ expect: 'excluded', rule: '**/*.md' });
+describe('letter-case variants (contract-packs-v0.1.0-rc.3, charter #645, #661)', () => {
+  it('excludes a case variant under the exclusion its lower-case spelling reaches', () => {
+    expect(classify('core/missions/plan/Templates/README.md', fileKinds)).toMatchObject({
+      expect: 'excluded',
+      rule: '*/missions/*/templates/**/README.md',
+    });
+    expect(classify('core/Assets/logos/README.md', fileKinds)).toMatchObject({ expect: 'excluded', rule: '*/assets/**/README.md' });
   });
 
-  it('refuses a case variant the folded run maps or retires', () => {
+  it('retires a case variant of a retired family, wherever it stands', () => {
+    expect(classify('core/Mission-Steps/plan/specify.md', fileKinds)).toMatchObject({ expect: 'retired', rule: '*/mission-steps/**/*' });
+  });
+
+  it('leaves unmodelled a case variant only a files or payloads rule takes in lower case', () => {
     expect(classify('core/toolguides/a.guide.MD', fileKinds)).toEqual({ expect: 'unmodelled' });
-    expect(classify('core/Mission-Steps/plan/specify.md', fileKinds)).toEqual({ expect: 'unmodelled' });
     expect(classify('core/Templates/spec-template.md', fileKinds)).toEqual({ expect: 'unmodelled' });
   });
 });

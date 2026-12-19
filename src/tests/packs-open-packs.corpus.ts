@@ -6,7 +6,7 @@
  * (`.github/workflows/ci.yml`, code-quality). It FAILS without the checkout,
  * never skips: the proof must not pass by not running.
  *
- * Under the vendored contract (contract-packs-v0.1.0-rc.2, #418) every manifest
+ * Under the vendored contract (contract-packs-v0.1.0-rc.3, #503) every manifest
  * verifies, and the one warning a pack may carry is `charter-lock-mismatch`:
  * open-packs is proven against a charter service release, not the packs-contract
  * tag doc-kitty vendors, which ADR-0079 D2 reports rather than hides. Any other

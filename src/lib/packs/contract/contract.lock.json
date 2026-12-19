@@ -1,15 +1,15 @@
 {
-  "commit": "33f3ad46e9e33e895d4cd3a077d928d91b4f025f",
+  "commit": "b5801cce96b8557b5ab0f7ba77052b9cfde5fdd1",
   "contractPath": "contracts/packs",
   "files": {
-    "conformance/classifier-cases.yaml": "a9a2404ca401622412de5f5fe971435f149acad45ee1499eb0ff5041f3f68162",
-    "file-kinds.yaml": "1fb9480f95669a21f14e42dde6d1b84b170d27a3762039c46db3b5d4567150e4",
-    "schemas/pack-descriptor.schema.json": "15e5260de3ab8202631b9ddefc1266a64419130a2f849fa0f9ded32f6cfbf69f",
-    "schemas/pack-document.schema.json": "41331d15e99f7b7d0e3478f730ed462dcb356391e0b0e8703c8a05955be56321",
-    "schemas/pack-manifest.schema.json": "2dd287b8f59e2f50082551bc04273a50631ef95681e5df5b2d48268500645a75",
-    "schemas/policy.schema.json": "276d2f0873902202f72dbd409130df35eb6e8ded98dab4255b119ad05ab40238",
-    "schemas/preset.schema.json": "34842e591b9b9c4442e43aec3ba118ab52ec5445717f0be3eccc168768d855de"
+    "conformance/classifier-cases.yaml": "24800cfbc7ebe38dd4c8ac0ba9ae486476e2b79f14fd4bd6e9d40d219f78ed30",
+    "file-kinds.yaml": "8a4f8aac87d4e31df63f7977af9e1c773d0da3c43e66447f4dd74ea0696d516a",
+    "schemas/pack-descriptor.schema.json": "a07fe6dd5dde73f80fc7e774ce75018a9c9f0ace57ce0a5c5da12f3c46186c75",
+    "schemas/pack-document.schema.json": "1f495889dbe5587370f0a7d77067173e62c7aaa83d85960ad0f63e8a9c466ad8",
+    "schemas/pack-manifest.schema.json": "aa66eaf450a11ce11136477eaf15aea782dc10053e4e9fe73b53afc814803fb5",
+    "schemas/policy.schema.json": "e0377afc54998e57e32766fc373234a74e75e7ecf94b217fc42c0c544f50a8f7",
+    "schemas/preset.schema.json": "92c2a85a3e767585e669156343aa527dd7519577553b8d770b544cff2134866e"
   },
-  "source": "https://github.com/spec-kitty/spec-kitty-charter",
-  "tag": "contract-packs-v0.1.0-rc.2"
+  "source": "https://github.com/open-kitty/spec-kitty-charter",
+  "tag": "contract-packs-v0.1.0-rc.3"
 }

@@ -9,19 +9,25 @@
  * within one segment (a leading dot included), `**\/` matches zero or more whole
  * segments, every other character is literal.
  *
- * The order, as the conformance cases state it:
+ * The order, as the conformance cases state it (contract-packs-v0.1.0-rc.3):
  *   1. `files`, then `exclusions`, then `retired`: the first rule in table order
  *      decides, except that a `retired` rule beats a matching `files` rule unless
  *      an `exclusions` rule matches too.
  *   2. `payloads`: the first match is mapped, with no schema.
- *   3. A root case variant: `<pack>/<name>` equal, ignoring case, to the file of
+ *   3. A letter-case variant (charter #645, #661): steps 1 and 2 run again with
+ *      path and globs in lower case, precedence included. For a path steps 1 and
+ *      2 took as written, that folded run decides where it reaches another rule:
+ *      an exclusion excludes it (taken as written or not) unless a `files` rule
+ *      mapped it as written; a
+ *      `retired` rule retires a path a `files` or `payloads` rule took; a `files`
+ *      rule maps it as its kind. Any other path keeps its outcome.
+ *   4. A root case variant: `<pack>/<name>` equal, ignoring case, to the file of
  *      a root `files` or `retired` rule (`*\/<name>`) is retired under that rule.
- *   4. `ignored`, matched ignoring case. First, steps 1 and 2 run again with path
- *      and globs both in lower case (the charter's `PackFileKind.classifyFolded`):
- *      when that folded run maps or retires the path, it is `unmodelled`, not
- *      ignored. When an exclusion wins the folded run, or nothing matches, the
- *      `ignored` rules apply (`core/missions/plan/Templates/README.md` is excluded).
- *   5. Anything else is `unmodelled`.
+ *   5. A path no rule took as written whose folded run ends at a `retired` rule
+ *      is retired under it.
+ *   6. `ignored`, matched ignoring case, except for a path the folded run maps:
+ *      that path is `unmodelled`.
+ *   7. Anything else is `unmodelled`.
  *
  * Pure: no fs.
  *
@@ -153,8 +159,16 @@ export function createClassifier(fileKinds) {
 
   /** @param {string} path @returns {Classification} */
   const classify = (path) => {
-    const decided = precedence(path, false);
-    if (decided) return decided;
+    const written = precedence(path, false);
+    const folded = precedence(path.toLowerCase(), true);
+    const mappedByFileAsWritten = written?.expect === 'mapped' && written.schema !== undefined;
+    if (folded?.expect === 'excluded' && !mappedByFileAsWritten) return folded;
+    if (written) {
+      if (folded?.expect === 'retired' && written.expect === 'mapped') return folded;
+      const foldedByFile = folded?.expect === 'mapped' && folded.schema !== undefined;
+      if (foldedByFile && (written.expect === 'mapped' || written.expect === 'excluded')) return folded;
+      return written;
+    }
     const segments = path.split('/');
     if (segments.length === 2) {
       const variant = roots.find(({ name }) => name?.toLowerCase() === segments[1].toLowerCase());
@@ -166,8 +180,8 @@ export function createClassifier(fileKinds) {
         };
       }
     }
-    const folded = precedence(path.toLowerCase(), true);
-    if (folded?.expect === 'mapped' || folded?.expect === 'retired') return { expect: 'unmodelled' };
+    if (folded?.expect === 'retired') return folded;
+    if (folded?.expect === 'mapped') return { expect: 'unmodelled' };
     const i = first(ignored, path);
     if (i) return { expect: 'excluded', rule: i.match, reason: i.rule.reason };
     return { expect: 'unmodelled' };

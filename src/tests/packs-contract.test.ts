@@ -35,8 +35,8 @@ function copy(): string {
 
 describe('the vendored packs contract snapshot', () => {
   it('is pinned to the packs-contract release tag and its commit', () => {
-    expect(lock.tag).toBe('contract-packs-v0.1.0-rc.2');
-    expect(lock.commit).toBe('33f3ad46e9e33e895d4cd3a077d928d91b4f025f');
+    expect(lock.tag).toBe('contract-packs-v0.1.0-rc.3');
+    expect(lock.commit).toBe('b5801cce96b8557b5ab0f7ba77052b9cfde5fdd1');
     expect(lock.contractPath).toBe('contracts/packs');
   });
 
