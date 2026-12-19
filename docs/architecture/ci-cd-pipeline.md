@@ -1,8 +1,8 @@
 ---
 title: CI/CD Pipeline
-description: "Efficient, path-scoped CI/CD for doc-kitty: tests, doc sanity checks, and example deployment."
+description: "Efficient, path-scoped CI/CD for doc-kitty: tests, doc sanity checks, and deployment of the toolkit docs site and the example."
 doc_status: draft
-updated: 2026-11-03T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
 authors:
@@ -11,6 +11,7 @@ tags: [ci, cd, testing, github-actions]
 related:
   - plans/roadmap
   - architecture/overview
+  - adr/0092-publish-the-toolkit-docs-site
 ---
 
 # CI/CD Pipeline
@@ -19,13 +20,16 @@ For contributors setting up or changing CI. The pipeline detects what a change
 touches, then runs only the lanes that change can affect: code checks for code,
 documentation checks for docs, a build for deployed content. One aggregate check
 gates the merge. The [lane matrix](#lane-matrix) is the core of the design, and a
-nightly smoke flow covers the deployed site. The decisions behind it are in
-[ADR-0007](../adr/0007-ci-cd-path-scoped-lanes.md).
+nightly smoke flow covers the deployed sites. The decisions behind it are in
+[ADR-0007](../adr/0007-ci-cd-path-scoped-lanes.md), and
+[ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md) makes `docs/` deployed
+content.
 
 ## Problem
 
 doc-kitty must ship with a working CI/CD pipeline that runs unit and integration
-tests, documentation sanity checks, and example-site deployment. It must be
+tests, documentation sanity checks, and deployment of two sites: the toolkit's
+own docs (`docs/`, built by `site/`) and the example. It must be
 efficient: a documentation-only change must not trigger code checks, and a
 code-only change must not trigger the documentation build. This is a primary
 concern, independent of the feature design.
@@ -38,8 +42,8 @@ concern, independent of the feature design.
   does not block the merge the way a required-but-skipped check otherwise would.
 - **Fail fast, fail cheap.** Doc problems caught by a build-free validator before
   any Astro build.
-- **Deploy only what changed.** The example site redeploys only when the site or
-  its toolkit actually changes.
+- **Deploy only what changed.** The sites redeploy only when their content, the
+  toolkit or the build actually changes.
 - **Grows with features.** New suites (a11y, glossary/terminology, deck rendering)
   slot into existing lanes without re-architecting.
 
@@ -53,31 +57,39 @@ exactly one group (first match wins, top to bottom):
 | `workflows` | `.github/workflows/**` | CI logic itself changed → run **everything** (can't trust selective skips). |
 | `code` | `src/**`, `example/src/**`, `example/*.{ts,mjs,js,json}` (astro/config), root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig*.json`, `vitest.config.*` | Toolkit or site code / build config. |
 | `example_content` | `example/docs/**`, `example/public/**` | The **deployed** site's content/assets. |
-| `repo_docs` | `docs/**`, `agents/**`, root `*.md` (README, AGENTS) | Project documentation that is **not** deployed (yet). |
+| `repo_docs` | `docs/**`, root `CHANGELOG.md` | The **deployed** toolkit docs site's content ([ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md)). |
+| `repo_meta` | `agents/**`, other root `*.md` (README, AGENTS) | Repository documentation that is **not** deployed. |
 | `ignored` | `research/**`, `**/*.excalidraw`, editor cruft | No CI. |
 
-Key distinction: **`example_content` is deployed; `repo_docs` is not.** That single
-fact drives the efficiency split: deployed content must prove it still builds, and
-repo docs need only pass sanity checks.
+Key distinction: **`example_content` and `repo_docs` are deployed; `repo_meta` is
+not.** That drives the efficiency split: deployed content must prove its own site
+still builds, and the rest needs only pass sanity checks. Each deployed group
+builds only its own site, so a toolkit-docs change does not build the example and
+an example-content change does not build the toolkit site.
+
+Until [ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md), `repo_docs` was not
+deployed. The `repo_meta` split and the `build-site` lane implement that ADR; the
+group names in `.github/filters.yml` are the source of truth once it lands.
 
 ## Lane matrix
 
 Which lanes run for which change group (∪ = union when a PR touches several
 groups):
 
-| Lane | `code` | `example_content` | `repo_docs` | `workflows` |
-|---|:--:|:--:|:--:|:--:|
-| **code-quality** (typecheck, lint, unit tests) | yes | no | no | yes |
-| **doc-sanity** (frontmatter, links, md-lint) | yes¹ | yes | yes | yes |
-| **build-example** (integration: build + assert artifacts) | yes | yes² | no | yes |
-| **deploy** (Pages, `main` only) | yes | yes | no³ | yes |
-| **plantuml-allowlist** (real service in allowlist mode) | yes⁴ | no | no | yes⁴ |
+| Lane | `code` | `example_content` | `repo_docs` | `repo_meta` | `workflows` |
+|---|:--:|:--:|:--:|:--:|:--:|
+| **code-quality** (typecheck, lint, unit tests) | yes | no | no | no | yes |
+| **doc-sanity** (frontmatter, links, md-lint) | yes¹ | yes | yes | yes | yes |
+| **build-example** (integration: build + assert artifacts) | yes | yes² | no | no | yes |
+| **build-site** (toolkit docs site: build, link gate, generic artifacts, a11y smoke) | yes | no | yes² | no | yes |
+| **deploy** (Pages, `main` only, both sites) | yes | yes | yes | no³ | yes |
+| **plantuml-allowlist** (real service in allowlist mode) | yes⁴ | no | no | no | yes⁴ |
 
 ¹ Code changes run doc-sanity because a schema or validator change can invalidate
 existing docs. It is build-free and cheap.
 ² Deployed content must prove it still builds, to catch invalid frontmatter or
 broken links that would break the live site.
-³ A change to non-deployed `repo_docs` does not redeploy the example.
+³ A change to non-deployed `repo_meta` does not redeploy.
 ⁴ `plantuml-allowlist` is path-scoped like `code-quality`: it runs when code or
 workflow paths change (the `run_code_quality` signal) and skips otherwise, so a
 docs-only PR does not pull the PlantUML image. It starts a digest-pinned
@@ -87,8 +99,9 @@ proves the documented opt-in works against the real service
 
 This satisfies the requirement directly:
 
-- **Doc-only PR** (only `repo_docs`): `doc-sanity` only. No tsc, no vitest, no
-  Astro build.
+- **Toolkit-docs PR** (only `repo_docs`): `doc-sanity` + `build-site`. No tsc, no
+  vitest, no example build.
+- **Repository-docs PR** (only `repo_meta`): `doc-sanity` only. No build.
 - **Deployed-content PR** (`example_content`): `doc-sanity` + `build-example`, but
   **no** `code-quality`.
 - **Code-only PR** (`code`): `code-quality` + `build-example` + `doc-sanity` (the
@@ -102,7 +115,9 @@ flowchart TD
   DC -->|code or workflows| CQ[code-quality<br/>tsc · lint · vitest]
   DC -->|code/docs/content or workflows| DS[doc-sanity<br/>frontmatter · links · md-lint]
   DC -->|code/content or workflows| BE[build-example<br/>astro build + assert artifacts]
+  DC -->|code/repo docs or workflows| BS[build-site<br/>toolkit docs build + gates]
   CQ --> OK[ci-ok<br/>required check]
+  BS --> OK
   DS --> OK
   BE --> OK
   DC -->|code or workflows| PA[plantuml-allowlist<br/>real service · allowlist mode]
@@ -110,18 +125,18 @@ flowchart TD
   BE -.-> PDF[pdf, advisory<br/>print · gate · determinism]
   A11 --> OK
   PA --> OK
-  OK -.->|push to main, if code/content| DEP[deploy-pages]
+  OK -.->|push to main, if code/content/repo docs| DEP[deploy-pages]
 ```
 
 - **`detect-changes`** uses a path-filter action (e.g. `dorny/paths-filter`) to
   emit the group booleans once.
 - Each lane is gated by `if:` on those booleans.
-- **`ci-ok`** `needs: [detect-changes, code-quality, doc-sanity, build-example, a11y, plantuml-allowlist]` with
+- **`ci-ok`** `needs: [detect-changes, code-quality, doc-sanity, build-example, build-site, a11y, plantuml-allowlist]` with
   `if: always()`, and fails only if any need's result is `failure`/`cancelled`
   (a `skipped` need is fine). This is the **single required check** in branch
   protection — skips never block.
 - **`deploy-pages`** is a separate `on: push: branches: [main]` workflow, itself
-  path-filtered to `code`/`example_content`/`workflows`.
+  path-filtered to `code`/`example_content`/`repo_docs`/`workflows`.
 - **`pdf`** (advisory, [ADR-0081](../adr/0081-print-and-pdf-output-from-built-html-via-chromium.md))
   runs whenever `build-example` runs. It prints the example's PDFs from the
   drafts-off dist that `build-example` uploads, in the pinned Playwright
@@ -170,13 +185,18 @@ Build-free, ordered cheap→thorough:
 ## Deployment
 
 - Trigger: `push` to `main` only, path-filtered to
-  `code`/`example_content`/`workflows`.
-- Build the example, publish `dist/` to GitHub Pages (the existing `deploy.yml`
-  becomes path-gated and shares the build step with `build-example`).
+  `code`/`example_content`/`repo_docs`/`workflows`.
+- Build both sites with drafts off, each with the build definition its PR lane
+  uses: the toolkit docs site (`site/`, base `/doc-kitty`) and the example (base
+  `/doc-kitty/example`).
+- Assemble one Pages artifact: the toolkit site at the root, the example under
+  `example/`. The assembly fails if the toolkit site emits an `example/` route.
+  Old example URLs are not redirected
+  ([ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md)).
 - Print the PDFs into `dist/pdf/` with `dockitty-pdf` and gate them, before the
-  upload (ADR-0081). A failed print fails the deploy, so no published page links
-  a missing PDF.
-- A merge that touched only `repo_docs` does not redeploy.
+  upload (ADR-0081), for each site at its own base. A failed print fails the
+  deploy, so no published page links a missing PDF.
+- A merge that touched only `repo_meta` does not redeploy.
 - **No per-PR preview deploys** (decided) — Pages deploys on mainline only. PRs
   may upload `dist/` as a downloadable artifact if a preview is ever wanted.
 
@@ -204,7 +224,10 @@ not gate merges.
 - This keeps the (heavier) browser-based suite from burning minutes on nights with
   no new deploy.
 
-### Suite (against the deployed URL)
+### Suite (against the deployed URLs)
+
+The suite runs against both published sites: the toolkit docs at the site root
+and the example at `/doc-kitty/example/`, each with its sitemap.
 
 **Playwright is deferred to M2** — so the nightly starts browser-light (tools that
 bring their own headless Chrome) and gains the click-through / visual / deep-a11y
@@ -235,7 +258,7 @@ and console-error/failed-request rendering checks, all without Playwright.
   workflows) → clean skips, one required check.
 - `concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }`.
 - pnpm store + Node cache; install deps only in lanes that need them.
-- `vitest` scoped to the toolkit; build scoped to `example`.
+- `vitest` scoped to the toolkit; each build scoped to its own site.
 - *(Future, if the graph grows)* Turborepo/Nx task caching. Not warranted at the
   current size; plain pnpm plus path filters is enough.
 
@@ -252,14 +275,15 @@ and console-error/failed-request rendering checks, all without Playwright.
 
 ## Acceptance criteria (draft)
 
-- A PR touching only `docs/**` runs **only** `doc-sanity`; `code-quality` and
-  `build-example` show as skipped, and `ci-ok` passes.
+- A PR touching only `docs/**` runs `doc-sanity` and `build-site`; `code-quality`
+  and `build-example` show as skipped, and `ci-ok` passes.
+- A PR touching only `agents/**` or `README.md` runs **only** `doc-sanity`.
 - A PR touching only `src/**` runs `code-quality` + `build-example` (+ cheap
   `doc-sanity`), not doc-authoring-specific work.
 - A PR touching only `example/docs/**` runs `doc-sanity` + `build-example`, not
   `code-quality`.
 - `ci-ok` is the sole required check and is green when the applicable lanes pass.
-- Merging a `repo_docs`-only change to `main` does not redeploy Pages; merging a
-  `code`/`example_content` change does.
+- Merging a `repo_meta`-only change to `main` does not redeploy Pages; merging a
+  `code`/`example_content`/`repo_docs` change does.
 - The integration lane fails if any expected build artifact (sitemap/rss/llms/api)
   is missing or malformed.
