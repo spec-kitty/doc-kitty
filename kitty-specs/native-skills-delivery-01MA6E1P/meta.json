@@ -1,0 +1,20 @@
+{
+  "create_return_branch": "main",
+  "created_at": "2026-12-19T05:57:56.685935+00:00",
+  "flattened": false,
+  "friendly_name": "native skills delivery",
+  "mid8": "01MA6E1P",
+  "mission_base_sha": "0c81994320952cc09ea5767e9bfe8fab54f1fd01",
+  "mission_branch": "kitty/mission-native-skills-delivery-01MA6E1P",
+  "mission_id": "01MA6E1PQH9JVDXEFW8A8GYEPB",
+  "mission_number": null,
+  "mission_slug": "native-skills-delivery-01MA6E1P",
+  "mission_type": "software-dev",
+  "purpose_context": "This mission advances native skills delivery on main so stakeholders can track the work from mission creation onward.",
+  "purpose_tldr": "native skills delivery",
+  "slug": "native-skills-delivery-01MA6E1P",
+  "target_branch": "main",
+  "topology": "single_branch",
+  "topology_settled": false,
+  "topology_source": "default"
+}
