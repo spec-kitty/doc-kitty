@@ -5,9 +5,9 @@ dependencies: []
 requirement_refs:
 - FR-010
 - C-004
-planning_base_branch: kitty/mission-publish-toolkit-docs-site-01MA6E4S
+planning_base_branch: main
 merge_target_branch: main
-branch_strategy: Planning artifacts for this mission were generated on kitty/mission-publish-toolkit-docs-site-01MA6E4S. Execution worktrees are allocated per computed lane from lanes.json; completed changes merge into main through the mission branch unless the Operator redirects the landing branch.
+branch_strategy: Planning artifacts for this mission were generated on main. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into main unless the human explicitly redirects the landing branch.
 subtasks:
 - T001
 - T002
