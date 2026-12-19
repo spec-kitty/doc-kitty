@@ -161,7 +161,8 @@
       "last_transition_at": "2026-12-19T10:38:43.426012+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review: direction statements, consumer guide section, release step, changelog fragment, ADR-0092. Review note: doctrine/README.md 'What the directory holds' still says 'four procedures recast from the agents/ skills' (accurate history; candidate for that section's owner). ADR index regeneration also added the missing 0089-0091 rows and a 0040 date the base index lacked."
+        "Ready for review: direction statements, consumer guide section, release step, changelog fragment, ADR-0092. Review note: doctrine/README.md 'What the directory holds' still says 'four procedures recast from the agents/ skills' (accurate history; candidate for that section's owner). ADR index regeneration also added the missing 0089-0091 rows and a 0040 date the base index lacked.",
+        "Review fixes in ff1c4bd: provenance line in releasing.md step 1; convert retirement moved to 504-retire-doc-kitty-convert.md (Removed); ADR-0092 records the researcher's dissent."
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
