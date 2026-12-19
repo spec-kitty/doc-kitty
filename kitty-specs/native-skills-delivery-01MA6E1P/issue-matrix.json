@@ -1,15 +1,15 @@
 {
   "rows": {
     "#501": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Context: link-switch target after #501 deploys; owned by Mission publish-toolkit-docs-site",
       "fr": null,
       "nfr": null,
       "repo": null,
       "sc": null,
       "scope": null,
       "source_file": "spec.md",
-      "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "title": "Doc Kitty's own guides are not published",
+      "verdict": "not-applicable",
       "wp": null
     },
     "#503": {
