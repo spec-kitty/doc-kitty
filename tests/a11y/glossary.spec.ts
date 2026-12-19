@@ -483,10 +483,10 @@ test.describe('Glossary observable count-pins (T034)', () => {
   // ars-rethorica showcase adds a THIRD context (`rhetoric`) alongside the
   // pre-existing `shipping` and `hr`, so the hub now lists three context pages.
   const GENERATED_ROUTES = [
-    `${'/doc-kitty'}/glossary/`,
-    `${'/doc-kitty'}/glossary/shipping/`,
-    `${'/doc-kitty'}/glossary/hr/`,
-    `${'/doc-kitty'}/glossary/rhetoric/`,
+    `${'/doc-kitty/example'}/glossary/`,
+    `${'/doc-kitty/example'}/glossary/shipping/`,
+    `${'/doc-kitty/example'}/glossary/hr/`,
+    `${'/doc-kitty/example'}/glossary/rhetoric/`,
   ];
 
   test('the demonstrator, control, and generated routes carry the pinned counts', async ({

@@ -501,7 +501,7 @@ repository. Both use the markup of a generated page: the feature title and each
 scenario as headings, steps as a bulleted list with the keyword in bold, data
 tables and Examples as tables, and doc strings as code blocks. `#` comments are
 never shown. The example site's
-[Scenarios in pages](https://open-kitty.github.io/doc-kitty/guides/scenarios-in-pages/)
+[Scenarios in pages](https://open-kitty.github.io/doc-kitty/example/guides/scenarios-in-pages/)
 shows every case. The design is [ADR-0051](../adr/0051-gherkin-in-any-page.md).
 
 ### Fences

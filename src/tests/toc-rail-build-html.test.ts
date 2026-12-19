@@ -45,8 +45,8 @@ const OUT_DIR_NAME = 'dist-wp04-tocrail-noflash-test';
 const OUT_DIR = path.join(REPO_ROOT, 'example', OUT_DIR_NAME);
 // The site base (example/astro.config.mjs). dist files live at the dist ROOT; the
 // base is a URL prefix only (serve-dist.mjs), so home is `<outDir>/index.html`
-// and an asset advertised at `/doc-kitty/_astro/x.css` lives at `<outDir>/_astro/x.css`.
-const SITE_BASE = '/doc-kitty';
+// and an asset advertised at `/doc-kitty/example/_astro/x.css` lives at `<outDir>/_astro/x.css`.
+const SITE_BASE = '/doc-kitty/example';
 
 // A sentinel unique to toc-rail.css (`.dk-toc-toggle` is defined nowhere else),
 // so finding it in a head-delivered stylesheet proves it is toc-rail's rules —
@@ -65,7 +65,7 @@ function readOut(relPath: string): string {
   return readFileSync(abs, 'utf8');
 }
 
-/** Map an in-page asset href (`/doc-kitty/_astro/x.css`) to its dist file path. */
+/** Map an in-page asset href (`/doc-kitty/example/_astro/x.css`) to its dist file path. */
 function distFileForHref(href: string): string | null {
   // Only same-origin absolute hrefs resolve to a dist file (external / data: /
   // relative are not built assets). A base-prefixed href drops the base; a

@@ -160,7 +160,7 @@ export default defineConfig({
   webServer: [
     {
       command: 'node tests/a11y/serve-dist.mjs',
-      url: `${BASE_URL}/doc-kitty/`,
+      url: `${BASE_URL}/doc-kitty/example/`,
       reuseExistingServer: !process.env.CI,
       timeout: 30_000,
       env: {
@@ -171,7 +171,7 @@ export default defineConfig({
     },
     {
       command: 'node tests/a11y/serve-dist.mjs',
-      url: `${PUBLISHED_URL}/doc-kitty/`,
+      url: `${PUBLISHED_URL}/doc-kitty/example/`,
       reuseExistingServer: !process.env.CI,
       timeout: 30_000,
       env: {
@@ -189,6 +189,8 @@ export default defineConfig({
         A11Y_PORT: String(TITLE_AS_INDEX_PORT),
         DK_A11Y_DIST: chromeDistPath('title-as-index'),
         DK_A11Y_EXPECT_DRAFTS: 'on',
+        // The chrome fixture keeps the base /doc-kitty; the example moved (ADR-0092).
+        DK_A11Y_BASE: '/doc-kitty',
       },
     },
     {
@@ -200,6 +202,7 @@ export default defineConfig({
         A11Y_PORT: String(UNTHEMED_PORT),
         DK_A11Y_DIST: chromeDistPath('unthemed'),
         DK_A11Y_EXPECT_DRAFTS: 'on',
+        DK_A11Y_BASE: '/doc-kitty',
       },
     },
   ],

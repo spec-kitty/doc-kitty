@@ -31,14 +31,14 @@ async function marginsAfterSibling(page: Page, selector: string): Promise<string
 }
 
 test('a theme callout after a sibling keeps the Markdown flow gap', async ({ page }) => {
-  await page.goto('/doc-kitty/guides/markua-showcase/');
+  await page.goto('/doc-kitty/example/guides/markua-showcase/');
   const margins = await marginsAfterSibling(page, 'aside.dk-callout');
   expect(margins.length, 'the showcase renders theme callouts').toBeGreaterThan(5);
   expect(new Set(margins)).toEqual(new Set([FLOW_GAP]));
 });
 
 test('a diagram figure and its caption keep the Markdown flow gap', async ({ page }) => {
-  await page.goto('/doc-kitty/architecture/diagram-demonstrator/');
+  await page.goto('/doc-kitty/example/architecture/diagram-demonstrator/');
   const figures = await marginsAfterSibling(page, 'figure.dk-diagram');
   expect(figures.length, 'the demonstrator renders diagram figures').toBeGreaterThan(0);
   expect(new Set(figures)).toEqual(new Set([FLOW_GAP]));
@@ -48,7 +48,7 @@ test('a diagram figure and its caption keep the Markdown flow gap', async ({ pag
 });
 
 test('an in-page Gherkin block keeps the flow gap and its step blocks the list gap', async ({ page }) => {
-  await page.goto('/doc-kitty/guides/scenarios-in-pages/');
+  await page.goto('/doc-kitty/example/guides/scenarios-in-pages/');
   const blocks = await marginsAfterSibling(page, 'div.dk-gherkin');
   expect(blocks.length, 'the page renders in-page Gherkin').toBeGreaterThan(0);
   expect(new Set(blocks)).toEqual(new Set([FLOW_GAP]));

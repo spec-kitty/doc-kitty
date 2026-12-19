@@ -41,7 +41,7 @@ import { fileURLToPath } from 'node:url';
 import { join, normalize, extname } from 'node:path';
 
 const DIST = fileURLToPath(new URL('../../../example/dist', import.meta.url));
-const BASE = '/doc-kitty';
+const BASE = '/doc-kitty/example';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
