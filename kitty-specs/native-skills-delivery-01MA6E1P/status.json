@@ -100,7 +100,8 @@
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review",
-        "Ready for review: cycle-1 findings 1-4 fixed (41a5e73)"
+        "Ready for review: cycle-1 findings 1-4 fixed (41a5e73)",
+        "Re-review passed: all 4 cycle-1 findings fixed and probed (symlinked root refused for install/check/remove; --harness escape refused; inner symlinks drifted, not followed); 50/50 tests; pack ships exactly 3 skills; no install hooks"
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
