@@ -25,15 +25,15 @@
       "wp": null
     },
     "#504": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Mission native-skills-delivery delivers #504's decided dispositions",
       "fr": null,
       "nfr": null,
       "repo": null,
       "sc": null,
       "scope": null,
       "source_file": "spec.md",
-      "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "title": "Native skills in agents/: retain, adapt delivery, retire (Native Kitty assessment)",
+      "verdict": "in-mission",
       "wp": null
     },
     "#505": {
