@@ -1,25 +1,29 @@
 /**
- * The Kitty Variation as pack-ready doctrine (#467): the authored source of the
- * staged pack in `doctrine/kitty-variation/`, which spec-kitty-open-packs packages.
+ * The Kitty Variation as doctrine (#467, #503): the authored source of the files
+ * in `doctrine/kitty-variation/`, which spec-kitty-open-packs copies into its
+ * `writing` pack. The pack is `writing`: Doc Kitty stages no pack of its own (no
+ * `pack.yaml`, manifest, pack README or pack version), and `writing`'s version
+ * governs a release of this content.
  *
  * Doc Kitty owns what the convention says; open-packs owns the pack (ADR-0079).
  * This module states the convention in the artifact kinds of the vendored Charter
- * packs contract (`src/lib/packs/contract/file-kinds.yaml`): one styleguide, four
- * procedures recast from the `agents/` skills, and one glossary context. Every
+ * packs contract (`src/lib/packs/contract/file-kinds.yaml`), laid out as `writing`
+ * lays them out: one styleguide, four procedures recast from the `agents/` skills,
+ * one glossary context, four anti-patterns, and the Kitty structural-lint policy
+ * (an asset `writing`'s `docs_structural_lint.py` loads with `--styleguide`). Every
  * vocabulary value (statuses, `type` and `kind` sets, required fields, canonical
  * sections, index basename) is read from `vocabulary-core.mjs`, the module the
- * validator enforces with, so the pack cannot state a value the validator does not
- * hold. `docs/context/convention.md` is the narrative companion; the drift test
+ * validator enforces with, so the files cannot state a value the validator does
+ * not hold. `docs/context/convention.md` is the narrative companion; the drift test
  * (`src/tests/doctrine-kitty-variation.test.ts`) checks that it states the same sets.
  *
  * The prose is toolkit-agnostic: it states the convention, not the Astro toolkit.
  *
  * Pure: no filesystem. `src/scripts/generate-doctrine-pack.mjs` writes the files
- * and the manifest, and checks them with `--check`.
+ * and checks them with `--check`.
  *
  * @module doctrine/kitty-variation
  */
-import { createHash } from 'node:crypto';
 import { stringify } from 'yaml';
 import {
   CANONICAL_REQUIRED,
@@ -34,45 +38,8 @@ import {
   compareCodeUnit,
 } from '../vocabulary-core.mjs';
 
-/** The staged pack's directory, relative to the repository root. */
+/** The staged doctrine directory, relative to the repository root. */
 export const PACK_DIR = 'doctrine/kitty-variation';
-
-/**
- * The pack's identity. `pack_id` was minted once for this pack (a ULID) and is
- * never changed; open-packs keeps it when it packages the pack.
- */
-export const PACK_ID = '01M9MHBXMZCHX455GTQ7JXF04R';
-export const PACK_NAME = 'kitty-variation';
-
-/**
- * Every pack version with the digest of its content ({@link packContentDigest}).
- * APPEND-ONLY: a change to the generated content adds a new version here, with
- * a new digest, in the same change. Never edit a released entry. The drift test
- * fails when the current content's digest is not the entry of
- * {@link PACK_VERSION}, when {@link PACK_VERSION} is not the highest version
- * listed, or when two versions share a digest. Changed content therefore needs
- * a new entry; re-pinning a listed version instead is an edit to a released line,
- * which review sees. 1.0.0 shipped in Doc Kitty v0.8.0. Semver: a new rule or term is a minor bump, a changed or
- * removed rule is a major one, a wording fix is a patch. 1.0.1 (#503) keeps the
- * guidance and moves it into the shape the charter's packs contract
- * `contract-packs-v0.1.0-rc.3` admits: the anti-patterns become their own files and
- * the styleguide drops `applies_to_languages`.
- */
-export const PACK_RELEASES = Object.freeze({
-  '1.0.0': 'sha256:290acdd23ad9882872c41d2ff724536a433123d009c9554c1e459c9e98abf03b',
-  '1.0.1': 'sha256:06f89b1c21a4628eefd1fe57163cddfb1f507a6ab7dec70d6131d1b51e09d75f',
-});
-
-/** The pack version: the last entry of {@link PACK_RELEASES}. */
-export const PACK_VERSION = Object.keys(PACK_RELEASES).at(-1) ?? '';
-
-/**
- * The `writing` pack of spec-kitty-open-packs, which holds the base Common Docs
- * guidance (the `common-docs-*` tactics and toolguide). At the pinned open-packs
- * commit there is no separate `common-docs` pack, so this is the pack the
- * Kitty Variation depends on.
- */
-export const BASE_PACK = Object.freeze({ name: 'writing', packId: '01M75HSYS69RYRFPB4WCC5AC9D', range: '>=3.6,<4' });
 
 /** The longest principle description the charter admits (ADR-0067 in the charter's numbering). */
 export const PRINCIPLE_DESCRIPTION_MAX = 255;
@@ -401,78 +368,61 @@ function glossary() {
   });
 }
 
-function descriptor() {
-  return [
-    ...YAML_HEADER,
-    '#',
-    '# pack_id was minted once for this pack and is never changed; open-packs keeps it.',
-    stringify(
-      {
-        schema_version: '1.0',
-        pack_id: PACK_ID,
-        pack_version: PACK_VERSION,
-        parent_pack: null,
-        name: PACK_NAME,
-        pack_level: 'org',
-        depends_on: [{ pack_id: BASE_PACK.packId, range: BASE_PACK.range }],
+/**
+ * The Kitty structural-lint policy (#503): the `structural_lint_config` block
+ * `writing`'s `docs_structural_lint.py` loads with `--styleguide`. `writing`'s
+ * default policy fails a conforming Kitty tree (it does not sanction
+ * `presentations/` or exempt `log.md`), so this policy states the Kitty
+ * Variation's own: its canonical sections, its required fields, a frontmatter-free
+ * `log.md`, and `_meta/` as data. Keys and their meaning are the lint's; the keys
+ * the Kitty Variation has no rule for keep `writing`'s default value.
+ */
+function lintPolicy() {
+  return yamlFile({
+    structural_lint_config: {
+      // Kitty section indexes are Hub landing pages; none is checked for completeness.
+      curated_complete_sections: [],
+      concern_bucket_to_section: {
+        how_to_internal: 'guides/',
+        how_to_external: 'guides/',
+        reference_policy: 'api/',
+        point_in_time: 'plans/',
+        ops_runbook: 'operations/',
       },
-      { lineWidth: 0 },
-    ).replace(`pack_id: ${BASE_PACK.packId}`, `pack_id: ${BASE_PACK.packId} # ${BASE_PACK.name}`),
-  ].join('\n');
+      point_in_time_patterns: ['^\\d{4}-\\d{2}'],
+      point_in_time_markers: [
+        { frontmatter_field: 'doc_status', frontmatter_value: 'point_in_time' },
+        { frontmatter_field: 'doc_status', frontmatter_value: 'closeout' },
+      ],
+      point_in_time_allowlist: ['adr/**', 'plans/**', 'changelog/**', 'presentations/**'],
+      frontmatter_required_fields: [...CANONICAL_REQUIRED],
+      // A section index carries frontmatter in the Kitty Variation, so it is in scope.
+      frontmatter_in_scope_exclusions: ['**/log.md', '_meta/**'],
+      shadow_tree_nav_exemptions: [INDEX_FILE, 'log.md'],
+      redirect_stub_description_prefix: 'Redirect stub:',
+      guides_boundary: '`docs/guides/` is the canonical home for how-to content of either audience.',
+      sanctioned_content_sections: [...SECTIONS],
+      non_content_dirs: ['_meta/'],
+      root_allowlist: ['README.md', 'LICENSE', 'CHANGELOG.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'AGENTS.md'],
+      one_index_per_dir: true,
+    },
+  });
 }
 
-function readme() {
-  const ids = (/** @type {string} */ kind) =>
-    constituentSpecs()
-      .filter((c) => c.kind === kind)
-      .map((c) => `\`${c.id}\``)
-      .join(', ');
-  return `---
-generated:
-  by: ${GENERATOR}
-  sources:
-${SOURCES.map((s) => `    - ${s}`).join('\n')}
----
+const LINT_POLICY_ID = 'kitty-variation-structural-lint-config';
+const LINT_POLICY_FILE = 'kitty-variation-structural-lint.config.yaml';
 
-# Kitty Variation
-
-The documentation convention Doc Kitty implements, stated as doctrine: the
-[Common Docs](https://github.com/velvet-tiger/common-docs) convention with the
-Kitty twists. A section's index is a frontmatter-carrying \`${INDEX_FILE}\`. Every page
-carries ${code(CANONICAL_REQUIRED)}. \`type\` is derived from an authored
-section registry, and \`kind\` says how to read a page.
-
-The convention, not a toolkit: any tool that renders or checks a Kitty Variation
-tree can follow it. Doc Kitty is the semantic authority for its content and
-generates these files from the vocabulary its validator enforces.
-
-## What ships
-
-| Kind | Artifacts |
-| --- | --- |
-| Styleguide | ${ids('styleguide')} |
-| Procedures | ${ids('procedure')} |
-| Glossary | ${ids('glossary')} (${TERMS.length} terms) |
-| Anti-patterns | ${ids('anti_pattern')} |
-
-## Dependencies
-
-It builds on the base Common Docs guidance in the \`${BASE_PACK.name}\` pack
-(\`${BASE_PACK.packId}\`, \`${BASE_PACK.range}\`): the \`common-docs-*\` tactics
-and the structural lint. This pack states only what the Kitty Variation adds or
-changes.
-
-## Source and versioning
-
-Generated by \`${GENERATOR}\` in spec-kitty/doc-kitty. Do not edit these files;
-change the source there. The pack version moves with the convention, not with
-every toolkit release: a release of Doc Kitty that changes the convention bumps
-\`pack_version\` and updates this pack.
-`;
-}
+/** The asset descriptor of {@link lintPolicy}. */
+const lintPolicyAsset = () =>
+  yamlFile({
+    id: LINT_POLICY_ID,
+    mime: 'application/yaml',
+    path: LINT_POLICY_FILE,
+    title: 'Kitty Variation structural lint policy (the structural_lint_config block docs_structural_lint.py loads with --styleguide)',
+  });
 
 /**
- * The constituent artifacts: kind, id and pack-relative path.
+ * The artifacts: kind, id and path relative to {@link PACK_DIR}.
  *
  * @returns {{ kind: string, id: string, path: string, render: () => string }[]}
  */
@@ -482,54 +432,23 @@ function constituentSpecs() {
     ...PROCEDURES.map((p) => ({ kind: 'procedure', id: p.id, path: `procedures/${p.id}.procedure.yaml`, render: () => procedure(p) })),
     { kind: 'glossary', id: 'kitty-variation', path: 'glossaries/kitty-variation.glossary.yaml', render: glossary },
     ...ANTI_PATTERNS.map((a) => ({ kind: 'anti_pattern', id: a.id, path: `anti_patterns/${a.id}.anti-pattern.yaml`, render: () => antiPattern(a) })),
+    { kind: 'asset', id: LINT_POLICY_ID, path: `assets/${LINT_POLICY_FILE}.asset.yaml`, render: lintPolicyAsset },
   ];
 }
 
-/** The manifest's content hash recipe, the same as `packContentHash` in `packs/read.mjs` for LF text. */
-const sha256 = (/** @type {string} */ text) => createHash('sha256').update(text.replace(/\r\n?/g, '\n'), 'utf8').digest('hex');
-
 /**
- * Every file of the staged pack, pack-relative path → content, except the
- * manifest (which hashes these and is written by the script).
+ * Every generated file, path relative to {@link PACK_DIR} → content, in path
+ * order: the artifacts and the lint policy's payload.
  *
  * @returns {Map<string, string>}
  */
-export function renderPackFiles() {
+export function renderDoctrineFiles() {
   /** @type {Map<string, string>} */
   const files = new Map();
-  files.set('pack.yaml', descriptor());
-  files.set('README.md', readme());
   for (const c of constituentSpecs()) files.set(c.path, c.render());
-  return files;
+  files.set(`assets/${LINT_POLICY_FILE}`, lintPolicy());
+  return new Map([...files.entries()].sort(([x], [y]) => compareCodeUnit(x, y)));
 }
 
-/**
- * The manifest's constituent entries for the rendered files.
- *
- * @param {Map<string, string>} files from {@link renderPackFiles}
- */
-export function manifestConstituents(files) {
-  return constituentSpecs()
-    .map((c) => ({ kind: c.kind, id: c.id, path: c.path, content_hash: sha256(/** @type {string} */ (files.get(c.path))) }))
-    .sort((a, b) => compareCodeUnit(a.kind, b.kind) || compareCodeUnit(a.id, b.id));
-}
-
-/**
- * The digest {@link PACK_RELEASES} pins: SHA-256 over every rendered file in
- * path order. `pack.yaml` is hashed without its `pack_version` line, so a
- * dependency change counts as a content change and the version does not hash itself.
- *
- * @param {Map<string, string>} files from {@link renderPackFiles}
- */
-export function packContentDigest(files) {
-  const hash = createHash('sha256');
-  for (const rel of [...files.keys()].sort(compareCodeUnit)) {
-    let text = /** @type {string} */ (files.get(rel));
-    if (rel === 'pack.yaml') text = text.replace(/^pack_version: .*\n/m, '');
-    hash.update(`${rel}\n${sha256(text)}\n`);
-  }
-  return `sha256:${hash.digest('hex')}`;
-}
-
-/** The YAML header the generated manifest carries. */
-export const MANIFEST_HEADER = YAML_HEADER;
+/** Each artifact's kind, id and path: what the drift test classifies. */
+export const DOCTRINE_ARTIFACTS = Object.freeze(constituentSpecs().map(({ kind, id, path }) => Object.freeze({ kind, id, path })));

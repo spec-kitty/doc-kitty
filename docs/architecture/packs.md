@@ -284,7 +284,7 @@ classifier:
   a payload, an exclusion or another `files` rule. So
   `core/Mission-Steps/plan/specify.md`, `unmodelled` under rc.2, is `retired`.
 - Anti-patterns are held one per file, `**/*.anti-pattern.yaml`. The Kitty
-  Variation pack 1.0.1 uses that form.
+  Variation doctrine uses that form.
 - Every schema `$id` moves to `urn:org.open-kitty:schema:`. The reader resolves
   no schema by `$id`, so nothing else changed.
 
