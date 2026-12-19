@@ -10,12 +10,12 @@ Research for open-kitty/doc-kitty#501, 2026-12-19. It is also posted on #501.
   - The design says "not deployed (yet)" (`docs/architecture/ci-cd-pipeline.md`, change-surface map).
   - The ci-cd mission (`kitty-specs/ci-cd-pipeline-01M0N1DZ/spec.md`, C-004) only restates it, and says no decisions were deferred.
   - The efficiency principle stays. Only which groups are deployed changes. A new ADR records this (charter: amend via ADR).
-- **D2. URL layout (Operator, 2026-12-19).**
+- **D2. URL layout (Operator, 2026-12-19; redirects dropped in planning).**
   - The toolkit docs are at `/doc-kitty/`, and the example at `/doc-kitty/example/`.
-  - The example's old URLs redirect, and a toolkit page wins any collision.
+  - The example's old URLs are not redirected. Links to them are updated or removed (Operator, planning).
 - **D3. One install guide (Operator, 2026-12-19).**
   - `docs/guides/consumer-setup.md` is the only install guide.
-  - `example/docs/guides/install.md` is removed and redirected.
+  - `example/docs/guides/install.md` is removed (no redirect); the example links the toolkit guide.
   - `src/tests/install-guide.test.ts` is retargeted.
 - **D4. Link policy.**
   - Source citations (`src/`, `kitty-specs/`, `research/`) link the repository.

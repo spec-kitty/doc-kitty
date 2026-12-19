@@ -23,7 +23,7 @@ Research (recorded on #501, 2026-12-19):
 - **URL layout.**
   - The toolkit docs are the site root (`/doc-kitty/`).
   - The example moves to `/doc-kitty/example/`.
-  - The example's current URLs redirect to its new location.
+  - The example's old URLs are **not** redirected (Operator, 2026-12-19, planning). Links that point at them are removed or updated instead.
 - **Install guidance.** `docs/guides/consumer-setup.md` is the only install guide, and the example's `install.md` is retired.
 - **ADR.** A new ADR amends ADR-0007.
 
@@ -47,16 +47,16 @@ A first-time consumer arrives at `https://open-kitty.github.io/doc-kitty/` (from
 
 ### User Story 2 - The example still works, at its new address (Priority: P2)
 
-The example site keeps demonstrating the toolkit, now at `/doc-kitty/example/`. Existing links to its old URLs still land on the right page.
+The example site keeps demonstrating the toolkit, now at `/doc-kitty/example/`. Links in this repository that pointed at the example's old URLs point at the new address or are removed.
 
-**Why this priority**: Moving the example must not break the live demo or links that already point to it. The organisation site, for one, links to the example.
+**Why this priority**: Moving the example must not break the live demo, and no link this repository controls may point at a URL that no longer serves the example.
 
-**Independent Test**: Build both sites into one artifact. Confirm that the example's pages exist under `/doc-kitty/example/`, and that each URL in the example's URL baseline either resolves or redirects to its new address.
+**Independent Test**: Build both sites into one artifact. Confirm that the example's pages exist under `/doc-kitty/example/`, and that no tracked file links an old example URL.
 
 **Acceptance Scenarios**:
 
 1. **Given** the combined artifact, **When** the example's existing gates run against it (artifacts, broken links, PDFs, changelog page), **Then** they pass with the example's base `/doc-kitty/example`.
-2. **Given** the example's current URL baseline, **When** each old URL is requested in the combined artifact, **Then** it resolves to a page or redirects to the matching page under `/doc-kitty/example/`. **And** no redirect overwrites a page the toolkit docs site emits.
+2. **Given** the repository after the change, **When** tracked files are searched for links to the example's old URLs (`https://open-kitty.github.io/doc-kitty/<example route>`), **Then** none remains outside historical records. **And** the same search finds such a link when one is planted (positive control).
 
 ---
 
@@ -66,11 +66,11 @@ A consumer who wants to install the toolkit finds exactly one install guide, and
 
 **Why this priority**: The two diverging copies are the concrete harm of the old split.
 
-**Independent Test**: Confirm that `example/docs/guides/install.md` no longer exists, that its old URL redirects to the toolkit's consumer setup guide, and that `install-guide.test.ts` pins `docs/guides/consumer-setup.md`.
+**Independent Test**: Confirm that `example/docs/guides/install.md` no longer exists, that the example's pages link the toolkit's consumer setup guide instead, and that `install-guide.test.ts` pins `docs/guides/consumer-setup.md`.
 
 **Acceptance Scenarios**:
 
-1. **Given** the combined artifact, **When** a reader requests the example's former install guide URL, **Then** they are redirected to `/doc-kitty/guides/consumer-setup/`.
+1. **Given** the combined artifact, **When** a reader follows the example's install link (getting started, hub), **Then** it lands on `/doc-kitty/guides/consumer-setup/`.
 2. **Given** a change that makes `consumer-setup.md` disagree with the consumption-test fixture or the package's declared requirements, **When** the unit tests run, **Then** `install-guide.test.ts` fails.
 
 ---
@@ -91,7 +91,7 @@ A maintainer merges a change that touches only `docs/**`. The live site updates,
 
 ### Edge Cases
 
-- **Route collisions.** The example and the toolkit docs share section names (`guides`, `adr`, `architecture`, `changelog`, …). A redirect from an old example URL must never shadow a toolkit docs page at the same path. Where they collide, the toolkit page wins, and the collision is listed in the ADR.
+- **Old example URLs.** The example and the toolkit docs share section names (`guides`, `adr`, `architecture`, `changelog`, …). After the move, an old example URL either serves a toolkit page or returns 404. No redirects are emitted (Operator decision). The ADR records this break.
 - **Links out of `docs/`.**
   - Links to source (`src/`, `kitty-specs/`, `research/`) point at the source in the repository: they cite code, not documentation.
   - Documentation content is rendered on the site or moved into `docs/`. The repository changelog is rendered on the toolkit site.
@@ -107,14 +107,14 @@ A maintainer merges a change that touches only `docs/**`. The live site updates,
 |----|-------|------------|----------|--------|----------|-----------------|
 | FR-001 | Toolkit docs site | As a consumer, I want `docs/` built as a site at `/doc-kitty/` so that the toolkit's guides are readable without a checkout. | High | Open | [build] | no |
 | FR-002 | Example relocated | As a visitor of the demo, I want the example built at `/doc-kitty/example/` in the same Pages artifact so that both sites are live. | High | Open | [build] | no |
-| FR-003 | Old example URLs redirect | As a reader with an old link, I want every URL in the example's baseline to resolve or redirect to its new address, with no redirect shadowing a toolkit page, so that existing links keep working. | High | Open | [build] | no |
-| FR-004 | One install guide | As a consumer, I want `consumer-setup.md` to be the only install guide, the example's `install.md` removed, its URL redirected and its test retargeted, so that install guidance cannot diverge. | High | Open | [build] | no |
+| FR-003 | Old example links removed | As a maintainer, I want every link in tracked files that points at an old example URL updated to `/doc-kitty/example/…` or removed (historical records excepted) so that the repository does not send readers to URLs that no longer serve the example. | High | Open | [build] | no |
+| FR-004 | One install guide | As a consumer, I want `consumer-setup.md` to be the only install guide, the example's `install.md` removed, the example's links to it pointed at the toolkit guide and its test retargeted, so that install guidance cannot diverge. | High | Open | [build] | no |
 | FR-005 | Drafts-off build passes | As a maintainer, I want the toolkit docs site to build with drafts off, and a published page's `related` naming a draft to be caught by `validate:docs`, so that the live build cannot break on a draft link. | High | Open | [build] | no |
 | FR-006 | Link policy applied | As a reader, I want every link in published `docs/` pages to resolve: on the site for documentation, in the repository for source. The broken-link gate must pass on the toolkit site. | High | Open | [build] | no |
 | FR-007 | Sections match the tree | As a maintainer, I want `docs/_meta/sections.yaml` to register only sections that exist or are generated (#299) so that the build emits no missing-section warning. | Medium | Open | [build] | no |
 | FR-008 | CI builds docs changes | As a contributor, I want a `docs/**` change to run the docs-site build lane (and `ci-ok` to aggregate it) so that a broken docs build cannot merge. | High | Open | [build] | no |
 | FR-009 | Deploy on docs changes | As a maintainer, I want the deploy path gate to publish on `docs/**` changes so that the live site follows mainline. | High | Open | [build] | no |
-| FR-010 | ADR amends ADR-0007 | As a future maintainer, I want an ADR that records `docs/` as deployed content, the URL layout, the link policy and the route-collision rule, and amends ADR-0007 and the CI/CD pipeline design, so that the change is not silent. | High | Open | [build] | no |
+| FR-010 | ADR amends ADR-0007 | As a future maintainer, I want an ADR that records `docs/` as deployed content, the URL layout, the link policy and the unredirected move of the example, and amends ADR-0007 and the CI/CD pipeline design, so that the change is not silent. | High | Open | [build] | no |
 | FR-011 | Release history on the toolkit site | As a consumer, I want the repository changelog rendered on the toolkit site so that release history sits beside the install guide. | Medium | Open | [build] | no |
 
 ### Non-Functional Requirements
@@ -140,7 +140,7 @@ A maintainer merges a change that touches only `docs/**`. The live site updates,
 ### Measurable Outcomes
 
 - **SC-001**: After deploy, `https://open-kitty.github.io/doc-kitty/guides/consumer-setup/` returns 200 and `/doc-kitty/` is the toolkit docs hub. — [build] · no-op passable: no
-- **SC-002**: After deploy, `/doc-kitty/guides/install/` (the example's old install URL) redirects to `/doc-kitty/guides/consumer-setup/`. Every other old example URL lands on the right page. — [build] · no-op passable: no
+- **SC-002**: After deploy, `https://open-kitty.github.io/doc-kitty/example/` serves the example hub, and no tracked file outside historical records links an old example URL. — [build] · no-op passable: no
 - **SC-003**: The repository has exactly one install guide (`docs/guides/consumer-setup.md`), pinned by a test that fails when it drifts. — [build] · no-op passable: no
 - **SC-004**: The toolkit docs build with drafts off exits 0, and the broken-link gate reports 0 failures on it. — [build] · no-op passable: no
 
