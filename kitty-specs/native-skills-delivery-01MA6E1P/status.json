@@ -20,7 +20,7 @@
   "work_packages": {
     "WP01": {
       "actor": "reviewer-renata",
-      "agent": null,
+      "agent": "reviewer-renata",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
@@ -31,7 +31,8 @@
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review",
-        "Review findings 1-4 addressed"
+        "Review findings 1-4 addressed",
+        "Review passed (independent reviewer subagent, profile reviewer-renata): 4 findings fixed in 50a1180"
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
