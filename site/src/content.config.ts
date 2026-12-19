@@ -8,9 +8,14 @@ import {
   docKittyToolsLoader,
 } from '@open-kitty/doc-toolkit/schema';
 import { fileURLToPath } from 'node:url';
-// The ONE changelog loader, shared with the example site (#192). It is not a
-// toolkit export: both sites are this repository's own, so they share the
-// source file rather than copy it.
+// The ONE changelog loader, shared with the example site (#192), imported
+// rather than copied. It stays in example/src because the example consumes
+// the toolkit only through its published package, like an adopter. Moving the
+// loader into src/lib would break that, and exporting it would add public API.
+// Its own imports resolve from example/node_modules, so this site needs the
+// workspace's full install (`pnpm install --frozen-lockfile`, as in
+// .github/actions/build-site); a filtered `--filter site...` install is not
+// enough.
 import { withRepoChangelog } from '../../example/src/changelog-loader';
 
 // The docs collection Starlight expects plus the two citation-catalog data
