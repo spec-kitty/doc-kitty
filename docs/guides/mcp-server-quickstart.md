@@ -26,7 +26,7 @@ VS Code, opencode...).
 
 The package is not published to any registry yet, so
 `npm install @spec-kitty/doc-kitty-mcp` fails. Publishing it is tracked in
-[#408](https://github.com/spec-kitty/doc-kitty/issues/408). Until then, build
+[#408](https://github.com/open-kitty/doc-kitty/issues/408). Until then, build
 the server from a doc-kitty checkout and install the packed tarball:
 
 ```bash
@@ -89,7 +89,7 @@ first:
   machine index (...) to MCP clients`.
 
 With `mcp` unset or `false`, neither surface mentions the server. When the
-package is published ([#408](https://github.com/spec-kitty/doc-kitty/issues/408)),
+package is published ([#408](https://github.com/open-kitty/doc-kitty/issues/408)),
 the pointer moves to the registry form.
 
 ## What you get
