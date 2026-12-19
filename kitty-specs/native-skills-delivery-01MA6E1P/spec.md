@@ -22,14 +22,23 @@
 
 ## Sense of "skill"
 
-"Skill" here means a harness-native `SKILL.md` (sense 3 in open-kitty/spec-kitty-charter#807). In substance each is an **authored operational skill** (Native Kitty D1): it may carry intellectual material, be a delivery asset, or both. It is not a Charter pack skill (`*.skill.yaml`).
+The senses are as decided in Wayfinder #88 (draft; the Architect's answers of 2026-12-19, S1). Content, governed record and native form are semantic concerns that may coexist in one artefact. Provenance is orthogonal.
+
+Doc Kitty's four skills are, against those senses:
+
+- **Content.** Yes: operational guidance an agent uses while doing a documentation task.
+- **Native form.** Yes: `SKILL.md` packages.
+- **Governed record.** No: no Charter `skill` record exists for them. The Kitty Variation's procedures are a different Charter kind.
+- **Provenance.** Today they carry none about themselves: no source, revision or producer. FR-010 adds it.
+
+So they are not "native form + provenance" alone. They are content and native form together, with provenance to be added.
 
 ## Domain Language
 
 | Term | Meaning | Avoid |
 |---|---|---|
 | **native skill** | A `SKILL.md` a harness loads directly. | "agent skill" for pack skills |
-| **convention material** | What the Kitty Variation says. The pack carries it (styleguide, procedures, glossary). | — |
+| **convention material** | What the Kitty Variation says. Doc Kitty generates it as the staged `kitty-variation` pack (styleguide, procedures, glossary). open-packs folds this content into its `writing` pack; there will be no separate `kitty-variation` pack there (Operator decision, 2026-12-19). | — |
 | **toolkit-operation material** | How to operate Doc Kitty's toolkit: `dockitty-*` commands, the agent API, `scenarios.json`, Gherkin includes, draft publication. The pack does not carry it. | "convention" for this |
 | **thin skill** | A native skill that keeps the triggers, the consumer command and a minimal example. It names the pack procedure for the rest and says what it leaves out. | "pointer only" |
 | **consumer** | A project that installs `@open-kitty/doc-toolkit`. | — |
@@ -136,7 +145,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 - **A consumer renames sections or sets `index_basename: index.md`.** The skills must defer to the registry or the charter, not assume fixed names.
 - **A consumer site is not built, so there is no agent API.** The find skill falls back to frontmatter search, as today.
 - **A harness that doesn't load `SKILL.md`.** It is out of scope to support, but provisioning must not fail. The plan records which harnesses are targeted.
-- **open-packs ships the pack under another id or version.** The skills' reference must still resolve, or say how to find it.
+- **The convention content is folded into open-packs' `writing` pack.** There is no `kitty-variation` pack in open-packs, and procedure or styleguide ids may change in the fold. A skill references the convention by a reference that resolves for a consumer without Spec Kitty: the published convention page, or the generated doctrine files Doc Kitty ships. Any open-packs ids it names are checked against open-packs at implementation time.
 - **#503 changes the styleguide shape.** The skills must not depend on the styleguide fields #503 changes (`anti_patterns`, `applies_to_languages`).
 
 ## Requirements *(mandatory)*
@@ -153,7 +162,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 | FR-006 | Convert skill disposition | As a maintainer, I want `doc-kitty-convert` reduced to a pointer to `adopting.md` and the pack procedure, or retired, with the choice recorded. | Medium | Open | [build] | no |
 | FR-007 | Drift gate | As a maintainer, I want a test that fails when a skill contradicts the vocabulary (sections, statuses, required fields, index basename, generated indexes), so that drift is caught. | High | Open | [build] | no: a positive control is required (US3) |
 | FR-008 | `stale_after` standing | As a maintainer, I want the `stale_after` durations either sourced in the convention or marked advisory, so that agents know their force. | Medium | Open | [build] | no |
-| FR-009 | Direction statements corrected | As a reader, I want `agents/README.md`, `AGENTS.md` and `doctrine/README.md` to state the current direction, so that no one retires the skills by mistake. | Medium | Open | [build] | no: the grep matches today |
+| FR-009 | Direction statements corrected | As a reader, I want `agents/README.md`, `AGENTS.md` and `doctrine/README.md` to state the current direction, so that no one retires the skills by mistake. This covers the hand-off to open-packs, which now folds the content into its `writing` pack. | Medium | Open | [build] | no: the grep matches today |
 | FR-010 | Provenance | As a maintainer, I want each delivered skill to carry its source and revision (the `generated` stamp or equivalent), so that a consumer copy can be traced. | Medium | Open | [build] | no |
 
 ### Non-Functional Requirements
@@ -171,6 +180,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 | C-001 | After #503 | No implementation commit before #503's generator change lands or is settled. Coordinate through the Root Dispatcher. | Process | High | Open |
 | C-002 | Pack unchanged in meaning | This Mission doesn't change the pack's content or version. If it must, a new `PACK_RELEASES` patch entry follows the Operator's release rule. | Technical | High | Open |
 | C-003 | Mechanism open until planned | The delivery mechanism is chosen in the plan after a profile-loaded adversarial squad, with an opposed lens. Candidates: generate from the doctrine source; ship in the npm package; serve via `doc-kitty-mcp`. | Process | High | Open |
+| C-006 | Hand-off section ownership | The `doctrine/README.md` hand-off section changes with the `writing`-pack fold. Coordinate with the #503 session through the Root Dispatcher before editing it; #503 may own that change. | Process | High | Open |
 | C-004 | Overlap with #501 | Changes to published guides coordinate with the #501 docs-site Mission through the Root Dispatcher. | Process | Medium | Open |
 | C-005 | Outward actions | Every push, comment or PR needs the Operator's confirmation in the session doing it. | Process | High | Open |
 
