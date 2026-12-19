@@ -13,7 +13,7 @@ exist yet and say where it should live.
 1. **Map the intent to a section** through the project's section registry
    (`docs/_meta/sections.yaml`, or `sections` in `docs/_meta/charter.yaml`):
    each entry's `id`, `type` and `purpose`. See the
-   [convention](https://github.com/open-kitty/doc-kitty/blob/v0.8.3/docs/context/convention.md).
+   [convention](https://github.com/open-kitty/doc-kitty/blob/v0.8.4/docs/context/convention.md).
 2. **Prefer metadata over scanning:**
    - Read the section's index page for its link list. It is `README.md` unless
      the site sets another index basename: `indexBasename` (the Astro option) or
@@ -50,6 +50,6 @@ exist yet and say where it should live.
 - Optional: where `@spec-kitty/doc-kitty-mcp` is installed, it can serve the
   same corpus to an agent. Nothing here needs it.
 
-Doc Kitty skill, shipped in `@open-kitty/doc-toolkit` v0.8.3
+Doc Kitty skill, shipped in `@open-kitty/doc-toolkit` v0.8.4
 (`src/skills/doc-kitty-find/SKILL.md`, open-kitty/doc-kitty). Based on Common
 Docs v1.2 (MIT). The full rules live in the convention linked above.

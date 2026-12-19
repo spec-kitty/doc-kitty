@@ -6,7 +6,7 @@ description: Write the actual content of a specific DocKitty file. Use when aske
 # DocKitty Writer
 
 Write a fully populated `docs/` file. Read the
-[convention](https://github.com/open-kitty/doc-kitty/blob/v0.8.3/docs/context/convention.md) first.
+[convention](https://github.com/open-kitty/doc-kitty/blob/v0.8.4/docs/context/convention.md) first.
 
 ## Workflow
 
@@ -19,7 +19,7 @@ Write a fully populated `docs/` file. Read the
    unknown, write `> Not yet defined — update when X is decided.`
 5. **Update related files.** Add the page to its section index's link list
    unless that index is generated; never edit a generated index. After an ADR,
-   run `pnpm exec dockitty-adr-index` instead of editing `adr/README.md` ([ADR-0032](https://github.com/open-kitty/doc-kitty/blob/v0.8.3/docs/adr/0032-adr-index-generation.md)).
+   run `pnpm exec dockitty-adr-index` instead of editing `adr/README.md` ([ADR-0032](https://github.com/open-kitty/doc-kitty/blob/v0.8.4/docs/adr/0032-adr-index-generation.md)).
 6. **Validate:** `pnpm exec dockitty-validate-frontmatter docs` and
    `pnpm exec dockitty-check-links docs --strict`.
 
@@ -60,6 +60,6 @@ Never edit an accepted ADR; write a new one to supersede it. Number sequentially
 (`NNNN-short-kebab-title.md`). Frontmatter `doc_status` records the *document*
 lifecycle (`active`); the *decision* status lives in the body `## Status`.
 
-Doc Kitty skill, shipped in `@open-kitty/doc-toolkit` v0.8.3
+Doc Kitty skill, shipped in `@open-kitty/doc-toolkit` v0.8.4
 (`src/skills/doc-kitty-write/SKILL.md`, open-kitty/doc-kitty). Based on Common
 Docs v1.2 (MIT). The full rules live in the convention linked above.
