@@ -1,7 +1,19 @@
 {
   "rows": {
+    "#192": {
+      "evidence_ref": "Context only: the single-source changelog loader (#192) is reused by site/, not changed",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "not-applicable",
+      "wp": null
+    },
     "#193": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "One install guide: consumer-setup.md; example install.md retired",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -9,11 +21,11 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
-      "wp": null
+      "verdict": "in-mission",
+      "wp": "WP05"
     },
     "#299": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "sections.yaml registers only existing sections (WP03 T013)",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -21,11 +33,11 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
-      "wp": null
+      "verdict": "in-mission",
+      "wp": "WP03"
     },
     "#373": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Context only: audience areas are out of scope (spec Out of Scope); docs are published first",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -33,11 +45,23 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#452": {
+      "evidence_ref": "Context only: re-minting the MCP corpus fixture stays out of scope (WP04 T018)",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": null,
+      "verdict": "not-applicable",
       "wp": null
     },
     "#501": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "The mission publishes docs/ (ADR-0092, site/, deploy)",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -45,11 +69,11 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
-      "wp": null
+      "verdict": "in-mission",
+      "wp": "WP01"
     },
     "#502": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Old-org links on pages this mission touches (install.md retired, MCP quickstart clone URL in WP03); the rest stays in #502",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -57,11 +81,11 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
-      "wp": null
+      "verdict": "in-mission",
+      "wp": "WP05"
     },
     "#503": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Context only: parallel work (PR #505) the mission rebases onto; owes no work here",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -69,7 +93,7 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "verdict": "not-applicable",
       "wp": null
     }
   },

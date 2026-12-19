@@ -1,41 +1,50 @@
 {
-  "event_count": 11,
-  "last_event_id": "01MA6G96K0HPS5DS2B46R50A78",
-  "materialized_at": "2026-12-19T06:36:58.671936+00:00",
+  "event_count": 22,
+  "last_event_id": "01MA6J9NYEDEGTMXF2PA5E3RFF",
+  "materialized_at": "2026-12-19T07:12:11.726775+00:00",
   "mission_number": "",
   "mission_slug": "publish-toolkit-docs-site-01MA6E4S",
   "mission_type": "software-dev",
   "schema_version": 2,
   "summary": {
-    "approved": 0,
+    "approved": 1,
     "blocked": 0,
     "canceled": 0,
     "claimed": 0,
     "done": 0,
-    "for_review": 1,
+    "for_review": 0,
     "in_progress": 1,
-    "in_review": 0,
-    "planned": 4
+    "in_review": 1,
+    "planned": 3
   },
   "work_packages": {
     "WP01": {
       "actor": "claude",
-      "agent": "claude::architect-alphonso",
+      "agent": "claude::reviewer-renata",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
-      "force_count": 0,
-      "implementer_of_record": "claude",
-      "lane": "for_review",
-      "last_event_id": "01MA6G8DW6F3CNM01JNMJSY14F",
-      "last_transition_at": "2026-12-19T06:36:33.542835+00:00",
+      "force_count": 1,
+      "implementer_of_record": "claude::architect-alphonso",
+      "lane": "approved",
+      "last_event_id": "01MA6J8J87MYYQ3RTGVDMNCRQD",
+      "last_transition_at": "2026-12-19T07:11:35.175092+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review. Out-of-map, with rationale: the fragment is named 501-publish-toolkit-docs-site.md (repo convention <issue>-<slug>), not publish-toolkit-docs-site.md. answers.yaml is edited because it is the interview source of the charter line. charter.yaml has no such line, so it is unchanged. The ADR index is left to the post-merge bot. Vale is not run (not installed locally). The Operator reviews the charter diff (A5)."
+        "Ready for review. Out-of-map, with rationale: the fragment is named 501-publish-toolkit-docs-site.md (repo convention <issue>-<slug>), not publish-toolkit-docs-site.md. answers.yaml is edited because it is the interview source of the charter line. charter.yaml has no such line, so it is unchanged. The ADR index is left to the post-merge bot. Vale is not run (not installed locally). The Operator reviews the charter diff (A5).",
+        "Cycle 1 fixed:\n- Blocking 1: build-site added to the code-only prose and the src/** criterion.\n- Blocking 2: site/ code and config added to the code group; example_content reworded.\n- Non-blocking 3 to 5: done.\n- Coordination item: ci-cd-pipeline.md promoted from draft to active. It describes the running pipeline, so no page relates to a draft. ADR-0007 is untouched.\n- WP06 must also add site/** to code in .github/filters.yml.",
+        "Review passed (cycle 2, reviewer-renata, commit 1499658). All five cycle-1 findings are fixed, and the validators and markdownlint pass.\n\nNotes:\n- The design doc moved from draft to active, which the Operator should confirm.\n- Its 'Open questions' and 'Acceptance criteria (draft)' sections are stale (a nit).\n- WP06 must add site/ to the code group in filters.yml.\n- The Operator reviews the charter diff before merge."
       ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 11785,
-      "shell_pid_created_at": "1797662045.59",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/publish-toolkit-docs-site-01MA6E4S/tasks/WP01-decision-record/review-cycle-2.md",
+        "reference": "review-cycle://publish-toolkit-docs-site-01MA6E4S/WP01-decision-record/review-cycle-2.md",
+        "reviewer": "claude::reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 28456,
+      "shell_pid_created_at": "1797664094.51",
       "subtasks": {
         "T001": "done",
         "T002": "done",
@@ -45,19 +54,29 @@
     },
     "WP02": {
       "actor": "claude",
-      "agent": "claude::node-norris",
+      "agent": "claude::reviewer-renata",
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "claude::node-norris",
-      "lane": "in_progress",
-      "last_event_id": "01MA6G96K0HPS5DS2B46R50A78",
-      "last_transition_at": "2026-12-19T06:36:58.671936+00:00",
+      "lane": "in_review",
+      "last_event_id": "01MA6J9NYEDEGTMXF2PA5E3RFF",
+      "last_transition_at": "2026-12-19T07:12:11.726775+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review. Full toolkit vitest run: 288 files, 5369 passed, 1 skipped.\n\nMeasured site build: drafts on, 229 pages, exit 0. Drafts off fails on content (related to a draft), which WP03 fixes. Diagram build-render was not run (no PlantUML server here).\n\nOut-of-map files, with rationale:\n- src/lib/page-formats.ts and its test: the toolkit source-link fix, needed for edit links of a docs tree outside the site folder.\n- docs/changelog/releases.md: the page that carries the changelog marker.\n- A Fixed changelog fragment.\n\nT007 decision: the site imports example/src/changelog-loader.ts rather than moving it into a toolkit export, which would make it a new public API. One source, no copy."
+      ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 16539,
-      "shell_pid_created_at": "1797662211.63"
+      "role": "reviewer",
+      "shell_pid": 30804,
+      "shell_pid_created_at": "1797664321.47",
+      "subtasks": {
+        "T005": "done",
+        "T006": "done",
+        "T007": "done",
+        "T008": "done",
+        "T009": "done"
+      }
     },
     "WP03": {
       "actor": "finalize-tasks",
@@ -67,11 +86,20 @@
       "last_transition_at": "2026-12-19T06:25:03.614724+00:00"
     },
     "WP04": {
-      "actor": "finalize-tasks",
+      "actor": "claude",
+      "agent": "claude::node-norris",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
-      "lane": "planned",
-      "last_event_id": "01MA6FKE513VX2PBH5DQH653ED",
-      "last_transition_at": "2026-12-19T06:25:05.697088+00:00"
+      "implementer_of_record": "claude::node-norris",
+      "lane": "in_progress",
+      "last_event_id": "01MA6H1B9XW0XF1WN69VCAM5TS",
+      "last_transition_at": "2026-12-19T06:50:09.890241+00:00",
+      "model": "__resolved_model_absent__",
+      "provider": "__resolved_provider_absent__",
+      "role": "implementer",
+      "shell_pid": 8224,
+      "shell_pid_created_at": "1797663002.1"
     },
     "WP05": {
       "actor": "finalize-tasks",
