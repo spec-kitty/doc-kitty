@@ -2,7 +2,7 @@
 title: Kitty packs
 description: "Kitty-packs support: bounded contexts, the pack reader and its contract snapshot as built, and the target design for generation, ownership and the slices."
 doc_status: draft
-updated: 2026-11-23T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Explanation
 tags: [packs, doctrine, generated-pages, charter, open-packs]
@@ -247,7 +247,8 @@ flowchart LR
 - doc-kitty never fetches a contract at build time.
 
 The vendored snapshot is pinned to the packs-contract release tag
-`contract-packs-v0.1.0-rc.2`, charter commit `33f3ad4` (#418). The sync script accepts a
+`contract-packs-v0.1.0-rc.3`, charter commit `b5801cc` (#503; rc.2, `33f3ad4`,
+before it, #418). The sync script accepts a
 tag or a full commit only: a branch, `HEAD` or a short sha is refused, so the
 lock never records a moving ref as its provenance.
 
@@ -271,9 +272,23 @@ change; the classifier passes the new conformance cases as it stands:
   held, rather than refused. The reader's `unmodelled` warning already behaves
   that way, so its code is unchanged.
 
-rc.2 carries no case for the case-folded exclusion class
-(spec-kitty-charter#645). That gap stays open until a later contract release
-adds the cases.
+rc.2 carried no case for the case-folded exclusion class
+(spec-kitty-charter#645). rc.3 adds them, and the move to rc.3 (#503) changed the
+classifier:
+
+- The rules also run with the path and the globs in lower case, and that run
+  decides where it reaches another rule. A lower-case exclusion excludes the
+  file unless a `files` rule maps it as written. A lower-case `retired` rule
+  retires a file a `files` or `payloads` rule takes as written, and a file no
+  rule takes as written. A lower-case `files` rule gives the file its kind over
+  a payload, an exclusion or another `files` rule. So
+  `core/Mission-Steps/plan/specify.md`, `unmodelled` under rc.2, is `retired`.
+- Anti-patterns are held one per file, `**/*.anti-pattern.yaml`. The Kitty
+  Variation pack 1.0.1 uses that form.
+- Every schema `$id` moves to `urn:org.open-kitty:schema:`. The reader resolves
+  no schema by `$id`, so nothing else changed.
+
+All of rc.3's conformance cases pass.
 
 ## Extension points
 
@@ -391,8 +406,8 @@ The warning codes, each with the pack-relative `file` where there is one:
 
 Outside doc-kitty, open-packs still runs `gen_pack_reference.py` until slice 3.
 open-packs pins charter `cb9b154` (`service-v0.1.0-rc.3`), so its packs read
-with a `charter-lock-mismatch` warning against the vendored `33f3ad4`, as D2
-intends. At the pinned open-packs commit, all 19 manifests verify under rc.2,
+with a `charter-lock-mismatch` warning against the vendored `b5801cc`, as D2
+intends. At the pinned open-packs commit, all 19 manifests verify under rc.3,
 their own hashes included, and `charter-lock-mismatch` is the only warning any
 pack carries. The corpus test (`pnpm test:packs-corpus`) asserts exactly that,
 so a contract or corpus bump that changes it fails.

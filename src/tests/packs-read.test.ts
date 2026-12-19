@@ -21,7 +21,7 @@ import * as packs from '../lib/packs/index.mjs';
 
 const FIXTURES = fileURLToPath(new URL('./fixtures/packs/', import.meta.url));
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const READ_WITH = '33f3ad46e9e33e895d4cd3a077d928d91b4f025f';
+const READ_WITH = 'b5801cce96b8557b5ab0f7ba77052b9cfde5fdd1';
 const fixture = (p: string) => path.join(FIXTURES, p);
 const codes = (m: { problems: { code: string }[] }) => m.problems.map((p) => p.code);
 

@@ -1,7 +1,7 @@
 # Classifier conformance cases of the packs contract (#559).
 #
 # Each case is a pack file path and what an implementation of file-kinds.yaml must make of it. A reader of packs
-# that classifies files (doc-kitty's adapter, open-packs' pack-check, the charter service) runs every case against
+# that classifies files (doc-kitty's adapter, open-packs' pack-doctor, the charter service) runs every case against
 # its own classifier and passes only if each outcome matches. The charter service runs them against its own
 # classifier in CI (ClassifierConformanceTest), and that test also fails when a rule of file-kinds.yaml has no case.
 #
@@ -22,19 +22,31 @@
 #                 a payload, which has no schema.
 #   content_form  for `mapped`: yaml, markdown or bytes.
 #
-# How a path is classified. Globs are matched case-sensitively, except where step 6 says otherwise; `*` matches within
-# one segment, `**/` matches zero or more whole segments, every other character is literal.
+# How a path is classified. Globs are matched case-sensitively, except where steps 3 to 6 say otherwise; `*` matches
+# within one segment, `**/` matches zero or more whole segments, every other character is literal.
 #   1. `files`, then `exclusions`, then `retired`: the first rule that matches, in table order, decides, except that a
 #      `retired` rule beats a `files` rule that also matches, unless an `exclusions` rule matches too:
 #      `core/mission_step_contract.graph.yaml` is retired, not a graph shard. Within `files` table order matters:
 #      `core/presets/a.tactic.yaml` is a tactic, because `**/*.tactic.yaml` comes before `*/presets/*.yaml`.
 #   2. `payloads`: the first that matches decides (a `mapped` payload, with no schema).
-#   3. A root case variant: a root rule is a `files` or `retired` rule whose glob is `*/<name>` with no `*` or `/` in
+#   3. A letter-case variant (#645, #661): run steps 1 and 2 again with the path and the globs in lower case, precedence
+#      included, and let it decide where it reaches another kind of rule:
+#      - an `exclusions` rule: the path is `excluded` under it, whatever steps 1 and 2 made of it as written, unless a
+#        `files` rule mapped it (`core/Assets/logos/README.md`, `core/missions/plan/templates/sub/ReadMe.md`);
+#      - a `retired` rule, for a path a `files` or `payloads` rule takes as written: the path is `retired` under it
+#        (`core/Mission_Step_Contract.graph.yaml`, `core/assets/a.Step-Contract.yaml`, `core/Mission-Steps/a.tactic.yaml`);
+#      - a `files` rule: the path is that kind over a `payloads`, `exclusions` or other `files` rule that takes it as
+#        written (`core/assets/a.Directive.yaml`, `core/assets/.X.Asset.yaml`, `core/presets/a.Directive.yaml`).
+#      Any other path steps 1 and 2 took keeps its outcome.
+#   4. A root case variant: a root rule is a `files` or `retired` rule whose glob is `*/<name>` with no `*` or `/` in
 #      `<name>`. A path `<pack>/<other>` where `<other>` equals `<name>` ignoring letter case is `retired` under that
-#      rule (`core/Readme.md` under `*/README.md`). The refusal's reason text is not part of the contract.
-#   4. `ignored`, matched ignoring letter case (`core/docs/NOTES.MD` is excluded), except for a path that a `files`,
-#      `retired` or `payloads` rule would take with path and glob both in lower case: that path is `unmodelled`.
-#   5. Anything else is `unmodelled`.
+#      rule (`core/Readme.md` under `*/README.md`). Its violation code is `case_variant`, not `retired` (#624). The
+#      refusal's reason text is not part of the contract.
+#   5. A path no rule takes as written whose lower-cased run ends at a `retired` rule is `retired` under it: a retired
+#      family is refused wherever it stands (`core/a.Step-Contract.yaml`, `core/Mission-Steps/plan/specify.md`).
+#   6. `ignored`, matched ignoring letter case (`core/docs/NOTES.MD` is excluded), except for a path that the
+#      lower-cased run makes `mapped`: that path is `unmodelled` (`core/toolguides/a.guide.MD`).
+#   7. Anything else is `unmodelled`.
 #
 cases:
   # files: one case per rule.
@@ -55,6 +67,7 @@ cases:
   - {path: core/presets/minimal.yaml, expect: mapped, rule: "*/presets/*.yaml", kind: preset, schema: schemas/preset.schema.json, content_form: yaml}
   - {path: core/pack-manifest.yaml, expect: mapped, rule: "*/pack-manifest.yaml", kind: pack-manifest, schema: schemas/pack-manifest.schema.json, content_form: yaml}
   - {path: core/policy.yaml, expect: mapped, rule: "*/policy.yaml", kind: policy, schema: schemas/policy.schema.json, content_form: yaml}
+  - {path: core/facets.yaml, expect: mapped, rule: "*/facets.yaml", kind: facets, schema: schemas/facets.schema.json, content_form: yaml}
   - {path: core/toolguides/a.guide.md, expect: mapped, rule: "**/toolguides/*.guide.md", kind: toolguide-guide, schema: schemas/toolguide-guide.schema.json, content_form: markdown}
   - {path: core/README.md, expect: mapped, rule: "*/README.md", kind: pack-document, schema: schemas/pack-document.schema.json, content_form: markdown}
   - {path: core/missions/plan/plan.mission-type.yaml, expect: mapped, rule: "**/*.mission-type.yaml", kind: mission-type, schema: schemas/mission-type.schema.json, content_form: yaml}
@@ -64,6 +77,7 @@ cases:
   - {path: core/missions/plan/enhancements/spdd.prompt-fragment.md, expect: mapped, rule: "*/missions/*/enhancements/*.prompt-fragment.md", kind: prompt-fragment, schema: schemas/prompt-fragment.schema.json, content_form: markdown}
   - {path: core/guards/subtasks-complete.guard.yaml, expect: mapped, rule: "**/*.guard.yaml", kind: guard, schema: schemas/guard.schema.json, content_form: yaml}
   - {path: core/lifecycles/work-package.lifecycle.yaml, expect: mapped, rule: "**/*.lifecycle.yaml", kind: lifecycle, schema: schemas/lifecycle.schema.json, content_form: yaml}
+  - {path: core/anti_patterns/x.anti-pattern.yaml, expect: mapped, rule: "**/*.anti-pattern.yaml", kind: anti-pattern, schema: schemas/anti-pattern.schema.json, content_form: yaml}
 
   # files: how globs match. `**/` matches zero or more whole segments, `*` stays within one segment.
   - {path: core/a.directive.yaml, expect: mapped, rule: "**/*.directive.yaml", kind: directive, schema: schemas/directive.schema.json, content_form: yaml}
@@ -87,6 +101,8 @@ cases:
   - {path: core/missions/plan/steps/.gitkeep, expect: excluded, rule: "*/missions/*/steps/.*"}
   - {path: core/missions/plan/templates/sub/.gitkeep, expect: excluded, rule: "*/missions/*/templates/**/.*"}
   - {path: core/templates/.gitkeep, expect: excluded, rule: "*/templates/**/.*"}
+  # An exclusion beats a retired rule that also matches: the old mission-steps layout's template declaration.
+  - {path: core/mission-steps/templates/plan-field-declaration.yaml, expect: excluded, rule: "**/templates/plan-field-declaration.yaml"}
 
   # retired: one case per rule.
   - {path: core/mission_types/plan.yaml, expect: retired, rule: "*/mission_types/*.yaml"}
@@ -122,10 +138,42 @@ cases:
   - {path: core/docs/notes.md, expect: excluded, rule: "**/*.md"}
   - {path: CHANGELOG.md, expect: excluded, rule: "**/*.md"}
   - {path: core/docs/NOTES.MD, expect: excluded, rule: "**/*.md"}
-  # ...but never a path that a files, retired or payloads rule takes in another letter case: that is unmodelled.
+  # ...but never a path that steps 1 and 2, run in lower case, map: that is unmodelled.
   - {path: core/toolguides/a.guide.MD, expect: unmodelled}
-  - {path: core/Mission-Steps/plan/specify.md, expect: unmodelled}
   - {path: core/Templates/spec-template.md, expect: unmodelled}
+  # In the lower-cased run a files rule still beats an exclusion that also matches: this is mapped in lower case
+  # (`*/missions/*/steps/*.prompt.md` before `*/missions/*/steps/.*`), so it is unmodelled, not excluded.
+  - {path: core/Missions/plan/steps/.x.prompt.md, expect: unmodelled}
+
+  # Letter-case variants (step 3; #645, #661). A path whose lower-cased run ends at an exclusions rule is excluded under
+  # that rule, whichever rule takes it as written: the exclusion beats the payload or retired rule that also matches
+  # the lower-cased path.
+  - {path: core/missions/plan/Templates/README.md, expect: excluded, rule: "*/missions/*/templates/**/README.md"}
+  - {path: core/Assets/logos/README.md, expect: excluded, rule: "*/assets/**/README.md"}
+  - {path: core/Missions/Mission-Steps/README.md, expect: excluded, rule: "*/missions/*/README.md"}
+  - {path: core/Assets/.DS_Store, expect: excluded, rule: "*/assets/**/.*"}
+  - {path: core/missions/plan/templates/sub/ReadMe.md, expect: excluded, rule: "*/missions/*/templates/**/README.md"}
+  - {path: core/assets/logos/ReadMe.md, expect: excluded, rule: "*/assets/**/README.md"}
+  - {path: core/templates/Plan-Field-Declaration.yaml, expect: excluded, rule: "**/templates/plan-field-declaration.yaml"}
+  # ...also over a retired rule that takes the path as written.
+  - {path: core/missions/mission-steps/ReadMe.md, expect: excluded, rule: "*/missions/*/README.md"}
+  - {path: core/mission-steps/templates/Plan-Field-Declaration.yaml, expect: excluded, rule: "**/templates/plan-field-declaration.yaml"}
+  # A path a payload rule takes as written is decided by a files or retired rule that takes it in lower case: a retired
+  # family is refused wherever it stands, and a kind is judged as that kind, not held as bytes.
+  - {path: core/assets/a.Step-Contract.yaml, expect: retired, rule: "**/*.step-contract.yaml"}
+  - {path: core/assets/a.Directive.yaml, expect: mapped, rule: "**/*.directive.yaml", kind: directive, schema: schemas/directive.schema.json, content_form: yaml}
+  # A kind is judged as that kind over an exclusion that takes the path as written (operator ruling, 2026-11-26).
+  - {path: core/assets/.X.Asset.yaml, expect: mapped, rule: "**/*.asset.yaml", kind: asset, schema: schemas/asset.schema.json, content_form: yaml}
+  # ...and over another files rule that takes the path as written: every spelling gets its lower-case spelling's kind
+  # (operator ruling, 2026-11-26).
+  - {path: core/presets/a.Directive.yaml, expect: mapped, rule: "**/*.directive.yaml", kind: directive, schema: schemas/directive.schema.json, content_form: yaml}
+  - {path: core/PRESETS/a.guard.yaml, expect: mapped, rule: "*/presets/*.yaml", kind: preset, schema: schemas/preset.schema.json, content_form: yaml}
+  # A retired rule takes its family in any letter case, wherever it stands (operator ruling, 2026-11-26): over a files
+  # rule that takes the path as written, and where no rule takes it as written.
+  - {path: core/Mission_Step_Contract.graph.yaml, expect: retired, rule: "**/mission_step_contract.graph.yaml"}
+  - {path: core/Mission-Steps/a.tactic.yaml, expect: retired, rule: "*/mission-steps/**/*"}
+  - {path: core/a.Step-Contract.yaml, expect: retired, rule: "**/*.step-contract.yaml"}
+  - {path: core/Mission-Steps/plan/specify.md, expect: retired, rule: "*/mission-steps/**/*"}
 
   # unmodelled: no rule takes the file.
   - {path: core/notes.txt, expect: unmodelled}
