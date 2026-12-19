@@ -30,7 +30,8 @@
       "last_transition_at": "2026-12-19T07:07:58.080801+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review. Out-of-map, with rationale: the fragment is named 501-publish-toolkit-docs-site.md (repo convention <issue>-<slug>), not publish-toolkit-docs-site.md. answers.yaml is edited because it is the interview source of the charter line. charter.yaml has no such line, so it is unchanged. The ADR index is left to the post-merge bot. Vale is not run (not installed locally). The Operator reviews the charter diff (A5)."
+        "Ready for review. Out-of-map, with rationale: the fragment is named 501-publish-toolkit-docs-site.md (repo convention <issue>-<slug>), not publish-toolkit-docs-site.md. answers.yaml is edited because it is the interview source of the charter line. charter.yaml has no such line, so it is unchanged. The ADR index is left to the post-merge bot. Vale is not run (not installed locally). The Operator reviews the charter diff (A5).",
+        "Cycle 1 fixed:\n- Blocking 1: build-site added to the code-only prose and the src/** criterion.\n- Blocking 2: site/ code and config added to the code group; example_content reworded.\n- Non-blocking 3 to 5: done.\n- Coordination item: ci-cd-pipeline.md promoted from draft to active. It describes the running pipeline, so no page relates to a draft. ADR-0007 is untouched.\n- WP06 must also add site/** to code in .github/filters.yml."
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
