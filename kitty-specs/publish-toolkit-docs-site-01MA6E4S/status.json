@@ -98,6 +98,9 @@
       "last_event_id": "01MA6KXT7N4DT6VJE5X2MD48WX",
       "last_transition_at": "2026-12-19T07:40:40.053991+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review.\n- Operator rulings: triage and promote drafts; link-only fixes in ADRs 0013, 0023, 0026 and 0030.\n- Promotions: 35 active, 1 superseded, 3 kept draft.\n- T010: the check already exists in check-links (--strict, drafts off); no new code. WP06 runs it for the site.\n- Out-of-map, with rationale: AGENTS.md for #299, the ADR README prose link, architecture/README, and dated changelog link fixes.\n- Verification: with WP01's ci-cd-pipeline promotion simulated, the strict drafts-off check shows 0 problems, the drafts-off build has 226 pages, and the link gate shows 0 failures.\n- Follow-ups not done here: the ADR index is out of sync (a bot regenerates it); 'subtypes deferred' is stale in section-registry and loader-and-schema; ADR-0081's Status still says Proposed (the Operator's ruling)."
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 30429,
