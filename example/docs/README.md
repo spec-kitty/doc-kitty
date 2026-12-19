@@ -19,8 +19,9 @@ artifacts:
 <!--
   The hrefs below are RELATIVE on purpose. This page renders at the site root, so
   `./rss.xml` resolves under the site `base` — a root-absolute `/rss.xml` drops
-  the base and 404s on any based deployment (this docsite publishes under
-  `/doc-kitty/example/`; the nightly link smoke caught exactly that). The visible
+  the base and 404s on any based deployment (the nightly link smoke caught exactly
+  that when this docsite published under `/doc-kitty/`; it is now under
+  `/doc-kitty/example/`). The visible
   label keeps the leading slash: it names the site-root artifact, not the href.
 -->
 

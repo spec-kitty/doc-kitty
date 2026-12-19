@@ -84,12 +84,19 @@ describe('the install guide: docs/guides/consumer-setup.md', () => {
     }
   });
 
-  it('names every required peer with its declared range', () => {
+  it('names every required peer with its own declared range', () => {
     expect(PEERS.length).toBeGreaterThan(0);
+    // The prose pairs each peer with its range: `peer` (`range`). Matching the
+    // pair, not the two halves apart, catches two ranges swapped between peers.
+    const prose = guide.replace(/\s+/g, ' ');
     for (const peer of PEERS) {
-      expect(guide, peer).toContain(`\`${peer}\``);
-      expect(guide, `${peer} range`).toContain(`\`${toolkit.peerDependencies![peer]}\``);
+      expect(prose, peer).toContain(`\`${peer}\` (\`${toolkit.peerDependencies![peer]}\`)`);
     }
+  });
+
+  it('does not send a reader to the retired example copy', () => {
+    expect(guide).not.toContain('doc-kitty/example/guides/install');
+    expect(guide).not.toMatch(/\]\([^)]*guides\/install\/?\)/);
   });
 
   it('maps the package scope to the publishConfig registry', () => {

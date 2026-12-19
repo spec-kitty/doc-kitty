@@ -87,12 +87,12 @@ dispatched on `main` at `0b0f063`).
 **Install with a workflow's `GITHUB_TOKEN`, including from fork pull requests:**
 expected, **still not verified**. The rehearsal above shows only that this
 repository's own `GITHUB_TOKEN` can read the package's metadata; it says nothing
-about a token from another repository or a fork pull request installing it. The install guides state it as expected and keep a
+about a token from another repository or a fork pull request installing it. The install guide states it as expected and keeps a
 `read:packages` PAT secret as the fallback. To verify it, run a workflow in
 another repository (ideally a consumer's, and a fork pull request there) that
 installs the toolkit with only `GITHUB_TOKEN` and `packages: read`, record the
-run link and date here, and drop the hedge from the README, the consumer setup
-guide and the install page.
+run link and date here, and drop the hedge from the README and the consumer
+setup guide.
 
 ### How it is checked
 

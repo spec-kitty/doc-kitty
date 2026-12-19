@@ -177,8 +177,7 @@ The toolkit declares three peers, so install them alongside it: `astro`
 `@astrojs/markdown-remark` (`>=7.3.0 <8`).
 `@astrojs/sitemap` comes with the toolkit as a regular dependency, so you do not
 need to add it; the command below keeps it explicit, as the consumption-test
-fixture does. Pin the version you want to
-track:
+fixture does. Pin the version you want to track:
 
 ```sh
 pnpm add @open-kitty/doc-toolkit@0.8.4 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3 @astrojs/sitemap
