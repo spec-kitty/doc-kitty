@@ -62,6 +62,9 @@
       "last_event_id": "01MA6J51GRTT35MDYTHBCSFCX2",
       "last_transition_at": "2026-12-19T07:09:39.736450+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review. Full toolkit vitest run: 288 files, 5369 passed, 1 skipped.\n\nMeasured site build: drafts on, 229 pages, exit 0. Drafts off fails on content (related to a draft), which WP03 fixes. Diagram build-render was not run (no PlantUML server here).\n\nOut-of-map files, with rationale:\n- src/lib/page-formats.ts and its test: the toolkit source-link fix, needed for edit links of a docs tree outside the site folder.\n- docs/changelog/releases.md: the page that carries the changelog marker.\n- A Fixed changelog fragment.\n\nT007 decision: the site imports example/src/changelog-loader.ts rather than moving it into a toolkit export, which would make it a new public API. One source, no copy."
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 16539,
