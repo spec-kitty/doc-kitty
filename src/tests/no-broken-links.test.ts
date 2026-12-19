@@ -326,6 +326,7 @@ describe('findBaselessFeedUrls — RSS/llms.txt/agent-API internal absolute URLs
 
   it('FAIL: base-less item links and guids in the sub-processor feed are reported (ADR-0086)', () => {
     const dist = makeTmpDir();
+    writeDistFile(dist, path.join('api', 'subprocessors.json'), '{}');
     writeDistFile(
       dist,
       'subprocessors.xml',

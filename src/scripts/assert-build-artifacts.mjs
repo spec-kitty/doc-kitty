@@ -3101,8 +3101,8 @@ async function main() {
     fail(`api/index.json: not valid JSON (${err.message})`);
   }
   for (const [key, expected] of [
-    ['subprocessors', 'https://spec-kitty.github.io/doc-kitty/api/subprocessors.json'],
-    ['subprocessorFeed', 'https://spec-kitty.github.io/doc-kitty/subprocessors.xml'],
+    ['subprocessors', 'https://open-kitty.github.io/doc-kitty/api/subprocessors.json'],
+    ['subprocessorFeed', 'https://open-kitty.github.io/doc-kitty/subprocessors.xml'],
   ]) {
     const href = subIndexLinks[key]?.href;
     if (href !== expected) {
