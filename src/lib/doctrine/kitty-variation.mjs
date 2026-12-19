@@ -401,7 +401,8 @@ function lintPolicy() {
       shadow_tree_nav_exemptions: [INDEX_FILE, 'log.md'],
       redirect_stub_description_prefix: 'Redirect stub:',
       guides_boundary: '`docs/guides/` is the canonical home for how-to content of either audience.',
-      sanctioned_content_sections: [...SECTIONS],
+      // `index` is the lint's name for the pages at the docs root (the bundle root index).
+      sanctioned_content_sections: ['index', ...SECTIONS],
       non_content_dirs: ['_meta/'],
       root_allowlist: ['README.md', 'LICENSE', 'CHANGELOG.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'AGENTS.md'],
       one_index_per_dir: true,

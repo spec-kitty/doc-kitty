@@ -35,6 +35,7 @@ structural_lint_config:
   redirect_stub_description_prefix: "Redirect stub:"
   guides_boundary: "`docs/guides/` is the canonical home for how-to content of either audience."
   sanctioned_content_sections:
+    - index
     - context
     - architecture
     - adr
