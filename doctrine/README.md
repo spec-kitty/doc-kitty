@@ -90,29 +90,28 @@ That is the standing gate.
 
 ## Hand-off to open-packs
 
-- **Where the files go.** Copy `doctrine/kitty-variation/` to
-  `packs/kitty-variation/` in spec-kitty-open-packs, unchanged. Keep `pack_id`
-  (`01M9MHBXMZCHX455GTQ7JXF04R`): it was minted once and is the pack's identity.
-  Open-packs adds what is its own to add: the DRG fragment and graph wiring,
-  its `<pack>.source.yaml` tree digest, and its CI.
-- **Dependency.** The descriptor declares `pack_level: org` and `depends_on` the
-  `writing` pack (`01M75HSYS69RYRFPB4WCC5AC9D`, `>=3.6,<4`). At the pinned
-  open-packs commit there is no separate `common-docs` pack: the base Common
-  Docs guidance is the `common-docs-*` tactics and toolguide in `writing`. If
-  open-packs splits it into its own pack, change `BASE_PACK` in the source
-  module to point at that pack.
-- **Update cadence.** The pack version moves with the convention, not with every
-  toolkit release. `PACK_RELEASES` in the source module is an append-only map
-  from each pack version to the digest of its content. A change that alters the
-  generated content adds a new version entry in the same change (semver: a new
-  rule or term is minor, a changed or removed rule is major, a wording fix is a
-  patch). The test fails until the current content matches the newest entry.
-  Re-pinning an already-listed version instead is an edit to a released line,
-  which review must refuse once that version has shipped. A change to
-  `vocabulary-core.mjs` that touches the statuses, `type` or `kind` sets,
-  required fields or canonical sections changes the content too. After the Doc
-  Kitty release, open-packs copies the directory again.
-- **Retiring the skills.** Once open-packs ships the pack, the `agents/` skills
-  point to it and are then retired.
+- **Where the files go.** Copy the contents of `doctrine/kitty-variation/` into
+  `packs/writing/` in spec-kitty-open-packs, unchanged and in the same layout
+  (`styleguides/`, `procedures/`, `glossaries/`, `anti_patterns/`, `assets/`).
+  Doc Kitty stages no `pack.yaml`, manifest or pack version: `writing` already
+  has them. Open-packs adds what is its own to add: the DRG fragment and graph
+  wiring, the tree digest of `writing`, and its CI.
+- **Base guidance.** The base Common Docs guidance is the `common-docs-*`
+  tactics and toolguide already in `writing`. The Kitty files narrow it; they
+  do not repeat it.
+- **Update cadence.** The files move with the convention, not with every
+  toolkit release. A change to `vocabulary-core.mjs` that touches the statuses,
+  `type` or `kind` sets, required fields or canonical sections changes them
+  too. When the generated content changes, qualify it (above) before the Doc
+  Kitty release that carries it; after that release, open-packs copies the
+  directory again, and `writing`'s version governs the change.
+- **The native skills.** The `agents/` skills became the native skills in
+  `src/skills/` (`doc-kitty-find`, `-write` and `-scaffold`), which ship in
+  `@open-kitty/doc-toolkit` and install with `dockitty-skills`
+  ([ADR-0092](../docs/adr/0092-ship-native-skills-in-the-toolkit.md)). They are
+  not retired when open-packs ships these files. The two complement each other:
+  the skills carry how to operate the toolkit (its `dockitty-*` commands), which
+  this doctrine deliberately does not state, and this doctrine states the
+  convention the skills summarise, so it is their provenance.
 
 Publishing the pack in open-packs does not gate a Doc Kitty release.

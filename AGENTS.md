@@ -40,14 +40,21 @@ When making an architectural decision, check `docs/adr/README.md`.
 ## Agent skills
 
 Reusable skills for operating on a DocKitty tree live in
-[`agents/`](./agents) (scaffold / write / find / convert). They are recast as
-Spec Kitty doctrine in `doctrine/kitty-variation/`: a styleguide, four
-procedures, a glossary, four anti-patterns and a structural-lint policy,
-generated from the vocabulary the validator enforces (`pnpm generate:doctrine`;
-never edit it by hand). The files are handed to spec-kitty-open-packs, which
-ships them in its `writing` pack
-([`doctrine/README.md`](./doctrine/README.md)). The skills are retired once
-open-packs ships it.
+[`src/skills/`](./src/skills) (`doc-kitty-find`, `-write` and `-scaffold`).
+They ship in the `@open-kitty/doc-toolkit` package, and a consumer installs
+them with `dockitty-skills` (opt-in, never on package install). They are based
+on Common Docs and add the Kitty twists and the toolkit's `dockitty-*`
+commands. [`agents/README.md`](./agents/README.md) now only points to them.
+
+The convention itself is staged as Spec Kitty doctrine in
+`doctrine/kitty-variation/`: a styleguide, four procedures, a glossary, four
+anti-patterns and a structural-lint policy, generated from the vocabulary the
+validator enforces (`pnpm generate:doctrine`; never edit it by hand). The files
+are handed to spec-kitty-open-packs, which ships them in its `writing` pack
+([`doctrine/README.md`](./doctrine/README.md)). The two complement each other:
+the skills carry how to operate the toolkit, the doctrine states the
+convention. The skills stay when open-packs ships the doctrine
+([ADR-0092](./docs/adr/0092-ship-native-skills-in-the-toolkit.md)).
 
 ## Repository conventions
 

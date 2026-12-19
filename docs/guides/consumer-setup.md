@@ -2240,6 +2240,42 @@ hash. A pack whose manifest was edited by hand after it was generated reads with
 a `manifest-own-hash-mismatch` warning, and its inventory comes from the file
 walk.
 
+## Optional: Using the skills with a coding assistant
+
+The toolkit package ships three agent skills, based on Common Docs, that teach a
+coding assistant your docs tree and the toolkit's `dockitty-*` commands:
+
+- `doc-kitty-find`: locate the file that answers a question, or the gap where
+  one should exist, from metadata and the agent index;
+- `doc-kitty-write`: write the content of one page, with correct frontmatter;
+- `doc-kitty-scaffold`: create the standard `docs/` structure, each section
+  indexed by its `README.md`.
+
+They need no Spec Kitty. Installing the package does not place them: run
+`dockitty-skills` from your project root when you want them.
+
+```bash
+pnpm exec dockitty-skills install --harness claude   # .claude/skills/
+pnpm exec dockitty-skills install --harness agents   # .agents/skills/
+pnpm exec dockitty-skills check --harness claude     # current, stale, drifted, missing or foreign
+pnpm exec dockitty-skills remove --harness claude
+```
+
+`--target <dir>` installs into any other skill directory, and `--dry-run` shows
+what `install` or `remove` would do. Each installed skill carries a
+`.dockitty-skill.json` marker. The command never writes over or removes a
+directory it did not install, and it keeps a copy you edited unless you pass
+`--force-owned`. After a toolkit upgrade, `check` reports `stale`; run `install`
+again. `pnpm exec dockitty-skills --help` lists every option.
+
+To place them by hand instead, copy each directory from
+`node_modules/@open-kitty/doc-toolkit/skills/` into your assistant's skill
+directory. A hand copy has no marker, so `dockitty-skills` treats it as
+`foreign` and never writes over or removes it.
+
+There is no convert skill. To bring an existing docs tree into the convention,
+follow [Adopting the toolkit](./adopting.md).
+
 ## Internal environment names
 
 DocKitty passes fourteen settings between its own parts through environment
