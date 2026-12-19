@@ -64,10 +64,12 @@ MCP server.
    `--target <dir>`). It runs only when invoked, never on package install. It
    writes a provenance marker, never writes over or removes a directory it did
    not install, and keeps a locally edited copy unless `--force-owned`.
-4. **Links pinned to the release tag.** Until the docs site publishes the
-   convention and the guides (#501), the skills link to
+4. **Links pinned to the release tag.** The skills link to
    `https://github.com/open-kitty/doc-kitty/blob/v<version>/…`, and the version
-   in those links must equal the package version.
+   in those links must equal the package version. Once the docs site (#501)
+   publishes a page at a confirmed route, the links to that page switch to the
+   site. Links to doctrine sources, which #501 does not publish, and to any page
+   without a confirmed route stay pinned to the release tag.
 5. **Convert is retired.** Migrating an existing tree is the
    [adopting guide](../guides/adopting.md)'s job.
 6. **The skills are not retired when open-packs ships the doctrine.** The two
@@ -91,8 +93,14 @@ MCP server.
 
 ### Neutral
 
-- When #501 publishes the site, the links switch from the GitHub source to the
-  site, and this ADR's decision 4 is superseded in that part.
+- When #501 publishes the site, only links to pages it publishes at confirmed
+  routes (so far the consumer-setup and adopting guides) switch from the GitHub
+  source to the site, and this ADR's decision 4 is superseded in that part.
+  Links to `doctrine/kitty-variation/procedures/*.procedure.yaml` stay pinned
+  to the release tag.
+- Follow-up: the routes of the convention (`docs/context/convention.md`) and
+  the ADRs the skills link to must be confirmed as stable with #501 before
+  those links switch; until then they stay pinned to the release tag.
 - `doctrine/kitty-variation/` keeps its convert procedure: that is the
   convention's, and outside this decision.
 
