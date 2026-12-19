@@ -46,6 +46,18 @@
  *        reported, or this script fails (a checker that cannot fail proves
  *        nothing).
  *
+ * Note: the temp project's `node_modules/.bin/dockitty-skills` is a symlink
+ * straight to the installed package's declared `bin` target
+ * (`scripts/skills-install.mjs` inside the fixture's store), not to pnpm's
+ * generated launcher. Why: pnpm's launcher is a shell script that finds its
+ * target relative to its own directory (`$basedir/../@open-kitty/doc-toolkit/…`)
+ * and exports the fixture store's NODE_PATH, so a copy of it in the temp
+ * project points at nothing, and generating a proper one would mean running a
+ * pnpm install in the temp project. What this skips is only pnpm's launcher:
+ * `pnpm exec` still finds the command through the project's `node_modules/.bin`,
+ * and the file it runs, by its shebang, is the one unpacked from the installed
+ * tarball, so the code under test is still the packed package's.
+ *
  * Exit 0 when every check passes; 1 with one `✖ [<check>] <skill>: …` line per
  * failure otherwise. Node's stdlib only.
  */
