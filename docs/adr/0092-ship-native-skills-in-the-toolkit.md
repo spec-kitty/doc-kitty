@@ -101,7 +101,10 @@ MCP server.
 - **Generate the skills from the pack generator** (`kitty-variation.mjs`). It
   would tie the skills to the doctrine's digest and release line, contend with
   the pack's own changes, and put toolkit operation into a file set that states
-  the convention only.
+  the convention only. One squad lens dissented: the researcher would accept
+  generation once #503 landed. It was not taken even so: generating would mix
+  toolkit-operation text into the pack generator, which states the convention
+  only, and the skills would compete with the pack for the same module.
 - **Serve them through the MCP server.** `doc-kitty-mcp` is unpublished, is a
   projection over a site corpus rather than a skill format, and would make a
   running server compulsory mediation.

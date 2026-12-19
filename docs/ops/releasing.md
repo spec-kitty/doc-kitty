@@ -122,10 +122,12 @@ guide and the install page.
    The version also appears in places that CI checks against it. Update the
    `pnpm add @open-kitty/doc-toolkit@<version>` lines in
    `docs/guides/consumer-setup.md` and `example/docs/guides/install.md`, and the
-   tag-pinned links in the shipped skills, `src/skills/*/SKILL.md`: each
-   `https://github.com/open-kitty/doc-kitty/blob/v<version>/…` link names the
-   new tag (the native-skills drift gate fails on any other version;
-   [ADR-0092](../adr/0092-ship-native-skills-in-the-toolkit.md)). The
+   version in the shipped skills, `src/skills/*/SKILL.md`, in two places: each
+   tag-pinned link (`https://github.com/open-kitty/doc-kitty/blob/v<version>/…`)
+   names the new tag, and each provenance line reads "Doc Kitty skill, shipped
+   in `@open-kitty/doc-toolkit` v<version>". The native-skills drift gate fails
+   on any other version
+   ([ADR-0092](../adr/0092-ship-native-skills-in-the-toolkit.md)). The
    generated example pages (glossary, Gherkin features) need no regeneration: a
    stamp's `by` names the version that last changed a page's content, so a
    version bump alone does not rewrite them (#398).
