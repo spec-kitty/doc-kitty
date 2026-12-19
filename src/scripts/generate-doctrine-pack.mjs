@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Generate the staged Kitty Variation doctrine pack (#467) in
- * `doctrine/kitty-variation/` from `src/lib/doctrine/kitty-variation.mjs` and
- * `src/lib/vocabulary-core.mjs`, with its `pack-manifest.yaml`.
+ * Generate the Kitty Variation doctrine (#467, #503) in `doctrine/kitty-variation/`
+ * from `src/lib/doctrine/kitty-variation.mjs` and `src/lib/vocabulary-core.mjs`:
+ * the files spec-kitty-open-packs copies into its `writing` pack.
  *
  *   node src/scripts/generate-doctrine-pack.mjs [--check] [--root <dir>]
  *
@@ -11,31 +11,25 @@
  *
  * `--check` writes nothing and prints one line per file that differs, with a
  * verdict (`missing`, `stale` or `orphan`, after ADR-0087 D3). Exit 0 when the
- * staged pack matches, 1 when it drifts, 2 on a usage error.
+ * staged files match, 1 when it drifts, 2 on a usage error.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { stringify } from 'yaml';
-import { MANIFEST_HEADER, PACK_DIR, manifestConstituents, renderPackFiles } from '../lib/doctrine/kitty-variation.mjs';
-import { packManifestHash } from '../lib/packs/read.mjs';
+import { PACK_DIR, renderDoctrineFiles } from '../lib/doctrine/kitty-variation.mjs';
 import { compareCodeUnit } from '../lib/vocabulary-core.mjs';
 
 const USAGE = 'usage: generate-doctrine-pack [--check] [--root <dir>]';
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 /**
- * Every file of the staged pack, the manifest included: pack-relative path → content.
+ * Every generated file: path relative to the doctrine directory → content.
  *
  * @returns {Map<string, string>}
  */
 export function expectedFiles() {
-  const files = renderPackFiles();
-  const body = { schema_version: '1.0', constituents: manifestConstituents(files) };
-  const manifest = { schema_version: body.schema_version, manifest_hash: packManifestHash(body), constituents: body.constituents };
-  files.set('pack-manifest.yaml', `${MANIFEST_HEADER.join('\n')}\n${stringify(manifest, { lineWidth: 0 })}`);
-  return new Map([...files.entries()].sort(([a], [b]) => compareCodeUnit(a, b)));
+  return renderDoctrineFiles();
 }
 
 /** @param {string} dir @returns {string[]} pack-relative POSIX paths */

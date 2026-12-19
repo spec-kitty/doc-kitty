@@ -41,11 +41,11 @@ When making an architectural decision, check `docs/adr/README.md`.
 
 Reusable skills for operating on a DocKitty tree live in
 [`agents/`](./agents) (scaffold / write / find / convert). They are recast as
-Spec Kitty doctrine in the staged pack
-[`doctrine/kitty-variation/`](./doctrine/kitty-variation/README.md): a
-styleguide, four procedures and a glossary, generated from the vocabulary the
-validator enforces (`pnpm generate:doctrine`; never edit it by hand). The pack
-is handed to spec-kitty-open-packs, which ships it
+Spec Kitty doctrine in `doctrine/kitty-variation/`: a styleguide, four
+procedures, a glossary, four anti-patterns and a structural-lint policy,
+generated from the vocabulary the validator enforces (`pnpm generate:doctrine`;
+never edit it by hand). The files are handed to spec-kitty-open-packs, which
+ships them in its `writing` pack
 ([`doctrine/README.md`](./doctrine/README.md)). The skills are retired once
 open-packs ships it.
 
@@ -76,13 +76,14 @@ open-packs ships it.
   [`docs/changelog/unreleased/README.md`](./docs/changelog/unreleased/README.md); the reasoning is in
   [ADR-0072](./docs/adr/0072-parallel-landing-without-shared-files.md).
   `docs/changelog/` is separate: dated, themed write-ups of a body of work.
-- **Doctrine pack: regenerate and add a version.** `doctrine/kitty-variation/`
-  is generated from `src/lib/doctrine/kitty-variation.mjs` and the vocabulary in
+- **Doctrine: regenerate, then qualify.** `doctrine/kitty-variation/` holds the
+  files open-packs copies into its `writing` pack. It is generated from
+  `src/lib/doctrine/kitty-variation.mjs` and the vocabulary in
   `src/lib/vocabulary-core.mjs`. Changing either (the statuses, `type` or `kind`
   sets, required fields or canonical sections included) fails
-  `doctrine-kitty-variation.test.ts` until you run `pnpm generate:doctrine` and
-  add a new version to `PACK_RELEASES`. Never edit a released entry. See
-  [`doctrine/README.md`](./doctrine/README.md).
+  `doctrine-kitty-variation.test.ts` until you run `pnpm generate:doctrine`.
+  Before the release that carries the change, validate the files with
+  Charter's tools. See [`doctrine/README.md`](./doctrine/README.md).
 - **ADRs: add the file, never the index row.** A new ADR takes the next free
   number (check `main` and open PRs). Do not edit the table in
   `docs/adr/README.md`: after merge, `.github/workflows/adr-index.yml`

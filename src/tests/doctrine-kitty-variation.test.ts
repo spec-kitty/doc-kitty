@@ -1,9 +1,11 @@
 /**
- * The staged Kitty Variation doctrine pack (#467): `doctrine/kitty-variation/`
- * is generated from `src/lib/doctrine/kitty-variation.mjs` and the vocabulary the
- * validator enforces (`vocabulary-core.mjs`), reads cleanly with the toolkit's own
- * pack reader, and fails here when it drifts from its source, from the vocabulary,
- * from `docs/context/convention.md`, or from its pinned version.
+ * The Kitty Variation doctrine (#467, #503): `doctrine/kitty-variation/` holds the
+ * files spec-kitty-open-packs copies into its `writing` pack, generated from
+ * `src/lib/doctrine/kitty-variation.mjs` and the vocabulary the validator enforces
+ * (`vocabulary-core.mjs`). Each file is classified by the vendored packs contract
+ * as its kind, and this fails when the files drift from their source, from the
+ * vocabulary or from `docs/context/convention.md`. Validity against the charter's
+ * contract is the charter's to judge (ADR-0079 D3; doctrine/README.md).
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
@@ -12,29 +14,15 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
-import { readPack } from '../lib/packs/index.mjs';
-import {
-  BASE_PACK,
-  PACK_DIR,
-  PACK_ID,
-  PACK_RELEASES,
-  PACK_VERSION,
-  PRINCIPLE_DESCRIPTION_MAX,
-  STATUS_MEANINGS,
-  packContentDigest,
-  renderPackFiles,
-} from '../lib/doctrine/kitty-variation.mjs';
+import { loadContract } from '../lib/packs/contract.mjs';
+import { classify } from '../lib/packs/classify.mjs';
+import { DOCTRINE_ARTIFACTS, PACK_DIR, PRINCIPLE_DESCRIPTION_MAX, STATUS_MEANINGS } from '../lib/doctrine/kitty-variation.mjs';
 import { checkPack } from '../scripts/generate-doctrine-pack.mjs';
 import { CANONICAL_REQUIRED, DEFAULT_INDEX_BASENAME, DOC_TYPES, KINDS, SECTION_TYPE, STATUSES, SUB_PATH_TYPES } from '../lib/vocabulary-core.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const PACK = path.join(ROOT, PACK_DIR);
 const SCRIPT = fileURLToPath(new URL('../scripts/generate-doctrine-pack.mjs', import.meta.url));
-const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
-const compareSemver = (a: string, b: string) => {
-  const [x, y] = [a, b].map((v) => (SEMVER.exec(v) ?? []).slice(1).map(Number));
-  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
-};
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
 
 const temps: string[] = [];
@@ -42,53 +30,37 @@ afterEach(() => {
   for (const d of temps.splice(0)) rmSync(d, { recursive: true, force: true });
 });
 
-describe('the staged Kitty Variation pack', () => {
+describe('the Kitty Variation doctrine', () => {
   it('matches its source (run `pnpm generate:doctrine` when this fails)', () => {
     expect(checkPack(ROOT)).toEqual([]);
   });
 
-  it('reads with dockitty-read-pack: no warnings, a verified manifest, the expected inventory', () => {
-    const model = readPack(PACK, { repoRoot: ROOT });
-    expect(model.problems).toEqual([]);
-    expect(model.manifest?.verified).toBe(true);
-    expect(model.identity).toMatchObject({
-      packId: PACK_ID,
-      name: 'kitty-variation',
-      version: PACK_VERSION,
-      level: 'org',
-      dependsOn: [{ packId: BASE_PACK.packId, range: BASE_PACK.range }],
-    });
-    expect(model.inventory).toEqual({
-      source: 'manifest',
-      kinds: [
-        {
-          kind: 'anti_pattern',
-          ids: ['editing-generated-output', 'frontmatter-free-index', 'status-in-the-wrong-field', 'two-index-files-in-one-folder'],
-        },
-        { kind: 'glossary', ids: ['kitty-variation'] },
-        {
-          kind: 'procedure',
-          ids: ['kitty-variation-convert', 'kitty-variation-find', 'kitty-variation-scaffold', 'kitty-variation-write'],
-        },
-        { kind: 'styleguide', ids: ['kitty-variation'] },
-      ],
-    });
-    expect(model.document?.title).toBe('Kitty Variation');
+  it('holds only files the packs contract classifies, each as its kind (anti-patterns, the lint policy asset)', () => {
+    const { fileKinds } = loadContract();
+    // The contract classifies a path under the directory that holds the packs, so prefix the pack name.
+    const at = (rel: string) => classify(`writing/${rel}`, fileKinds);
+    const kindOf: Record<string, string> = { anti_pattern: 'anti-pattern' };
+    for (const a of DOCTRINE_ARTIFACTS) {
+      expect(at(a.path), a.path).toMatchObject({ expect: 'mapped', kind: kindOf[a.kind] ?? a.kind });
+    }
+    expect(at('assets/kitty-variation-structural-lint.config.yaml')).toMatchObject({ expect: 'mapped', kind: 'asset-payload' });
+    expect(DOCTRINE_ARTIFACTS.filter((a) => a.kind === 'anti_pattern').map((a) => a.id)).toEqual([
+      'frontmatter-free-index',
+      'two-index-files-in-one-folder',
+      'editing-generated-output',
+      'status-in-the-wrong-field',
+    ]);
   });
 
-  it('cannot change content under a listed version (add a new PACK_RELEASES entry; never edit a released one)', () => {
-    const releases: Record<string, string> = PACK_RELEASES;
-    const versions = Object.keys(releases);
-    expect(versions.every((v) => SEMVER.test(v)), versions.join(', ')).toBe(true);
-    // Listed in ascending order, so the last entry, PACK_VERSION, is the highest.
-    for (let i = 1; i < versions.length; i++) expect(compareSemver(versions[i - 1], versions[i]), versions[i]).toBeLessThan(0);
-    expect(PACK_VERSION).toBe(versions.at(-1));
-    expect(new Set(Object.values(releases)).size, 'two versions share a digest').toBe(versions.length);
-    const files = renderPackFiles();
-    expect(packContentDigest(files)).toBe(releases[PACK_VERSION]);
-    // The version line is not hashed, so a bump alone never changes the digest.
-    files.set('pack.yaml', String(files.get('pack.yaml')).replace(/^pack_version: .*$/m, 'pack_version: 9.9.9'));
-    expect(packContentDigest(files), 'the version line is not hashed').toBe(releases[PACK_VERSION]);
+  it('gives the structural lint the Kitty Variation policy: its sections, required fields and a frontmatter-free log.md', () => {
+    const policy = parseYaml(read(`${PACK_DIR}/assets/kitty-variation-structural-lint.config.yaml`)).structural_lint_config;
+    expect(policy.sanctioned_content_sections).toEqual(Object.keys(SECTION_TYPE));
+    expect(policy.sanctioned_content_sections).toContain('presentations');
+    expect(policy.frontmatter_required_fields).toEqual([...CANONICAL_REQUIRED]);
+    expect(policy.frontmatter_in_scope_exclusions).toContain('**/log.md');
+    expect(policy.shadow_tree_nav_exemptions).toEqual([`${DEFAULT_INDEX_BASENAME}.md`, 'log.md']);
+    const asset = parseYaml(read(`${PACK_DIR}/assets/kitty-variation-structural-lint.config.yaml.asset.yaml`));
+    expect(asset.path).toBe('kitty-variation-structural-lint.config.yaml');
   });
 
   it('states every value of the vocabulary the validator enforces', () => {
@@ -111,7 +83,7 @@ describe('the staged Kitty Variation pack', () => {
   });
 });
 
-describe('docs/context/convention.md states the same convention as the pack', () => {
+describe('docs/context/convention.md states the same convention as the doctrine', () => {
   const doc = read('docs/context/convention.md');
   const section = (heading: string) => {
     const start = doc.indexOf(heading);
@@ -165,12 +137,11 @@ describe('generate-doctrine-pack --check', () => {
     expect(res.stdout).toContain(`stale ${PACK_DIR}/procedures/kitty-variation-find.procedure.yaml`);
   });
 
-  it('regenerates a drifted copy back to a clean, readable pack, removing a stray file', () => {
+  it('regenerates a drifted copy back to its source, removing a stray file', () => {
     const root = copy();
     writeFileSync(path.join(root, PACK_DIR, 'notes.md'), 'stray\n');
-    writeFileSync(path.join(root, PACK_DIR, 'README.md'), 'edited\n');
+    writeFileSync(path.join(root, PACK_DIR, 'styleguides/kitty-variation.styleguide.yaml'), 'edited\n');
     expect(spawnSync(process.execPath, [SCRIPT, '--root', root], { encoding: 'utf8' }).status).toBe(0);
     expect(checkPack(root)).toEqual([]);
-    expect(readPack(path.join(root, PACK_DIR), { repoRoot: root }).problems).toEqual([]);
   });
 });

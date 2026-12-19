@@ -138,10 +138,10 @@ guide and the install page.
    heading is missing. Between releases, each PR adds a fragment and never edits
    `[Unreleased]` (see [`docs/changelog/unreleased/README.md`](../../docs/changelog/unreleased/README.md)
    and [ADR-0072](../adr/0072-parallel-landing-without-shared-files.md)).
-4. **Qualify a changed doctrine pack.** When the release changes
-   `doctrine/kitty-variation/` (a new `PACK_RELEASES` entry), validate the pack
-   with Charter's tools against a named contract release and record the result
-   in the PR. Doc Kitty's own tests do not judge validity. See
+4. **Qualify changed doctrine.** When the release changes
+   `doctrine/kitty-variation/`, validate its files with Charter's tools against
+   a named contract release and record the result in the PR. Doc Kitty's own
+   tests do not judge validity. See
    [Qualifying against the Charter contract](../../doctrine/README.md#qualifying-against-the-charter-contract).
 5. **Merge through a PR** with `ci-ok` and the consumption test green.
 6. **Rehearse (optional).** Run the *Release* workflow manually from the Actions
