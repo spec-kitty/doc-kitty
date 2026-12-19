@@ -190,5 +190,9 @@ async function renderChangelog(
   // A bad fragment throws here, naming the file, and so fails the build.
   const raw = options.fragmentsDir ? withUnreleased(file, readFragments(options.fragmentsDir)) : file;
   const body = changelogBody(raw, options.repoBlobBase, options.repoRawBase);
-  return { raw, body, rendered: await renderMarkdown(body) };
+  // The release history is the toolkit's own text, not this site's domain prose,
+  // so it is not auto-linked to the site's glossary (`glossary_autolink: false`,
+  // the per-page opt-out): a word the demo glossary defines in two contexts, such
+  // as "policy", would otherwise warn as an unresolved collision on every build.
+  return { raw, body, rendered: await renderMarkdown(`---\nglossary_autolink: false\n---\n${body}`) };
 }
