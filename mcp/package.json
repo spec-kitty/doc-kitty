@@ -1,10 +1,17 @@
 {
-  "name": "@spec-kitty/doc-kitty-mcp",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@open-kitty/doc-kitty-mcp",
+  "version": "0.8.3",
   "description": "Generic MCP server over a published DocKitty corpus (stdio transport, snapshot-at-start). The one runtime dependency is an exact pin (NFR-003); the toolkit contract import is type-only and erases at emit (C-006).",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-kitty/doc-kitty.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/open-kitty/doc-kitty/issues"
+  },
   "engines": {
     "node": ">=22.22.0"
   },
@@ -14,6 +21,10 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepack": "pnpm build",

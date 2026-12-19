@@ -3,7 +3,7 @@
  * the machine index carries `_links.mcp` and llms.txt gains its one-line
  * mention; the default (`mcp` unset or false) emits neither, byte-compatibly.
  *
- * #307: `@spec-kitty/doc-kitty-mcp` is not published (publishing is #408), so
+ * #307: `@open-kitty/doc-kitty-mcp` is not published (publishing is #408), so
  * neither surface may present it as installable. The `href` points at the
  * build-from-source instructions, not an `npm:` name, and both the title and
  * the llms.txt line say plainly that the server must be built from source.

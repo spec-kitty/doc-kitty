@@ -31,7 +31,7 @@ import { createRequire } from 'node:module';
 // room proves a consumer needs nothing but the tarball itself. REALPATH first:
 // pnpm lays the package's dependency links next to its real location under
 // .pnpm/, which a symlinked logical path cannot reach.
-const pkgManifest = realpathSync(new URL('./node_modules/@spec-kitty/doc-kitty-mcp/package.json', import.meta.url));
+const pkgManifest = realpathSync(new URL('./node_modules/@open-kitty/doc-kitty-mcp/package.json', import.meta.url));
 const sdkRequire = createRequire(pkgManifest);
 const { LATEST_PROTOCOL_VERSION } = await import(sdkRequire.resolve('@modelcontextprotocol/server'));
 
