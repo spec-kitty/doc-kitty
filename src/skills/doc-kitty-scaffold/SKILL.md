@@ -46,11 +46,11 @@ Don't fabricate `tags`, `related`, `sources` or `stale_after` at scaffold time;
 leave that to `doc-kitty-write`.
 
 **Summary.** This skill summarises the full rules: the
-[convention](https://github.com/open-kitty/doc-kitty/blob/v0.8.3/docs/context/convention.md),
+[convention](https://github.com/open-kitty/doc-kitty/blob/v0.8.4/docs/context/convention.md),
 and, as provenance, the `kitty-variation` styleguide and
-[`kitty-variation-scaffold`](https://github.com/open-kitty/doc-kitty/blob/v0.8.3/doctrine/kitty-variation/procedures/kitty-variation-scaffold.procedure.yaml)
+[`kitty-variation-scaffold`](https://github.com/open-kitty/doc-kitty/blob/v0.8.4/doctrine/kitty-variation/procedures/kitty-variation-scaffold.procedure.yaml)
 procedure, folded into open-packs' `writing` pack.
 
-Doc Kitty skill, shipped in `@open-kitty/doc-toolkit` v0.8.3
+Doc Kitty skill, shipped in `@open-kitty/doc-toolkit` v0.8.4
 (`src/skills/doc-kitty-scaffold/SKILL.md`, open-kitty/doc-kitty). Based on
 Common Docs v1.2 (MIT).
