@@ -1,0 +1,211 @@
+{
+  "event_count": 54,
+  "last_event_id": "01MA6ZA93YCYJ6T0YF3TDBV30F",
+  "materialized_at": "2026-12-19T10:59:42.846268+00:00",
+  "mission_number": "24",
+  "mission_slug": "native-skills-delivery-01MA6E1P",
+  "mission_type": "software-dev",
+  "schema_version": 2,
+  "summary": {
+    "approved": 0,
+    "blocked": 0,
+    "canceled": 0,
+    "claimed": 0,
+    "done": 5,
+    "for_review": 0,
+    "in_progress": 0,
+    "in_review": 0,
+    "planned": 0
+  },
+  "work_packages": {
+    "WP01": {
+      "actor": "merge",
+      "agent": "reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA6ZA20NZR1K7E5B2H3Z6AFC",
+      "last_transition_at": "2026-12-19T10:59:35.573925+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review",
+        "Review findings 1-4 addressed",
+        "Review passed (independent reviewer subagent, profile reviewer-renata): 4 findings fixed in 50a1180"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP01-skills-tree-and-content/review-cycle-2.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": null,
+      "shell_pid_created_at": null,
+      "subtasks": {
+        "T001": "done",
+        "T002": "done",
+        "T003": "done",
+        "T004": "done",
+        "T005": "done",
+        "T006": "done",
+        "T007": "done"
+      },
+      "tracker_refs": [
+        "#504"
+      ]
+    },
+    "WP02": {
+      "actor": "merge",
+      "agent": "reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA6ZA3PKNWFCM7DMVSKE9DR2",
+      "last_transition_at": "2026-12-19T10:59:37.299135+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review",
+        "Ready for review: review-feedback-1 addressed",
+        "Review passed (cycle 2): all 8 earlier bypasses now caught; 43/43 in 0.4 s. Non-blocking LOWs: capitalised backticked tokens (`Retired`) skip the vocab-value check; a non-canonical field name listed as required (`tags`) passes via NOT_VALUES - follow-up could check 'Required fields are/include' sentences against CANONICAL_REQUIRED; unbackticked prose values unchecked by design. behaviour as section value but not counted: correct. SURFACE_ROUTES export remains a follow-up outside WP02."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/native-skills-delivery-01MA6E1P/tasks/WP02-drift-gate/review-cycle-2.md",
+        "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP02-drift-gate/review-cycle-2.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 29083,
+      "shell_pid_created_at": "1797676322.84",
+      "subtasks": {
+        "T008": "done",
+        "T009": "done",
+        "T010": "done",
+        "T011": "done",
+        "T012": "done"
+      },
+      "tracker_refs": [
+        "#504"
+      ]
+    },
+    "WP03": {
+      "actor": "merge",
+      "agent": "reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA6ZA5803P7WPYE7PKSE599E",
+      "last_transition_at": "2026-12-19T10:59:38.880296+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review",
+        "Ready for review: cycle-1 findings 1-4 fixed (41a5e73)",
+        "Re-review passed: all 4 cycle-1 findings fixed and probed (symlinked root refused for install/check/remove; --harness escape refused; inner symlinks drifted, not followed); 50/50 tests; pack ships exactly 3 skills; no install hooks"
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/native-skills-delivery-01MA6E1P/tasks/WP03-package-and-install-command/review-cycle-2.md",
+        "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP03-package-and-install-command/review-cycle-2.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 19386,
+      "shell_pid_created_at": "1797676221.44",
+      "subtasks": {
+        "T013": "done",
+        "T014": "done",
+        "T015": "done",
+        "T016": "done",
+        "T017": "done"
+      },
+      "tracker_refs": [
+        "#504"
+      ]
+    },
+    "WP04": {
+      "actor": "merge",
+      "agent": "reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 0,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA6ZA769H9VHW18QR0FDEYQH",
+      "last_transition_at": "2026-12-19T10:59:40.874036+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review: assert-consumer-skills.mjs (T018-T021); consumption run PASSED; no-skills scratch run fails at T018; self-test seed reported",
+        "Review passed. Full run green; skills removed from files fails at T018 (exit 1), reverted. Bin symlink resolves into installed .pnpm store package; fixture unchanged, no temp leftovers; orchestrator unedited, auto-discovers and exits 1 on failure; commit unsigned. Non-blocking: self-test omits version-mismatch, non-blob URL and missing-inside-skill-dir branches; T019 bypasses pnpm's generated shim (symlinks the declared bin target directly)."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review_result": {
+        "feedback_path": "kitty-specs/native-skills-delivery-01MA6E1P/tasks/WP04-consumption-proof/review-cycle-1.md",
+        "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP04-consumption-proof/review-cycle-1.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 12812,
+      "shell_pid_created_at": "1797676611.24",
+      "subtasks": {
+        "T018": "done",
+        "T019": "done",
+        "T020": "done",
+        "T021": "done"
+      },
+      "tracker_refs": [
+        "#504"
+      ]
+    },
+    "WP05": {
+      "actor": "merge",
+      "agent": "reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
+      "implementer_of_record": "claude",
+      "lane": "done",
+      "last_event_id": "01MA6ZA93YCYJ6T0YF3TDBV30F",
+      "last_transition_at": "2026-12-19T10:59:42.846268+00:00",
+      "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review: direction statements, consumer guide section, release step, changelog fragment, ADR-0092. Review note: doctrine/README.md 'What the directory holds' still says 'four procedures recast from the agents/ skills' (accurate history; candidate for that section's owner). ADR index regeneration also added the missing 0089-0091 rows and a 0040 date the base index lacked.",
+        "Review fixes in ff1c4bd: provenance line in releasing.md step 1; convert retirement moved to 504-retire-doc-kitty-convert.md (Removed); ADR-0092 records the researcher's dissent.",
+        "Review passed (cycle 2): ff1c4bd fixes all three cycle-1 findings. releasing.md step 1 now names both pins the native-skills gate checks (link-ref blob/v<version>, provenance-version 'Doc Kitty skill, shipped in ... v<version>'); convert retirement is its own Removed fragment; ADR-0092 records the researcher's dissent. changelog --check OK (5 fragments), ADR index clean, skills-direction 5/5, ff1c4bd unsigned. Shared file: consumer-setup.md overlaps #501 (C-004)."
+      ],
+      "provider": "__resolved_provider_absent__",
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/native-skills-delivery-01MA6E1P/tasks/WP05-direction-guide-changelog/review-cycle-2.md",
+        "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP05-direction-guide-changelog/review-cycle-2.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "approved"
+      },
+      "role": "reviewer",
+      "shell_pid": 19707,
+      "shell_pid_created_at": "1797676737.45",
+      "subtasks": {
+        "T022": "done",
+        "T023": "done",
+        "T024": "done",
+        "T025": "done",
+        "T026": "done",
+        "T027": "done"
+      },
+      "tracker_refs": [
+        "#504"
+      ]
+    }
+  }
+}

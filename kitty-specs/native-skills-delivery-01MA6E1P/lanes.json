@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "mission_slug": "native-skills-delivery-01MA6E1P",
+  "mission_id": "01MA6E1PQH9JVDXEFW8A8GYEPB",
+  "mission_branch": "kitty/mission-native-skills-delivery-01MA6E1P",
+  "target_branch": "main",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        "agents/**",
+        "src/skills/**"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        "src/tests/fixtures/native-skills/**",
+        "src/tests/native-skills.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "src/package.json",
+        "src/scripts/skills-install.mjs",
+        "src/tests/skills-install.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-a"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-d",
+      "wp_ids": [
+        "WP04"
+      ],
+      "write_scope": [
+        "tests/consumption/scripts/assert-consumer-skills.mjs",
+        "tests/consumption/scripts/run-consumption-test.mjs"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup",
+        "tracker-integration"
+      ],
+      "depends_on_lanes": [
+        "lane-c"
+      ],
+      "parallel_group": 2
+    },
+    {
+      "lane_id": "lane-e",
+      "wp_ids": [
+        "WP05"
+      ],
+      "write_scope": [
+        "AGENTS.md",
+        "README.md",
+        "docs/changelog/unreleased/504-native-skills.md",
+        "docs/guides/consumer-setup.md",
+        "docs/ops/releasing.md",
+        "doctrine/README.md",
+        "src/tests/skills-direction.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-a",
+        "lane-c"
+      ],
+      "parallel_group": 2
+    }
+  ],
+  "computed_at": "2026-12-19T10:05:06.332228+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "0c81994320952cc09ea5767e9bfe8fab54f1fd01"
+}
