@@ -36,4 +36,4 @@
 
 ## Notes
 
-- Intent Summary: confirmation from the Operator in this session is pending. The Operator's decision so far reached this session only as a message relayed by the Root Dispatcher.
+- Intent Summary confirmed by the Operator in this session, 2026-12-19.
