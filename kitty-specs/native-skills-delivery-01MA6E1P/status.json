@@ -136,7 +136,8 @@
       "last_transition_at": "2026-12-19T10:39:26.651482+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
-        "Ready for review: assert-consumer-skills.mjs (T018-T021); consumption run PASSED; no-skills scratch run fails at T018; self-test seed reported"
+        "Ready for review: assert-consumer-skills.mjs (T018-T021); consumption run PASSED; no-skills scratch run fails at T018; self-test seed reported",
+        "Review passed. Full run green; skills removed from files fails at T018 (exit 1), reverted. Bin symlink resolves into installed .pnpm store package; fixture unchanged, no temp leftovers; orchestrator unedited, auto-discovers and exits 1 on failure; commit unsigned. Non-blocking: self-test omits version-mismatch, non-blob URL and missing-inside-skill-dir branches; T019 bypasses pnpm's generated shim (symlinks the declared bin target directly)."
       ],
       "provider": "__resolved_provider_absent__",
       "review_result": {
