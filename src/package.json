@@ -67,7 +67,8 @@
     "dockitty-tom-annex": "./scripts/tom-annex.mjs",
     "dockitty-pdf": "./scripts/dockitty-pdf.mjs",
     "dockitty-assert-pdf": "./scripts/assert-pdf-artifacts.mjs",
-    "dockitty-assert-pdf-determinism": "./scripts/assert-pdf-determinism.mjs"
+    "dockitty-assert-pdf-determinism": "./scripts/assert-pdf-determinism.mjs",
+    "dockitty-skills": "./scripts/skills-install.mjs"
   },
   "files": [
     "index.ts",
@@ -75,6 +76,7 @@
     "!lib/doctrine",
     "scripts",
     "!scripts/generate-doctrine-pack.mjs",
+    "skills",
     "components",
     "layouts",
     "themes",
