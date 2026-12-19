@@ -1,0 +1,109 @@
+{
+  "mission_slug": "native-skills-delivery-01MA6E1P",
+  "mission_number": "",
+  "mission_type": "software-dev",
+  "overall_verdict": "pass",
+  "criteria": [
+    {
+      "criterion_id": "FR-001",
+      "description": "Skills are discoverable by a harness from a consumer project without cloning doc-kitty",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): tests/consumption run-consumption-test.mjs exit 0; assert-consumer-skills T018/T019 installs via packed tarball bin into .claude/skills and .agents/skills; src/tests/skills-install.test.ts 28 pass",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:57:35.108823+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-002",
+      "description": "Every command and link in a delivered skill resolves from a consumer project",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; assert-consumer-skills T020 (every command/link resolves; seeded bad link fails); native-skills.test.ts forbidden-node-src/parent-path/pnpm-generate checks",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:57:48.611668+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-003",
+      "description": "doc-kitty-find retains current toolkit-operation material",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; native-skills.test.ts route-unknown and bin-unknown checks over doc-kitty-find; WP01 review (reviewer-renata) verified agent-API, scenarios.json, includes",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:57:53.116621+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-004",
+      "description": "doc-kitty-write keeps writing standards and does not direct hand edits of generated indexes",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; native-skills.test.ts adr-index check (seeded 'edit adr/README.md' fails); write skill names dockitty-adr-index",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:57:57.813208+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-005",
+      "description": "doc-kitty-scaffold is thin, names its authoritative source and says it summarises",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; native-skills.test.ts scaffold-length (<=60), scaffold-summarises, scaffold-convention-link checks with seeds",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:58:02.682902+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-006",
+      "description": "doc-kitty-convert retired; migration points to docs/guides/adopting.md",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; skill-set check (convert seed fails); assert-consumer-skills T018 convert absent from tarball; changelog fragment 504-retire-doc-kitty-convert.md",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:58:06.906198+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-007",
+      "description": "Drift gate fails on contradiction with vocabulary, bin or served routes",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; src/tests/native-skills.test.ts 43 pass in 0.45s; 35 seeds each fail their own check id (vocab, bins, routes, forbidden patterns, frontmatter, links, provenance)",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:58:11.173283+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-008",
+      "description": "stale_after durations marked advisory with their source",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; native-skills.test.ts stale-after-advisory and stale-after-spec checks; write skill cites Common Docs specification v1.2 as advisory",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:58:15.450334+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-009",
+      "description": "Direction statements state the current direction",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; src/tests/skills-direction.test.ts 5 pass (seed fails); validate:docs, validate:links, changelog, adr-index checks pass",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:58:19.631313+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    },
+    {
+      "criterion_id": "FR-010",
+      "description": "Each delivered skill carries source and version provenance",
+      "proof_type": "automated_test",
+      "evidence": "integration of lanes a-e (scratch merge 5e5159d): pnpm --filter @open-kitty/doc-toolkit test 291 files / 5467 pass; native-skills.test.ts provenance and provenance-version checks; skills-install marker records package, version, sha256",
+      "pass_fail": "pass",
+      "verified_by": "claude",
+      "verified_at": "2026-12-19T10:58:23.855313+00:00",
+      "notes": "TODO: replace with a real acceptance criterion"
+    }
+  ],
+  "negative_invariants": []
+}

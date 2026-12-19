@@ -1,0 +1,60 @@
+{
+  "accept_commit": "ef6356c132d55fb43d9f186f757737042732ac7e",
+  "acceptance_history": [
+    {
+      "accept_commit": "ef6356c132d55fb43d9f186f757737042732ac7e",
+      "acceptance_mode": "pr",
+      "accepted_at": "2026-12-19T10:58:34.665923+00:00",
+      "accepted_by": "system",
+      "accepted_from_commit": "12116836f2e87d731b0f7c23f7db09f655bfc79a"
+    }
+  ],
+  "acceptance_mode": "pr",
+  "accepted_at": "2026-12-19T10:58:34.665923+00:00",
+  "accepted_by": "system",
+  "accepted_from_commit": "12116836f2e87d731b0f7c23f7db09f655bfc79a",
+  "baseline_merge_commit": "438172042f92012b970f9185f0b15fa64676e413",
+  "contracts": "none",
+  "contracts_rationale": "The Mission defines no API or interface: it ships Markdown skills in the package and adds tests.",
+  "coordination_branch": "kitty/mission-native-skills-delivery-01MA6E1P",
+  "create_return_branch": "main",
+  "created_at": "2026-12-19T05:57:56.685935+00:00",
+  "flattened": false,
+  "friendly_name": "native skills delivery",
+  "merged_at": "2026-12-19T10:59:44.458304+00:00",
+  "merged_commit": "a68be626a3731d7332622caff26014246ac7e031",
+  "mid8": "01MA6E1P",
+  "mission_base_sha": "0c81994320952cc09ea5767e9bfe8fab54f1fd01",
+  "mission_branch": "kitty/mission-native-skills-delivery-01MA6E1P",
+  "mission_id": "01MA6E1PQH9JVDXEFW8A8GYEPB",
+  "mission_number": 24,
+  "mission_slug": "native-skills-delivery-01MA6E1P",
+  "mission_type": "software-dev",
+  "purpose_context": "This mission advances native skills delivery on main so stakeholders can track the work from mission creation onward.",
+  "purpose_tldr": "native skills delivery",
+  "retarget_history": [
+    {
+      "actor": "Claude",
+      "at": "2026-12-19T10:59:23.584867+00:00",
+      "from": "main",
+      "reason": "operator retarget via spec-kitty consolidate --target feat/504-native-skills --retarget",
+      "to": "feat/504-native-skills"
+    }
+  ],
+  "slug": "native-skills-delivery-01MA6E1P",
+  "status_phase": "1",
+  "target_branch": "feat/504-native-skills",
+  "topology": "lanes_with_coord",
+  "topology_decision": {
+    "code_lane_count": 5,
+    "from": "single_branch",
+    "rule": "lanes_with_coord",
+    "target_protected": true,
+    "to": "lanes_with_coord",
+    "wp_count": 5
+  },
+  "topology_settled": true,
+  "topology_source": "default",
+  "vcs": "git",
+  "vcs_locked_at": "2026-12-19T10:12:09.702221+00:00"
+}
