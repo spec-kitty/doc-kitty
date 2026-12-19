@@ -67,7 +67,8 @@
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review",
-        "Ready for review: review-feedback-1 addressed"
+        "Ready for review: review-feedback-1 addressed",
+        "Review passed (cycle 2): all 8 earlier bypasses now caught; 43/43 in 0.4 s. Non-blocking LOWs: capitalised backticked tokens (`Retired`) skip the vocab-value check; a non-canonical field name listed as required (`tags`) passes via NOT_VALUES - follow-up could check 'Required fields are/include' sentences against CANONICAL_REQUIRED; unbackticked prose values unchecked by design. behaviour as section value but not counted: correct. SURFACE_ROUTES export remains a follow-up outside WP02."
       ],
       "provider": "__resolved_provider_absent__",
       "review": null,
