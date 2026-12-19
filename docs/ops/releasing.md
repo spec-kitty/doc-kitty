@@ -2,7 +2,7 @@
 title: Releasing the toolkit to GitHub Packages
 description: How a maintainer publishes @open-kitty/doc-toolkit to the GitHub Packages npm registry by pushing a version tag, and why it needs no publish secret.
 doc_status: active
-updated: 2026-12-12T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: Operations
 kind: How-To
 authors:
@@ -138,11 +138,16 @@ guide and the install page.
    heading is missing. Between releases, each PR adds a fragment and never edits
    `[Unreleased]` (see [`docs/changelog/unreleased/README.md`](../../docs/changelog/unreleased/README.md)
    and [ADR-0072](../adr/0072-parallel-landing-without-shared-files.md)).
-4. **Merge through a PR** with `ci-ok` and the consumption test green.
-5. **Rehearse (optional).** Run the *Release* workflow manually from the Actions
+4. **Qualify a changed doctrine pack.** When the release changes
+   `doctrine/kitty-variation/` (a new `PACK_RELEASES` entry), validate the pack
+   with Charter's tools against a named contract release and record the result
+   in the PR. Doc Kitty's own tests do not judge validity. See
+   [Qualifying against the Charter contract](../../doctrine/README.md#qualifying-against-the-charter-contract).
+5. **Merge through a PR** with `ci-ok` and the consumption test green.
+6. **Rehearse (optional).** Run the *Release* workflow manually from the Actions
    tab. A manual run executes every gate plus `npm publish --dry-run` and never
    publishes.
-6. **Tag and push** the merged commit on `main`:
+7. **Tag and push** the merged commit on `main`:
 
    ```sh
    git tag -a v<version> -m "v<version>"
@@ -154,12 +159,12 @@ guide and the install page.
    self-test, then publishes the verified tarball to GitHub Packages with
    `GITHUB_TOKEN`. A prerelease version (one with a `-`, e.g. `0.2.0-rc.1`)
    publishes under the `next` dist-tag so `latest` never moves to it.
-7. **Verify** on the repository's
+8. **Verify** on the repository's
    [Packages page](https://github.com/open-kitty/doc-kitty/packages) (or with an
    authenticated `npm view @open-kitty/doc-toolkit@<version>` against the GitHub
    Packages registry), then create the GitHub release for the tag with the
    CHANGELOG section as its notes.
-8. **Check the visibility.** Read the `visibility` job of the release run. If it
+9. **Check the visibility.** Read the `visibility` job of the release run. If it
    read the value, it passed. If it warned that the visibility was not verified,
    do the [manual check](#how-it-is-checked) and record the date. This applies to
    every release, 0.8.0 included.

@@ -21,6 +21,9 @@ Kinds of the vendored packs contract (`src/lib/packs/contract/file-kinds.yaml`):
   `kitty-variation-scaffold`, `-write`, `-find` and `-convert`;
 - a **glossary** context, `kitty-variation`: README-as-index, Hub, `type`,
   `kind`, `doc_status`, section registry, generated page;
+- four **anti-patterns**, one file each under `anti_patterns/`:
+  `frontmatter-free-index`, `two-index-files-in-one-folder`,
+  `editing-generated-output` and `status-in-the-wrong-field`;
 - `pack.yaml`, the pack's `README.md` and a `pack-manifest.yaml` with the
   content hashes.
 
@@ -50,6 +53,26 @@ fails when:
   version, the current version is not the highest listed, or two versions share
   a digest. `pack.yaml` counts, without its `pack_version` line, so a
   dependency change is a content change.
+
+## Qualifying against the Charter contract
+
+The drift test proves the pack is generated, current and readable. It does not
+prove the pack is valid: Doc Kitty's reader classifies files and does not judge
+them (ADR-0079 D3), and Doc Kitty keeps no copy of Charter's validation. #503
+shipped a styleguide that the reader accepted and Charter's contract refused.
+
+So qualify the pack with Charter's own tools whenever its content changes,
+before the release that carries it:
+
+- validate `doctrine/kitty-variation/` against a named `contract-packs-*`
+  release of spec-kitty-charter: its `packs-contract.tar.gz` (check the
+  published sha256) with a JSON Schema validator, such as open-packs'
+  `scripts/ci/validate_pack_schemas.py --contract <dir>`, or with the charter's
+  `pack-doctor` (`validate --round-trip --full`) from a `service-v*` release;
+- name the contract release and the result in the pull request.
+
+Once open-packs packages the pack, its CI runs both checks at its own Charter
+pin on every change. That is the standing gate.
 
 ## Hand-off to open-packs
 

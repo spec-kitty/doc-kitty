@@ -4,7 +4,6 @@ schema_version: "1.0"
 id: kitty-variation
 title: Kitty Variation Documentation Convention
 scope: docs
-applies_to_languages: []
 principles:
   - name: README.md is the section index
     description: Each directory's index page is `README.md`, so it renders on a code host and as the section's landing page. A site may choose `index.md` instead, but a folder never holds both.
@@ -51,15 +50,4 @@ patterns:
       type: Architecture
       kind: Hub
       ---
-anti_patterns:
-  - name: A frontmatter-free index
-    description: An `index.md` with no frontmatter, as in base Common Docs, drops the section from navigation and the agent index.
-    bad_example: "`docs/guides/index.md` with a bare `# Guides` heading."
-    good_example: "`docs/guides/README.md` with `title`, `description`, `doc_status`, `updated`, `type: Guide` and `kind: Hub`."
-  - name: Two index files in one folder
-    description: "`README.md` and `index.md` side by side serve two files at one address. Keep one."
-  - name: Editing generated output
-    description: A fix made in a generated page is lost at the next regeneration and is reported as drift. Fix the source.
-  - name: Status in the wrong field
-    description: Recording an ADR decision (`Accepted`) in `doc_status`, or a document lifecycle in the ADR body. `doc_status` is the document; `## Status` is the decision.
 quality_test: Can a reader land on any section index, on a code host or the rendered site, and find every page of the section, each telling them by its frontmatter where it lives, how to read it and whether it is current?

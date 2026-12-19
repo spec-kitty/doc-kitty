@@ -25,6 +25,7 @@ generates these files from the vocabulary its validator enforces.
 | Styleguide | `kitty-variation` |
 | Procedures | `kitty-variation-scaffold`, `kitty-variation-write`, `kitty-variation-find`, `kitty-variation-convert` |
 | Glossary | `kitty-variation` (8 terms) |
+| Anti-patterns | `frontmatter-free-index`, `two-index-files-in-one-folder`, `editing-generated-output`, `status-in-the-wrong-field` |
 
 ## Dependencies
 
