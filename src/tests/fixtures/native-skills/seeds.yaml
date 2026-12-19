@@ -1,0 +1,95 @@
+# Positive controls for src/tests/native-skills.test.ts. Each seed applies one
+# mutation to a skill, and checkSkill must then report exactly `check`, no more.
+# Every seed runs against the base fixture AND, in memory, the shipped skill of
+# the same name, so the control can't drift from the real check. `{{version}}`
+# is src/package.json's version. Mutations: `append` (a paragraph at the end),
+# `replace` ({from, to}; `from` must occur), `pad_to` (lines), `add_skill`
+# (a directory added to the shipped set).
+
+# T008: vocabulary values
+- check: vocab-count
+  skill: doc-kitty-find
+  append: 'The registry has twelve sections.'
+- check: vocab-value
+  skill: doc-kitty-find
+  append: 'Set `doc_status: retired` once replaced.'
+- check: vocab-value
+  skill: doc-kitty-scaffold
+  append: 'Mark the index `kind: Landing`.'
+- check: vocab-value
+  skill: doc-kitty-scaffold
+  append: "`pnpm exec dockitty-scaffold docs --sections context,howtos`"
+- check: vocab-value
+  skill: doc-kitty-write
+  append: 'Required fields include `doc_status` (`retired` when replaced).'
+- check: index-basename
+  skill: doc-kitty-find
+  append: 'Each section''s link list is in its `index.md`.'
+- check: adr-index
+  skill: doc-kitty-write
+  append: 'Then edit `adr/README.md` to list the new ADR.'
+
+# T009: commands
+- check: bin-unknown
+  skill: doc-kitty-find
+  append: 'Run `dockitty-nope` first.'
+- check: pnpm-exec
+  skill: doc-kitty-write
+  append: 'Then run `pnpm exec eslint docs`.'
+
+# T010: routes
+- check: route-unknown
+  skill: doc-kitty-find
+  append: 'Query `GET /api/nope.json` for the rest.'
+
+# T011: delivery rules
+- check: forbidden-node-src
+  skill: doc-kitty-scaffold
+  append: "```sh\nnode src/scripts/x.mjs\n```"
+- check: forbidden-parent-path
+  skill: doc-kitty-write
+  append: 'See [the guide](../../docs/x.md).'
+- check: forbidden-pnpm-generate
+  skill: doc-kitty-write
+  append: 'Run `pnpm generate:doctrine` after editing.'
+- check: forbidden-spec-kitty
+  skill: doc-kitty-find
+  append: 'Run `spec-kitty next` to continue.'
+- check: frontmatter-keys
+  skill: doc-kitty-find
+  replace: { from: "name: doc-kitty-find\n", to: "name: doc-kitty-find\nversion: 1\n" }
+- check: frontmatter-name
+  skill: doc-kitty-find
+  replace: { from: "name: doc-kitty-find\n", to: "name: doc-kitty-finder\n" }
+- check: link-ref
+  skill: doc-kitty-write
+  append: 'See [x](https://github.com/open-kitty/doc-kitty/blob/v0.0.1/docs/x.md).'
+  state: stale
+- check: link-ref
+  skill: doc-kitty-write
+  append: 'See [x](https://github.com/open-kitty/doc-kitty/blob/main/docs/x.md).'
+  state: drifted
+- check: provenance-version
+  skill: doc-kitty-find
+  replace: { from: "doc-toolkit` v{{version}}", to: "doc-toolkit` v0.0.1" }
+  state: stale
+- check: skill-set
+  add_skill: doc-kitty-convert
+- check: scaffold-length
+  skill: doc-kitty-scaffold
+  pad_to: 61
+- check: scaffold-summarises
+  skill: doc-kitty-scaffold
+  replace: { from: summarises, to: describes }
+- check: scaffold-convention-link
+  skill: doc-kitty-scaffold
+  replace: { from: docs/context/convention.md, to: docs/context/conventions.md }
+- check: provenance
+  skill: doc-kitty-write
+  replace: { from: "Doc Kitty skill, shipped in", to: "Shipped in" }
+- check: stale-after-advisory
+  skill: doc-kitty-write
+  replace: { from: advisory, to: suggested }
+- check: stale-after-spec
+  skill: doc-kitty-write
+  replace: { from: Common Docs specification v1.2, to: Common Docs specification v1.3 }
