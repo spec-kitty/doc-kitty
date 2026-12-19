@@ -104,7 +104,11 @@ None.
 - **Sequencing/depends-on**: implementation after #503 (C-001). Landing order, per the Root Dispatcher: doc-kitty#505 first, then this Mission and the #501 Mission (`kitty/mission-publish-toolkit-docs-site-01MA6E4S`) rebase onto it. The `consumer-setup.md` change is written after #505 lands and coordinated with #501, which also edits it.
 - **Risks**:
   - `consumer-setup.md` is also edited by #505 and by #501 (C-004).
-  - #501 publishes `docs/` at `/doc-kitty/` and moves the example to `/doc-kitty/example/` with no redirects. The links' switch target is therefore the `/doc-kitty/` site.
+  - #501 publishes `docs/` at `/doc-kitty/` and moves the example to `/doc-kitty/example/` with no redirects. The links' switch target is therefore the `/doc-kitty/` site. Confirmed routes after #501 deploys:
+    - `https://open-kitty.github.io/doc-kitty/guides/consumer-setup/`;
+    - `https://open-kitty.github.io/doc-kitty/guides/adopting/`.
+
+    Routes follow file paths: don't move or rename those files. Whichever of this Mission and #501 merges second rebases.
   - `assert-guide-no-internal-paths.mjs` already gates guides.
   - Frontmatter stays `name` + `description` only.
 
@@ -136,10 +140,8 @@ None.
 - **Purpose**: Replace "retired once open-packs ships the pack" with the current direction: the skills and the convention material are complementary, and open-packs folds the convention into `writing`. Say "based on Common Docs", not "mirror".
 - **Relevant requirements**: FR-009, SC-003
 - **Affected surfaces**: `agents/README.md`, `AGENTS.md`, `README.md` (the `agents/` row), `doctrine/README.md`
-- **Sequencing/depends-on**: C-006, resolved 2026-12-19 by the Root Dispatcher: doc-kitty#505 (#503's PR) owns `doctrine/README.md`, so this Mission leaves it alone while #505 is open. #505's diff doesn't touch the "Retiring the skills" bullet (checked: its patch to that file has no `retir`/`skills` lines). The bullet survives #505 and is either:
-  - asked of the #505 session through the Root Dispatcher; or
-  - changed here as a one-line edit after #505 merges and this branch rebases.
-- **Risks**: If both #505 and this Mission edit `doctrine/README.md`, they conflict; the sequencing above avoids that.
+- **Sequencing/depends-on**: C-006, resolved 2026-12-19, as corrected by the #503 session on the Operator's decision there. This Mission owns the "Hand-off to open-packs" section of `doctrine/README.md`, including the "Retiring the skills" bullet, and rewrites both for the fold into `writing`. doc-kitty#505 adds a separate "Qualifying against the Charter contract" section to the same file. So this edit is made only after #505 merges and this branch rebases onto it.
+- **Risks**: An edit before #505 merges would conflict. #505 also reshapes the generator for the `writing` fold and adds a lint policy; re-read both after the rebase.
 
 ### IC-05: Install command (P-1, decided: in scope)
 

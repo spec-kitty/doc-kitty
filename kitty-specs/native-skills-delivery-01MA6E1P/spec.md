@@ -180,7 +180,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 | C-001 | After #503 | No implementation commit before #503's generator change lands or is settled. Coordinate through the Root Dispatcher. | Process | High | Open |
 | C-002 | Pack unchanged in meaning | This Mission doesn't change the pack's content or version. If it must, a new `PACK_RELEASES` patch entry follows the Operator's release rule. | Technical | High | Open |
 | C-003 | Mechanism open until planned | The delivery mechanism is chosen in the plan after a profile-loaded adversarial squad, with an opposed lens. Candidates: generate from the doctrine source; ship in the npm package; serve via `doc-kitty-mcp`. | Process | High | Open |
-| C-006 | Hand-off section ownership | doc-kitty#505 (#503's PR) owns `doctrine/README.md`. This Mission doesn't edit it while #505 is open. Its surviving "Retiring the skills" bullet is handled after #505 merges, or by #505 at the Root Dispatcher's request. | Process | High | Resolved |
+| C-006 | Hand-off section ownership | This Mission owns the "Hand-off to open-packs" section of `doctrine/README.md`, including the "Retiring the skills" bullet. doc-kitty#505 adds a separate section to the same file, so this Mission edits it only after #505 merges. | Process | High | Resolved |
 | C-004 | Overlap with #501 | Changes to published guides coordinate with the #501 docs-site Mission through the Root Dispatcher. | Process | Medium | Open |
 | C-005 | Outward actions | Every push, comment or PR needs the Operator's confirmation in the session doing it. | Process | High | Open |
 
