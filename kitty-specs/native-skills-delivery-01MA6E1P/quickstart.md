@@ -3,11 +3,16 @@
 In a project with `@open-kitty/doc-toolkit` installed:
 
 ```sh
-# Claude Code
+# With the opt-in install command (IC-05):
+pnpm exec dockitty-skills install --harness claude    # or --harness agents, or --target <dir>
+
+# Or copy by hand. Claude Code:
 mkdir -p .claude/skills && cp -R node_modules/@open-kitty/doc-toolkit/skills/doc-kitty-* .claude/skills/
 # Harnesses that read the shared root (Codex, Copilot, Gemini, Cursor, …)
 mkdir -p .agents/skills && cp -R node_modules/@open-kitty/doc-toolkit/skills/doc-kitty-* .agents/skills/
 ```
+
+To migrate an existing docs tree, read `docs/guides/adopting.md`; there is no convert skill.
 
 Then ask your assistant, for example, "where are the docs for the deploy process?", and `doc-kitty-find` triggers.
 

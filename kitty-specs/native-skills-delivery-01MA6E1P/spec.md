@@ -50,7 +50,7 @@ So they are not "native form + provenance" alone. They are content and native fo
 | `doc-kitty-find` | Retain; adapt delivery. Re-baselined after Phase 0: it condenses `docs/guides/` material that consumers can't read while #501 is open. |
 | `doc-kitty-write` | Retain; adapt delivery |
 | `doc-kitty-scaffold` | Thin; reference the pack procedure and styleguide |
-| `doc-kitty-convert` | Pointer to `docs/guides/adopting.md` and the pack procedure, or retire. The plan chooses and records why. |
+| `doc-kitty-convert` | Retired (Operator, 2026-12-19, plan P-2). Migration guidance stays in `docs/guides/adopting.md` and the convention's convert procedure. |
 
 The "retired once open-packs ships the pack" statements are removed. The drift-wording fix is folded into this Mission.
 
@@ -159,7 +159,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 | FR-003 | Find skill retained | As an agent, I want `doc-kitty-find`'s toolkit-operation material kept and current, so that I can locate pages through the agent API, `scenarios.json` and includes. | High | Open | [ratchet] | yes: paired with FR-007's gate on the same skill text |
 | FR-004 | Write skill retained and corrected | As an agent, I want `doc-kitty-write` to keep its writing standards and stop directing hand edits of generated indexes, so that my pages validate. | High | Open | [build] | no: the current text says to edit `adr/README.md` |
 | FR-005 | Scaffold skill thinned | As an agent, I want a thin `doc-kitty-scaffold` that names its authoritative source and says it summarises, so that I'm not misled by copied rules. | Medium | Open | [build] | no |
-| FR-006 | Convert skill disposition | As a maintainer, I want `doc-kitty-convert` reduced to a pointer to `adopting.md` and the pack procedure, or retired, with the choice recorded. | Medium | Open | [build] | no |
+| FR-006 | Convert skill retired | As a maintainer, I want `doc-kitty-convert` removed from the delivered skills, with `agents/README.md` and the consumer guide pointing to `docs/guides/adopting.md`, so that no stale migration skill ships. | Medium | Open | [build] | no: the skill exists today; the check pairs absence with presence of the other three skills on the same tarball listing |
 | FR-007 | Drift gate | As a maintainer, I want a test that fails when a skill contradicts the vocabulary (sections, statuses, required fields, index basename, generated indexes) or names a `dockitty-*` command missing from the package's `bin`, or an `/api/*` route the toolkit does not serve, so that drift is caught. | High | Open | [build] | no: a seeded positive control is required for each class (US3) |
 | FR-008 | `stale_after` standing | As a maintainer, I want the `stale_after` durations either sourced in the convention or marked advisory, so that agents know their force. | Medium | Open | [build] | no |
 | FR-009 | Direction statements corrected | As a reader, I want `agents/README.md`, `AGENTS.md` and `doctrine/README.md` to state the current direction, so that no one retires the skills by mistake. This covers the hand-off to open-packs, which now folds the content into its `writing` pack. | Medium | Open | [build] | no: the grep matches today |
@@ -206,7 +206,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 
 ## Open Questions (for the plan)
 
-1. **Delivery mechanism** (C-003), and which harnesses are targeted.
-2. **`doc-kitty-convert`**: thin pointer or retire.
+1. ~~Delivery mechanism (C-003), and which harnesses are targeted.~~ Decided in plan.md: ship in the package, `.claude/skills/` and `.agents/skills/`, with an opt-in install command (P-1).
+2. ~~`doc-kitty-convert`: thin pointer or retire.~~ Decided: retire (plan P-2).
 3. **`stale_after` durations**: where they come from (possibly the upstream Common Docs skills). Should the convention adopt them?
 4. **Toolguide.** Should `doc-kitty-find`'s toolkit-operation material also become an Open Packs toolguide? The Front Door research found that gap. It would be a separate contribution to open-packs and is out of scope here unless the Operator decides otherwise.
