@@ -35,6 +35,10 @@
 - check: vocab-value
   skill: doc-kitty-scaffold
   append: 'Sections: `context`, `howtos` and `guides`.'
+# Case: a capitalised token is still a token, and `Retired` is no status.
+- check: vocab-value
+  skill: doc-kitty-find
+  append: 'Valid statuses are `draft`, `active` and `Retired`.'
 - check: vocab-value
   skill: doc-kitty-write
   append: '- Set `doc_status` to `retired` once replaced.'

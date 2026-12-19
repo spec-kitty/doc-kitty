@@ -45,14 +45,17 @@ const FORBIDDEN: ReadonlyArray<[id: string, pattern: RegExp, shown: string]> = [
  * Backticked bare tokens that aren't vocabulary values when a sentence names statuses,
  * sections or required fields: frontmatter and registry field names, options and the
  * skills' own names. A non-canonical *field* listed as required escapes this way; one
- * that isn't a field name at all (`summary`) is still caught.
+ * that isn't a field name at all (`summary`) is still caught. Held lowercased: tokens are
+ * compared in any case.
  */
 const NOT_VALUES = new Set([
   'title', 'description', 'doc_status', 'updated', 'kind', 'type', 'tags', 'related', 'sources', 'resource',
   'stale_after', 'verified', 'generated', 'agent', 'keywords', 'okf_version', 'id', 'url', 'purpose',
-  'sections', 'index_basename', 'required_fields', 'when_status', 'gherkin', 'markdown', 'includes',
+  'sections', 'index_basename', 'indexBasename', 'required_fields', 'when_status', 'gherkin', 'markdown', 'includes',
+  // The `updated` date format.
+  'YYYY-MM-DD',
   ...EXPECTED_SKILLS,
-]);
+].map((t) => t.toLowerCase()));
 
 // ---------------------------------------------------------------------------
 // Sources
@@ -179,11 +182,16 @@ function checkVocabulary(text: string, { vocabulary: v }: Sources): Finding[] {
     [/\bsections?\b/i, 'section', v.sectionValues],
     [/\brequired\b/i, 'required field', v.required],
   ];
+  // Tokens are matched in any case (`Retired` is no status either) and compared lowercased;
+  // a token that is exactly a `kind` or `type` value (`Hub`, `How-To`) is that, not a value
+  // of the named sets.
+  const otherValues = new Set<string>([...v.kinds, ...v.types]);
   for (const s of sentences(prose(text))) {
     const sets = named.filter(([re]) => re.test(s));
     if (!sets.length) continue;
-    for (const [, token] of s.matchAll(/`([a-z][a-z0-9_-]*)`/g)) {
-      if (NOT_VALUES.has(token) || sets.some(([, , values]) => values.includes(token))) continue;
+    for (const [, token] of s.matchAll(/`([a-z][a-z0-9_-]*)`/gi)) {
+      const lower = token.toLowerCase();
+      if (otherValues.has(token) || NOT_VALUES.has(lower) || sets.some(([, , values]) => values.some((x) => x.toLowerCase() === lower))) continue;
       out.push(finding('vocab-value', 'drifted or stale', `"${token}" is not a ${sets.map(([, what]) => what).join(' or ')} in the vocabulary: "${s}"`));
     }
   }
