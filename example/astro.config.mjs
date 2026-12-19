@@ -15,13 +15,15 @@ import { specKittyTheme } from '@open-kitty/doc-toolkit/themes/spec-kitty/index.
 // sitemap and a repo link that all 404'd on the live site (caught by the nightly
 // link smoke, which resolves the true Pages URL from the deployment).
 //
-// This repository's Pages artifact holds two sites (ADR-0092): the toolkit's own
-// docs at /doc-kitty/ (site/) and this example under it, at /doc-kitty/example/.
-// Your own site uses `/<repo>` as its base.
+// SUBPATH is for THIS repository only (ADR-0092): its Pages artifact holds two
+// sites, the toolkit's own docs at /doc-kitty/ (site/) and this example under
+// it, at /doc-kitty/example/. A site of your own lives at /<repo>/: set SUBPATH
+// to ''.
 const OWNER = 'open-kitty';
 const REPO = 'doc-kitty';
+const SUBPATH = '/example';
 const SITE = `https://${OWNER}.github.io`;
-const BASE = `/${REPO}/example`;
+const BASE = `/${REPO}${SUBPATH}`;
 
 // WP10 SC-003 portability seam: the Markua preset is ON by default here (the
 // atomic on-switch this WP flips). Setting `DK_MARKUA=off` builds the SAME corpus
