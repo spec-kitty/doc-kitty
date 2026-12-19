@@ -10,6 +10,9 @@ requirement_refs:
 planning_base_branch: main
 merge_target_branch: main
 branch_strategy: Planning artifacts for this mission were generated on main. During /spec-kitty.implement this WP may branch from a dependency-specific base, but completed changes must merge back into main unless the human explicitly redirects the landing branch.
+base_branch: kitty/mission-native-skills-delivery-01MA6E1P
+base_commit: e7bdc30dc903534d5a10feed00887cc1a173a0c6
+created_at: '2026-12-19T10:21:41.622497+00:00'
 subtasks:
 - T013
 - T014
