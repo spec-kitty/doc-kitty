@@ -151,7 +151,7 @@
     },
     "WP05": {
       "actor": "reviewer-renata",
-      "agent": "reviewer-renata",
+      "agent": null,
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
@@ -164,6 +164,7 @@
         "Ready for review: direction statements, consumer guide section, release step, changelog fragment, ADR-0092. Review note: doctrine/README.md 'What the directory holds' still says 'four procedures recast from the agents/ skills' (accurate history; candidate for that section's owner). ADR index regeneration also added the missing 0089-0091 rows and a 0040 date the base index lacked."
       ],
       "provider": "__resolved_provider_absent__",
+      "review": null,
       "review_result": {
         "feedback_path": "kitty-specs/native-skills-delivery-01MA6E1P/tasks/WP05-direction-guide-changelog/review-cycle-1.md",
         "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP05-direction-guide-changelog/review-cycle-1.md",
@@ -171,15 +172,15 @@
         "verdict": "changes_requested"
       },
       "role": "reviewer",
-      "shell_pid": 8819,
-      "shell_pid_created_at": "1797676542.77",
+      "shell_pid": null,
+      "shell_pid_created_at": null,
       "subtasks": {
-        "T022": "done",
-        "T023": "done",
-        "T024": "done",
-        "T025": "done",
-        "T026": "done",
-        "T027": "done"
+        "T022": "planned",
+        "T023": "planned",
+        "T024": "planned",
+        "T025": "planned",
+        "T026": "planned",
+        "T027": "planned"
       }
     }
   }
