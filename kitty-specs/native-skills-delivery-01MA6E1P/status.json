@@ -68,7 +68,14 @@
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 27052,
-      "shell_pid_created_at": "1797675696.37"
+      "shell_pid_created_at": "1797675696.37",
+      "subtasks": {
+        "T008": "done",
+        "T009": "done",
+        "T010": "done",
+        "T011": "done",
+        "T012": "done"
+      }
     },
     "WP03": {
       "actor": "reviewer-renata",
