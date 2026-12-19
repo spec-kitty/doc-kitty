@@ -19,7 +19,14 @@ related:
 
 Proposed (2026-12-19).
 
-Amends one fact in [ADR-0007](./0007-ci-cd-path-scoped-lanes.md): "`repo_docs` is not deployed, so it runs sanity checks only." ADR-0007's decisions stand: path-scoped lanes, one `ci-ok` check, and deploys from `main` only. ADR-0007 stays as written.
+Amends [ADR-0007](./0007-ci-cd-path-scoped-lanes.md) and the CI/CD mission that built it (`kitty-specs/ci-cd-pipeline-01M0N1DZ`). These statements no longer hold:
+
+- ADR-0007 Decision: "`repo_docs` is not deployed, so it runs sanity checks only."
+- ADR-0007 Context: "a code-only change must not trigger the documentation build". A code change now builds the toolkit site too, because toolkit code can break it.
+- CI/CD mission NFR-001: a `repo_docs`-only PR runs no Astro build. It now builds the toolkit site.
+- CI/CD mission C-004 and FR-014: `repo_docs` is not deployed, and a `repo_docs`-only merge does not redeploy. Both are reversed. The undeployed split moves to the new `repo_meta` group.
+
+ADR-0007's other decisions stand: path-scoped lanes, one `ci-ok` check, and deploys from `main` only. Its decision text is unchanged; its Status section points here.
 
 ## Context
 
@@ -68,12 +75,22 @@ A trial build of `docs/` with the toolkit produced 227 pages. It also found thre
 - Live example URLs change.
   - Bookmarks and outside links into the example break: the organisation site's deep links, for example.
   - The Root Dispatcher tells that site's owners.
-- A `docs/**` change now costs a site build in CI. It is still path-scoped: it builds no example and runs no code checks.
+- A `docs/**` or `CHANGELOG.md` change now costs real CI time, although it is still path-scoped: no example build and no code checks. The `build-site` lane starts the PlantUML service, installs Chromium, builds the site twice (drafts on, so the gates see every page, then drafts off, as it ships), and runs its gates. The `site-a11y` lane then pulls the Playwright container and installs again. The Operator chose to keep both builds (2026-12-19).
 
 ### Risks
 
 - Accepted ADRs and dated changelog pages are immutable. Broken links inside them need a ruling before any edit.
 - The two builds could emit the same path. The deploy step fails when the toolkit site emits an `example/` route.
+- The toolkit site's PDFs are printed and checked only in the deploy job, not on a pull request; the PR `pdf` lane covers the example. A print failure there fails the deploy of both sites. Adding the site to the PR `pdf` lane is a follow-up.
+
+### Operator rulings recorded with this decision (2026-12-19)
+
+- Draft pages in `docs/` are triaged and promoted when they are current, rather than published as drafts.
+- Link-only maintenance is allowed in accepted ADRs 0013, 0023, 0026 and 0030, and in the dated changelog pages of 2026-08-22: only link targets change, never the text.
+- ADR-0081's frontmatter `doc_status` moves from draft to active, so the page publishes. Its `## Status` section is unchanged.
+- A prose link in `docs/adr/README.md`, outside the generated table, points at the ADR template in the repository.
+- ADR-0007's Status section gains one line pointing to this ADR.
+- Old example URLs are not redirected.
 
 ## Alternatives considered
 
