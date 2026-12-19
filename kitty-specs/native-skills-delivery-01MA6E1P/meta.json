@@ -16,5 +16,7 @@
   "target_branch": "main",
   "topology": "single_branch",
   "topology_settled": false,
-  "topology_source": "default"
+  "topology_source": "default",
+  "contracts": "none",
+  "contracts_rationale": "The Mission defines no API or interface: it ships Markdown skills in the package and adds tests."
 }

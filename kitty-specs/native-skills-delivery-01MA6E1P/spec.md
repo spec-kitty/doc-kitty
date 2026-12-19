@@ -47,7 +47,7 @@ So they are not "native form + provenance" alone. They are content and native fo
 
 | Skill | Disposition |
 |---|---|
-| `doc-kitty-find` | Retain; adapt delivery |
+| `doc-kitty-find` | Retain; adapt delivery. Re-baselined after Phase 0: it condenses `docs/guides/` material that consumers can't read while #501 is open. |
 | `doc-kitty-write` | Retain; adapt delivery |
 | `doc-kitty-scaffold` | Thin; reference the pack procedure and styleguide |
 | `doc-kitty-convert` | Pointer to `docs/guides/adopting.md` and the pack procedure, or retire. The plan chooses and records why. |
@@ -126,7 +126,7 @@ An agent uses `doc-kitty-scaffold`, or `doc-kitty-convert` if kept. The skill gi
 
 **Acceptance Scenarios**:
 
-1. **Given** the thin scaffold skill, **When** read, **Then** it names `kitty-variation-scaffold` and the `kitty-variation` styleguide, and states that it summarises them.
+1. **Given** the thin scaffold skill, **When** read, **Then** it links to the convention by a source a consumer can open without Charter or Spec Kitty, names the Kitty Variation scaffold procedure as provenance, and states that it summarises them.
 2. **Given** the thin scaffold skill, **When** used without Spec Kitty or Charter installed, **Then** the agent can still scaffold. The pack reference is published or packaged material, not a Spec Kitty command.
 
 ---
@@ -154,13 +154,13 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 
 | ID | Title | User Story | Priority | Status | Delivery | No-op passable? |
 |----|-------|------------|----------|--------|----------|-----------------|
-| FR-001 | Consumer-reachable skills | As a consumer, I want the Doc Kitty skills available in my project without cloning doc-kitty, so that my harness can use them. | High | Open | [build] | no: today the package ships no skills |
+| FR-001 | Consumer-reachable skills | As a consumer, I want the Doc Kitty skills discoverable by my harness without cloning doc-kitty, so that my harness can use them. Discoverable means placed in a skill root the harness reads (`.claude/skills/<name>/` or `.agents/skills/<name>/`) by a documented step; presence in `node_modules` is not enough. | High | Open | [build] | no: today the package ships no skills, and the check is a discovery path, not package presence |
 | FR-002 | Consumer-correct commands and links | As a consumer's agent, I want every command and link in a skill to resolve from my project, so that following the skill works. | High | Open | [build] | no: the current skills name repo-internal paths |
 | FR-003 | Find skill retained | As an agent, I want `doc-kitty-find`'s toolkit-operation material kept and current, so that I can locate pages through the agent API, `scenarios.json` and includes. | High | Open | [ratchet] | yes: paired with FR-007's gate on the same skill text |
 | FR-004 | Write skill retained and corrected | As an agent, I want `doc-kitty-write` to keep its writing standards and stop directing hand edits of generated indexes, so that my pages validate. | High | Open | [build] | no: the current text says to edit `adr/README.md` |
 | FR-005 | Scaffold skill thinned | As an agent, I want a thin `doc-kitty-scaffold` that names its authoritative source and says it summarises, so that I'm not misled by copied rules. | Medium | Open | [build] | no |
 | FR-006 | Convert skill disposition | As a maintainer, I want `doc-kitty-convert` reduced to a pointer to `adopting.md` and the pack procedure, or retired, with the choice recorded. | Medium | Open | [build] | no |
-| FR-007 | Drift gate | As a maintainer, I want a test that fails when a skill contradicts the vocabulary (sections, statuses, required fields, index basename, generated indexes), so that drift is caught. | High | Open | [build] | no: a positive control is required (US3) |
+| FR-007 | Drift gate | As a maintainer, I want a test that fails when a skill contradicts the vocabulary (sections, statuses, required fields, index basename, generated indexes) or names a `dockitty-*` command missing from the package's `bin`, or an `/api/*` route the toolkit does not serve, so that drift is caught. | High | Open | [build] | no: a seeded positive control is required for each class (US3) |
 | FR-008 | `stale_after` standing | As a maintainer, I want the `stale_after` durations either sourced in the convention or marked advisory, so that agents know their force. | Medium | Open | [build] | no |
 | FR-009 | Direction statements corrected | As a reader, I want `agents/README.md`, `AGENTS.md` and `doctrine/README.md` to state the current direction, so that no one retires the skills by mistake. This covers the hand-off to open-packs, which now folds the content into its `writing` pack. | Medium | Open | [build] | no: the grep matches today |
 | FR-010 | Provenance | As a maintainer, I want each delivered skill to carry its source and revision (the `generated` stamp or equivalent), so that a consumer copy can be traced. | Medium | Open | [build] | no |
@@ -169,7 +169,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 
 | ID | Title | Requirement | Category | Priority | Status |
 |----|-------|-------------|----------|----------|--------|
-| NFR-001 | No runtime coupling | Using a skill needs no Spec Kitty, Charter service or Mission: 0 references to `spec-kitty` commands in delivered skills. | Architecture | High | Open |
+| NFR-001 | No runtime coupling | Using a skill needs no Spec Kitty, Charter service or Mission: every source a delivered skill names resolves without either, and 0 `spec-kitty` commands appear. A pack id may appear only as provenance, beside a link that resolves. | Architecture | High | Open |
 | NFR-002 | Proportionate size | Each thin skill has at most 60 lines. Retained skills are no longer than today unless the plan justifies the addition. | Usability | Medium | Open |
 | NFR-003 | Gate cost | The drift gate adds at most 5 s to `pnpm test` on CI. | Performance | Low | Open |
 
@@ -194,10 +194,15 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 
 ### Measurable Outcomes
 
-- **SC-001**: In a fixture consumer project, 100% of the commands and links in the delivered skills resolve — [build] · no-op passable: no
+- **SC-001**: In a fixture consumer project, 100% of the commands and links in the delivered skills resolve, and 0 forbidden repo-internal patterns appear (`node src/`, `../../`, `pnpm generate:`), including in code blocks. A seeded bad link must fail the check — [build] · no-op passable: no
 - **SC-002**: 0 statements in the skills contradict the vocabulary, measured by the drift gate — [build] · no-op passable: no (the gate fails on a seeded contradiction)
 - **SC-003**: 0 occurrences of "retired once" / "retired in its favour" for the skills in the three direction files — [build] · no-op passable: no
 - **SC-004**: Every thin skill names its authoritative source and says it is a summary — [build] · no-op passable: no
+
+## Assumptions
+
+- No evidence of current consumer use of the skills was found (Phase 0, S-17). The work is sized to match: thin and hand-authored over generated, and an install command only if the Operator wants it.
+- `docs/guides/` and `docs/context/convention.md` are not published today (#501). Until they are, skills link to tag-pinned sources on GitHub.
 
 ## Open Questions (for the plan)
 
