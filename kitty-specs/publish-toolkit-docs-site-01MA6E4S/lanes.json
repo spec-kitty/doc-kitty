@@ -154,19 +154,22 @@
         ".github/workflows/nightly.yml",
         "src/tests/assemble-pages.test.ts",
         "src/tests/draft-publication-workflows.test.ts",
-        "src/tests/plantuml-workflow-services.test.ts"
+        "src/tests/plantuml-workflow-services.test.ts",
+        "tests/a11y/site-smoke.spec.ts"
       ],
       "predicted_surfaces": [
+        "api",
         "artifact-rendering"
       ],
       "depends_on_lanes": [
+        "lane-a",
         "lane-b",
         "lane-d"
       ],
       "parallel_group": 1
     }
   ],
-  "computed_at": "2026-12-19T06:25:10.201230+00:00",
+  "computed_at": "2026-12-19T06:31:16.502775+00:00",
   "computed_from": "dependency_graph+ownership",
   "planning_artifact_wps": [],
   "planning_commit_sha": "0c81994320952cc09ea5767e9bfe8fab54f1fd01"
