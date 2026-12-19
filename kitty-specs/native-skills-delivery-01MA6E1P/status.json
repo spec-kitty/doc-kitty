@@ -20,7 +20,7 @@
   "work_packages": {
     "WP01": {
       "actor": "user",
-      "agent": "claude",
+      "agent": null,
       "agent_profile": "curator-carla",
       "agent_profile_version": "1.0",
       "force_count": 1,
@@ -33,6 +33,7 @@
         "Ready for review"
       ],
       "provider": "__resolved_provider_absent__",
+      "review": null,
       "review_result": {
         "feedback_path": "kitty-specs/native-skills-delivery-01MA6E1P/tasks/WP01-skills-tree-and-content/review-cycle-1.md",
         "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP01-skills-tree-and-content/review-cycle-1.md",
@@ -40,16 +41,16 @@
         "verdict": "changes_requested"
       },
       "role": "implementer",
-      "shell_pid": 8562,
-      "shell_pid_created_at": "1797675123.78",
+      "shell_pid": null,
+      "shell_pid_created_at": null,
       "subtasks": {
-        "T001": "done",
-        "T002": "done",
-        "T003": "done",
-        "T004": "done",
-        "T005": "done",
-        "T006": "done",
-        "T007": "done"
+        "T001": "planned",
+        "T002": "planned",
+        "T003": "planned",
+        "T004": "planned",
+        "T005": "planned",
+        "T006": "planned",
+        "T007": "planned"
       }
     },
     "WP02": {
