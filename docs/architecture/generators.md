@@ -1,8 +1,8 @@
 ---
 title: Generators
 description: The generated discovery surfaces (sitemap-index.xml, rss.xml, llms.txt, and the JSON agent-API) plus the advisory MCP wiring pointer, and their route handlers.
-doc_status: draft
-updated: 2026-11-24T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
 tags: [generators, sitemap, rss, llms-txt, agent-api]

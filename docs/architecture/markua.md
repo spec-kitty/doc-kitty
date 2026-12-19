@@ -121,7 +121,7 @@ flowchart LR
 1. **Normaliser** (remark, mdast-level) compiles the `A>`/shorthand line-prefix
    runs and the `{aside}…{/aside}` / `{blurb, class: …}…{/blurb}` wrappers into
    `remark-directive` container syntax — one directive per run, per the pinned
-   [block-detection rules](../../kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md).
+   [block-detection rules](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md).
    Because this runs on the already-parsed mdast, a fenced code block or a real
    CommonMark blockquote is never mistaken for a Markua block — CommonMark has
    already classified them into `code`/`blockquote` nodes before the normaliser
@@ -231,7 +231,7 @@ ignored, where noted) rather than as intended Leanpub output:
   supported; a standalone inline Font Awesome shorthand is not.
 
 An attribute the subset does not honour for its target (any of the above, plus
-any other key not listed in the [attribute-list contract](../../kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md))
+any other key not listed in the [attribute-list contract](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md))
 is **silently ignored**, matching Markua's own behaviour for an attribute it
 does not recognise — it never errors and never fails the build.
 
@@ -239,10 +239,10 @@ does not recognise — it never errors and never fails the build.
 
 - [ADR-0030: Render Markua by preprocessing to `remark-directive`](../adr/0030-markua-preprocess-to-directive.md) —
   the ratified decision, its alternatives, and its consequences.
-- Mission contracts: [normaliser block-detection](../../kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md),
-  [attribute-list plugin](../../kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md),
-  [callout mapping](../../kitty-specs/markua-syntax-support-01M167JG/contracts/callout-mapping.md),
-  [figure render](../../kitty-specs/markua-syntax-support-01M167JG/contracts/figure-render.md),
-  [icon map](../../kitty-specs/markua-syntax-support-01M167JG/contracts/icon-map.md).
-- [Example: Markua showcase](/guides/markua-showcase/) — the published fixture
+- Mission contracts: [normaliser block-detection](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md),
+  [attribute-list plugin](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/attribute-list-plugin.md),
+  [callout mapping](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/callout-mapping.md),
+  [figure render](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/figure-render.md),
+  [icon map](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/icon-map.md).
+- [Example: Markua showcase](https://open-kitty.github.io/doc-kitty/example/guides/markua-showcase/) — the published fixture
   page exercising every construct in this subset.

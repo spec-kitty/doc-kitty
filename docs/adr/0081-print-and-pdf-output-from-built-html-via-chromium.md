@@ -1,8 +1,8 @@
 ---
 title: "ADR-0081: Print and PDF output from built HTML via Chromium"
 description: "An opt-in print layer prints every page light; sections and the whole site can opt into PDFs that CI prints from the built site with Chromium."
-doc_status: draft
-updated: 2026-11-25T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: ADR
 kind: ADR
 authors:

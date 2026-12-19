@@ -1,8 +1,8 @@
 ---
 title: Missions and Ops as generated pages
 description: "Research on rendering a kittified repository's Spec Kitty missions and Ops as generated pages at core's scale, with a sidebar child cap and paged hub listings."
-doc_status: draft
-updated: 2026-11-13T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Explanation
 tags: [missions, ops, generated, hubs, sidebar, scale, kittified]

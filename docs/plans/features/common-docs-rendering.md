@@ -1,8 +1,8 @@
 ---
 title: Common Docs rendering (README-as-index)
 description: "Render the docs/ tree as a site, using each folder's README.md as its section index page."
-doc_status: draft
-updated: 2026-08-22T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:

@@ -1,8 +1,8 @@
 ---
 title: Metadata model
 description: "The frontmatter contract every page carries, and how the toolkit reads it."
-doc_status: draft
-updated: 2026-11-24T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
 authors:
@@ -32,9 +32,9 @@ put in frontmatter.
 |---|---|---|---|
 | `title` | yes | string | nav, `<title>`, feeds, agent-API |
 | `description` | yes | string, 50–180 chars | chrome, feeds, agent-API |
-| `doc_status` | yes | `draft \| active \| deprecated \| superseded` | publication gating |
+| `doc_status` | yes | `draft \| active \| deprecated \| superseded \| durable` | publication gating |
 | `updated` | yes | UTC instant `YYYY-MM-DDTHH:MM:SSZ` (date-only is read as midnight UTC, with a warning) | feeds, freshness |
-| `type` | yes¹ | canonical section kind (open vocabulary), authored | agent-API, validation |
+| `type` | no¹ | canonical section kind (open vocabulary), authored or derived from the section | agent-API, validation |
 | `kind` | yes | page kind (see "Page kind"), open vocabulary | reading-mode grouping, per-kind layout |
 | `audience` | no | `[{ profile, guidance_text }]` | "Who is this for" block |
 | `related` | no | `[string \| { ref, note }]` | on-page related block, agent-API |
@@ -49,12 +49,15 @@ put in frontmatter.
 | `authors`, `resource`, `generated`, `verified`, `sources`, `stale_after` | no | as Common Docs | metadata, freshness |
 | `okf_version` | every index file | `"0.2"` | OKF conformance marker |
 
-¹ `type` is required on every page except the bundle-root `README.md`, which
-carries `okf_version` instead (every other index file carries it as well). See "Sections and type".
+¹ `type` is optional: when a page leaves it out, the gate derives it from the
+page's section in the registry, and an authored value wins. The bundle-root
+`README.md` has no section, so it carries `okf_version` (as every other index
+file does) and no type. See "Sections and type".
 
-`doc_status` and `kind` are the M1 additions to the contract (ADR-0005 and
-ADR-0009). The repo uses `status` and omits `kind` until the M1 migration, so this
-table describes the intended contract, not what the validator enforces today.
+`doc_status` and `kind` were the M1 additions to the contract (ADR-0005 and
+ADR-0009). Every page in the repo now carries both. The
+`validate-frontmatter.mjs` gate enforces this table: a missing required field
+fails, and a value outside an open vocabulary warns.
 
 ## Required fields
 
@@ -64,7 +67,9 @@ summary without truncation.
 
 `doc_status` records the document lifecycle: `draft` (work in progress, not
 authoritative), `active` (current and maintained), `deprecated` (kept for history),
-`superseded` (replaced; link the replacement in `related`). The rename from
+`superseded` (replaced; link the replacement in `related`), `durable` (a
+never-retire throughline, published like `active`; see
+[ADR-0035](../adr/0035-vocabulary-core-consolidation.md)). The rename from
 `status` is [ADR-0005](../adr/0005-frontmatter-doc-status-and-divio-type.md).
 
 `updated` is the moment the content was last checked against reality, not the
@@ -360,7 +365,7 @@ moscow:
 so a priority never appears without its reason. `Won't` records something as out of
 the current scope, with the reason. See
 [ADR-0010](../adr/0010-planning-kinds-and-moscow.md). The `moscow` field is
-additive and can be authored now; the `kind` values follow the M1 migration.
+additive and can be authored on any planning page.
 
 ## Sections and type
 
@@ -381,7 +386,7 @@ failing, so a project's own sections degrade gracefully.
 Publication gating from `doc_status`:
 
 - `draft` is excluded from `sitemap-index.xml`, `rss.xml`, and the agent-API. A rendered draft is also `noindex` and out of site search; `DK_PUBLISH_DRAFTS=off` leaves it out of the build ([Draft publication](../guides/draft-publication.md)).
-- `active`, `deprecated`, and `superseded` are published.
+- `active`, `deprecated`, `superseded`, and `durable` are published.
 
 Validation runs in two places: the build-free `validate-frontmatter.mjs` CI gate
 and the Astro build's schema. Both validate the canonical contract strictly and
@@ -562,5 +567,6 @@ The canonical `doc_status` vocabulary maps to OKF `status` as follows:
 | `active` | `stable` |
 | `deprecated` | `deprecated` |
 | `superseded` | `deprecated` |
+| `durable` | `stable` |
 | absent | `stable` |
 | charter-added value | `stable` (default, so the mapping is total) |

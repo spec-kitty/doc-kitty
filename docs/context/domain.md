@@ -19,7 +19,7 @@ tags: [glossary]
   (for example `Context` or `ADR`). Distinct from `kind`, which names how to read
   the page.
 - **Agent-API** — the generated `llms.txt` + `/api/*.json` discovery surface.
-- **Toolkit** — the `@open-kitty/doc-toolkit` library in [`../../src`](../../src).
+- **Toolkit** — the `@open-kitty/doc-toolkit` library in [`src/`](https://github.com/open-kitty/doc-kitty/tree/main/src).
 - **Charter / doctrine** — Spec Kitty governance artifacts this convention will
   later be recast into.
 - **Measure** — one technical, organisational, legal or physical safeguard,

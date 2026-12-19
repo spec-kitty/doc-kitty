@@ -2,8 +2,8 @@
 okf_version: "0.2"
 title: Plans
 description: Forward-looking design and roadmap for doc-kitty — future work, not present state.
-doc_status: draft
-updated: 2026-08-21T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Plan
 kind: Hub
 agent:
@@ -22,9 +22,5 @@ in [adr](../adr/).
   the underdesigned aspects that need an ADR or design pass first.
 
 Component and pipeline designs (the CI/CD pipeline, the metadata model) live in
-[architecture](../architecture/). Product-feature specs, when we write them, go in
-`plans/features/`.
-
-> **Schema note.** These docs use the current frontmatter (`status`, `type`). The
-> confirmed `status`→`doc_status` rename and the added `kind` axis land as part of
-> M1; until then the repo stays on the current schema for consistency.
+[architecture](../architecture/). Product-feature specs live in
+[features](./features/).

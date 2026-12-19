@@ -142,7 +142,7 @@ guide and the install page.
    links and deletes the released fragments (`--date YYYY-MM-DD` overrides
    today's date). Review the diff and commit it. The workflow fails if the
    heading is missing. Between releases, each PR adds a fragment and never edits
-   `[Unreleased]` (see [`docs/changelog/unreleased/README.md`](../../docs/changelog/unreleased/README.md)
+   `[Unreleased]` (see [`docs/changelog/unreleased/README.md`](https://github.com/open-kitty/doc-kitty/blob/main/docs/changelog/unreleased/README.md)
    and [ADR-0072](../adr/0072-parallel-landing-without-shared-files.md)).
 4. **Qualify changed doctrine.** When the release changes
    `doctrine/kitty-variation/`, validate its files with Charter's tools against

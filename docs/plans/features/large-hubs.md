@@ -1,8 +1,8 @@
 ---
 title: Large hubs
 description: "A sidebar child cap and paged, filterable hub listings, so a section with hundreds of generated children stays usable and cheap to build."
-doc_status: draft
-updated: 2026-11-24T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:
@@ -24,6 +24,9 @@ is specific to missions: packs, Gherkin features and any authored section with a
 long tail benefit too.
 
 Scope: Core.
+
+Status: slices 1 and 2 shipped (#341 in 0.8.0; #342 and #429 in 0.8.1); slices
+3 (#343) and 4 (#344) are open.
 
 Design: [Missions and Ops as generated pages](../../architecture/research/missions-and-ops.md),
 sections "The sidebar child cap" and "Listing a large hub".

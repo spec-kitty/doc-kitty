@@ -3,7 +3,7 @@ okf_version: "0.2"
 title: Decision Records
 description: The immutable log of architectural decisions for the toolkit.
 doc_status: active
-updated: 2026-11-01T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: ADR
 kind: Hub
 ---
@@ -104,7 +104,9 @@ kind: Hub
 | [0091](./0091-group-index-in-a-consumer-written-sidebar.md) | ADR-0091: A consumer-written sidebar can mark a group's index | Proposed | 2026-12-16 |
 | [0092](./0092-ship-native-skills-in-the-toolkit.md) | ADR-0092: Ship the native skills in the toolkit package | Proposed | 2026-12-19 |
 
-New ADRs copy [`template.md`](./template.md) and take the next free number. Do
-not edit the table above: after a merge, the ADR index workflow regenerates it
-and proposes it as one bot PR, and CI fails two ADRs that share a number
+New ADRs copy
+[`template.md`](https://github.com/open-kitty/doc-kitty/blob/main/docs/adr/template.md)
+and take the next free number. Do not edit the table above: after a merge, the
+ADR index workflow regenerates it and proposes it as one bot PR, and CI fails two
+ADRs that share a number
 ([ADR-0072](./0072-parallel-landing-without-shared-files.md)).

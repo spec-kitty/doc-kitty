@@ -1,8 +1,8 @@
 ---
 title: Kitty packs
 description: "First-class Spec Kitty pack support: generated pack pages read through a charter-contract reader, then artefact pages, DRG links and a repository's active charter."
-doc_status: draft
-updated: 2026-11-13T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:

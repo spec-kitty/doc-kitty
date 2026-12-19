@@ -1,8 +1,8 @@
 ---
 title: EU DPA compatibility
 description: "What an EU DPA asks a processor to describe, the gaps against DocKitty, a tom_classification field, organisational reuse and operating-model templates."
-doc_status: draft
-updated: 2026-11-20T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Explanation
 tags: [gdpr, dpa, tom, compliance, security, metadata, templates, operating-model]
