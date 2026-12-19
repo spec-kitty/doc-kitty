@@ -1,7 +1,7 @@
 {
   "rows": {
     "#193": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "One install guide: consumer-setup.md; example install.md retired",
       "fr": null,
       "nfr": null,
       "repo": null,
@@ -9,8 +9,8 @@
       "scope": null,
       "source_file": "spec.md",
       "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
-      "wp": null
+      "verdict": "in-mission",
+      "wp": "WP05"
     },
     "#299": {
       "evidence_ref": "<link or commit>",
