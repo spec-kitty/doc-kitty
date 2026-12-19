@@ -170,7 +170,9 @@ import {
 //     guides/paged-hub/ (a hub and seven pages, all published, +8), and its three
 //     listing pages (page/2..4) each append ONE synthetic `kind: "Listing"`
 //     record after the docs records (+3): 82 -> 93.
-const EXPECTED_INDEX_ENTRY_COUNT = 93;
+//   - #501 (ADR-0092) retires guides/install.md: the toolkit's own consumer
+//     setup guide is the only install guide (-1): 93 -> 92.
+const EXPECTED_INDEX_ENTRY_COUNT = 92;
 
 // Sitemap page-URL count == the published set (drafts excluded by the filter).
 // WP09 adds the same six glossary pages (3 demo + 3 generated), 19 → 25.
@@ -214,7 +216,8 @@ const EXPECTED_INDEX_ENTRY_COUNT = 93;
 // #342 (paged hub listing) adds guides/paged-hub/ (a hub and seven published
 // pages, +8) and its three listing pages /guides/paged-hub/page/2..4/, which the
 // sitemap lists like any page (the operator's ruling, ADR-0089) (+3): 87 -> 98.
-const EXPECTED_SITEMAP_URL_COUNT = 98;
+// #501 (ADR-0092) retires guides/install.md (-1): 98 -> 97.
+const EXPECTED_SITEMAP_URL_COUNT = 97;
 
 // A draft page (example/docs/adr/template.md, doc_status: draft). Its route
 // MUST NOT appear in the sitemap once the draft filter is in place.

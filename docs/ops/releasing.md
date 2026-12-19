@@ -121,7 +121,7 @@ guide and the install page.
    the minor number for breaking changes and the patch number for everything else.
    The version also appears in places that CI checks against it. Update the
    `pnpm add @open-kitty/doc-toolkit@<version>` lines in
-   `docs/guides/consumer-setup.md` and `example/docs/guides/install.md`, and the
+   `docs/guides/consumer-setup.md` (the only install guide), and the
    version in the shipped skills, `src/skills/*/SKILL.md`, in two places: each
    tag-pinned link (`https://github.com/open-kitty/doc-kitty/blob/v<version>/…`)
    names the new tag, and each provenance line reads "Doc Kitty skill, shipped

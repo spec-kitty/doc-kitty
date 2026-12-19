@@ -12,7 +12,7 @@ authors:
 # DocKitty Example
 
 A minimal, deployable docsite that renders a **DocKitty**
-`docs/` tree with [`@open-kitty/doc-toolkit`](https://github.com/spec-kitty/doc-kitty).
+`docs/` tree with [`@open-kitty/doc-toolkit`](https://github.com/open-kitty/doc-kitty).
 It exists to show the convention in practice and to prove the generated
 artifacts:
 
@@ -20,7 +20,7 @@ artifacts:
   The hrefs below are RELATIVE on purpose. This page renders at the site root, so
   `./rss.xml` resolves under the site `base` — a root-absolute `/rss.xml` drops
   the base and 404s on any based deployment (this docsite publishes under
-  `/doc-kitty/`, where the nightly link smoke caught exactly that). The visible
+  `/doc-kitty/example/`; the nightly link smoke caught exactly that). The visible
   label keeps the leading slash: it names the site-root artifact, not the href.
 -->
 
@@ -47,5 +47,5 @@ Ordered for progressive disclosure (context → operations):
 
 - Run locally: `pnpm --filter example dev`
 - Build: `pnpm --filter example build`
-- See also: the repo [`README.md`](https://github.com/spec-kitty/doc-kitty) and its
+- See also: the repo [`README.md`](https://github.com/open-kitty/doc-kitty) and its
   `AGENTS.md`.
