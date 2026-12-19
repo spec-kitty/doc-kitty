@@ -1,7 +1,7 @@
 {
-  "event_count": 11,
-  "last_event_id": "01MA6G96K0HPS5DS2B46R50A78",
-  "materialized_at": "2026-12-19T06:36:58.671936+00:00",
+  "event_count": 13,
+  "last_event_id": "01MA6H1B9XW0XF1WN69VCAM5TS",
+  "materialized_at": "2026-12-19T06:50:09.890241+00:00",
   "mission_number": "",
   "mission_slug": "publish-toolkit-docs-site-01MA6E4S",
   "mission_type": "software-dev",
@@ -13,9 +13,9 @@
     "claimed": 0,
     "done": 0,
     "for_review": 1,
-    "in_progress": 1,
+    "in_progress": 2,
     "in_review": 0,
-    "planned": 4
+    "planned": 3
   },
   "work_packages": {
     "WP01": {
@@ -67,11 +67,20 @@
       "last_transition_at": "2026-12-19T06:25:03.614724+00:00"
     },
     "WP04": {
-      "actor": "finalize-tasks",
+      "actor": "claude",
+      "agent": "claude::node-norris",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
-      "lane": "planned",
-      "last_event_id": "01MA6FKE513VX2PBH5DQH653ED",
-      "last_transition_at": "2026-12-19T06:25:05.697088+00:00"
+      "implementer_of_record": "claude::node-norris",
+      "lane": "in_progress",
+      "last_event_id": "01MA6H1B9XW0XF1WN69VCAM5TS",
+      "last_transition_at": "2026-12-19T06:50:09.890241+00:00",
+      "model": "__resolved_model_absent__",
+      "provider": "__resolved_provider_absent__",
+      "role": "implementer",
+      "shell_pid": 8224,
+      "shell_pid_created_at": "1797663002.1"
     },
     "WP05": {
       "actor": "finalize-tasks",
