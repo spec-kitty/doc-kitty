@@ -33,6 +33,8 @@ export const PINNED_FULL_INTEGRATION_ORDER: readonly string[] = [
   'doc-kitty:content-graph',
   // Opt-in evidence index (#401, `tomAnnex: true`); it injects its route only for a classified site.
   'doc-kitty:tom-annex',
+  // Always on (ADR-0086): file-gated inside, so it calls no hook without a catalog.
+  'doc-kitty:subprocessors',
   // Always on unless `pageFormats.atom` is false (page-chrome FR-020); before served-surfaces.
   'doc-kitty:page-atom',
   'doc-kitty:served-surfaces',

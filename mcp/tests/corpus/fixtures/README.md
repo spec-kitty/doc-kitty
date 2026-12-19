@@ -40,6 +40,17 @@ and the paged hub listing records (`guides/paged-hub/page/{2,3,4}`, carrying
 the docs records and before the OpenAPI records. Minted without the PlantUML
 render server: the API artifacts carry the markdown source, not rendered SVG,
 so it does not change them.
+Updated 2026-11-25 (sub-processor catalog #403, WP06): the example site gained a
+`_meta/subprocessors.yaml`, so its index links `subprocessors` and
+`subprocessorFeed` (ADR-0086), and `api/subprocessors.json` is new. Only those
+were carried over from a fresh build: the two `_links` entries, in the fresh
+build's key order, and `api/subprocessors.json`, which reads no build clock and
+carries no `buildId`. Everything else stays from the mint above, because a
+full re-mint needs the PlantUML render server, and copying the fresh
+`index.json` alone would tear its `buildId` from the pages'. `derive.mjs` was
+re-run. When this was recovered onto main (2026-12-19), the same two `_links`
+entries were re-applied on top of the 2026-11-24 re-mint, after `tomAnnex`, in
+the order `indexLinks` writes them, and `derive.mjs` was run again.
 WP05 owns `mcp/tests/fixtures/**` separately - keep this tree WP02-scoped and
 re-mintable via the commands above.
 

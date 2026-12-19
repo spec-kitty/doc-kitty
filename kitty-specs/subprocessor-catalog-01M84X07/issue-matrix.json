@@ -1,0 +1,89 @@
+{
+  "rows": {
+    "#359": {
+      "evidence_ref": "Dependency only: delivered by PR #445 (ADR-0087, merged to main); WP07 builds on it, this mission owes #359 no work",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "ADR: a generated-section contract (generated stamp, drift check, producer ownership)",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#400": {
+      "evidence_ref": "<auto-classified: no action required>",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<auto-classified: context_only>",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#402": {
+      "evidence_ref": "Context only: cited for ADR numbering (ADR-0085 belongs to #402; closed by PR #446). This mission owes #402 no work",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Operating-model templates: opt-in section preset, new-doc/scaffold templates and a Role kind",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#403": {
+      "evidence_ref": "Implemented by this mission (WP01-WP07); the mission PR will carry 'Closes #403'",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "Sub-processor catalog: optional _meta/subprocessors.yaml, generated list page and change feed",
+      "verdict": "in-mission",
+      "wp": "WP02"
+    },
+    "#445": {
+      "evidence_ref": "<auto-classified: no action required>",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": "spec.md",
+      "title": "<auto-classified: pr_or_commit_ref>",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#455": {
+      "evidence_ref": "Context only: PR #455 brings the ADR-0087 source_digest/D3 machinery that follow-up #461 will reuse; no work owed in this mission",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": "feat(#401): an evidence index of the measures pages classify (TOM annex export)",
+      "verdict": "not-applicable",
+      "wp": null
+    },
+    "#461": {
+      "evidence_ref": "Follow-up for the deferred FR-017 (operator ruling option B, #403 comment 7162823706); no work owed in this mission",
+      "fr": null,
+      "nfr": null,
+      "repo": null,
+      "sc": null,
+      "scope": null,
+      "source_file": null,
+      "title": "Sub-processor catalog: a generated list page (current and past), on the ADR-0087 contract",
+      "verdict": "not-applicable",
+      "wp": null
+    }
+  },
+  "schema_version": 1
+}
