@@ -52,11 +52,15 @@ export const PACK_NAME = 'kitty-variation';
  * {@link PACK_VERSION}, when {@link PACK_VERSION} is not the highest version
  * listed, or when two versions share a digest. Changed content therefore needs
  * a new entry; re-pinning a listed version instead is an edit to a released line,
- * which review sees. 1.0.0 is unreleased until open-packs first ships the pack. Semver: a new rule or term is a minor bump, a changed or
- * removed rule is a major one, a wording fix is a patch.
+ * which review sees. 1.0.0 shipped in Doc Kitty v0.8.0. Semver: a new rule or term is a minor bump, a changed or
+ * removed rule is a major one, a wording fix is a patch. 1.0.1 (#503) keeps the
+ * guidance and moves it into the shape the charter's packs contract
+ * `contract-packs-v0.1.0-rc.3` admits: the anti-patterns become their own files and
+ * the styleguide drops `applies_to_languages`.
  */
 export const PACK_RELEASES = Object.freeze({
   '1.0.0': 'sha256:290acdd23ad9882872c41d2ff724536a433123d009c9554c1e459c9e98abf03b',
+  '1.0.1': 'sha256:06f89b1c21a4628eefd1fe57163cddfb1f507a6ab7dec70d6131d1b51e09d75f',
 });
 
 /** The pack version: the last entry of {@link PACK_RELEASES}. */
@@ -186,24 +190,44 @@ const PATTERNS = [
   },
 ];
 
+/**
+ * The anti-patterns, one file each (`anti_patterns/<id>.anti-pattern.yaml`):
+ * the charter's packs contract from `contract-packs-v0.1.0-rc.3` has no
+ * `anti_patterns` list on a styleguide (#503). `severity` is the charter's
+ * review weight: `smell` is worth a remark, `severe` should block review.
+ */
 const ANTI_PATTERNS = [
   {
-    name: 'A frontmatter-free index',
+    id: 'frontmatter-free-index',
+    title: 'A frontmatter-free index',
     description: 'An `index.md` with no frontmatter, as in base Common Docs, drops the section from navigation and the agent index.',
+    severity: 'severe',
     bad_example: '`docs/guides/index.md` with a bare `# Guides` heading.',
     good_example: `\`docs/guides/${INDEX_FILE}\` with \`title\`, \`description\`, \`doc_status\`, \`updated\`, \`type: Guide\` and \`kind: Hub\`.`,
   },
   {
-    name: 'Two index files in one folder',
+    id: 'two-index-files-in-one-folder',
+    title: 'Two index files in one folder',
     description: `\`${INDEX_FILE}\` and \`index.md\` side by side serve two files at one address. Keep one.`,
+    severity: 'severe',
+    bad_example: `\`docs/guides/${INDEX_FILE}\` and \`docs/guides/index.md\` in the same folder.`,
+    good_example: `\`docs/guides/${INDEX_FILE}\` alone.`,
   },
   {
-    name: 'Editing generated output',
+    id: 'editing-generated-output',
+    title: 'Editing generated output',
     description: 'A fix made in a generated page is lost at the next regeneration and is reported as drift. Fix the source.',
+    severity: 'severe',
+    bad_example: 'Correcting a typo in a page whose frontmatter carries a `generated` stamp.',
+    good_example: 'Correcting the typo in the source the `generated` stamp names, then regenerating the page.',
   },
   {
-    name: 'Status in the wrong field',
+    id: 'status-in-the-wrong-field',
+    title: 'Status in the wrong field',
     description: 'Recording an ADR decision (`Accepted`) in `doc_status`, or a document lifecycle in the ADR body. `doc_status` is the document; `## Status` is the decision.',
+    severity: 'smell',
+    bad_example: 'An ADR with `doc_status: Accepted` in its frontmatter.',
+    good_example: 'An ADR with `doc_status: active` in its frontmatter and `Accepted` under `## Status`.',
   },
 ];
 
@@ -354,10 +378,8 @@ function styleguide() {
     id: 'kitty-variation',
     title: 'Kitty Variation Documentation Convention',
     scope: 'docs',
-    applies_to_languages: [],
     principles: PRINCIPLES,
     patterns: PATTERNS,
-    anti_patterns: ANTI_PATTERNS,
     quality_test:
       'Can a reader land on any section index, on a code host or the rendered site, and find every page of the section, each telling them by its frontmatter where it lives, how to read it and whether it is current?',
   });
@@ -365,6 +387,9 @@ function styleguide() {
 
 /** @param {(typeof PROCEDURES)[number]} p */
 const procedure = (p) => yamlFile({ schema_version: '1.0', ...p });
+
+/** @param {(typeof ANTI_PATTERNS)[number]} a */
+const antiPattern = (a) => yamlFile({ schema_version: '1.0', ...a });
 
 function glossary() {
   return yamlFile({
@@ -428,6 +453,7 @@ generates these files from the vocabulary its validator enforces.
 | Styleguide | ${ids('styleguide')} |
 | Procedures | ${ids('procedure')} |
 | Glossary | ${ids('glossary')} (${TERMS.length} terms) |
+| Anti-patterns | ${ids('anti_pattern')} |
 
 ## Dependencies
 
@@ -455,6 +481,7 @@ function constituentSpecs() {
     { kind: 'styleguide', id: 'kitty-variation', path: 'styleguides/kitty-variation.styleguide.yaml', render: styleguide },
     ...PROCEDURES.map((p) => ({ kind: 'procedure', id: p.id, path: `procedures/${p.id}.procedure.yaml`, render: () => procedure(p) })),
     { kind: 'glossary', id: 'kitty-variation', path: 'glossaries/kitty-variation.glossary.yaml', render: glossary },
+    ...ANTI_PATTERNS.map((a) => ({ kind: 'anti_pattern', id: a.id, path: `anti_patterns/${a.id}.anti-pattern.yaml`, render: () => antiPattern(a) })),
   ];
 }
 

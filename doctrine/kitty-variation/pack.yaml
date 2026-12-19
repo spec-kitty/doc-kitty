@@ -4,7 +4,7 @@
 # pack_id was minted once for this pack and is never changed; open-packs keeps it.
 schema_version: "1.0"
 pack_id: 01M9MHBXMZCHX455GTQ7JXF04R
-pack_version: 1.0.0
+pack_version: 1.0.1
 parent_pack: null
 name: kitty-variation
 pack_level: org

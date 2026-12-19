@@ -61,6 +61,10 @@ describe('the staged Kitty Variation pack', () => {
     expect(model.inventory).toEqual({
       source: 'manifest',
       kinds: [
+        {
+          kind: 'anti_pattern',
+          ids: ['editing-generated-output', 'frontmatter-free-index', 'status-in-the-wrong-field', 'two-index-files-in-one-folder'],
+        },
         { kind: 'glossary', ids: ['kitty-variation'] },
         {
           kind: 'procedure',
