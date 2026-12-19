@@ -111,8 +111,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      # @beoe render cache (#13 WP03 / FR-009) — same key as the CI lane so a mainline
-      # deploy reuses the warm cache and unchanged diagrams skip Chromium.
+      # @beoe render cache (#13 WP03 / FR-009). One cache for both sites, so its key
+      # hashes both docs trees and differs from each CI lane's key; the shared
+      # `beoe-mermaid-` restore prefix still warms it from build-example's cache.
       - name: Restore @beoe diagram render cache
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:

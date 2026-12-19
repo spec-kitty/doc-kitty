@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { checkSiteArtifacts, routeOf } from './assert-site-artifacts.mjs';
+import { checkSiteArtifacts } from './assert-site-artifacts.mjs';
 
 const SITE = 'https://open-kitty.github.io';
 const BASE = '/doc-kitty';
@@ -36,7 +36,7 @@ function fixture(mutate = () => {}) {
   w(dist, 'api/index.json', JSON.stringify({ count: 2, pages: [{}, {}] }));
   w(dist, 'rss.xml', '<?xml version="1.0"?><rss version="2.0"><channel></channel></rss>');
   mutate(dist, docs, w);
-  return { root, run: () => checkSiteArtifacts({ dist, docs, site: SITE, base: BASE, exclude: ['changelog/unreleased'] }) };
+  return { root, run: () => checkSiteArtifacts({ dist, docs, site: SITE, base: BASE }) };
 }
 
 function withFixture(mutate, assertion) {
@@ -47,12 +47,6 @@ function withFixture(mutate, assertion) {
     rmSync(f.root, { recursive: true, force: true });
   }
 }
-
-test('routeOf maps a docs file to its route directory', () => {
-  assert.equal(routeOf('README.md'), '');
-  assert.equal(routeOf('guides/README.md'), 'guides');
-  assert.equal(routeOf('guides/a.md'), 'guides/a');
-});
 
 test('the complete fixture dist passes (positive control)', () => {
   withFixture(undefined, (problems) => assert.deepEqual(problems, []));
@@ -69,7 +63,7 @@ const DEFECTS = [
     /is not under/,
   ],
   ['an empty agent index', (dist, _docs, w) => w(dist, 'api/index.json', '{"count":0,"pages":[]}'), /lists no page/],
-  ['a built draft page', (dist, _docs, w) => w(dist, 'plans/wip/index.html', '<html></html>'), /the draft plans\/wip\.md was built/],
+  ['a built draft page', (dist, _docs, w) => w(dist, 'plans/wip/index.html', '<html></html>'), /the draft route \/plans\/wip\/ was built/],
 ];
 
 for (const [name, mutate, expected] of DEFECTS) {
@@ -78,8 +72,12 @@ for (const [name, mutate, expected] of DEFECTS) {
   });
 }
 
-test('an excluded folder of drafts is not a defect', () => {
-  withFixture((dist, _docs, w) => w(dist, 'changelog/unreleased/x/index.html', '<html></html>'), (problems) => {
-    assert.deepEqual(problems, []);
-  });
+test('a draft in a section index is caught on the section route', () => {
+  withFixture(
+    (dist, docs, w) => {
+      w(docs, 'plans/README.md', page('draft'));
+      w(dist, 'plans/index.html', '<html></html>');
+    },
+    (problems) => assert.ok(problems.some((p) => /the draft route \/plans\/ was built/.test(p)), problems.join('\n')),
+  );
 });

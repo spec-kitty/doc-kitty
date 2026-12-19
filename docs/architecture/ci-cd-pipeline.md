@@ -81,7 +81,8 @@ groups):
 | **code-quality** (typecheck, lint, unit tests) | yes | no | no | no | yes |
 | **doc-sanity** (frontmatter, links, md-lint) | yes¹ | yes | yes | yes | yes |
 | **build-example** (integration: build + assert artifacts) | yes | yes² | no | no | yes |
-| **build-site** (toolkit docs site: build, link gate, generic artifacts, a11y smoke) | yes | no | yes² | no | yes |
+| **build-site** (toolkit docs site: build, link gate, generic artifacts) | yes | no | yes² | no | yes |
+| **site-a11y** (axe smoke on the toolkit site, after build-site) | yes | no | yes | no | yes |
 | **deploy** (Pages, `main` only, both sites) | yes | yes | yes | no³ | yes |
 | **plantuml-allowlist** (real service in allowlist mode) | yes⁴ | no | no | no | yes⁴ |
 
@@ -116,8 +117,10 @@ flowchart TD
   DC -->|code/docs/content or workflows| DS[doc-sanity<br/>frontmatter · links · md-lint]
   DC -->|code/content or workflows| BE[build-example<br/>astro build + assert artifacts]
   DC -->|code/repo docs or workflows| BS[build-site<br/>toolkit docs build + gates]
+  BS --> SA[site-a11y<br/>axe smoke on the toolkit site]
   CQ --> OK[ci-ok<br/>required check]
   BS --> OK
+  SA --> OK
   DS --> OK
   BE --> OK
   DC -->|code or workflows| PA[plantuml-allowlist<br/>real service · allowlist mode]
@@ -131,7 +134,7 @@ flowchart TD
 - **`detect-changes`** uses a path-filter action (e.g. `dorny/paths-filter`) to
   emit the group booleans once.
 - Each lane is gated by `if:` on those booleans.
-- **`ci-ok`** `needs: [detect-changes, code-quality, doc-sanity, build-example, build-site, a11y, plantuml-allowlist]` with
+- **`ci-ok`** `needs: [detect-changes, code-quality, doc-sanity, build-example, a11y, build-site, site-a11y, plantuml-allowlist]` with
   `if: always()`, and fails only if any need's result is `failure`/`cancelled`
   (a `skipped` need is fine). This is the **single required check** in branch
   protection — skips never block.

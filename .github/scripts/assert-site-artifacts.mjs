@@ -10,41 +10,22 @@
 //   - llms.txt, naming pages under <origin><base>/;
 //   - api/index.json, valid JSON with one record per entry;
 //   - rss.xml;
-//   - no page for a `doc_status: draft` source (the live build sets drafts off).
+//   - no page on a draft route (the live build sets drafts off). The draft
+//     routes come from the toolkit's own rule, draftRoutesOf, which the build
+//     and the link gates use too.
 // Pure Node, so `node --test` proves it on a fixture dist.
 
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { draftRoutesOf } from '../../src/lib/draft-publication.mjs';
 
-const DRAFT_RE = /^---\r?\n[\s\S]*?^doc_status:\s*['"]?draft['"]?\s*$[\s\S]*?^---/m;
-const INDEX_NAMES = new Set(['README.md', 'index.md', 'README.mdx', 'index.mdx']);
-
-/** Every Markdown file under `dir`, as paths relative to it. */
-function markdownFiles(dir, rel = '') {
-  const out = [];
-  for (const name of readdirSync(path.join(dir, rel))) {
-    const r = rel ? `${rel}/${name}` : name;
-    if (statSync(path.join(dir, r)).isDirectory()) {
-      if (name.startsWith('.') || name === '_meta') continue;
-      out.push(...markdownFiles(dir, r));
-    } else if (/\.mdx?$/.test(name)) out.push(r);
-  }
-  return out;
-}
-
-/** The route directory a docs file builds to: `a/b.md` → `a/b`, `a/README.md` → `a`. */
-export function routeOf(relPath) {
-  const dir = path.posix.dirname(relPath);
-  if (INDEX_NAMES.has(path.posix.basename(relPath))) return dir === '.' ? '' : dir;
-  const stem = relPath.replace(/\.mdx?$/, '');
-  return stem;
-}
+const INDEX_BASENAMES = ['README', 'index'];
 
 /**
- * @param {{dist:string, docs:string, site:string, base:string, exclude?:string[]}} opts
+ * @param {{dist:string, docs:string, site:string, base:string}} opts
  * @returns {string[]} problems; empty means the gate passes.
  */
-export function checkSiteArtifacts({ dist, docs, site, base, exclude = [] }) {
+export function checkSiteArtifacts({ dist, docs, site, base }) {
   const problems = [];
   const prefix = `${site.replace(/\/+$/, '')}${base.replace(/\/+$/, '')}/`;
   const read = (rel) => {
@@ -96,13 +77,10 @@ export function checkSiteArtifacts({ dist, docs, site, base, exclude = [] }) {
   const rss = read('rss.xml');
   if (rss !== undefined && !/<rss\b/.test(rss)) problems.push('rss.xml is not an RSS document');
 
-  const excluded = exclude.map((e) => e.replace(/^\/+|\/+$/g, ''));
-  for (const rel of markdownFiles(docs)) {
-    if (excluded.some((e) => rel === e || rel.startsWith(`${e}/`))) continue;
-    if (!DRAFT_RE.test(readFileSync(path.join(docs, rel), 'utf8'))) continue;
-    const route = routeOf(rel);
-    if (existsSync(path.join(dist, route, 'index.html'))) {
-      problems.push(`the draft ${rel} was built (${route}/index.html); the live build sets DK_PUBLISH_DRAFTS=off`);
+  for (const route of draftRoutesOf(docs, INDEX_BASENAMES)) {
+    const page = path.join(dist, route, 'index.html');
+    if (existsSync(page)) {
+      problems.push(`the draft route ${route} was built (${route.slice(1)}index.html); the live build sets DK_PUBLISH_DRAFTS=off`);
     }
   }
 
@@ -110,14 +88,13 @@ export function checkSiteArtifacts({ dist, docs, site, base, exclude = [] }) {
 }
 
 function parseArgs(argv) {
-  const opts = { exclude: [] };
+  const opts = {};
   const rest = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--docs') opts.docs = argv[++i];
     else if (a === '--site') opts.site = argv[++i];
     else if (a === '--base') opts.base = argv[++i];
-    else if (a === '--exclude') opts.exclude.push(argv[++i]);
     else rest.push(a);
   }
   opts.dist = rest[0];
@@ -135,7 +112,7 @@ function isMain() {
 if (isMain()) {
   const opts = parseArgs(process.argv.slice(2));
   if (!opts.dist || !opts.docs || !opts.site || !opts.base) {
-    process.stderr.write('Usage: assert-site-artifacts <dist> --docs <dir> --site <origin> --base <base> [--exclude <folder>]\n');
+    process.stderr.write('Usage: assert-site-artifacts <dist> --docs <dir> --site <origin> --base <base> \n');
     process.exit(2);
   }
   const problems = checkSiteArtifacts(opts);
