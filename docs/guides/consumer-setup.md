@@ -1281,6 +1281,11 @@ All of `provider`, `repo` and `branch` are required. `siteDir` is for a site
 that isn't at the repository root. Only the three hosted services work. A
 self-hosted GitHub or GitLab uses another origin, so it has no source link.
 
+The docs tree can sit outside the site's folder, for example
+`docsDir: '../docs'` with `siteDir: 'site'`. The source link is the file's
+path in the repository (`docs/…`). A page whose path would lead out of the
+repository gets no source link.
+
 A generated page shows no source link, because its file isn't what an author
 edits. The edit link for generated pages is tracked in
 [#150](https://github.com/spec-kitty/doc-kitty/issues/150).
