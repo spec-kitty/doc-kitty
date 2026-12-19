@@ -1,7 +1,7 @@
 {
-  "event_count": 18,
-  "last_event_id": "01MA6X509HX6ECMV6AY3FVRZVA",
-  "materialized_at": "2026-12-19T10:21:52.659605+00:00",
+  "event_count": 23,
+  "last_event_id": "01MA6XF5BBQAHJJ01HSBMZ6G9G",
+  "materialized_at": "2026-12-19T10:27:25.675891+00:00",
   "mission_number": "",
   "mission_slug": "native-skills-delivery-01MA6E1P",
   "mission_type": "software-dev",
@@ -13,9 +13,9 @@
     "claimed": 0,
     "done": 0,
     "for_review": 0,
-    "in_progress": 2,
-    "in_review": 0,
-    "planned": 2
+    "in_progress": 0,
+    "in_review": 1,
+    "planned": 3
   },
   "work_packages": {
     "WP01": {
@@ -55,36 +55,63 @@
       }
     },
     "WP02": {
-      "actor": "claude",
-      "agent": "claude",
-      "agent_profile": "node-norris",
-      "agent_profile_version": "1.0",
+      "actor": "reviewer-renata",
+      "agent": "reviewer-renata",
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 0,
       "implementer_of_record": "claude",
-      "lane": "in_progress",
-      "last_event_id": "01MA6X509HX6ECMV6AY3FVRZVA",
-      "last_transition_at": "2026-12-19T10:21:52.659605+00:00",
+      "lane": "in_review",
+      "last_event_id": "01MA6XF5BBQAHJJ01HSBMZ6G9G",
+      "last_transition_at": "2026-12-19T10:27:25.675891+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review"
+      ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 27052,
-      "shell_pid_created_at": "1797675696.37"
+      "role": "reviewer",
+      "shell_pid": 7858,
+      "shell_pid_created_at": "1797676034.97",
+      "subtasks": {
+        "T008": "done",
+        "T009": "done",
+        "T010": "done",
+        "T011": "done",
+        "T012": "done"
+      }
     },
     "WP03": {
-      "actor": "claude",
-      "agent": "claude",
-      "agent_profile": "node-norris",
-      "agent_profile_version": "1.0",
-      "force_count": 0,
+      "actor": "reviewer-renata",
+      "agent": null,
+      "agent_profile": "__resolved_profile_absent__",
+      "agent_profile_version": "__resolved_profile_version_absent__",
+      "force_count": 1,
       "implementer_of_record": "claude",
-      "lane": "in_progress",
-      "last_event_id": "01MA6X4PY3NGNJNNBKKHZA3M9S",
-      "last_transition_at": "2026-12-19T10:21:43.069486+00:00",
+      "lane": "planned",
+      "last_event_id": "01MA6XF04DXKQ245Z4CF83TKRG",
+      "last_transition_at": "2026-12-19T10:27:20.334031+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review"
+      ],
       "provider": "__resolved_provider_absent__",
-      "role": "implementer",
-      "shell_pid": 27027,
-      "shell_pid_created_at": "1797675692.95"
+      "review": null,
+      "review_result": {
+        "feedback_path": "kitty-specs/native-skills-delivery-01MA6E1P/tasks/WP03-package-and-install-command/review-cycle-1.md",
+        "reference": "review-cycle://native-skills-delivery-01MA6E1P/WP03-package-and-install-command/review-cycle-1.md",
+        "reviewer": "reviewer-renata",
+        "verdict": "changes_requested"
+      },
+      "role": "reviewer",
+      "shell_pid": null,
+      "shell_pid_created_at": null,
+      "subtasks": {
+        "T013": "planned",
+        "T014": "planned",
+        "T015": "planned",
+        "T016": "planned",
+        "T017": "planned"
+      }
     },
     "WP04": {
       "actor": "finalize-tasks",
