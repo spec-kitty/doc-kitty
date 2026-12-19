@@ -122,7 +122,7 @@ describe('example build surfaces the unresolved-collision warning (NFR-007 / R-2
       // Vite's client `import.meta.env.BASE_URL` for Node-environment tests,
       // defaulting to `/`). Passing `process.env` straight through leaks it into
       // this REAL `astro build` child, where it silently overrides the site's
-      // configured `base` (`/doc-kitty`) for every SSR-rendered
+      // configured `base` (`/doc-kitty/example`) for every SSR-rendered
       // `import.meta.env.BASE_URL` read — and this build writes the SHARED
       // `example/dist`, so `pnpm assert:artifacts` then fails after `pnpm test`.
       // Strip it so the child computes its own base from
@@ -149,7 +149,7 @@ describe('example build surfaces the unresolved-collision warning (NFR-007 / R-2
       // This build writes the SHARED `example/dist`: it must carry the site's own
       // base, not vitest's leaked BASE_URL.
       const home = readFileSync(new URL('../../example/dist/index.html', import.meta.url), 'utf8');
-      expect(home).toContain('href="/doc-kitty/behaviour/');
+      expect(home).toContain('href="/doc-kitty/example/behaviour/');
       expect(home).not.toContain('href="/behaviour/');
     },
     180_000,

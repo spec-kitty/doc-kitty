@@ -95,7 +95,7 @@ describe('WP04 worked example — real build (T019-T021, T023)', () => {
     // `BASE_URL` variable (it mirrors Vite's client `import.meta.env.BASE_URL`
     // for Node-environment tests, defaulting to `/`). A naive `...process.env`
     // passthrough leaks that into this REAL `astro build` child process, where
-    // it silently overrides the site's actually-configured `base` (`/doc-kitty`)
+    // it silently overrides the site's actually-configured `base` (`/doc-kitty/example`)
     // for every SSR-rendered `import.meta.env.BASE_URL` read (`withBase`'s
     // source) — the built pages then render EVERY component href base-less,
     // independent of and invisible before review-cycle-1's Fix B (the first
@@ -141,7 +141,7 @@ describe('WP04 worked example — real build (T019-T021, T023)', () => {
     const original = readFileSync(indexFile, 'utf8');
     try {
       const doc = JSON.parse(original);
-      doc._links.rss = { href: `${new URL(doc._links.self.href).origin}/doc-kitty/no-such-page/` };
+      doc._links.rss = { href: `${new URL(doc._links.self.href).origin}/doc-kitty/example/no-such-page/` };
       writeFileSync(indexFile, JSON.stringify(doc));
       const res = spawnSync('node', [ASSERT_ARTIFACTS_SCRIPT, EXAMPLE_DIST], { encoding: 'utf8', env: process.env });
       expect(res.status).toBe(1);
@@ -149,14 +149,14 @@ describe('WP04 worked example — real build (T019-T021, T023)', () => {
       expect(res.stderr).toContain('no-such-page/index.html was not built');
 
       // A decoded `..` must not walk out of `dist`: it is outside the site, not a missing built file.
-      doc._links.rss = { href: `${new URL(doc._links.self.href).origin}/doc-kitty/..%2F..%2Fx.json` };
+      doc._links.rss = { href: `${new URL(doc._links.self.href).origin}/doc-kitty/example/..%2F..%2Fx.json` };
       writeFileSync(indexFile, JSON.stringify(doc));
       const escape = spawnSync('node', [ASSERT_ARTIFACTS_SCRIPT, EXAMPLE_DIST], { encoding: 'utf8', env: process.env });
       expect(escape.status).toBe(1);
       expect(escape.stderr).toContain('which is outside the site');
 
       // A custom `indexPath` the gate was not told about: no skip, a named failure.
-      doc._links.self = { href: `${new URL(doc._links.self.href).origin}/doc-kitty/data/all.json` };
+      doc._links.self = { href: `${new URL(doc._links.self.href).origin}/doc-kitty/example/data/all.json` };
       writeFileSync(indexFile, JSON.stringify(doc));
       const custom = spawnSync('node', [ASSERT_ARTIFACTS_SCRIPT, EXAMPLE_DIST], { encoding: 'utf8', env: process.env });
       expect(custom.status).toBe(1);
@@ -167,7 +167,7 @@ describe('WP04 worked example — real build (T019-T021, T023)', () => {
       const mounted = path.join(EXAMPLE_DIST, 'v2', 'data', 'index.json');
       mkdirSync(path.dirname(mounted), { recursive: true });
       const mountedDoc = JSON.parse(original);
-      mountedDoc._links.self = { href: `${new URL(mountedDoc._links.self.href).origin}/doc-kitty/v2/data/index.json` };
+      mountedDoc._links.self = { href: `${new URL(mountedDoc._links.self.href).origin}/doc-kitty/example/v2/data/index.json` };
       writeFileSync(mounted, JSON.stringify(mountedDoc));
       writeFileSync(indexFile, original);
       const gate = (...flags: string[]) =>
@@ -184,7 +184,7 @@ describe('WP04 worked example — real build (T019-T021, T023)', () => {
         const biblioOriginal = readFileSync(biblioFile, 'utf8');
         try {
           const biblioDoc = JSON.parse(biblioOriginal);
-          biblioDoc._links = { related: { href: `${new URL(mountedDoc._links.self.href).origin}/doc-kitty/no-such-biblio-target/` } };
+          biblioDoc._links = { related: { href: `${new URL(mountedDoc._links.self.href).origin}/doc-kitty/example/no-such-biblio-target/` } };
           writeFileSync(biblioFile, JSON.stringify(biblioDoc));
           const biblio = gate('--index-path', 'v2/data/index.json');
           expect(biblio.status).toBe(1);
@@ -195,17 +195,17 @@ describe('WP04 worked example — real build (T019-T021, T023)', () => {
         }
 
         // One planted dangling href in the mounted index still fails, naming the flag's path.
-        mountedDoc._links.rss = { href: `${new URL(mountedDoc._links.self.href).origin}/doc-kitty/no-such-page/` };
+        mountedDoc._links.rss = { href: `${new URL(mountedDoc._links.self.href).origin}/doc-kitty/example/no-such-page/` };
         writeFileSync(mounted, JSON.stringify(mountedDoc));
         const dangling = gate('--index-path', '/v2/data/index.json');
         expect(dangling.status).toBe(1);
         expect(dangling.stderr).toContain('agent _links: v2/data/index.json links to');
 
         // A path that includes the site base names no file: it fails and says the base is not part of it.
-        const withBase = gate('--index-path', 'doc-kitty/v2/data/index.json');
+        const withBase = gate('--index-path', 'doc-kitty/example/v2/data/index.json');
         expect(withBase.status).toBe(1);
-        expect(withBase.stderr).toContain('doc-kitty/v2/data/index.json');
-        expect(withBase.stderr).toContain('agent index: --index-path doc-kitty/v2/data/index.json names no file under');
+        expect(withBase.stderr).toContain('doc-kitty/example/v2/data/index.json');
+        expect(withBase.stderr).toContain('agent index: --index-path doc-kitty/example/v2/data/index.json names no file under');
         expect(withBase.stderr).toContain('does not nest the site base: drop any base prefix from it');
         expect(withBase.stderr).not.toContain('cannot derive');
 

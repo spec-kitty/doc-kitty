@@ -29,8 +29,8 @@ import { settle } from './helpers/geometry';
 const TOLERANCE = 1;
 const DELAY_MS = 2000;
 const PORT = Number(process.env.SIDEBAR_REVEAL_PORT ?? 4421);
-const DEEP = '/doc-kitty/rhetoric/book-one/chapter-15/';
-const PREVIOUS = '/doc-kitty/rhetoric/book-one/chapter-14/';
+const DEEP = '/doc-kitty/example/rhetoric/book-one/chapter-15/';
+const PREVIOUS = '/doc-kitty/example/rhetoric/book-one/chapter-14/';
 const PERSIST_CLOSE = '</sl-sidebar-state-persist>';
 /** A fragment only the reveal script contains (REVEAL_CURRENT_SCRIPT). */
 const REVEAL_SIGNATURE = "p.addEventListener('toggle'";

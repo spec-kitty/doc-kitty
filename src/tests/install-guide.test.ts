@@ -134,6 +134,6 @@ describe('repository consumer setup guide agrees with the install guide (#193)',
   });
 
   it('points to the on-site install guide', () => {
-    expect(setup).toContain('https://open-kitty.github.io/doc-kitty/guides/install/');
+    expect(setup).toContain('https://open-kitty.github.io/doc-kitty/example/guides/install/');
   });
 });

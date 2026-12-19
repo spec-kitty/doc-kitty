@@ -42,7 +42,7 @@ reuse contract (SC-005) and is machine-checked by
 ## Quick install
 
 The short version of this page is published on the docsite as
-[Install the toolkit](https://open-kitty.github.io/doc-kitty/guides/install/).
+[Install the toolkit](https://open-kitty.github.io/doc-kitty/example/guides/install/).
 
 If you just want the commands, this is the whole of
 [step 1](#1-authenticate-to-github-packages) and

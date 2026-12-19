@@ -2,9 +2,13 @@
 //
 // These are NAMED CONSTANTS, not "a representative page": adding or removing a route
 // is a visible diff in this file, so the coverage set is auditable. Routes are
-// absolute and carry the site base (`/doc-kitty`, from example/astro.config.mjs) so
+// absolute and carry the site base (`/doc-kitty/example`, from example/astro.config.mjs) so
 // they resolve exactly as GitHub Pages serves them.
-export const BASE = '/doc-kitty';
+export const BASE = '/doc-kitty/example';
+// The chrome fixture dists (src/tests/fixtures/chrome) keep the base `/doc-kitty`:
+// they are test sites, not the deployed example, and their golden captures carry
+// it. playwright.config.ts serves them there (DK_A11Y_BASE).
+export const FIXTURE_BASE = '/doc-kitty';
 
 // Draft pages (sidebar-frame-header-carrier WP05; two lanes since
 // layout-guards-decisions WP08): none of the routes below is a draft, so every
@@ -630,6 +634,12 @@ export function isPublishedProject(testInfo: ProjectInfo): boolean {
  * skip (sidebar-reveal, reading-width) are drafts-on only and are not in
  * `PUBLISHED_SPECS`.
  */
+/** The base of the dist a project serves: a chrome fixture dist, or the example. */
+export function baseFor(testInfo: ProjectInfo): string {
+  const name = testInfo.project.name;
+  return name.startsWith('unthemed-') || name.startsWith('title-as-index-') ? FIXTURE_BASE : BASE;
+}
+
 export function isLightProject(testInfo: ProjectInfo): boolean {
   return testInfo.project.name === 'light' || testInfo.project.name === 'published-light';
 }

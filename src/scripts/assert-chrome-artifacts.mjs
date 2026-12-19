@@ -254,12 +254,12 @@ const DEMO_AUDIENCE_HREF = '/context/audience/example-persona/';
 // gate surface, not WP01-owned): base-prefixed to `/doc-kitty/…` because the
 // Related card now (correctly) emits a base-prefixed href — the base-prefix
 // change legitimately changed the emitted href these exact-match checks bind to.
-const DEMO_STALE_TARGET_HREF = '/doc-kitty/architecture/superseded-note/';
+const DEMO_STALE_TARGET_HREF = '/doc-kitty/example/architecture/superseded-note/';
 const DEMO_STALE_TARGET_TITLE = 'Superseded architecture note';
 const DEMO_STALE_STATUS_WORD = 'superseded';
 // A normal (current) related target — used to prove the stale marker is bound to
 // the target's status, NOT painted on every card (non-fakeable).
-const DEMO_CURRENT_TARGET_HREF = '/doc-kitty/architecture/overview/';
+const DEMO_CURRENT_TARGET_HREF = '/doc-kitty/example/architecture/overview/';
 // The catalog citation on the demonstrator (biblio divio-2017): the resolved
 // human TITLE must LEAD the accessible name; the mono citation KEY is secondary.
 const DEMO_CITATION_TITLE = 'The documentation system';
@@ -1635,7 +1635,7 @@ export async function assertChromeArtifacts(distDir) {
 // Appended in its own region: each check names one artifact of the footer's groups,
 // so removing a group, or one of its links, fails the gate.
 
-const WP09_BASE = '/doc-kitty';
+const WP09_BASE = '/doc-kitty/example'; // the example's base (ADR-0092)
 const WP09_PAGE = 'guides/getting-started/index.html';
 const WP09_NESTED_INDEX = 'guides/index.html';
 const WP09_DRAFT = 'adr/template/index.html';

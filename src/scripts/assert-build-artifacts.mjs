@@ -267,7 +267,10 @@ const SCENARIO_KNOWN = {
   tags: ['smoke'],
   outline: false,
 };
-const SCENARIO_INDEX_LLMS_LINE = 'Scenario index: https://open-kitty.github.io/doc-kitty/api/scenarios.json';
+// The example's deployed URL: site + base from example/astro.config.mjs. The
+// example lives under /doc-kitty/example/ since ADR-0092.
+const EXAMPLE_SITE_URL = 'https://open-kitty.github.io/doc-kitty/example';
+const SCENARIO_INDEX_LLMS_LINE = `Scenario index: ${EXAMPLE_SITE_URL}/api/scenarios.json`;
 
 // README-as-index proof: a section's README.md served at its directory route.
 // The ADR section's README H1 is "Decision Records"; it must appear in the HTML
@@ -1753,7 +1756,7 @@ async function assertMarkuaArtifacts(distDir) {
     { row: 16, what: 'figure local optimised', ok: () => palmFig !== null && /src="[^"]*palm-trees[^"]*\.svg/.test(palmImg ?? '') },
     // #194: the web URL is the site's own public/macintosh.svg, so the
     // passthrough is still a real http(s) URL but loads from no other host.
-    { row: 17, what: 'figure web-URL passthrough', ok: () => /<img\b[^>]*src="https:\/\/open-kitty\.github\.io\/doc-kitty\/macintosh\.svg"/.test(showcase) },
+    { row: 17, what: 'figure web-URL passthrough', ok: () => /<img\b[^>]*src="https:\/\/open-kitty\.github\.io\/doc-kitty\/example\/macintosh\.svg"/.test(showcase) },
     { row: '18-25', what: 'figure attrs (alt/caption/title/width/height/align/class/#id)', ok: () => {
       // Local palm figure carries alt(18)/title(20)/width(21)/align→center(23)/class(24)/#id(25).
       const local = /alt="[^"]*palm-lined tropical beach/.test(palmImg ?? '') &&
@@ -1764,7 +1767,7 @@ async function assertMarkuaArtifacts(distDir) {
         (palmFig ?? '').includes('id="palm-fig"');
       // Web mac figure (anchored by its src) carries caption-override(19)/
       // height(22)/align→left, and passes the web URL through unoptimised.
-      const macFig = figureByImgSrc(showcase, 'https://open-kitty.github.io/doc-kitty/macintosh.svg');
+      const macFig = figureByImgSrc(showcase, `${EXAMPLE_SITE_URL}/macintosh.svg`);
       const macImg = macFig ? imgTagOf(macFig) : null;
       const web = macImg !== null &&
         /style="[^"]*height:\s*240/.test(macImg) &&
@@ -2719,7 +2722,7 @@ async function main() {
   }
   const knownFeature = scenarioIndex.features.find((f) => f.id === SCENARIO_KNOWN_FEATURE_ID);
   if (!knownFeature) fail(`scenario index: ${SCENARIO_KNOWN_FEATURE_ID} is missing`);
-  if (knownFeature.url !== `https://open-kitty.github.io/doc-kitty/${SCENARIO_KNOWN_FEATURE_ID}/`) {
+  if (knownFeature.url !== `${EXAMPLE_SITE_URL}/${SCENARIO_KNOWN_FEATURE_ID}/`) {
     fail(`scenario index: ${SCENARIO_KNOWN_FEATURE_ID} url ${JSON.stringify(knownFeature.url)} does not carry the site base`);
   }
   const known = knownFeature.scenarios.find((sc) => sc.name === SCENARIO_KNOWN.name);
