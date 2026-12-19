@@ -12,7 +12,7 @@ summarised in #504.
 |---|---|---|---|
 | D-1 | Keep the native skills; don't retire them when open-packs ships the pack | The pack states the convention only. The skills also carry toolkit-operation material nothing else carries. | `doctrine/README.md` ("states the convention, not the Astro toolkit"); Wayfinder `research/operation-front-door-2026-12/design.md` §11 (no toolguide for Doc Kitty's toolkit); Native Kitty D1, D4 |
 | D-2 | Don't reduce the skills to pointers into Spec Kitty or Charter | That would be unnecessary compulsory mediation for a toolkit with no Spec Kitty runtime dependency | Native Kitty D2; ADR-0042 |
-| D-3 | find and write are retained; scaffold is thin; convert is a pointer or retired | Operator, 2026-12-19, relayed by the Root Dispatcher | #504 |
+| D-3 | find and write are retained; scaffold is thin; convert is a pointer or retired (later decided: retired, plan P-2) | Operator, 2026-12-19, relayed by the Root Dispatcher | #504 |
 | D-4 | Implement after #503 | Same generator, `src/lib/doctrine/kitty-variation.mjs` | #503 |
 
 ### Evidence of the gaps
@@ -33,7 +33,7 @@ summarised in #504.
    - (c) serve them via `doc-kitty-mcp`.
 
    The standing orientation requires an adversarial squad before this design.
-2. `doc-kitty-convert`: pointer or retire.
+2. ~~`doc-kitty-convert`: pointer or retire.~~ Decided: retire (plan P-2).
 3. The `stale_after` durations' source, and whether they're normative.
 4. An Open Packs toolguide for toolkit operation (out of scope unless the Operator decides otherwise).
 

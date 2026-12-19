@@ -6,6 +6,7 @@ dependencies:
 requirement_refs:
 - FR-001
 - FR-002
+- FR-006
 - SC-001
 planning_base_branch: main
 merge_target_branch: main

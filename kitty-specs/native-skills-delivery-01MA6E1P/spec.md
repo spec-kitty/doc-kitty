@@ -114,7 +114,7 @@ A maintainer changes the vocabulary, for example adding a canonical section. The
 
 ### User Story 4 - Thin skills say what they leave out (Priority: P2)
 
-An agent uses `doc-kitty-scaffold`, or `doc-kitty-convert` if kept. The skill gives:
+An agent uses `doc-kitty-scaffold` (`doc-kitty-convert` is retired, plan P-2). The skill gives:
 - the trigger;
 - the consumer command (`dockitty-scaffold`);
 - a minimal frontmatter example;
@@ -138,7 +138,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 - the pack and the skills are complementary;
 - the skills are not retired when open-packs ships the pack.
 
-**Independent Test**: grep the three files for "retired once" / "retired in its favour". Before the change the grep matches (positive control); after it, it doesn't.
+**Independent Test**: grep the direction files for "retired once" / "retired in its favour" / "are then retired". Before the change the grep matches (positive control); after it, it doesn't.
 
 ### Edge Cases
 
@@ -170,7 +170,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 | ID | Title | Requirement | Category | Priority | Status |
 |----|-------|-------------|----------|----------|--------|
 | NFR-001 | No runtime coupling | Using a skill needs no Spec Kitty, Charter service or Mission: every source a delivered skill names resolves without either, and 0 `spec-kitty` commands appear. A pack id may appear only as provenance, beside a link that resolves. | Architecture | High | Open |
-| NFR-002 | Proportionate size | Each thin skill has at most 60 lines. Retained skills are no longer than today unless the plan justifies the addition. | Usability | Medium | Open |
+| NFR-002 | Proportionate size | Each thin skill has at most 60 lines. Retained skills are no longer than today unless the implementing WP justifies the addition in its review record. | Usability | Medium | Open |
 | NFR-003 | Gate cost | The drift gate adds at most 5 s to `pnpm test` on CI. | Performance | Low | Open |
 
 ### Constraints
@@ -196,7 +196,7 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 
 - **SC-001**: In a fixture consumer project, 100% of the commands and links in the delivered skills resolve, and 0 forbidden repo-internal patterns appear (`node src/`, `../../`, `pnpm generate:`), including in code blocks. A seeded bad link must fail the check — [build] · no-op passable: no
 - **SC-002**: 0 statements in the skills contradict the vocabulary, measured by the drift gate — [build] · no-op passable: no (the gate fails on a seeded contradiction)
-- **SC-003**: 0 occurrences of "retired once" / "retired in its favour" for the skills in the three direction files — [build] · no-op passable: no
+- **SC-003**: 0 occurrences of "retired once" / "retired in its favour" / "are then retired" for the skills in the direction files (`agents/README.md`, `AGENTS.md`, `README.md`, `doctrine/README.md`) — [build] · no-op passable: no
 - **SC-004**: Every thin skill names its authoritative source and says it is a summary — [build] · no-op passable: no
 
 ## Assumptions
@@ -208,5 +208,5 @@ A reader of `agents/README.md`, `AGENTS.md` or `doctrine/README.md` learns the c
 
 1. ~~Delivery mechanism (C-003), and which harnesses are targeted.~~ Decided in plan.md: ship in the package, `.claude/skills/` and `.agents/skills/`, with an opt-in install command (P-1).
 2. ~~`doc-kitty-convert`: thin pointer or retire.~~ Decided: retire (plan P-2).
-3. **`stale_after` durations**: where they come from (possibly the upstream Common Docs skills). Should the convention adopt them?
+3. ~~`stale_after` durations: where they come from.~~ Decided after Phase 0 (S-14): they come from Common Docs specification v1.2 (MIT). The skill states them as advisory, citing that source; Doc Kitty's convention doesn't adopt them in this Mission.
 4. **Toolguide.** Should `doc-kitty-find`'s toolkit-operation material also become an Open Packs toolguide? The Front Door research found that gap. It would be a separate contribution to open-packs and is out of scope here unless the Operator decides otherwise.

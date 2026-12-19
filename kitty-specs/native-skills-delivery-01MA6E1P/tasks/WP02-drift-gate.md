@@ -88,17 +88,31 @@ The real-file run and the seeded run use the same functions, so the positive con
 - Every `github.com/open-kitty/doc-kitty/blob/<ref>/` link must use `<ref>` `v${version}` from `src/package.json` (P-3).
 - The skills set must be exactly `doc-kitty-find`, `doc-kitty-scaffold` and `doc-kitty-write`.
 - The thin scaffold skill must be at most 60 lines.
-- The thin scaffold skill must contain a link to the convention and the word "summar" (SC-004).
+- The thin scaffold skill must contain a link to the convention and the word "summarises" (SC-004).
+- Every skill must contain a provenance block beginning `Doc Kitty skill, shipped in` (FR-010).
+- The write skill's `stale_after` passage must contain "advisory" and "Common Docs specification v1.2" (FR-008).
 
 ### T012: Positive controls
 
-For each class above, add a seeded skill text that violates exactly that rule. Assert that `checkSkill` reports it with the right class. The seeds are:
+For **each check** above (not just each class), add a seeded skill text that violates exactly that rule. Assert that `checkSkill` reports it with the right check id. The seeds are:
 - "twelve sections";
+- `index.md` without `index_basename`;
+- "edit `adr/README.md`" without `dockitty-adr-index`;
 - `dockitty-nope`;
+- `pnpm exec eslint`, a command not in `bin`;
 - `/api/nope.json`;
 - `node src/scripts/x.mjs` inside a fenced block;
+- `../../docs/x.md`;
+- `pnpm generate:doctrine`;
+- `spec-kitty next`;
 - an extra frontmatter key;
-- a link pinned to the wrong tag.
+- a `name` that doesn't match its directory;
+- a link pinned to the wrong tag;
+- a skills set with `doc-kitty-convert` added;
+- a 61-line scaffold;
+- a scaffold without "summarises";
+- a skill without the provenance prefix;
+- a write skill whose `stale_after` passage lacks "advisory".
 
 Also assert that the real skills produce zero findings.
 
@@ -114,4 +128,4 @@ Report drift (a shipped copy edited) and staleness (a source changed) as separat
 ## Risks and reviewer guidance
 
 - **Blind probes.** An absence check (no forbidden pattern) is meaningful only because the same function flags the seeded presence. The reviewer checks that pairing.
-- **Brittle heuristics on prose.** Prefer narrow, explicit token checks over natural-language parsing. If a check needs markers in the skill text, coordinate the wording with WP01 and keep the markers invisible to readers, for example in an HTML comment.
+- **Brittle heuristics on prose.** Prefer narrow, explicit token checks over natural-language parsing. Use no hidden markers: the exact phrases are fixed in WP01's prompt ("Doc Kitty skill, shipped in", "summarises", "advisory", "Common Docs specification v1.2"), so WP02 doesn't edit WP01's files.

@@ -30,7 +30,7 @@ Not in this Mission:
 **Performance Goals**: The drift gate adds at most 5 s to `pnpm test` (NFR-003)
 **Constraints**:
 - no Spec Kitty or Charter runtime (NFR-001, ADR-0042);
-- no change to `doctrine/` or `PACK_RELEASES` (C-002);
+- no change to the generated doctrine (`doctrine/kitty-variation/**`) or `PACK_RELEASES` (C-002). WP05 edits only the hand-off section of `doctrine/README.md` (C-006);
 - implementation after #503 (C-001);
 - frontmatter limited to `name` and `description` (S-12).
 
@@ -100,7 +100,7 @@ None.
   - `src/skills/**`;
   - `src/package.json` `files`;
   - `tests/consumption/scripts/assert-consumer-skills.mjs` and its call from `run-consumption-test.mjs`;
-  - `docs/guides/consumer-setup.md`: a documented copy step into `.claude/skills/` or `.agents/skills/`, plus `npx skills sync` as an option, marked unverified until checked.
+  - `docs/guides/consumer-setup.md`: a documented install step (`dockitty-skills`) or manual copy into `.claude/skills/` or `.agents/skills/`. `npx skills sync` is left out until verified (Phase 0: not re-checked first-hand); it's a follow-up.
 - **Sequencing/depends-on**: implementation after #503 (C-001). Landing order, per the Root Dispatcher: doc-kitty#505 first, then this Mission and the #501 Mission (`kitty/mission-publish-toolkit-docs-site-01MA6E4S`) rebase onto it. The `consumer-setup.md` change is written after #505 lands and coordinated with #501, which also edits it.
 - **Risks**:
   - `consumer-setup.md` is also edited by #505 and by #501 (C-004).

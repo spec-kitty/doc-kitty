@@ -32,7 +32,8 @@
 | T023 | Rewrite the hand-off section of `doctrine/README.md`, including "Retiring the skills" | WP05 | [P] |
 | T024 | Consumer guide: "Using the skills with a coding assistant" in `docs/guides/consumer-setup.md` | WP05 | |
 | T025 | Direction test: "retired once" absent from the files that state the direction (SC-003) | WP05 | |
-| T026 | Changelog fragment in `docs/changelog/unreleased/` | WP05 | |
+| T026 | Changelog fragment, and the release step for the tag-pinned links | WP05 | |
+| T027 | ADR-0092: ship native skills in the toolkit | WP05 | |
 
 ## WP01: Skills tree and content
 
@@ -121,7 +122,8 @@ T022 Replace the direction statements in `AGENTS.md` and `README.md` (WP05)
 T023 Rewrite the hand-off section of `doctrine/README.md`, including "Retiring the skills" (WP05)
 T024 Consumer guide: "Using the skills with a coding assistant" in `docs/guides/consumer-setup.md` (WP05)
 T025 Direction test: "retired once" absent from the files that state the direction (SC-003) (WP05)
-T026 Changelog fragment in `docs/changelog/unreleased/` (WP05)
+T026 Changelog fragment, and the release step for the tag-pinned links (WP05)
+T027 ADR-0092: ship native skills in the toolkit (WP05)
 
 **Dependencies**: WP01, WP03.
 **Risks**: `consumer-setup.md` is also edited by the #501 Mission. Keep the edit to one new section, and coordinate through the Root Dispatcher. Whichever Mission merges second rebases.

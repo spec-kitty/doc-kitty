@@ -5,6 +5,7 @@ dependencies:
 - WP01
 - WP03
 requirement_refs:
+- FR-001
 - FR-009
 - SC-003
 planning_base_branch: main
@@ -16,6 +17,7 @@ subtasks:
 - T024
 - T025
 - T026
+- T027
 history:
 - timestamp: '2026-12-19T10:20:00Z'
   agent: claude
@@ -25,6 +27,7 @@ authoritative_surface: doctrine/README.md
 create_intent:
 - docs/changelog/unreleased/504-native-skills.md
 - src/tests/skills-direction.test.ts
+- docs/adr/0092-ship-native-skills-in-the-toolkit.md
 execution_mode: code_change
 owned_files:
 - AGENTS.md
@@ -34,6 +37,8 @@ owned_files:
 - docs/ops/releasing.md
 - docs/changelog/unreleased/504-native-skills.md
 - src/tests/skills-direction.test.ts
+- docs/adr/0092-ship-native-skills-in-the-toolkit.md
+- docs/adr/README.md
 role: implementer
 tags: []
 tracker_refs:
@@ -74,10 +79,10 @@ Read first:
 
 ### T023: `doctrine/README.md`, "Hand-off to open-packs"
 
-Rewrite only this section. The rest of the file is #505's and is already merged.
+Rewrite only this section. The other sections are outside this Mission's scope (C-006); #505 added "Qualifying against the Charter contract", which is merged.
 - **"Retiring the skills".** Replace it with a "The native skills" bullet. The `agents/` skills became `src/skills/` in the package. They are not retired: they carry toolkit-operation material the doctrine deliberately doesn't state, and the doctrine is provenance for their convention summaries.
 - **The "Where the files go" bullet.** Check it against the current `writing`-fold reality, since it still says `packs/kitty-variation/`. If it's stale, correct it to `packs/writing/` as the table at the top of the file already says.
-- **The "four procedures recast from the `agents/` skills" line** in "What the directory holds". It is historical provenance. Keep it, and point it at `src/skills/` with the note "convert retired".
+- **The "four procedures recast from the `agents/` skills" line** in "What the directory holds" is outside this Mission's section. Leave it: it is accurate history. Note it in the review record as a candidate for the section's owner.
 
 ### T024: Consumer guide
 
@@ -92,7 +97,7 @@ Keep it to one new section; the #501 Mission also edits this file (C-004). The s
 
 ### T025: Direction test
 
-`src/tests/skills-direction.test.ts`: the phrases "retired once", "retired in its favour" and "are then retired" don't appear in `agents/README.md`, `AGENTS.md`, `README.md` or `doctrine/README.md`.
+`src/tests/skills-direction.test.ts`: the phrases "retired once", "retired in its favour" and "are then retired" (the wording `doctrine/README.md` uses today) don't appear in `agents/README.md`, `AGENTS.md`, `README.md` or `doctrine/README.md`.
 
 Positive control: the same matcher flags a seeded string containing the phrase.
 
@@ -105,12 +110,33 @@ Positive control: the same matcher flags a seeded string containing the phrase.
   - links pinned to the release tag.
 - In `docs/ops/releasing.md` step 1, add the skills' tag-pinned links (`src/skills/*/SKILL.md`, `blob/v<version>/`) to the places the version appears and CI checks (WP02's gate).
 
+### T027: ADR for the delivery decision
+
+Write `docs/adr/0092-ship-native-skills-in-the-toolkit.md`; check that 0092 is still the next free number at implementation time. Then regenerate the ADR index with `pnpm exec dockitty-adr-index`, or the repository's equivalent; don't hand-edit `docs/adr/README.md`.
+
+The ADR records:
+- **Context:** #504; Native Kitty D1 to D4; the Phase 0 squad (research.md).
+- **Decision:**
+  - ship hand-authored skills in `@open-kitty/doc-toolkit` `skills/`;
+  - a separate drift gate;
+  - an opt-in `dockitty-skills` install command, never run implicitly;
+  - links pinned to the release tag until the site publishes;
+  - convert retired.
+- **Rejected options:**
+  - generating skills from the pack generator;
+  - serving them through the MCP server;
+  - retiring the skills when open-packs ships the doctrine;
+  - pointer-only skills.
+- **Consequences:** the release step updates the links; #501 switches them to the site.
+
 ## Definition of Done
 
 - `skills-direction.test.ts` passes; its seed fails.
 - `assert-guide-no-internal-paths.mjs` passes on the guide.
 - `pnpm exec dockitty-validate-frontmatter docs` and `dockitty-check-links docs --strict` pass. Use the repository's own scripts if they differ.
-- `doctrine/README.md` changes only inside "Hand-off to open-packs", plus the one provenance line in "What the directory holds".
+- `doctrine/README.md` changes only inside "Hand-off to open-packs".
+- `docs/ops/releasing.md` step 1 lists the skills' tag-pinned links among the places the version appears.
+- ADR-0092 exists, and the generated ADR index lists it.
 
 ## Risks and reviewer guidance
 

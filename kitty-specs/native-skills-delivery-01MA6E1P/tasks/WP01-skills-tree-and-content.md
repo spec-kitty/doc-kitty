@@ -115,7 +115,7 @@ Keep the writing standards:
 
 Fix these:
 - **Step 5.** Don't hand-edit `adr/README.md` where it's generated. Run `pnpm exec dockitty-adr-index` (ADR-0032). A section index that's generated is not edited.
-- **`stale_after`.** State its standing (FR-008): "Durations as in Common Docs specification v1.2 (MIT): `security/*` and `configuration/*` `updated` + 6 months; `architecture/*`, `context/*` and `integrations/*` + 12 months. Advisory unless the project's charter requires the field." Copy no text from Common Docs v1.3 or later (CC-BY-4.0).
+- **`stale_after`.** State its standing (FR-008) with this wording, which WP02 checks: "Suggested durations, advisory: Doc Kitty's convention doesn't set them. They follow Common Docs specification v1.2 (MIT): `security/*` and `configuration/*` `updated` + 6 months; `architecture/*`, `context/*` and `integrations/*` + 12 months." Whether the field itself is required is a separate matter, set by the project's charter (`required_fields`). Copy no text from Common Docs v1.3 or later (CC-BY-4.0).
 - **Validation.** `pnpm exec dockitty-validate-frontmatter docs` and `pnpm exec dockitty-check-links docs --strict`.
 - **`when_status`.** Keep it, and `verified` never set by an agent.
 
@@ -140,7 +140,7 @@ Remove:
 
 ### T006: Provenance (FR-010)
 
-Each skill ends with a short provenance block in the body, not frontmatter, for example:
+Each skill ends with a short provenance block in the body, not frontmatter. It must begin with the exact prefix `Doc Kitty skill, shipped in` (WP02 checks it). For example:
 
 > Doc Kitty skill, shipped in `@open-kitty/doc-toolkit` v<version> (`src/skills/<name>/SKILL.md`, open-kitty/doc-kitty). Based on Common Docs v1.2 (MIT).
 
@@ -158,7 +158,8 @@ The block says where the full rules live.
 - `src/skills/` has exactly three skill directories. Each `SKILL.md` has only `name` and `description` in its frontmatter.
 - `grep -rnE 'node src/|\.\./\.\./|pnpm generate:' src/skills` prints nothing.
 - Every `dockitty-*` named is in `src/package.json` `bin`, and every `/api/*` is in `SURFACE_ROUTES`. Check this by hand; WP02 automates it.
-- Scaffold has at most 60 lines, and find and write are no longer than today unless justified in the commit message.
+- Scaffold has at most 60 lines, and find and write are no longer than today unless justified in this WP's review record (NFR-002).
+- Each skill has the provenance block (prefix `Doc Kitty skill, shipped in`). The write skill's `stale_after` text contains "advisory" and "Common Docs specification v1.2". The scaffold skill contains "summarises". The gate (WP02) checks these exact phrases; no hidden markers are used.
 - `agents/` holds only `README.md`.
 - No `spec-kitty` command appears in any skill.
 
@@ -166,4 +167,4 @@ The block says where the full rules live.
 
 - **Reviewers:** read each skill as a consumer would. Is every instruction executable in a project that installed only the package?
 - **Link pinning.** Tag links name a tag that doesn't exist until release. That is accepted (P-3), and WP05 documents it in the release steps.
-- **Scope.** Don't edit `doctrine/` (C-002).
+- **Scope.** Don't edit the generated doctrine, `doctrine/kitty-variation/**` (C-002). `doctrine/README.md` belongs to WP05.
