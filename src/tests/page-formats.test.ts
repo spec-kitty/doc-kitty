@@ -21,6 +21,8 @@ const ALL: ServedSurfaces = {
   okf: true,
   openapi: false,
   pdf: [],
+  subprocessors: true,
+  subprocessorFeed: true,
 };
 const ATOM_ON = { pageFormats: { atom: true } };
 const STAMP = 'doc-kitty-glossary/0.4.0';

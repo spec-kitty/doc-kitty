@@ -17,6 +17,9 @@ const SURFACE_ROUTES = {
   pageAtom: '/api/pages/[...slug].atom.xml',
   // The evidence index (#401): injected only with `tomAnnex: true`, and built only on a site with a published classified page.
   tomAnnex: '/api/tom-annex.json',
+  // Injected only when the site has a sub-processor catalog (ADR-0086).
+  subprocessors: '/api/subprocessors.json',
+  subprocessorFeed: '/subprocessors.xml',
 } as const;
 
 export type ServedSurfaces = Record<keyof typeof SURFACE_ROUTES, boolean> & {

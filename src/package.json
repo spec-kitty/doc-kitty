@@ -37,6 +37,8 @@
     "./routes/scenario-index-injected": "./lib/routes/scenario-index-injected.ts",
     "./routes/content-graph-injected": "./lib/routes/content-graph-injected.ts",
     "./routes/tom-annex-injected": "./lib/routes/tom-annex-injected.ts",
+    "./routes/subprocessors-api-injected": "./lib/routes/subprocessors-api-injected.ts",
+    "./routes/subprocessors-feed-injected": "./lib/routes/subprocessors-feed-injected.ts",
     "./routes/page-atom-injected": "./lib/routes/page-atom-injected.ts",
     "./routes/print-injected": "./lib/routes/print-injected.astro",
     "./route-middleware": "./lib/route-middleware.ts",

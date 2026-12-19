@@ -28,6 +28,12 @@
     "tomAnnex": {
       "href": "https://spec-kitty.github.io/doc-kitty/api/tom-annex.json",
       "title": "Evidence index, not the contractual annex."
+    },
+    "subprocessors": {
+      "href": "https://spec-kitty.github.io/doc-kitty/api/subprocessors.json"
+    },
+    "subprocessorFeed": {
+      "href": "https://spec-kitty.github.io/doc-kitty/subprocessors.xml"
     }
   },
   "pages": [

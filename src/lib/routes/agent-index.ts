@@ -240,6 +240,8 @@ interface DeclaredSurfaces {
   bibliography: boolean;
   scenarios: boolean;
   tomAnnex: boolean;
+  subprocessors: boolean;
+  subprocessorFeed: boolean;
   mcp: boolean;
 }
 
@@ -281,6 +283,9 @@ function indexLinks(site: URL | undefined, indexPath: string, declared: Declared
     ...(declared.tomAnnex
       ? { tomAnnex: { href: absolute(site, '/api/tom-annex.json'), title: TOM_ANNEX_LABEL } }
       : {}),
+    // ADR-0086: served only when the site has a sub-processor catalog.
+    ...(declared.subprocessors ? { subprocessors: { href: absolute(site, '/api/subprocessors.json') } } : {}),
+    ...(declared.subprocessorFeed ? { subprocessorFeed: { href: absolute(site, '/subprocessors.xml') } } : {}),
     // FR-009: the opt-in MCP wiring pointer. #307: the package is not
     // published (#408), so `href` points at the build-from-source steps
     // rather than an `npm:` name nothing can install, and `title` says so.
@@ -312,6 +317,10 @@ export function agentIndexRoute(options: AgentIndexRouteOptions): APIRoute {
       bibliography: surfaces?.bibliography ?? true,
       scenarios: surfaces?.scenarios ?? true,
       tomAnnex: surfaces?.tomAnnex ?? false,
+      // Unlike the surfaces above, no catalog means no route, so an index built
+      // without detection does not link them.
+      subprocessors: surfaces?.subprocessors ?? false,
+      subprocessorFeed: surfaces?.subprocessorFeed ?? false,
       mcp: false,
       ...options.links,
     };

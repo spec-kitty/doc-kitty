@@ -162,6 +162,10 @@ export interface IndexLinks {
    * evidence index. Its title is "Evidence index, not the contractual annex."
    */
   tomAnnex?: AgentTitledLink;
+  /** Present only when the site has a sub-processor catalog (ADR-0086): `api/subprocessors.json`. */
+  subprocessors?: AgentLink;
+  /** Present only when the site has a sub-processor catalog (ADR-0086): the `subprocessors.xml` change feed. */
+  subprocessorFeed?: AgentLink;
   /** Present only when the site opts in with `links.mcp` (FR-009). */
   mcp?: McpWiringPointer;
 }
