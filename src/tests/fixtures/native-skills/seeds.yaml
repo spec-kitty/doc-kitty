@@ -32,6 +32,10 @@
 - check: vocab-value
   skill: doc-kitty-write
   append: 'Required fields are `title`, `summary` and `updated`.'
+# A field name that isn't canonical, listed as required: `tags` is a field, not a required one.
+- check: vocab-value
+  skill: doc-kitty-write
+  append: 'Required fields are `title`, `tags` and `updated`.'
 - check: vocab-value
   skill: doc-kitty-scaffold
   append: 'Sections: `context`, `howtos` and `guides`.'
