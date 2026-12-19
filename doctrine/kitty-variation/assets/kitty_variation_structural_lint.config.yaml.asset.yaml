@@ -2,5 +2,5 @@
 # Do not edit: change the source and run `pnpm generate:doctrine`. `pnpm validate:doctrine` checks it.
 id: kitty-variation-structural-lint-config
 mime: application/yaml
-path: kitty-variation-structural-lint.config.yaml
+path: kitty_variation_structural_lint.config.yaml
 title: Kitty Variation structural lint policy (the structural_lint_config block docs_structural_lint.py loads with --styleguide)

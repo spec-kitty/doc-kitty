@@ -183,7 +183,8 @@ const ANTI_PATTERNS = [
   {
     id: 'editing-generated-output',
     title: 'Editing generated output',
-    description: 'A fix made in a generated page is lost at the next regeneration and is reported as drift. Fix the source.',
+    description:
+      "A fix made in a generated page is lost at the next regeneration and is reported as drift. Fix the source. It is `writing`'s `hand-patching-a-generated-page-to-look-current`, narrowed to a Kitty page, which a `generated` stamp marks as generated.",
     severity: 'severe',
     bad_example: 'Correcting a typo in a page whose frontmatter carries a `generated` stamp.',
     good_example: 'Correcting the typo in the source the `generated` stamp names, then regenerating the page.',
@@ -411,7 +412,8 @@ function lintPolicy() {
 }
 
 const LINT_POLICY_ID = 'kitty-variation-structural-lint-config';
-const LINT_POLICY_FILE = 'kitty-variation-structural-lint.config.yaml';
+/** Named as `writing` names its default policy (`docs_structural_lint.config.yaml`), so open-packs copies it unchanged. */
+const LINT_POLICY_FILE = 'kitty_variation_structural_lint.config.yaml';
 
 /** The asset descriptor of {@link lintPolicy}. */
 const lintPolicyAsset = () =>
