@@ -30,7 +30,7 @@ This repository is both the **toolkit** and its own **worked example**.
 | [`src/`](./src)         | The **toolkit** (`@open-kitty/doc-toolkit`) — a library you install or copy into a docs repo. Exports the Starlight config preset, the metadata schema + README-as-index loader, the `rss` / `llms.txt` / agent-index route handlers, and builder scripts + tests. |
 | [`example/`](./example) | A **minimal docsite** that consumes the toolkit and deploys to GitHub Pages. Start here to see the convention in practice; its README has installation instructions. |
 | [`docs/`](./docs)       | Documentation **about the toolkit itself**, written in the convention it describes — see [the spec](./docs/context/convention.md). (Not the deliverable docsite.) |
-| [`agents/`](./agents)   | Minimal **agent skills** (scaffold / write / find / convert), mirroring and extending the Common Docs skills. To be recast as Spec Kitty charter/doctrine later. |
+| [`src/skills/`](./src/skills) | Native **agent skills** (find / write / scaffold), based on Common Docs, shipped in the toolkit package and installed with `dockitty-skills`. They complement the convention doctrine in `doctrine/`. |
 | [`.github/`](./.github) | CI: build + test + frontmatter validation + accessibility checks, and a Pages deploy for the example. |
 
 ## The convention, in one breath

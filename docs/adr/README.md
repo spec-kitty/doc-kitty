@@ -51,7 +51,7 @@ kind: Hub
 | [0037](./0037-base-aware-link-fail-closed-gate.md) | ADR-0037: Base-aware internal links and a fail-closed, built-output link gate | Accepted | 2026-09-04 |
 | [0038](./0038-decks-markua-capable.md) | ADR-0038: Decks are Markua-capable | Accepted | 2026-09-06 |
 | [0039](./0039-glossary-link-node-aria-label.md) | ADR-0039: One shared glossary link-node builder + aria-label term affordance | Accepted | 2026-09-06 |
-| [0040](./0040-build-time-diagram-render-dual-mode.md) | ADR-0040: Build-time diagram render (Mermaid + PlantUML), dual-mode | Accepted | 2026-10-30 |
+| [0040](./0040-build-time-diagram-render-dual-mode.md) | ADR-0040: Build-time diagram render (Mermaid + PlantUML), dual-mode | Accepted | 2026-12-13 |
 | [0041](./0041-markua-footnotes.md) | ADR-0041: Markua footnotes via remark-gfm identifier normalisation | Accepted | 2026-09-08 |
 | [0042](./0042-native-documentation-charter.md) | ADR-0042: A native documentation charter — borrow the shape, not the engine | Accepted | 2026-09-14 |
 | [0043](./0043-toolkit-package-scope-and-self-reference.md) | ADR-0043: DocKitty ships under the @spec-kitty scope; NFR-001 forbids runtime coupling, not self-reference | Accepted | 2026-09-28 |
@@ -99,6 +99,10 @@ kind: Hub
 | [0085](./0085-role-kind.md) | ADR-0085: A Role kind for accountable functions | Accepted | 2026-11-24 |
 | [0087](./0087-generated-section-contract.md) | ADR-0087: A generated-section contract: one stamp, one drift gate, registry ownership | Accepted | 2026-11-24 |
 | [0088](./0088-required-fields-when-status.md) | ADR-0088: Require a field when a page has a given status | Accepted | 2026-12-12 |
+| [0089](./0089-paged-hub-listing.md) | ADR-0089: Paged hub listings, included in every surface but the feeds | Proposed | 2026-11-25 |
+| [0090](./0090-plantuml-render-in-the-toolkit.md) | ADR-0090: The toolkit renders PlantUML itself, without astro-plantuml | Proposed | 2026-12-13 |
+| [0091](./0091-group-index-in-a-consumer-written-sidebar.md) | ADR-0091: A consumer-written sidebar can mark a group's index | Proposed | 2026-12-16 |
+| [0092](./0092-ship-native-skills-in-the-toolkit.md) | ADR-0092: Ship the native skills in the toolkit package | Proposed | 2026-12-19 |
 
 New ADRs copy [`template.md`](./template.md) and take the next free number. Do
 not edit the table above: after a merge, the ADR index workflow regenerates it
