@@ -37,15 +37,15 @@
       "wp": null
     },
     "#505": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "PR reference; merged 2026-12-19 (main 4381720)",
       "fr": null,
       "nfr": null,
       "repo": null,
       "sc": null,
       "scope": null,
       "source_file": "spec.md",
-      "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "title": "PR: kitty-variation 1.0.1 validates against Charter's packs contract",
+      "verdict": "not-applicable",
       "wp": null
     },
     "#88": {
