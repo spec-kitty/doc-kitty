@@ -13,7 +13,7 @@ related:
 
 # 2026-08-22 — Markdown extensions research
 
-Added a research track under [`architecture/research/`](../architecture/research/):
+Added a research track under [`architecture/research/`](../architecture/research/README.md):
 
 - **Astro Markdown extensions** — how Astro and Starlight support custom Markdown
   syntax: MDX components, the remark/rehype pipeline, `remark-directive`, Starlight

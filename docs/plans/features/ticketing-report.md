@@ -1,8 +1,8 @@
 ---
 title: Ticketing report
 description: "A repository portal report over issue trackers, built on an adaptor layer with GitHub supported first."
-doc_status: draft
-updated: 2026-08-22T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:

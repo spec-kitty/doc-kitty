@@ -55,7 +55,7 @@ Support the subset by **preprocessing Markua into `remark-directive` syntax**
    `{aside}…{/aside}` / `{blurb, class: …}…{/blurb}` wrappers into `remark-directive`
    container directives (`:::aside`, `:::tip`, `:::caution`, …). Its **block-detection
    rules are pinned** in
-   [`normaliser-block-detection.md`](../../kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md)
+   [`normaliser-block-detection.md`](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/markua-syntax-support-01M167JG/contracts/normaliser-block-detection.md)
    — how a run is recognised and where it ends, how `{aside}`/`{blurb}` open/close is
    matched (balanced, nestable), how detection avoids consuming an adjacent
    CommonMark blockquote or a fenced code block containing `>`, how the three

@@ -1,8 +1,8 @@
 ---
 title: Loader and schema
 description: How the toolkit reads repo-root docs/, rewrites README-as-index to a section slug, and validates frontmatter.
-doc_status: draft
-updated: 2026-08-21T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
 tags: [loader, schema, astro]
@@ -20,8 +20,6 @@ that `README.md` is the section index, and validates every page against the
 frontmatter schema. This page expands the loader and schema the
 [overview](./overview.md) only names.
 
-<!-- Outline — to be fleshed out. -->
-
 - **`docKittyDocsLoader` — what it does**
   - Points the `docs` content collection at repo-root `docs/` (not `src/`).
   - Excludes reserved, frontmatter-free files (`log.md`) and the non-content
@@ -38,13 +36,19 @@ frontmatter schema. This page expands the loader and schema the
     arguments. A missing registry returns `null` and the callers fall back to the
     frozen `SECTION_ORDER` / `SECTION_LABEL` constants.
 - **`docKittyDocsSchema` — the frontmatter contract**
-  - This outline tracks the current frontmatter (`status`, `type`). The evolved
-    contract (`doc_status`, `kind`, and the rest) lands in M1; see the
-    [metadata model](./metadata-model.md).
-  - Required fields: `title`, `description`, `status`, `updated`, `type`.
-  - Enum validation for `status`. `type` is an open vocabulary: a value is checked
-    against the canonical set (`DOC_TYPES`) and against the **section-default `type`
-    derived from the `sections.yaml` registry**. The derivation is shared and pure
+  - The schema carries the lifecycle field `doc_status` and the Diátaxis `kind`
+    axis. The full field set is in the [metadata model](./metadata-model.md).
+  - Required fields: `title`, `description`, `doc_status`, `updated`, `kind`
+    (`CANONICAL_REQUIRED`). The build schema is lenient so stubs still build:
+    `doc_status` defaults to `draft`, and `updated`, `type` and `kind` are
+    optional there. The `validate-frontmatter.mjs` gate enforces presence.
+  - `doc_status` is an open string in the build schema. A charter may add
+    statuses, so the gate warns, never fails, on a value outside the legal set
+    (the canonical `STATUSES` plus charter additions).
+  - `type` is optional and derived from the section when absent. It is an open
+    vocabulary: a value is checked against the canonical set (`DOC_TYPES`) and
+    against the **section-default `type` derived from the `sections.yaml`
+    registry**. The derivation is shared and pure
     (`expectedDocType` in `metadata.ts`, re-exported as `expectedTypeForPath` from
     `schema.ts` for build-side consumers); the check that actually **runs and warns**
     today is the standalone `validate-frontmatter.mjs` gate (`pnpm validate:docs` /

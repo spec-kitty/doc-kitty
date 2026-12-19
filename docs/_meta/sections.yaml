@@ -31,54 +31,23 @@ sections:
     purpose: Roadmap, feature designs, and user journeys.
     feeds: [sitemap, llms, agent]   # planning churn stays out of the public RSS feed
 
-  - id: api
-    label: API
-    order: 50
-    type: API
-    purpose: The generated discovery surfaces and their contracts.
-
-  - id: configuration
-    label: Configuration
-    order: 60
-    type: Configuration
-    purpose: How a consuming site configures the toolkit.
-
-  - id: integrations
-    label: Integrations
-    order: 70
-    type: Integration
-    purpose: How the toolkit connects to external systems and tools.
-
-  - id: security
-    label: Security
-    order: 80
-    type: Security
-    purpose: Security posture, boundaries, and handling rules.
-
   - id: guides
     label: Guides
     order: 90
     type: Guide
     purpose: Task-oriented how-tos and tutorials for authors and consumers.
 
-  - id: operations
+  - id: ops
     label: Operations
     order: 100
     type: Operations
-    purpose: Running, deploying, and maintaining a docsite, with runbooks.
+    purpose: Releasing the toolkit and operating its CI/CD, with runbooks.
 
   - id: migrations
     label: Migrations
     order: 110
     type: Migration
     purpose: Version-to-version migration guides for the contract and toolkit.
-
-  - id: presentations
-    label: Presentations
-    order: 115
-    type: Presentation
-    purpose: Markdown-authored reveal.js slide decks.
-    feeds: [sitemap, llms, agent]   # decks are discoverable but not RSS items
 
   - id: changelog
     label: Changelog

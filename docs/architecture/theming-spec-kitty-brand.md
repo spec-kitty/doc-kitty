@@ -1,8 +1,8 @@
 ---
 title: Spec Kitty brand theme
 description: "The derived --dk-* values and atomic-design chrome for the Spec Kitty brand theme, transcribed from the brand guide and self-contained."
-doc_status: draft
-updated: 2026-08-22T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
 authors:

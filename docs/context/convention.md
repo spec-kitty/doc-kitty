@@ -26,7 +26,7 @@ bundle) with a small set of deliberate twists and enhancements.
 > **Accreditation.** The base convention is the original work of **Christopher
 > Skene**, open-sourced as [Common Docs](https://github.com/velvet-tiger/common-docs)
 > (specification v1.2, MIT). DocKitty adapts and extends it; the upstream MIT
-> notice is retained in the repository's [`NOTICE`](../../NOTICE) file. DocKitty
+> notice is retained in the repository's [`NOTICE`](https://github.com/open-kitty/doc-kitty/blob/main/NOTICE) file. DocKitty
 > is not affiliated with or endorsed by the Common Docs project.
 >
 > This document is the narrative companion to the toolkit's **documentation
@@ -318,4 +318,4 @@ entries.
 
 Per Common Docs, the repo-root `AGENTS.md` / `CLAUDE.md` must point at
 `docs/README.md` (the Kitty root index) as the starting point. See
-[`../../AGENTS.md`](../../AGENTS.md).
+[`AGENTS.md`](https://github.com/open-kitty/doc-kitty/blob/main/AGENTS.md).

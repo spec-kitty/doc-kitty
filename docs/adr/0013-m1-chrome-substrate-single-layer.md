@@ -35,7 +35,7 @@ ships the neutral Default `--dk-*` token catalog. It does this **before** M2
 exists. So M1 must implement a deliberately degenerate version of the theming
 mechanism: one layer, no theme parameter, no merge. The charter requires any
 deviation from the settled design to be recorded as a new ADR rather than made
-silently ([charter](../../.kittify/charter/charter.md), amendment policy). This
+silently ([charter](https://github.com/open-kitty/doc-kitty/blob/main/.kittify/charter/charter.md), amendment policy). This
 ADR records the degenerate M1 shape and, more importantly, the contract M2 must
 preserve when it grows the mechanism to its ADR-0011 form.
 

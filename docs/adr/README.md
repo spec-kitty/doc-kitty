@@ -3,7 +3,7 @@ okf_version: "0.2"
 title: Decision Records
 description: The immutable log of architectural decisions for the toolkit.
 doc_status: active
-updated: 2026-11-01T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: ADR
 kind: Hub
 ---
@@ -100,7 +100,9 @@ kind: Hub
 | [0087](./0087-generated-section-contract.md) | ADR-0087: A generated-section contract: one stamp, one drift gate, registry ownership | Accepted | 2026-11-24 |
 | [0088](./0088-required-fields-when-status.md) | ADR-0088: Require a field when a page has a given status | Accepted | 2026-12-12 |
 
-New ADRs copy [`template.md`](./template.md) and take the next free number. Do
-not edit the table above: after a merge, the ADR index workflow regenerates it
-and proposes it as one bot PR, and CI fails two ADRs that share a number
+New ADRs copy
+[`template.md`](https://github.com/open-kitty/doc-kitty/blob/main/docs/adr/template.md)
+and take the next free number. Do not edit the table above: after a merge, the
+ADR index workflow regenerates it and proposes it as one bot PR, and CI fails two
+ADRs that share a number
 ([ADR-0072](./0072-parallel-landing-without-shared-files.md)).

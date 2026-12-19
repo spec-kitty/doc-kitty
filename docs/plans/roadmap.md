@@ -15,8 +15,8 @@ related:
 # Roadmap
 
 This plan splits the work into an MVP and an extended scope, and prioritizes each
-feature with MoSCoW. The per-feature detail lives in [features](./features/); the
-reasoning behind the shape lives in the [decision records](../adr/).
+feature with MoSCoW. The per-feature detail lives in [features](./features/README.md); the
+reasoning behind the shape lives in the [decision records](../adr/README.md).
 
 **Status (2026-09-19): the MVP is delivered and productized, and the last
 Should-tier feature has landed.** Every Must/MVP feature has shipped, and the
@@ -124,7 +124,7 @@ tree; the second competes with Leanpub, which we are not doing.
 
 Status legend: ✅ Done · ⛔ Not started · 📐 Design-only (spec'd, no delivered
 code) · ⏸ Deferred (Won't, this cycle). Each row has (or will have) a
-[feature page](./features/) carrying its `moscow` label and rationale in
+[feature page](./features/README.md) carrying its `moscow` label and rationale in
 frontmatter.
 
 ## Adoption enablers (from the spec-kitty proving ground)
@@ -161,7 +161,7 @@ has landed. Both productization steps that were the frontier on 2026-09-09 have
 since landed:
 
 1. **A shippable release.** The toolkit is cut at **`0.1.0`** (was `0.0.0`), with a
-   [CHANGELOG](../../CHANGELOG.md) and a clean-checkout build proof. A consumer can
+   [CHANGELOG](../changelog/releases.md) and a clean-checkout build proof. A consumer can
    pin a real version instead of vendoring `0.0.0`.
 2. **A proven consumer path (N=1 → N=2) — landed.** The **consumption test**
    mission shipped: a dedicated CI workflow packs the toolkit to a tarball and

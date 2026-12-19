@@ -2,8 +2,8 @@
 okf_version: "0.2"
 title: Features
 description: "The doc-kitty feature pages, grouped by MoSCoW priority as set in the roadmap."
-doc_status: draft
-updated: 2026-10-14T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Hub
 agent:
@@ -76,10 +76,11 @@ split and the MoSCoW levels are set in the roadmap; this index reflects them.
 ## Corpus classification (dogfood, #40)
 
 This section is the reviewable outcome of the [own-corpus correction work
-package](../../../kitty-specs/qol-adoption-enablers-01M1BTPE/tasks/WP02-own-corpus-correction.md)
+package](https://github.com/open-kitty/doc-kitty/blob/main/kitty-specs/qol-adoption-enablers-01M1BTPE/tasks/WP02-own-corpus-correction.md)
 (mission `qol-adoption-enablers`, FR-006). It classifies every page in this
 folder so a reviewer signs off on the *verdicts*, not on a validator warning
-count.
+count. The classification table and tally are a dated snapshot from 2026-08-31,
+and pages added since are not in them.
 
 Why the count alone proves nothing: `docs/plans/features/*` derives `type:
 Feature` from the folder path, and all pages already carry `type: Feature`, so

@@ -1,8 +1,8 @@
 ---
 title: Metadata model + chrome
 description: "The frontmatter contract every page carries, plus the metadata-driven page chrome the toolkit renders from it."
-doc_status: draft
-updated: 2026-08-22T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:

@@ -1,8 +1,8 @@
 ---
 title: Page feedback (edit this page and comments)
 description: "Research on letting readers edit a page through its git host and leave comments, page-wide or section by section, without a database."
-doc_status: draft
-updated: 2026-11-11T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Explanation
 tags: [feedback, comments, giscus, edit-link, portal]

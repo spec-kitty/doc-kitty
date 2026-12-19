@@ -10,7 +10,7 @@ Always start at [`docs/README.md`](./docs/README.md).
 The canonical section set is declared as data in
 [`docs/_meta/sections.yaml`](./docs/_meta/sections.yaml) (the authored section
 registry — see [ADR-0004](./docs/adr/0004-amend-common-docs-as-extensible-variation.md)).
-It currently holds thirteen sections:
+It currently holds eight sections:
 
 | Section | Path | Contains |
 |---------|------|----------|
@@ -18,14 +18,9 @@ It currently holds thirteen sections:
 | Architecture | `docs/architecture/` | How the toolkit is built and the reasoning behind it |
 | Decision Records | `docs/adr/` | The immutable log of architectural decisions |
 | Plans | `docs/plans/` | Roadmap, feature designs, and user journeys |
-| API | `docs/api/` | The generated discovery surfaces and their contracts |
-| Configuration | `docs/configuration/` | How a consuming site configures the toolkit |
-| Integrations | `docs/integrations/` | How the toolkit connects to external systems and tools |
-| Security | `docs/security/` | Security posture, boundaries, and handling rules |
 | Guides | `docs/guides/` | Task-oriented how-tos and tutorials for authors and consumers |
-| Operations | `docs/operations/` | Running, deploying, and maintaining a docsite, with runbooks |
+| Operations | `docs/ops/` | Releasing the toolkit and operating its CI/CD, with runbooks |
 | Migrations | `docs/migrations/` | Version-to-version migration guides for the contract and toolkit |
-| Presentations | `docs/presentations/` | Markdown-authored reveal.js slide decks |
 | Changelog | `docs/changelog/` | What changed and when, newest first |
 
 `sections.yaml` is the source of truth for section identity, labels, ordering,
