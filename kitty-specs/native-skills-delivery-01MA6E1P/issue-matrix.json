@@ -49,15 +49,15 @@
       "wp": null
     },
     "#88": {
-      "evidence_ref": "<link or commit>",
+      "evidence_ref": "Context: open-kitty/wayfinder#88, senses of skill",
       "fr": null,
       "nfr": null,
       "repo": null,
       "sc": null,
       "scope": null,
       "source_file": "spec.md",
-      "title": "<fill at WP-implementation time>",
-      "verdict": "unknown",
+      "title": "Wayfinder PR 88: the senses of skill",
+      "verdict": "not-applicable",
       "wp": null
     }
   },
