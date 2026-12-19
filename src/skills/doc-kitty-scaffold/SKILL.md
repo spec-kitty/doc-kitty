@@ -23,19 +23,22 @@ Scaffold the repo-root `docs/` structure defined by DocKitty.
    `docs/README.md` as the starting point.
 4. **Validate:** `pnpm exec dockitty-validate-frontmatter docs`.
 
-## Frontmatter for stubs
+## Frontmatter for a hand-written stub
+
+The command writes its own stubs. For one written by hand, here a section index:
 
 ```yaml
 ---
 title: Short descriptive title
 description: One sentence describing what this document contains.
 doc_status: draft
+okf_version: "0.2"   # every index page; the bundle-root docs/README.md omits `type`
 updated: <today, YYYY-MM-DD>
 type: <the section's type from the section registry>
 kind: Hub            # a section index; other stubs take their page kind
 generated:
   by: agent/doc-kitty-scaffold
-  at: "<ISO 8601 timestamp>"   # keep the quotes: unquoted, YAML reads a date and validation fails
+  at: "<UTC instant, YYYY-MM-DDTHH:MM:SSZ>"
 ---
 ```
 

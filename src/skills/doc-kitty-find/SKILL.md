@@ -16,10 +16,11 @@ exist yet and say where it should live.
    [convention](https://github.com/open-kitty/doc-kitty/blob/v0.8.3/docs/context/convention.md).
 2. **Prefer metadata over scanning:**
    - Read the section's index page for its link list. It is `README.md` unless
-     the site sets another index basename (`indexBasename`).
+     the site sets another index basename: `indexBasename` (the Astro option) or
+     `sections.index_basename` in `docs/_meta/charter.yaml`.
    - If the site is built, use the agent index: `GET /api/index.json` for the
-     whole map, or `GET /api/pages/<id>.json` for one page's metadata and raw
-     Markdown. Filter by `type`, `kind`, `tags`, `doc_status` and `agent.keywords`.
+     map (filter by `type`, `kind`, `tags`, `doc_status`), then
+     `GET /api/pages/<id>.json` for one page's metadata, `keywords` and Markdown.
    - Otherwise grep frontmatter `title`/`description`/`tags` across `docs/**`.
 3. **Report** the best-matching file path and route, or, if none fits, the
    section and filename where it *should* be created, and hand off to

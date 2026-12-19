@@ -43,7 +43,7 @@ from the section registry when omitted). Always stamp:
 ```yaml
 generated:
   by: agent/doc-kitty-write
-  at: "2026-10-14T08:00:00Z"   # quoted: an unquoted timestamp parses as a date and fails validation
+  at: "2026-10-14T08:00:00Z"   # a UTC instant
 ```
 
 Add optional fields **only when genuinely inferable, never fabricated**:
