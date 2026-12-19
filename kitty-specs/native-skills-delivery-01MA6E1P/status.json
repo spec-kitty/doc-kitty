@@ -1,7 +1,7 @@
 {
-  "event_count": 43,
-  "last_event_id": "01MA6Y1W5B8FZ0C1X5E14SHRRA",
-  "materialized_at": "2026-12-19T10:37:38.859956+00:00",
+  "event_count": 44,
+  "last_event_id": "01MA6Y3P3E2GJNATS49TFPY6XQ",
+  "materialized_at": "2026-12-19T10:38:38.190097+00:00",
   "mission_number": "",
   "mission_slug": "native-skills-delivery-01MA6E1P",
   "mission_type": "software-dev",
@@ -10,12 +10,12 @@
     "approved": 3,
     "blocked": 0,
     "canceled": 0,
-    "claimed": 0,
+    "claimed": 1,
     "done": 0,
     "for_review": 0,
     "in_progress": 0,
     "in_review": 1,
-    "planned": 1
+    "planned": 0
   },
   "work_packages": {
     "WP01": {
@@ -150,15 +150,15 @@
       }
     },
     "WP05": {
-      "actor": "reviewer-renata",
+      "actor": "user",
       "agent": null,
       "agent_profile": "__resolved_profile_absent__",
       "agent_profile_version": "__resolved_profile_version_absent__",
       "force_count": 1,
       "implementer_of_record": "claude",
-      "lane": "planned",
-      "last_event_id": "01MA6Y1W5B8FZ0C1X5E14SHRRA",
-      "last_transition_at": "2026-12-19T10:37:38.859956+00:00",
+      "lane": "claimed",
+      "last_event_id": "01MA6Y3P3E2GJNATS49TFPY6XQ",
+      "last_transition_at": "2026-12-19T10:38:38.190097+00:00",
       "model": "__resolved_model_absent__",
       "notes": [
         "Ready for review: direction statements, consumer guide section, release step, changelog fragment, ADR-0092. Review note: doctrine/README.md 'What the directory holds' still says 'four procedures recast from the agents/ skills' (accurate history; candidate for that section's owner). ADR index regeneration also added the missing 0089-0091 rows and a 0040 date the base index lacked."
@@ -171,7 +171,7 @@
         "reviewer": "reviewer-renata",
         "verdict": "changes_requested"
       },
-      "role": "reviewer",
+      "role": "implementer",
       "shell_pid": null,
       "shell_pid_created_at": null,
       "subtasks": {
