@@ -1,7 +1,7 @@
 ---
 title: CI/CD Pipeline
 description: "Efficient, path-scoped CI/CD for doc-kitty: tests, doc sanity checks, and deployment of the toolkit docs site and the example."
-doc_status: draft
+doc_status: active
 updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
@@ -55,8 +55,8 @@ exactly one group (first match wins, top to bottom):
 | Group | Paths | Meaning |
 |---|---|---|
 | `workflows` | `.github/workflows/**` | CI logic itself changed → run **everything** (can't trust selective skips). |
-| `code` | `src/**`, `example/src/**`, `example/*.{ts,mjs,js,json}` (astro/config), root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig*.json`, `vitest.config.*` | Toolkit or site code / build config. |
-| `example_content` | `example/docs/**`, `example/public/**` | The **deployed** site's content/assets. |
+| `code` | `src/**`, `example/src/**`, `example/*.{ts,mjs,js,json}` (astro/config), `site/src/**`, `site/*.{ts,mjs,js,json}` (the toolkit docs site's config), root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig*.json`, `vitest.config.*` | Toolkit or site code / build config. |
+| `example_content` | `example/docs/**`, `example/public/**` | The **deployed** example site's content/assets. |
 | `repo_docs` | `docs/**`, root `CHANGELOG.md` | The **deployed** toolkit docs site's content ([ADR-0092](../adr/0092-publish-the-toolkit-docs-site.md)). |
 | `repo_meta` | `agents/**`, other root `*.md` (README, AGENTS) | Repository documentation that is **not** deployed. |
 | `ignored` | `research/**`, `**/*.excalidraw`, editor cruft | No CI. |
@@ -104,8 +104,8 @@ This satisfies the requirement directly:
 - **Repository-docs PR** (only `repo_meta`): `doc-sanity` only. No build.
 - **Deployed-content PR** (`example_content`): `doc-sanity` + `build-example`, but
   **no** `code-quality`.
-- **Code-only PR** (`code`): `code-quality` + `build-example` + `doc-sanity` (the
-  last as a cheap safety net), but nothing doc-authoring-specific.
+- **Code-only PR** (`code`): `code-quality` + `build-example` + `build-site` +
+  `doc-sanity` (the last as a cheap safety net), but nothing doc-authoring-specific.
 
 ## Job DAG
 
@@ -278,8 +278,8 @@ and console-error/failed-request rendering checks, all without Playwright.
 - A PR touching only `docs/**` runs `doc-sanity` and `build-site`; `code-quality`
   and `build-example` show as skipped, and `ci-ok` passes.
 - A PR touching only `agents/**` or `README.md` runs **only** `doc-sanity`.
-- A PR touching only `src/**` runs `code-quality` + `build-example` (+ cheap
-  `doc-sanity`), not doc-authoring-specific work.
+- A PR touching only `src/**` runs `code-quality` + `build-example` +
+  `build-site` (+ cheap `doc-sanity`), not doc-authoring-specific work.
 - A PR touching only `example/docs/**` runs `doc-sanity` + `build-example`, not
   `code-quality`.
 - `ci-ok` is the sole required check and is green when the applicable lanes pass.
