@@ -86,8 +86,8 @@ describe('doc-kitty:subprocessors', () => {
       { pattern: '/api/subprocessors.json', entrypoint: SUBPROCESSORS_API_ENTRYPOINT, prerender: true },
       { pattern: '/subprocessors.xml', entrypoint: SUBPROCESSORS_FEED_ENTRYPOINT, prerender: true },
     ]);
-    expect(SUBPROCESSORS_API_ENTRYPOINT).toBe('@spec-kitty/doc-toolkit/routes/subprocessors-api-injected');
-    expect(SUBPROCESSORS_FEED_ENTRYPOINT).toBe('@spec-kitty/doc-toolkit/routes/subprocessors-feed-injected');
+    expect(SUBPROCESSORS_API_ENTRYPOINT).toBe('@open-kitty/doc-toolkit/routes/subprocessors-api-injected');
+    expect(SUBPROCESSORS_FEED_ENTRYPOINT).toBe('@open-kitty/doc-toolkit/routes/subprocessors-feed-injected');
     expect(ctx.addWatchFile).toHaveBeenCalledWith(path.join(dir, 'docs', '_meta', 'subprocessors.yaml'));
     expect(ctx.logger.info).toHaveBeenCalledTimes(1);
     expect(ctx.logger.info.mock.calls[0][0]).toMatch(/2 sub-processor record\(s\)/);

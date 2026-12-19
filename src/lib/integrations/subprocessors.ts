@@ -33,8 +33,8 @@ import { ENDPOINT_EXTENSIONS } from './gherkin.js';
 export const SUBPROCESSORS_MODULE_ID = 'virtual:doc-kitty/subprocessors';
 
 /** The injected routes' entrypoints, package exports so a consuming site resolves them. */
-export const SUBPROCESSORS_API_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/subprocessors-api-injected';
-export const SUBPROCESSORS_FEED_ENTRYPOINT = '@spec-kitty/doc-toolkit/routes/subprocessors-feed-injected';
+export const SUBPROCESSORS_API_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/subprocessors-api-injected';
+export const SUBPROCESSORS_FEED_ENTRYPOINT = '@open-kitty/doc-toolkit/routes/subprocessors-feed-injected';
 
 /** Each injected route, and the site files that, when present, replace it. */
 const ROUTES = [
