@@ -10,10 +10,12 @@
 // This is deliberately NOT `astro dev`/`astro preview`: the lane asserts against
 // the exact bytes CI publishes, served from disk.
 //
-// The example builds with `base: '/doc-kitty'` (example/astro.config.mjs), so every
-// asset and link in dist is absolute under `/doc-kitty/...` while the files live at
-// the dist root. This server therefore mounts dist UNDER that base: it strips the
-// leading `/doc-kitty` prefix and resolves the remainder inside dist. A request that
+// The example builds with `base: '/doc-kitty/example'` (example/astro.config.mjs,
+// ADR-0093), so every asset and link in dist is absolute under that base while the
+// files live at the dist root. This server therefore mounts dist UNDER the base: it
+// strips the prefix and resolves the remainder inside dist. `DK_A11Y_BASE`
+// overrides it for a dist built at another base (the toolkit docs site uses
+// `/doc-kitty`). A request that
 // does not carry the base 404s — mirroring GitHub Pages, so a base-path regression
 // surfaces here instead of silently resolving.
 //
@@ -26,7 +28,7 @@ import { join, normalize, extname, resolve } from 'node:path';
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const DIST = resolve(REPO_ROOT, process.env.DK_A11Y_DIST || 'example/dist');
 const EXPECT_DRAFTS = process.env.DK_A11Y_EXPECT_DRAFTS ?? 'on';
-const BASE = '/doc-kitty';
+const BASE = (process.env.DK_A11Y_BASE || '/doc-kitty/example').replace(/\/+$/, '');
 const PORT = Number(process.env.A11Y_PORT ?? 4321);
 
 const MIME = {

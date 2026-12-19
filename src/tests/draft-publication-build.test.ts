@@ -35,7 +35,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const SITE_BASE = '/doc-kitty';
+const SITE_BASE = '/doc-kitty/example'; // the example's base (ADR-0093)
 const OUT = {
   on: 'dist-wp05-drafts-on-test',
   off: 'dist-wp05-drafts-off-test',

@@ -41,9 +41,6 @@ reuse contract (SC-005) and is machine-checked by
 
 ## Quick install
 
-The short version of this page is published on the docsite as
-[Install the toolkit](https://open-kitty.github.io/doc-kitty/guides/install/).
-
 If you just want the commands, this is the whole of
 [step 1](#1-authenticate-to-github-packages) and
 [step 2](#2-install-the-toolkit-and-its-peers) in one place. The toolkit lives on
@@ -179,9 +176,8 @@ The toolkit declares three peers, so install them alongside it: `astro`
 (`>=7.2.10 <8`), `@astrojs/starlight` (`>=0.42.0 <0.43.0`) and
 `@astrojs/markdown-remark` (`>=7.3.0 <8`).
 `@astrojs/sitemap` comes with the toolkit as a regular dependency, so you do not
-need to add it (the on-site install guide leaves it out); the command below keeps
-it explicit, as the consumption-test fixture does. Pin the version you want to
-track:
+need to add it; the command below keeps it explicit, as the consumption-test
+fixture does. Pin the version you want to track:
 
 ```sh
 pnpm add @open-kitty/doc-toolkit@0.8.4 astro@^7.4.0 @astrojs/starlight@^0.42.6 @astrojs/markdown-remark@^7.3.3 @astrojs/sitemap
@@ -1280,6 +1276,11 @@ repository: {
 All of `provider`, `repo` and `branch` are required. `siteDir` is for a site
 that isn't at the repository root. Only the three hosted services work. A
 self-hosted GitHub or GitLab uses another origin, so it has no source link.
+
+The docs tree can sit outside the site's folder, for example
+`docsDir: '../docs'` with `siteDir: 'site'`. The source link is the file's
+path in the repository (`docs/…`). A page whose path would lead out of the
+repository gets no source link.
 
 A generated page shows no source link, because its file isn't what an author
 edits. The edit link for generated pages is tracked in

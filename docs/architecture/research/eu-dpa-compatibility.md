@@ -1,8 +1,8 @@
 ---
 title: EU DPA compatibility
 description: "What an EU DPA asks a processor to describe, the gaps against DocKitty, a tom_classification field, organisational reuse and operating-model templates."
-doc_status: draft
-updated: 2026-11-20T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Explanation
 tags: [gdpr, dpa, tom, compliance, security, metadata, templates, operating-model]
@@ -23,6 +23,17 @@ related:
 ---
 
 # EU DPA compatibility
+
+> [!NOTE]
+> **A research record, dated 2026-11.** Parts of the recommendation have
+> shipped since: the `tom_classification` field and measures catalog
+> ([ADR-0080](../../adr/0080-tom-classification-field-and-measures-catalog.md)),
+> the generated TOM annex (`/api/tom-annex.json`,
+> [TOM annex](../../guides/tom-annex.md)) and the operating-model templates
+> ([Operating model](../../guides/operating-model.md)). The gap tables below
+> describe DocKitty as it was when this page was written.
+
+The research itself follows.
 
 > [!CAUTION]
 > **This page is not legal advice.** It is an engineering reading of public

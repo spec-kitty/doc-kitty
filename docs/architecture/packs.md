@@ -1,7 +1,7 @@
 ---
 title: Kitty packs
 description: "Kitty-packs support: bounded contexts, the pack reader and its contract snapshot as built, and the target design for generation, ownership and the slices."
-doc_status: draft
+doc_status: active
 updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Explanation

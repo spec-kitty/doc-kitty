@@ -1,8 +1,8 @@
 ---
 title: Missions and Ops pages
 description: "Generated pages for a kittified repository's Spec Kitty missions and Ops, at core's scale: a status hub, a page per mission and a monthly Op ledger."
-doc_status: draft
-updated: 2026-11-13T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:
@@ -74,9 +74,9 @@ research is partly superseded by it.
 Every slice also ships Vitest tests, an example fixture asserted on built output,
 a configuration page and a changelog fragment.
 
-Order: the [Large hubs](./large-hubs.md) slices 1 and 2 first, which ship on
-their own. Then slice 1, 2, 3 and 4 here. Slices 2 and the large-hubs slices 3
-and 4 can run in parallel.
+Order: the [Large hubs](./large-hubs.md) slices 1 and 2 came first and have
+shipped (0.8.0 and 0.8.1). Then slice 1, 2, 3 and 4 here. Slice 2 and the
+large-hubs slices 3 and 4 can run in parallel.
 
 ## Asks for core
 

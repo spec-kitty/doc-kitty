@@ -102,6 +102,28 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(@types/node@24.13.3)(lightningcss@1.33.0)(supports-color@7.2.0)
 
+  site:
+    dependencies:
+      '@astrojs/markdown-remark':
+        specifier: ^7.3.3
+        version: 7.3.3(supports-color@7.2.0)
+      '@astrojs/sitemap':
+        specifier: ^3.7.4
+        version: 3.7.4
+      '@open-kitty/doc-toolkit':
+        specifier: workspace:*
+        version: link:../src
+      astro:
+        specifier: ^7.4.0
+        version: 7.4.0(@astrojs/markdown-remark@7.3.3(supports-color@7.2.0))(@types/node@24.13.3)(esbuild@0.27.7)(yaml@2.9.1)
+    devDependencies:
+      '@astrojs/starlight':
+        specifier: ^0.42.6
+        version: 0.42.6(@astrojs/markdown-remark@7.3.3(supports-color@7.2.0))(astro@7.4.0(@astrojs/markdown-remark@7.3.3(supports-color@7.2.0))(@types/node@24.13.3)(esbuild@0.27.7)(yaml@2.9.1))(supports-color@7.2.0)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   src:
     dependencies:
       '@astrojs/sitemap':
@@ -3339,8 +3361,8 @@ packages:
   layout-base@2.0.1:
     resolution: {integrity: sha512-dp3s92+uNI1hWIpPGH3jK2kxE2lMjdXdr+DH8ynZHpd6PUlH6x6cbuXnoMmiNumznqaNO31xu9e79F0uuZ0JFg==}
 
-  legacy-javascript@0.0.3:
-    resolution: {integrity: sha512-1r6MT4dVaJyXt4G07Cm2cQ0AUaLJdefiEp4SmIAylA++gnEQ82YvmzE58RkM5EP0fk5hROLCslUPGnwIYdZQVA==}
+  legacy-javascript@0.0.4:
+    resolution: {integrity: sha512-UTmeKBVxnfJcpmpOvzzNnLsQT99BXHpPlc/ZKddIRmWmrR0fw6335I3lq4+sJoP60UTbBNaYsGYVPc65YB1x3A==}
 
   leven@3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==}
@@ -6172,7 +6194,7 @@ snapshots:
 
   '@paulirish/trace_engine@0.0.53':
     dependencies:
-      legacy-javascript: 0.0.3
+      legacy-javascript: 0.0.4
       third-party-web: 0.30.0
 
   '@playwright/test@1.62.1':
@@ -8571,7 +8593,7 @@ snapshots:
 
   layout-base@2.0.1: {}
 
-  legacy-javascript@0.0.3: {}
+  legacy-javascript@0.0.4: {}
 
   leven@3.1.0: {}
 

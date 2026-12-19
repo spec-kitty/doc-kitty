@@ -1,0 +1,22 @@
+{
+  "name": "site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The DocKitty toolkit's own documentation site: renders the repository's docs/ tree at /doc-kitty/ (ADR-0093).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.3",
+    "@astrojs/sitemap": "^3.7.4",
+    "@open-kitty/doc-toolkit": "workspace:*",
+    "astro": "^7.4.0"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.42.6",
+    "typescript": "^5.9.3"
+  }
+}

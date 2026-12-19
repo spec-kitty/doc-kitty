@@ -13,7 +13,7 @@ agent:
 # Migrations
 
 One guide per toolkit release that asks adopters to change something. Each
-lists the steps in order; the [changelog](../../CHANGELOG.md) has the full
+lists the steps in order; the [changelog](../changelog/releases.md) has the full
 before and after for every entry.
 
 - [Print and PDF output](./print-and-pdf.md): `print: true` turns on the print

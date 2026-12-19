@@ -4,7 +4,7 @@ title: DocKitty — Toolkit Documentation
 description: Master entry point for the documentation of the DocKitty toolkit itself.
 doc_status: active
 kind: Hub
-updated: 2026-08-21T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 authors:
   - human:stijn
 ---
@@ -13,9 +13,15 @@ authors:
 
 Documentation **about the toolkit itself** — what it is, the convention it
 implements, how it works, and how to adopt it. This `docs/` tree is written in
-the very convention it describes (**DocKitty**), so it is
-also a worked example. The deliverable docsite lives, separately, in
-[`../example`](../example).
+the very convention it describes (**DocKitty**), and the toolkit builds it into
+this site. A second worked example, a docsite that consumes the published
+toolkit, lives in
+[`example/`](https://github.com/open-kitty/doc-kitty/tree/main/example) and is
+published at [/doc-kitty/example/](https://open-kitty.github.io/doc-kitty/example/).
+
+**New here?** Install the toolkit with
+[Consumer setup](./guides/consumer-setup.md), or adopt it for an existing tree
+with [Adopting the toolkit](./guides/adopting.md).
 
 ## Sections
 
@@ -33,7 +39,8 @@ also a worked example. The deliverable docsite lives, separately, in
 
 ## Quick reference
 
-- Toolkit source: [`../src`](../src)
-- Runnable example: [`../example`](../example)
-- Agent skills: [`../agents`](../agents)
-- Repo overview: [`../README.md`](../README.md) and [`../AGENTS.md`](../AGENTS.md)
+- Toolkit source: [`src/`](https://github.com/open-kitty/doc-kitty/tree/main/src)
+- Runnable example: [`example/`](https://github.com/open-kitty/doc-kitty/tree/main/example), published at
+  [/doc-kitty/example/](https://open-kitty.github.io/doc-kitty/example/)
+- Agent skills: [`agents/`](https://github.com/open-kitty/doc-kitty/tree/main/agents)
+- Repo overview: [`README.md`](https://github.com/open-kitty/doc-kitty/blob/main/README.md) and [`AGENTS.md`](https://github.com/open-kitty/doc-kitty/blob/main/AGENTS.md)

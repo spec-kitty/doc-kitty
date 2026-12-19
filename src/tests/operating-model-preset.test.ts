@@ -66,7 +66,8 @@ describe('operating-model section preset (FR-010)', () => {
     expect(registry?.some((s: { id: string }) => s.id === 'operating-model')).toBe(true);
     expect(sectionTypes(registry!)['operating-model']).toBe('Operations');
     // The existing sections are still there (the snippet appends, it does not replace).
-    expect(sectionTypes(registry!).operations).toBe('Operations');
+    // The toolkit's own registry names its operations section `ops` (#299).
+    expect(sectionTypes(registry!).ops).toBe('Operations');
     expect(sectionTypes(registry!).guides).toBe('Guide');
   });
 

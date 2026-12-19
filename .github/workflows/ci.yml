@@ -49,10 +49,12 @@ jobs:
       code: ${{ steps.derive.outputs.code }}
       example_content: ${{ steps.derive.outputs.example_content }}
       repo_docs: ${{ steps.derive.outputs.repo_docs }}
+      repo_meta: ${{ steps.derive.outputs.repo_meta }}
       ignored: ${{ steps.derive.outputs.ignored }}
       run_code_quality: ${{ steps.derive.outputs.run_code_quality }}
       run_doc_sanity: ${{ steps.derive.outputs.run_doc_sanity }}
       run_build_example: ${{ steps.derive.outputs.run_build_example }}
+      run_build_site: ${{ steps.derive.outputs.run_build_site }}
       paused: ${{ steps.derive.outputs.paused }}
     steps:
       - name: Checkout
@@ -74,6 +76,7 @@ jobs:
           FILTER_CODE: ${{ steps.filter.outputs.code }}
           FILTER_EXAMPLE_CONTENT: ${{ steps.filter.outputs.example_content }}
           FILTER_REPO_DOCS: ${{ steps.filter.outputs.repo_docs }}
+          FILTER_REPO_META: ${{ steps.filter.outputs.repo_meta }}
           FILTER_IGNORED: ${{ steps.filter.outputs.ignored }}
           # pr:pause-ci (ADR-0072): a session iterating on a PR can pause its
           # lanes to free runners. Read on pull_request only: a merge_group or
@@ -354,7 +357,7 @@ jobs:
       - name: Assert no broken internal links (drafts off)
         env:
           DK_PUBLISH_DRAFTS: 'off'
-        run: node src/scripts/assert-no-broken-links.mjs example/dist-nodrafts --base /doc-kitty --site https://open-kitty.github.io --no-external-images
+        run: node src/scripts/assert-no-broken-links.mjs example/dist-nodrafts --base /doc-kitty/example --site https://open-kitty.github.io --no-external-images
       # Every baselined URL of the example resolves on this build too: its
       # redirects all end at published pages. The flags stay, so a redirect that
       # is later pointed at a draft page is reported as unpublished (derived
@@ -517,6 +520,115 @@ jobs:
           path: test-results
           retention-days: 7
 
+  # --- Lane: build-site (code || repo_docs || workflows), ADR-0093. -----------
+  # The toolkit's own docs site (site/, rendering docs/ at /doc-kitty/). It builds
+  # with the SAME composite the deploy uses (./.github/actions/build-site), with
+  # drafts on (the gates see every page) and drafts off (what ships), and checks
+  # the drafts-off output: links, the rendered changelog, and the generic site
+  # artifacts (sitemaps, llms.txt, agent index, RSS, no draft page).
+  build-site:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.run_build_site == 'true'
+    runs-on: ubuntu-latest
+    services:
+      plantuml:
+        # Same pinned renderer as build-example (#251); plantuml-workflow-services
+        # .test.ts keeps every digest equal.
+        image: plantuml/plantuml-server:jetty-v1.2026.9@sha256:065c66adc6728ba6dd353a29d4ada73f8358b68549a0f710c4bf46b43c103618
+        ports:
+          - 8091:8080
+        env:
+          PLANTUML_SECURITY_PROFILE: SANDBOX
+    env:
+      DK_DIAGRAM_BUILD_RENDER: 'on'
+      DK_PLANTUML_SERVER_URL: http://localhost:8091/svg/
+      DK_BEOE_CACHE_DIR: ${{ github.workspace }}/.beoe-cache
+      DK_PUBLISH_DRAFTS: 'on'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Restore @beoe diagram render cache
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .beoe-cache
+          key: beoe-site-${{ runner.os }}-${{ hashFiles('docs/**/*.md', 'docs/**/*.mdx', 'src/lib/config.ts', 'pnpm-lock.yaml') }}
+          restore-keys: |
+            beoe-site-${{ runner.os }}-
+      - name: Wait for the PlantUML server
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://localhost:8091/; then echo "PlantUML ready"; exit 0; fi
+            echo "waiting for PlantUML ($i/30)…"; sleep 2
+          done
+          echo "PlantUML did not become ready on :8091" >&2; exit 1
+      - name: Assert no diagram can reach the public PlantUML server
+        run: node src/scripts/plantuml-guard-bin.mjs --astro-config site/astro.config.mjs
+      - name: Build the toolkit docs site
+        uses: ./.github/actions/build-site
+      - name: Assert every diagram was drawn at build time
+        run: node src/scripts/assert-diagrams.mjs site/dist
+      - name: Build the toolkit docs site with drafts off
+        env:
+          DK_PUBLISH_DRAFTS: 'off'
+          DK_OUTDIR: dist-nodrafts
+        run: pnpm build:site
+      - name: Assert the build left the working tree clean
+        run: |
+          dirty="$(git status --porcelain)"
+          if [ -n "$dirty" ]; then
+            echo "::error::install and build changed the working tree (#398):"
+            echo "$dirty"
+            exit 1
+          fi
+      - name: Assert the site artifacts (drafts off)
+        run: node .github/scripts/assert-site-artifacts.mjs site/dist-nodrafts --docs docs --site https://open-kitty.github.io --base /doc-kitty
+      - name: Assert no broken internal links (drafts off)
+        run: node src/scripts/assert-no-broken-links.mjs site/dist-nodrafts --base /doc-kitty --site https://open-kitty.github.io --no-external-images
+      - name: Assert the changelog page shows every release (drafts off)
+        run: node src/scripts/assert-changelog-page.mjs site/dist-nodrafts --changelog CHANGELOG.md --page changelog/releases
+      - name: Upload the drafts-off site for the site-a11y lane
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site-dist-nodrafts
+          path: site/dist-nodrafts
+          retention-days: 1
+          include-hidden-files: true
+
+  # --- Lane: site-a11y (after build-site), NFR-004. ---------------------------
+  # Axe smoke over the toolkit site as it ships, in the same pinned Playwright
+  # container as the example's a11y lane. Its own config: playwright.site.config.ts.
+  site-a11y:
+    needs: [detect-changes, build-site]
+    if: needs.detect-changes.outputs.run_build_site == 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Enable corepack
+        run: corepack enable
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Download the drafts-off site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site-dist-nodrafts
+          path: site/dist-nodrafts
+      - name: Install Chromium (explicit, allowlisted)
+        run: npx playwright install --with-deps chromium
+      - name: Run the site accessibility smoke
+        env:
+          DK_A11Y_SITE_DIST: site/dist-nodrafts
+        run: pnpm test:a11y-site
+      - name: Upload Playwright results on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site-a11y-test-results
+          path: test-results
+          retention-days: 7
+
   # --- Lane: pdf — print the section and whole-site PDFs (ADR-0081, #396). ------
   # ADVISORY: this job is deliberately NOT in ci-ok's `needs` nor in REQUIRED_LANES
   # (.github/scripts/ci-ok-decision.mjs), so a red run here never blocks a merge.
@@ -552,11 +664,11 @@ jobs:
       - name: Pin the PDF dates to the commit
         run: echo "SOURCE_DATE_EPOCH=$(git -c safe.directory='*' log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: Print the PDFs
-        run: node src/scripts/dockitty-pdf.mjs --dist example/dist-nodrafts --base /doc-kitty
+        run: node src/scripts/dockitty-pdf.mjs --dist example/dist-nodrafts --base /doc-kitty/example
       - name: Assert the PDFs (count, tagging, language, outline)
         run: node src/scripts/assert-pdf-artifacts.mjs example/dist-nodrafts
       - name: Assert two prints are byte-identical
-        run: node src/scripts/assert-pdf-determinism.mjs example/dist-nodrafts --base /doc-kitty
+        run: node src/scripts/assert-pdf-determinism.mjs example/dist-nodrafts --base /doc-kitty/example
       # The dist above draws its diagrams at build time. A client-mode site prints
       # Mermaid's browser render, whose edge paths use Math.random (seeded by
       # dockitty-pdf): build the small chrome fixture in client mode and check two
@@ -580,7 +692,7 @@ jobs:
   # truth for what ci-ok enforces, and a lane whose `*_RESULT` is not threaded in
   # below reads as `undefined` and fails the gate closed.
   ci-ok:
-    needs: [detect-changes, code-quality, doc-sanity, build-example, a11y, plantuml-allowlist]
+    needs: [detect-changes, code-quality, doc-sanity, build-example, a11y, build-site, site-a11y, plantuml-allowlist]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -596,6 +708,8 @@ jobs:
           DOC_SANITY_RESULT: ${{ needs.doc-sanity.result }}
           BUILD_EXAMPLE_RESULT: ${{ needs.build-example.result }}
           A11Y_RESULT: ${{ needs.a11y.result }}
+          BUILD_SITE_RESULT: ${{ needs.build-site.result }}
+          SITE_A11Y_RESULT: ${{ needs.site-a11y.result }}
           PLANTUML_ALLOWLIST_RESULT: ${{ needs.plantuml-allowlist.result }}
           PAUSED: ${{ needs.detect-changes.outputs.paused }}
         run: node .github/scripts/ci-ok-decision.mjs

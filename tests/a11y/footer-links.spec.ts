@@ -6,14 +6,14 @@
 // Axe is scoped to the two groups: `visual` and `axe` own the rest of the page.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { WCAG_TAGS } from './routes';
+import { WCAG_TAGS, baseFor } from './routes';
 import { gotoInMode, modeOf } from './mode';
 
-const PAGE = '/doc-kitty/guides/getting-started/';
+const PAGE = '/guides/getting-started/';
 const LINKS = '.dk-machine-links a, .dk-page-formats a';
 
 test('axe, target size and focus ring: the footer groups', async ({ page }, testInfo) => {
-  await gotoInMode(page, PAGE, modeOf(testInfo.project.name));
+  await gotoInMode(page, `${baseFor(testInfo)}${PAGE}`, modeOf(testInfo.project.name));
   const links = page.locator(LINKS);
   // Five machine links on the fixture and eight on the example, and three formats.
   expect(await links.count()).toBeGreaterThanOrEqual(8);

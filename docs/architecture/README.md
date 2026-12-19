@@ -3,7 +3,7 @@ okf_version: "0.2"
 title: Architecture
 description: "How the toolkit turns a Common Docs tree into a site plus feeds and an agent-API: the current design."
 doc_status: active
-updated: 2026-11-08T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Hub
 agent:
@@ -50,8 +50,8 @@ page:
 - [Page chrome](./page-chrome.md) — served-surface detection, the opt-in sidebar
   renderer, hub placement of the metadata blocks, and the shared disclosure
   control.
-- [Builder scripts](./builder-scripts.md) — `scaffold.mjs`, `new-doc.mjs`, and
-  `validate-frontmatter.mjs`.
+- Builder scripts (stub, not yet published) — `scaffold.mjs`, `new-doc.mjs`,
+  and `validate-frontmatter.mjs`.
 - [Theming and chrome](./theming.md) — how a consumer rebrands the site without
   forking: the theme surface, layering, and the default-vs-brand split.
 - [Spec Kitty brand theme](./theming-spec-kitty-brand.md) — the first brand theme's

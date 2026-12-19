@@ -2,7 +2,11 @@
 
 A minimal, deployable docsite built with
 [`@open-kitty/doc-toolkit`](../src). Use it as the starting point for your own
-documentation, or just to see the [convention](../docs/conventions) in action.
+documentation, or just to see the [convention](../docs/context/convention.md) in
+action. It is published at
+[open-kitty.github.io/doc-kitty/example/](https://open-kitty.github.io/doc-kitty/example/),
+under the toolkit's own documentation at
+[open-kitty.github.io/doc-kitty/](https://open-kitty.github.io/doc-kitty/).
 
 ## Installation
 
@@ -17,17 +21,14 @@ pnpm --filter example dev
 ### As a standalone docs repo
 
 1. Copy the contents of this `example/` directory to your new repo's root.
-2. Depend on the toolkit — either publish/install it:
-
-   ```sh
-   pnpm add -D @open-kitty/doc-toolkit
-   ```
-
-   or vendor `src/` from this repo as a local workspace package.
+2. Install the toolkit from GitHub Packages, with its peers, as
+   [Consumer setup](https://open-kitty.github.io/doc-kitty/guides/consumer-setup/)
+   describes (the registry needs a token with `read:packages`).
 3. Edit `astro.config.mjs`: set the `OWNER` / `REPO` constants at the top (they
-   drive `site`, `base` and the GitHub links) plus `title`. They ship pointing at
-   this repo, not at a placeholder — a literal `OWNER` would publish a canonical
-   URL and sitemap that 404.
+   drive `site`, `base` and the GitHub links) plus `title`, and set `SUBPATH` to
+   `''`: it puts this repository's copy under `/example/` and your site needs
+   none. The constants ship pointing at this repo, not at a placeholder — a
+   literal `OWNER` would publish a canonical URL and sitemap that 404.
 4. Replace `docs/**` with your own DocKitty tree (or run the
    `scaffold.mjs` script to generate the empty structure), following the
    [convention](../docs).

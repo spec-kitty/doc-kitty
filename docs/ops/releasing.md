@@ -87,12 +87,12 @@ dispatched on `main` at `0b0f063`).
 **Install with a workflow's `GITHUB_TOKEN`, including from fork pull requests:**
 expected, **still not verified**. The rehearsal above shows only that this
 repository's own `GITHUB_TOKEN` can read the package's metadata; it says nothing
-about a token from another repository or a fork pull request installing it. The install guides state it as expected and keep a
+about a token from another repository or a fork pull request installing it. The install guide states it as expected and keeps a
 `read:packages` PAT secret as the fallback. To verify it, run a workflow in
 another repository (ideally a consumer's, and a fork pull request there) that
 installs the toolkit with only `GITHUB_TOKEN` and `packages: read`, record the
-run link and date here, and drop the hedge from the README, the consumer setup
-guide and the install page.
+run link and date here, and drop the hedge from the README and the consumer
+setup guide.
 
 ### How it is checked
 
@@ -121,7 +121,7 @@ guide and the install page.
    the minor number for breaking changes and the patch number for everything else.
    The version also appears in places that CI checks against it. Update the
    `pnpm add @open-kitty/doc-toolkit@<version>` lines in
-   `docs/guides/consumer-setup.md` and `example/docs/guides/install.md`, and the
+   `docs/guides/consumer-setup.md` (the only install guide), and the
    version in the shipped skills, `src/skills/*/SKILL.md`, in two places: each
    tag-pinned link (`https://github.com/open-kitty/doc-kitty/blob/v<version>/…`)
    names the new tag, and each provenance line reads "Doc Kitty skill, shipped
@@ -142,13 +142,13 @@ guide and the install page.
    links and deletes the released fragments (`--date YYYY-MM-DD` overrides
    today's date). Review the diff and commit it. The workflow fails if the
    heading is missing. Between releases, each PR adds a fragment and never edits
-   `[Unreleased]` (see [`docs/changelog/unreleased/README.md`](../../docs/changelog/unreleased/README.md)
+   `[Unreleased]` (see [`docs/changelog/unreleased/README.md`](https://github.com/open-kitty/doc-kitty/blob/main/docs/changelog/unreleased/README.md)
    and [ADR-0072](../adr/0072-parallel-landing-without-shared-files.md)).
 4. **Qualify changed doctrine.** When the release changes
    `doctrine/kitty-variation/`, validate its files with Charter's tools against
    a named contract release and record the result in the PR. Doc Kitty's own
    tests do not judge validity. See
-   [Qualifying against the Charter contract](../../doctrine/README.md#qualifying-against-the-charter-contract).
+   [Qualifying against the Charter contract](https://github.com/open-kitty/doc-kitty/blob/main/doctrine/README.md#qualifying-against-the-charter-contract).
 5. **Merge through a PR** with `ci-ok` and the consumption test green.
 6. **Rehearse (optional).** Run the *Release* workflow manually from the Actions
    tab. A manual run executes every gate plus `npm publish --dry-run` and never

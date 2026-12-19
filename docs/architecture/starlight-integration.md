@@ -1,8 +1,8 @@
 ---
 title: Starlight integration
 description: How defineDocKittyIntegrations wires Starlight, the sitemap preset, the feed and agent-API head links, and theming.
-doc_status: draft
-updated: 2026-10-19T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
 tags: [starlight, astro, integration]
@@ -20,8 +20,6 @@ related:
 toolkit into Astro. It composes Starlight and the sitemap preset and adds the
 feed and agent-API links to the page `<head>`. This page expands the integration
 the [overview](./overview.md) names as a component.
-
-<!-- Outline — to be fleshed out. -->
 
 - **What the call returns** — the Astro integrations array a site spreads into
   its config; the single wiring point for consumers.

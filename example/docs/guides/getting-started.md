@@ -2,7 +2,7 @@
 title: Getting started
 description: Where to start, whether you build your own docsite with DocKitty or work on this example site.
 doc_status: active
-updated: 2026-10-19T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: Guide
 kind: Tutorial
 tags: [setup, getting-started]
@@ -10,7 +10,6 @@ social_thumb:
   src: ./assets/getting-started-share.png
   alt: The Getting started guide share card
 related:
-  - guides/install
   - architecture/overview
 external_references:
   - type: biblio
@@ -22,14 +21,15 @@ external_references:
 ## Build your own docsite
 
 To use DocKitty in your own project, install the published toolkit from GitHub
-Packages: **[Install the toolkit](/guides/install/)** walks through the Node
-floor, the Astro 7 and Starlight 0.42 peers, the registry setup and a first
-build. Upgrading from 0.3? That guide links the migration guide.
+Packages. The toolkit's own documentation has the install guide:
+**[Consumer setup](https://open-kitty.github.io/doc-kitty/guides/consumer-setup/)** walks through the Node floor, the
+Astro and Starlight peers, the registry setup and a first build. Upgrading from
+an earlier release? Its migration guides are linked there.
 
 ## Work on this example site
 
 This site is the worked example in the
-[doc-kitty repository](https://github.com/spec-kitty/doc-kitty). To run it from
+[doc-kitty repository](https://github.com/open-kitty/doc-kitty). To run it from
 a clone, at the repository root:
 
 1. Use Node 22.22 or later, enable pnpm and install:

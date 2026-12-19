@@ -1,8 +1,8 @@
 ---
 title: Generated sitemap + HATEOAS read API
 description: "An SEO sitemap and a richer machine-readable read API with _links, refining discovery beyond the basics."
-doc_status: draft
-updated: 2026-08-22T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:
@@ -15,8 +15,9 @@ related:
 
 # Generated sitemap + HATEOAS read API
 
-Generate `sitemap.xml` for search engines and a richer machine-readable read API
-whose records carry `_links` (HATEOAS-style), so agents can traverse the corpus.
+Generate `sitemap-index.xml` for search engines and a richer machine-readable
+read API whose records carry `_links` (HATEOAS-style), so agents can traverse the
+corpus.
 This refines the discovery the MVP already provides through `rss.xml` and
 `llms.txt`.
 

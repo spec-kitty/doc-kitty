@@ -40,6 +40,14 @@ describe('diagramDefects (one built page)', () => {
       '<figure class="dk-diagram"><figure class="inner"></figure><svg></svg></figure>';
     expect(diagramDefects(page(body)).defects).toEqual([]);
   });
+
+  it('does not read a code span that names the markup (only its `<` escaped) as a defect', () => {
+    // ADR-0090 describes the emitted HTML in prose; Astro escapes `<` but leaves the attribute text.
+    const body =
+      '<p>a failed one is still <code dir="auto">&#x3C;div class="plantuml-error"></code>, ' +
+      'and a fence ships as <code dir="auto">&#x3C;code class="language-plantuml"></code>.</p>';
+    expect(diagramDefects(page(body)).defects).toEqual([]);
+  });
 });
 
 describe('dockitty-assert-diagrams <dist>', () => {

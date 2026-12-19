@@ -10,7 +10,7 @@ Always start at [`docs/README.md`](./docs/README.md).
 The canonical section set is declared as data in
 [`docs/_meta/sections.yaml`](./docs/_meta/sections.yaml) (the authored section
 registry — see [ADR-0004](./docs/adr/0004-amend-common-docs-as-extensible-variation.md)).
-It currently holds thirteen sections:
+It currently holds eight sections:
 
 | Section | Path | Contains |
 |---------|------|----------|
@@ -18,14 +18,9 @@ It currently holds thirteen sections:
 | Architecture | `docs/architecture/` | How the toolkit is built and the reasoning behind it |
 | Decision Records | `docs/adr/` | The immutable log of architectural decisions |
 | Plans | `docs/plans/` | Roadmap, feature designs, and user journeys |
-| API | `docs/api/` | The generated discovery surfaces and their contracts |
-| Configuration | `docs/configuration/` | How a consuming site configures the toolkit |
-| Integrations | `docs/integrations/` | How the toolkit connects to external systems and tools |
-| Security | `docs/security/` | Security posture, boundaries, and handling rules |
 | Guides | `docs/guides/` | Task-oriented how-tos and tutorials for authors and consumers |
-| Operations | `docs/operations/` | Running, deploying, and maintaining a docsite, with runbooks |
+| Operations | `docs/ops/` | Releasing the toolkit and operating its CI/CD, with runbooks |
 | Migrations | `docs/migrations/` | Version-to-version migration guides for the contract and toolkit |
-| Presentations | `docs/presentations/` | Markdown-authored reveal.js slide decks |
 | Changelog | `docs/changelog/` | What changed and when, newest first |
 
 `sections.yaml` is the source of truth for section identity, labels, ordering,
@@ -35,7 +30,13 @@ the documentation convention, read
 When making an architectural decision, check `docs/adr/README.md`.
 
 > The `example/` package has its **own** `docs/` tree — the worked example that
-> the site renders. Don't confuse it with this repo's `docs/`.
+> the example site renders. Don't confuse it with this repo's `docs/`, which
+> `site/` publishes as the toolkit's own docs at `/doc-kitty/`
+> ([ADR-0093](./docs/adr/0093-publish-the-toolkit-docs-site.md)).
+>
+> This repo's `docs/` is published with drafts **off**: a published page must
+> not link to a `doc_status: draft` page or list one in `related`.
+> `pnpm validate:docs` fails on it. Promote the target, or drop the link.
 
 ## Agent skills
 
@@ -59,8 +60,9 @@ convention. The skills stay when open-packs ships the doctrine
 ## Repository conventions
 
 - Package manager: **pnpm** (via `corepack enable`).
-- The toolkit source is `src/` (`@open-kitty/doc-toolkit`); the runnable site
-  is `example/`.
+- The toolkit source is `src/` (`@open-kitty/doc-toolkit`). Two sites build
+  from this repo: `site/` (this repo's `docs/`, at `/doc-kitty/`) and
+  `example/` (the worked example, at `/doc-kitty/example/`).
 - Follow the convention when editing any `docs/` tree: `README.md` is the
   section index and carries frontmatter. The required frontmatter fields are
   `title`, `description`, `doc_status`, `updated`, and `kind`. `type` is

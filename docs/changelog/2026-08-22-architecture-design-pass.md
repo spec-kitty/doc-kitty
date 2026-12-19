@@ -20,11 +20,11 @@ the design-readiness review flagged as MVP-blocking.
 
 - **Portals research** — mission-status, QA, and ticketing report pages as a
   repository-portal family (build-time cache+link, opt-in, GitHub-first), under
-  [`architecture/research/`](../architecture/research/).
+  [`architecture/research/`](../architecture/research/README.md).
 - **Planning + MoSCoW** ([ADR-0010](../adr/0010-planning-kinds-and-moscow.md)) — the
   `Planning` / `Feature` / `User-Journey` page kinds and the `moscow` field, with a
   roadmap, feature pages, journeys hub, and a [design-readiness](../plans/design-readiness.md)
-  assessment under [`plans/`](../plans/).
+  assessment under [`plans/`](../plans/README.md).
 - **Theme layer + brand** ([ADR-0011](../adr/0011-theme-slot-surface-and-per-kind-layouts.md))
   — the curated slot surface, per-kind layout resolution (in-frame registry that
   keeps the sidebar; `Presentation` → reveal.js; unknown → Default), the `--dk-*`

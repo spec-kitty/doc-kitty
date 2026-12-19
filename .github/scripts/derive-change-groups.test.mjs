@@ -40,10 +40,20 @@ const CLASSIFY_CASES = [
   ['example/scenarios/init/init.feature', 'example_content'],
   // the glossary source the build generates committed pages from (#398).
   ['example/.contextive/definitions.yaml', 'example_content'],
-  // non-deployed repo docs (root markdown + docs/agents trees).
+  // the toolkit docs site's code and config (ADR-0093).
+  ['site/astro.config.mjs', 'code'],
+  ['site/package.json', 'code'],
+  ['site/src/content.config.ts', 'code'],
+  ['tests/a11y-site/site-smoke.spec.ts', 'code'],
+  ['playwright.site.config.ts', 'code'],
+  ['site/public/robots.txt', 'repo_docs'],
+  // the deployed toolkit docs site's content (ADR-0093): docs/ and CHANGELOG.md.
   ['docs/architecture/ci-cd-pipeline.md', 'repo_docs'],
-  ['README.md', 'repo_docs'],
-  ['agents/persona.md', 'repo_docs'],
+  ['CHANGELOG.md', 'repo_docs'],
+  // repository Markdown that is not deployed.
+  ['README.md', 'repo_meta'],
+  ['AGENTS.md', 'repo_meta'],
+  ['agents/persona.md', 'repo_meta'],
   // changelog fragments (ADR-0072) are repo docs → doc-sanity runs `validate:changelog`.
   ['docs/changelog/unreleased/250-github-alerts.md', 'repo_docs'],
   // ignored.
@@ -80,10 +90,28 @@ test('excalidraw outside precedence trees resolves to ignored', () => {
 // ---- run_* derivation from a set of changed paths --------------------------
 const DERIVE_CASES = [
   {
-    name: 'doc-only (repo_docs) → doc-sanity only',
-    paths: ['docs/architecture/ci-cd-pipeline.md', 'README.md'],
-    expect: { run_code_quality: false, run_doc_sanity: true, run_build_example: false, primary: 'repo_docs' },
-    groups: { workflows: false, code: false, example_content: false, repo_docs: true, ignored: false },
+    name: 'toolkit docs (repo_docs) → doc-sanity + build-site, no code-quality, no example build (NFR-001)',
+    paths: ['docs/architecture/ci-cd-pipeline.md'],
+    expect: { run_code_quality: false, run_doc_sanity: true, run_build_example: false, run_build_site: true, primary: 'repo_docs' },
+    groups: { workflows: false, code: false, example_content: false, repo_docs: true, repo_meta: false, ignored: false },
+  },
+  {
+    name: 'repository Markdown (repo_meta) → doc-sanity only',
+    paths: ['README.md', 'agents/persona.md'],
+    expect: { run_code_quality: false, run_doc_sanity: true, run_build_example: false, run_build_site: false, primary: 'repo_meta' },
+    groups: { workflows: false, code: false, example_content: false, repo_docs: false, repo_meta: true, ignored: false },
+  },
+  {
+    name: 'CHANGELOG.md (rendered on the toolkit site) → build-site',
+    paths: ['CHANGELOG.md'],
+    expect: { run_code_quality: false, run_doc_sanity: true, run_build_example: false, run_build_site: true, primary: 'repo_docs' },
+    groups: { workflows: false, code: false, example_content: false, repo_docs: true, repo_meta: false, ignored: false },
+  },
+  {
+    name: 'site/ config (code) → code-quality + both builds',
+    paths: ['site/astro.config.mjs'],
+    expect: { run_code_quality: true, run_doc_sanity: true, run_build_example: true, run_build_site: true, primary: 'code' },
+    groups: { workflows: false, code: true, example_content: false, repo_docs: false, repo_meta: false, ignored: false },
   },
   {
     name: 'code-only → code-quality + doc-sanity + build-example',
@@ -92,9 +120,9 @@ const DERIVE_CASES = [
     groups: { workflows: false, code: true, example_content: false, repo_docs: false, ignored: false },
   },
   {
-    name: 'example_content → doc-sanity + build-example (no code-quality)',
+    name: 'example_content → doc-sanity + build-example (no code-quality, no build-site)',
     paths: ['example/docs/adr/0001.md'],
-    expect: { run_code_quality: false, run_doc_sanity: true, run_build_example: true, primary: 'example_content' },
+    expect: { run_code_quality: false, run_doc_sanity: true, run_build_example: true, run_build_site: false, primary: 'example_content' },
     groups: { workflows: false, code: false, example_content: true, repo_docs: false, ignored: false },
   },
   {
@@ -106,13 +134,13 @@ const DERIVE_CASES = [
   {
     name: 'workflows → everything',
     paths: ['.github/workflows/ci.yml'],
-    expect: { run_code_quality: true, run_doc_sanity: true, run_build_example: true, primary: 'workflows' },
+    expect: { run_code_quality: true, run_doc_sanity: true, run_build_example: true, run_build_site: true, primary: 'workflows' },
     groups: { workflows: true, code: false, example_content: false, repo_docs: false, ignored: false },
   },
   {
     name: 'ignored-only → no lanes (detect+ci-ok still run live)',
     paths: ['research/spike.md', 'notes/board.excalidraw'],
-    expect: { run_code_quality: false, run_doc_sanity: false, run_build_example: false, primary: 'ignored' },
+    expect: { run_code_quality: false, run_doc_sanity: false, run_build_example: false, run_build_site: false, primary: 'ignored' },
     groups: { workflows: false, code: false, example_content: false, repo_docs: false, ignored: true },
   },
   {
@@ -198,6 +226,16 @@ test('not paused: paused=false and the lanes run as usual', () => {
   const r = deriveChangeGroups(['src/scripts/check-links.mjs']);
   assert.equal(r.paused, false);
   assert.equal(r.run_code_quality, true);
+});
+
+test('paused: run_build_site is false too', () => {
+  assert.equal(deriveChangeGroups(['docs/a.md'], { paused: true }).run_build_site, false);
+});
+
+test('formatOutputs carries repo_meta and run_build_site', () => {
+  const out = formatOutputs(deriveChangeGroups(['docs/a.md', 'README.md']));
+  assert.match(out, /^repo_meta=true$/m);
+  assert.match(out, /^run_build_site=true$/m);
 });
 
 test('formatOutputs carries paused', () => {

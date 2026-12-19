@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "mission_slug": "publish-toolkit-docs-site-01MA6E4S",
+  "mission_id": "01MA6E4SJR8S4H57MYV9NX1T1H",
+  "mission_branch": "kitty/mission-publish-toolkit-docs-site-01MA6E4S",
+  "target_branch": "main",
+  "lanes": [
+    {
+      "lane_id": "lane-a",
+      "wp_ids": [
+        "WP01"
+      ],
+      "write_scope": [
+        ".kittify/charter/charter.md",
+        ".kittify/charter/charter.yaml",
+        ".kittify/charter/interview/answers.yaml",
+        "docs/adr/0092-publish-the-toolkit-docs-site.md",
+        "docs/architecture/ci-cd-pipeline.md",
+        "docs/changelog/unreleased/publish-toolkit-docs-site.md",
+        "docs/ops/ci-cd.md"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-b",
+      "wp_ids": [
+        "WP02"
+      ],
+      "write_scope": [
+        ".github/actions/build-site/**",
+        "example/src/changelog-loader.ts",
+        "example/src/content.config.ts",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "site/**",
+        "src/lib/repo-changelog/**"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "workspace"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-d",
+      "wp_ids": [
+        "WP04"
+      ],
+      "write_scope": [
+        "example/astro.config.mjs",
+        "example/docs/_meta/tom-annex.snapshot.json",
+        "example/docs/context/evidence-index/index.md",
+        "example/docs/guides/markua-showcase.md",
+        "playwright.config.ts",
+        "src/package.json",
+        "src/scripts/assert-build-artifacts.mjs",
+        "src/tests/example-adopter.test.ts",
+        "src/tests/glossary-build-warning.test.ts",
+        "src/tests/old-example-links.test.ts",
+        "src/tests/toc-rail-build-html.test.ts",
+        "tests/a11y/markua.spec.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [],
+      "parallel_group": 0
+    },
+    {
+      "lane_id": "lane-c",
+      "wp_ids": [
+        "WP03"
+      ],
+      "write_scope": [
+        "docs/README.md",
+        "docs/_meta/sections.yaml",
+        "docs/adr/0013-m1-chrome-substrate-single-layer.md",
+        "docs/adr/0023-diagram-render-and-metadata-seam.md",
+        "docs/adr/0026-glossary-source-and-generation-seam.md",
+        "docs/adr/0030-markua-preprocess-to-directive.md",
+        "docs/architecture/markua.md",
+        "docs/changelog/2026-08-22-architecture-design-pass.md",
+        "docs/changelog/2026-08-22-markdown-extensions-research.md",
+        "docs/context/convention.md",
+        "docs/context/domain.md",
+        "docs/guides/adopting.md",
+        "docs/guides/authoring.md",
+        "docs/guides/mcp-server-quickstart.md",
+        "docs/migrations/**",
+        "docs/ops/releasing.md",
+        "docs/plans/**",
+        "src/scripts/validate-frontmatter.mjs",
+        "src/tests/validate-frontmatter-related-draft.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-b"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-e",
+      "wp_ids": [
+        "WP05"
+      ],
+      "write_scope": [
+        "docs/guides/consumer-setup.md",
+        "example/docs/README.md",
+        "example/docs/guides/README.md",
+        "example/docs/guides/getting-started.md",
+        "example/docs/guides/install.md",
+        "example/url-baseline.txt",
+        "src/tests/install-guide.test.ts",
+        "src/tests/route-shaping.test.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "legacy-cleanup"
+      ],
+      "depends_on_lanes": [
+        "lane-d"
+      ],
+      "parallel_group": 1
+    },
+    {
+      "lane_id": "lane-f",
+      "wp_ids": [
+        "WP06"
+      ],
+      "write_scope": [
+        ".github/filters.yml",
+        ".github/scripts/assemble-pages.mjs",
+        ".github/scripts/ci-ok-decision.mjs",
+        ".github/scripts/ci-ok-decision.test.mjs",
+        ".github/scripts/derive-change-groups.mjs",
+        ".github/scripts/derive-change-groups.test.mjs",
+        ".github/workflows/ci.yml",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/nightly.yml",
+        "src/tests/assemble-pages.test.ts",
+        "src/tests/draft-publication-workflows.test.ts",
+        "src/tests/plantuml-workflow-services.test.ts",
+        "tests/a11y/site-smoke.spec.ts"
+      ],
+      "predicted_surfaces": [
+        "api",
+        "artifact-rendering"
+      ],
+      "depends_on_lanes": [
+        "lane-a",
+        "lane-b",
+        "lane-d"
+      ],
+      "parallel_group": 1
+    }
+  ],
+  "computed_at": "2026-12-19T06:31:16.502775+00:00",
+  "computed_from": "dependency_graph+ownership",
+  "planning_artifact_wps": [],
+  "planning_commit_sha": "0c81994320952cc09ea5767e9bfe8fab54f1fd01"
+}

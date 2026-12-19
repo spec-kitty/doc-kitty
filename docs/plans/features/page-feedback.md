@@ -1,8 +1,8 @@
 ---
 title: Page feedback
 description: "Toggleable edit-this-page and comment affordances, from a host edit link to section-anchored comments."
-doc_status: draft
-updated: 2026-11-11T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Feature
 kind: Feature
 moscow:

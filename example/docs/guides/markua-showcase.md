@@ -245,7 +245,7 @@ host:
 
 {caption: "The original Macintosh", height: 240, align: left}
 
-![alt text is overridden by caption](https://open-kitty.github.io/doc-kitty/macintosh.svg)
+![alt text is overridden by caption](https://open-kitty.github.io/doc-kitty/example/macintosh.svg)
 
 <!-- rows 17 (web passthrough), 19 (caption), 22 (height) -->
 

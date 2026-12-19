@@ -1,8 +1,8 @@
 ---
 title: Section registry
 description: "The docs/_meta/sections.yaml schema: how sections are labelled, ordered, typed, and filtered into the generated surfaces."
-doc_status: draft
-updated: 2026-08-28T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Reference
 authors:
@@ -78,6 +78,9 @@ sections:
 | `purpose` | no | One-line description. **Wired** as the llms.txt section blurb FALLBACK: the emitted blurb is the section `README` description **??** this `purpose` (README wins). A section with neither gets no blurb line. |
 | `feeds` | no | Which generated surfaces include this section's pages (**wired**). **Omitting it feeds ALL FOUR surfaces** (absent = all). Composes with the per-page publication / `agent` gating — see the semantics below. |
 | `pdf` | no | The section's PDF settings ([ADR-0081](../adr/0081-print-and-pdf-output-from-built-html-via-chromium.md)). `true` or `false` sets whether the section has its own PDF at `/pdf/<id>.pdf`. The mapping `{ section: true\|false, site: main\|appendix\|omit }` also places the section in the whole-site PDF. An absent `section` takes the site default (`pdf.sections` in `defineDocKittyIntegrations`, off by default). An invalid value is an advisory warning, and the site default applies. Both registry readers carry it, so the build, the gates and `dockitty-pdf` agree. See [Printing and PDF](../guides/printing-and-pdf.md). |
+| `icon` | no | The section's sidebar icon: `fa-<name>` for Font Awesome solid, or a Starlight built-in icon name. It wins over the section index page's `sidebar.icon`. The sidebar-icons integration and the frontmatter gate check the name. A non-string value fails the registry load. |
+| `sidebar.childCap` | no | The sidebar child cap for every hub in the section ([ADR-0084](../adr/0084-sidebar-child-cap.md)). It sits between the hub's own `sidebar_child_cap` and the site's `sidebar.childCap` (default 50). A positive whole number; any other value, or an unknown `sidebar` key, fails the registry load. |
+| `hub.pageSize` | no | The listing page size for every paged hub in the section ([ADR-0089](../adr/0089-paged-hub-listing.md)). It sits between the hub's own `hub_page_size` and the site's `hub.pageSize` (default 50). A positive whole number; any other value, or an unknown `hub` key, fails the registry load. |
 
 `version` marks the schema version so a future change is detectable.
 

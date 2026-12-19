@@ -153,3 +153,72 @@ describe('ci.yml: the PR gate builds with drafts on and asserts the drafts-off b
     }
   });
 });
+
+// --- The toolkit docs site (ADR-0093): published with drafts off, from one
+// build definition, deployed with the example in one assembled artifact. ------
+
+describe('the toolkit docs site: one build definition, drafts off when it ships (NFR-002)', () => {
+  it('the shared build-site action builds the site and never sets DK_PUBLISH_DRAFTS', () => {
+    const action = withoutComments(readRepo('.github/actions/build-site/action.yml'));
+    expect(action.length, 'non-vacuity: the action was read').toBeGreaterThan(10);
+    expect(action.some((line) => /run:\s*pnpm build:site\s*$/.test(line)), 'the action runs the site build').toBe(true);
+    expect(action.filter((line) => line.includes(SETTING))).toEqual([]);
+  });
+
+  it('ci.yml build-site builds with drafts on through the shared action, then gates a drafts-off build', () => {
+    const job = jobLines(readRepo('.github/workflows/ci.yml'), 'build-site');
+    const steps = stepsOf(job);
+    expect(envOf(job, 4)[SETTING], `ci.yml build-site job-level ${SETTING}`).toBe('on');
+    const mainAt = steps.findIndex((s) => s.uses === './.github/actions/build-site');
+    expect(mainAt, 'the main build uses the shared build-site action').toBeGreaterThanOrEqual(0);
+    const offAt = steps.findIndex((s) => s.env[SETTING] === 'off' && /^pnpm build:site\b/.test(s.run));
+    expect(offAt, 'a `pnpm build:site` step with DK_PUBLISH_DRAFTS off').toBeGreaterThan(mainAt);
+    const outDir = steps[offAt].env.DK_OUTDIR;
+    expect(outDir).toBe('dist-nodrafts');
+    // Every gate after the drafts-off build reads that output, so what is gated ships.
+    const gates = steps.slice(offAt + 1).filter((s) => /^node \S+(assert-site-artifacts|assert-no-broken-links|assert-changelog-page)\.mjs/.test(s.run));
+    expect(gates.map((s) => s.run.split(' ')[1]).sort()).toEqual([
+      '.github/scripts/assert-site-artifacts.mjs',
+      'src/scripts/assert-changelog-page.mjs',
+      'src/scripts/assert-no-broken-links.mjs',
+    ]);
+    for (const gate of gates) expect(gate.run, gate.name).toContain(`site/${outDir}`);
+  });
+});
+
+describe('deploy.yml: both sites, one artifact (FR-009, ADR-0093)', () => {
+  const deploy = readRepo('.github/workflows/deploy.yml');
+  const build = jobLines(deploy, 'build');
+  const steps = stepsOf(build);
+
+  it('a push that changes only the toolkit docs (repo_docs) deploys', () => {
+    const gate = build.find((line) => line.trim().startsWith('if:')) ?? '';
+    const condition = build.slice(build.indexOf(gate), build.indexOf(gate) + 8).join('\n');
+    expect(condition, 'the build gate').toContain("needs.detect-changes.outputs.repo_docs == 'true'");
+    expect(condition, 'control: the gate is the one that names the deployable groups').toContain("needs.detect-changes.outputs.example_content == 'true'");
+    const detect = jobLines(deploy, 'detect-changes');
+    expect(detect.join('\n'), 'detect-changes exposes repo_docs').toContain('repo_docs: ${{ steps.filter.outputs.repo_docs }}');
+  });
+
+  it('builds both sites with the shared actions, assembles them, and uploads exactly the assembly', () => {
+    const uses = steps.map((s) => s.uses);
+    const example = uses.indexOf('./.github/actions/build-example');
+    const site = uses.indexOf('./.github/actions/build-site');
+    expect(example, 'the example build').toBeGreaterThanOrEqual(0);
+    expect(site, 'the toolkit site build').toBeGreaterThanOrEqual(0);
+    const assemble = steps.findIndex((s) => s.run.startsWith('node .github/scripts/assemble-pages.mjs site/dist example/dist pages-dist'));
+    expect(assemble, 'the assembly runs after both builds').toBeGreaterThan(Math.max(example, site));
+    const uploads = steps.filter((s) => s.uses.startsWith('actions/upload-pages-artifact@'));
+    expect(uploads, 'exactly one Pages artifact').toHaveLength(1);
+    expect(steps.indexOf(uploads[0])).toBeGreaterThan(assemble);
+    const uploadAt = build.findIndex((line) => line.includes('actions/upload-pages-artifact@'));
+    expect(build.slice(uploadAt, uploadAt + 4).join('\n'), 'the upload is the assembled tree').toContain('path: pages-dist');
+  });
+
+  it('prints each site at its own base before the assembly', () => {
+    const print = steps.find((s) => s.run.includes('dockitty-pdf.mjs'));
+    expect(print, 'the PDF step').toBeDefined();
+    expect(print!.run).toContain('--dist example/dist --base /doc-kitty/example');
+    expect(print!.run).toContain('--dist site/dist --base /doc-kitty');
+  });
+});

@@ -1,8 +1,11 @@
-# Mainline-only, path-gated GitHub Pages deploy.
+# Mainline-only, path-gated GitHub Pages deploy of TWO sites in one artifact
+# (ADR-0093): the toolkit's own docs (site/, base /doc-kitty) at the root and the
+# example (example/, base /doc-kitty/example) under example/. Pages serves one
+# artifact per repository.
 #
 # Design: docs/architecture/ci-cd-pipeline.md; contracts under
 # kitty-specs/ci-cd-pipeline-01M0N1DZ/contracts/. Requirements: FR-013 (path-gated
-# mainline deploy), FR-014 (no redeploy for repo_docs-only), FR-015 (reuse the ONE
+# mainline deploy), FR-014 (no redeploy for repo_meta-only; ADR-0093 deploys repo_docs), FR-015 (reuse the ONE
 # build definition), FR-020 (base-repo-only trigger), C-003 (mainline only),
 # NFR-007 (serialize publishes; never cancel an in-flight one).
 #
@@ -38,6 +41,7 @@ jobs:
     outputs:
       code: ${{ steps.filter.outputs.code }}
       example_content: ${{ steps.filter.outputs.example_content }}
+      repo_docs: ${{ steps.filter.outputs.repo_docs }}
       workflows: ${{ steps.filter.outputs.workflows }}
     steps:
       - name: Checkout
@@ -51,8 +55,10 @@ jobs:
           filters: .github/filters.yml
 
   # --- Build: only when a deployable group changed (or a manual dispatch). -----
-  # Gate = code || example_content || workflows (repo_docs-only push skips → no
-  # redeploy, FR-014). Reuses the shared composite build (FR-015) — NO second
+  # Gate = code || example_content || repo_docs || workflows. A push that touches
+  # only repo_meta (agents/, root Markdown other than CHANGELOG.md) skips → no
+  # redeploy (FR-014; repo_docs is deployed since ADR-0093). Reuses the shared
+  # composite builds (FR-015) — NO second
   # astro/pnpm build authored here, and NO `assert:artifacts` (that is the PR-gate
   # step; contracts/build-example-action.contract.md).
   build:
@@ -61,6 +67,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       needs.detect-changes.outputs.code == 'true' ||
       needs.detect-changes.outputs.example_content == 'true' ||
+      needs.detect-changes.outputs.repo_docs == 'true' ||
       needs.detect-changes.outputs.workflows == 'true'
     runs-on: ubuntu-latest
     # Build-render infra (#13 WP03 / FR-009), the same as the CI build-example job
@@ -104,13 +111,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      # @beoe render cache (#13 WP03 / FR-009) — same key as the CI lane so a mainline
-      # deploy reuses the warm cache and unchanged diagrams skip Chromium.
+      # @beoe render cache (#13 WP03 / FR-009). One cache for both sites, so its key
+      # hashes both docs trees and differs from each CI lane's key; the shared
+      # `beoe-mermaid-` restore prefix still warms it from build-example's cache.
       - name: Restore @beoe diagram render cache
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: .beoe-cache
-          key: beoe-mermaid-${{ runner.os }}-${{ hashFiles('example/docs/**/*.md', 'example/docs/**/*.mdx', 'src/lib/config.ts', 'pnpm-lock.yaml') }}
+          key: beoe-mermaid-${{ runner.os }}-${{ hashFiles('example/docs/**/*.md', 'example/docs/**/*.mdx', 'docs/**/*.md', 'docs/**/*.mdx', 'src/lib/config.ts', 'pnpm-lock.yaml') }}
           restore-keys: |
             beoe-mermaid-${{ runner.os }}-
 
@@ -130,6 +138,12 @@ jobs:
       - name: Build example site
         uses: ./.github/actions/build-example
 
+      # The toolkit's own docs site (ADR-0093), with the build definition the
+      # build-site CI lane uses, drafts off like the example (DK_PUBLISH_DRAFTS
+      # in this job's env).
+      - name: Build the toolkit docs site
+        uses: ./.github/actions/build-site
+
       # The section and whole-site PDFs (ADR-0081, #397), printed from the dist this
       # job just built (drafts off) with the Chromium the composite installed, and
       # published with the site at /pdf/<name>.pdf. Main only: this workflow never runs
@@ -138,16 +152,23 @@ jobs:
       - name: Print the PDFs
         run: |
           export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
-          node src/scripts/dockitty-pdf.mjs --dist example/dist --base /doc-kitty
+          node src/scripts/dockitty-pdf.mjs --dist example/dist --base /doc-kitty/example
           node src/scripts/assert-pdf-artifacts.mjs example/dist
+          node src/scripts/dockitty-pdf.mjs --dist site/dist --base /doc-kitty
+          node src/scripts/assert-pdf-artifacts.mjs site/dist
+
+      # One artifact: the toolkit site at the root, the example under example/.
+      # Fails when the toolkit site emits an example/ route (ADR-0093).
+      - name: Assemble the Pages artifact
+        run: node .github/scripts/assemble-pages.mjs site/dist example/dist pages-dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: example/dist
+          path: pages-dist
 
   # --- Deploy: publish the built artifact to Pages. ---------------------------
-  # Depends on build; when build is gated out (repo_docs-only push) this skips too,
+  # Depends on build; when build is gated out (a repo_meta-only push) this skips too,
   # so no redeploy happens.
   deploy:
     needs: build

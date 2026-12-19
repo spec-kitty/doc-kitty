@@ -106,6 +106,10 @@ const findGroup = (nodes: Node[], label: string): Node => {
   return found;
 };
 const route = (slug: string): string => `${SITE_BASE}/${slug}/`;
+// The example builds at /doc-kitty/example (ADR-0093); the consumer-sidebar
+// fixture below keeps /doc-kitty.
+const EXAMPLE_BASE = '/doc-kitty/example';
+const exampleRoute = (slug: string): string => `${EXAMPLE_BASE}/${slug}/`;
 
 describe('WP04 — sidebar and TOC shaping in the built example', () => {
   let home = '';
@@ -161,18 +165,18 @@ describe('WP04 — sidebar and TOC shaping in the built example', () => {
     }
     // The repeated index entry reads "Overview"; a group whose index has its
     // own name keeps it.
-    expect(findGroup(tree, 'Guides').children![0]).toMatchObject({ label: 'Overview', href: route('guides') });
-    expect(findGroup(tree, 'Reference').children![0]).toMatchObject({ label: 'Glossary', href: route('glossary') });
+    expect(findGroup(tree, 'Guides').children![0]).toMatchObject({ label: 'Overview', href: exampleRoute('guides') });
+    expect(findGroup(tree, 'Reference').children![0]).toMatchObject({ label: 'Glossary', href: exampleRoute('glossary') });
   });
 
   it('lists each one-page glossary context as a link under the glossary, not as a group (#112)', () => {
     const reference = findGroup(tree, 'Reference').children!;
     expect(reference.filter((n) => n.children), 'Reference holds no subgroup').toEqual([]);
     expect(reference.map((n) => [n.label, n.href])).toEqual([
-      ['Glossary', route('glossary')],
-      ['hr', route('glossary/hr')],
-      ['rhetoric', route('glossary/rhetoric')],
-      ['shipping', route('glossary/shipping')],
+      ['Glossary', exampleRoute('glossary')],
+      ['hr', exampleRoute('glossary/hr')],
+      ['rhetoric', exampleRoute('glossary/rhetoric')],
+      ['shipping', exampleRoute('glossary/shipping')],
     ]);
   });
 
@@ -180,10 +184,10 @@ describe('WP04 — sidebar and TOC shaping in the built example', () => {
     // The section's own pages: links that are not a book folder shown as a link.
     const pages = findGroup(tree, 'Rhetoric').children!.filter((n) => !n.children && !n.href!.includes('/book-'));
     expect(pages.map((n) => n.href)).toEqual([
-      route('rhetoric'),
-      route('rhetoric/introduction'),
-      route('rhetoric/preamble'),
-      route('rhetoric/about-and-license'),
+      exampleRoute('rhetoric'),
+      exampleRoute('rhetoric/introduction'),
+      exampleRoute('rhetoric/preamble'),
+      exampleRoute('rhetoric/about-and-license'),
     ]);
   });
 
@@ -215,9 +219,9 @@ describe('WP04 — sidebar and TOC shaping in the built example', () => {
     const isBook = (n: Node): boolean => (n.children?.[0]?.href ?? n.href ?? '').includes('/book-');
     const hrefOf = (n: Node): string => (n.children ? n.children[0]!.href! : n.href!);
     expect(rhetoric.filter(isBook).map(hrefOf)).toEqual([
-      route('rhetoric/book-one'),
-      route('rhetoric/book-two'),
-      route('rhetoric/book-three'),
+      exampleRoute('rhetoric/book-one'),
+      exampleRoute('rhetoric/book-two'),
+      exampleRoute('rhetoric/book-three'),
     ]);
     const firstBook = rhetoric.findIndex(isBook);
     expect(rhetoric.slice(firstBook).every(isBook), 'section pages precede the book folders').toBe(true);
@@ -235,7 +239,7 @@ describe('WP04 — sidebar and TOC shaping in the built example', () => {
       ['Reference', 'glossary'],
     ];
     for (const [label, slug] of indexOf) {
-      expect(findGroup(tree, label).children![0]!.href, `first entry of "${label}"`).toBe(route(slug));
+      expect(findGroup(tree, label).children![0]!.href, `first entry of "${label}"`).toBe(exampleRoute(slug));
     }
     // Every nested group, whatever its label: the first entry is the index of
     // the directory its links live in.
@@ -272,8 +276,8 @@ describe('WP04 — sidebar and TOC shaping in the built example', () => {
       const flat = (nodes: Node[]): Node[] => nodes.flatMap((n) => (n.children ? flat(n.children) : [n]));
       return flat(sidebarTree(doc)).filter((n) => n.current).map((n) => n.href!);
     };
-    expect(current(deep)).toEqual([route('rhetoric/book-one/chapter-02')]);
-    expect(current(hub)).toEqual([route('context/audience')]);
+    expect(current(deep)).toEqual([exampleRoute('rhetoric/book-one/chapter-02')]);
+    expect(current(hub)).toEqual([exampleRoute('context/audience')]);
   });
 
   it('follows the shaped order in prev/next links', () => {
@@ -282,8 +286,8 @@ describe('WP04 — sidebar and TOC shaping in the built example', () => {
     const next = (doc: string): string | undefined =>
       /<a\b[^>]*\brel="next"[^>]*>/.exec(doc)?.[0].match(/href="([^"]*)"/)?.[1] ??
       /<a\b[^>]*href="([^"]*)"[^>]*\brel="next"/.exec(doc)?.[1];
-    expect(next(readOut('rhetoric/index.html'))).toBe(route('rhetoric/introduction'));
-    expect(next(readOut('rhetoric/book-one/index.html'))).toBe(route('rhetoric/book-one/chapter-01'));
+    expect(next(readOut('rhetoric/index.html'))).toBe(exampleRoute('rhetoric/introduction'));
+    expect(next(readOut('rhetoric/book-one/index.html'))).toBe(exampleRoute('rhetoric/book-one/chapter-01'));
   });
 
   it('names a section index by its title in prev/next, not "Overview" (#112)', () => {
@@ -291,9 +295,9 @@ describe('WP04 — sidebar and TOC shaping in the built example', () => {
     // Its paired control is the unit case "names pagination links by their
     // page titles", which proves the shaped tree does read "Overview".
     const flat = (nodes: Node[]): Node[] => nodes.flatMap((n) => (n.children ? flat(n.children) : [n]));
-    const links = flat(tree).filter((n) => n.href?.startsWith(SITE_BASE));
-    const before = links[links.findIndex((n) => n.href === route('guides')) - 1]!;
-    const page = readOut(`${before.href!.slice(SITE_BASE.length + 1)}index.html`);
+    const links = flat(tree).filter((n) => n.href?.startsWith(EXAMPLE_BASE));
+    const before = links[links.findIndex((n) => n.href === exampleRoute('guides')) - 1]!;
+    const page = readOut(`${before.href!.slice(EXAMPLE_BASE.length + 1)}index.html`);
     const nextTitle = /rel="next"[\s\S]*?<span class="link-title[^"]*">([^<]*)<\/span>/.exec(page)?.[1];
     expect(nextTitle, `next link on ${before.href}`).toBe('Guides');
   });

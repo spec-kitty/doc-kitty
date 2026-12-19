@@ -25,7 +25,7 @@ non-authored). Pairs with
 [ADR-0027](./0027-auto-link-resolution-scoping-and-term-directive.md) (resolution +
 auto-link) and [ADR-0025](./0025-glossary-on-this-page-block-and-remark-render-channel.md)
 (the per-page block). Grounded in
-[findings-D](../../research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md)
+[findings-D](https://github.com/open-kitty/doc-kitty/blob/main/research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md)
 topics 1–2.
 
 ## Context

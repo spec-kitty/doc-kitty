@@ -7,7 +7,7 @@
 # These globs encode EXACTLY the binding change-surface map (spec.md
 # §"Change-surface map"). paths-filter is MULTI-match: one file may match several
 # of these groups. First-match precedence (workflows → code → example_content →
-# repo_docs → ignored) is NOT expressed here — it is applied deterministically by
+# repo_docs → repo_meta → ignored) is NOT expressed here — it is applied deterministically by
 # `.github/scripts/derive-change-groups.mjs`, which this job invokes over the raw
 # per-group booleans. Keep the globs here; keep the precedence there.
 
@@ -37,6 +37,15 @@ code:
   - 'example/*.mjs'
   - 'example/*.js'
   - 'example/*.json'
+  # The toolkit docs site's code and config (ADR-0093).
+  - 'site/src/**'
+  - 'site/*.ts'
+  - 'site/*.mjs'
+  - 'site/*.js'
+  - 'site/*.json'
+  # The toolkit site's accessibility smoke and its config (ADR-0093).
+  - 'tests/a11y-site/**'
+  - 'playwright.site.config.ts'
   - 'package.json'
   - 'pnpm-lock.yaml'
   - 'pnpm-workspace.yaml'
@@ -60,9 +69,16 @@ example_content:
   - 'example/scenarios/**'
   - 'example/.contextive/**'
 
-# repo_docs — non-deployed project docs → doc-sanity only.
+# repo_docs — the toolkit docs site's content, deployed at /doc-kitty/
+# (ADR-0093) → doc-sanity + build-site. CHANGELOG.md is rendered on the site.
 repo_docs:
   - 'docs/**'
+  - 'CHANGELOG.md'
+  # The toolkit site's static assets, like example/public/** for the example.
+  - 'site/public/**'
+
+# repo_meta — repository Markdown that is not deployed → doc-sanity only.
+repo_meta:
   - 'agents/**'
   - '*.md'
 

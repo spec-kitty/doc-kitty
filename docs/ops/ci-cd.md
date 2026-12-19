@@ -2,7 +2,7 @@
 title: Activating and operating CI/CD
 description: How a repository admin turns the CI/CD pipeline into a required merge gate and operates its path-scoped lanes.
 doc_status: active
-updated: 2026-12-12T00:00:00Z
+updated: 2026-12-19T00:00:00Z
 type: Operations
 kind: How-To
 authors:
@@ -11,6 +11,7 @@ tags: [ci, cd, ops, github-actions]
 related:
   - architecture/ci-cd-pipeline
   - adr/0007-ci-cd-path-scoped-lanes
+  - adr/0093-publish-the-toolkit-docs-site
 ---
 
 # Activating and operating CI/CD
@@ -22,8 +23,9 @@ checklist to make it a real gate and the notes to operate it afterwards.
 
 The mechanics behind the lanes live in the
 [CI/CD pipeline design](../architecture/ci-cd-pipeline.md) and
-[ADR-0007](../adr/0007-ci-cd-path-scoped-lanes.md); this page does not repeat
-them.
+[ADR-0007](../adr/0007-ci-cd-path-scoped-lanes.md), amended by
+[ADR-0093](../adr/0093-publish-the-toolkit-docs-site.md); this page does not
+repeat them.
 
 ## Activate the gate
 
@@ -96,8 +98,9 @@ it merges.
 1. Open **Settings → Pages**.
 2. Set **Source** to **GitHub Actions**.
 
-The deploy workflow publishes the built example site to Pages on pushes to
-`main`. Without this source setting, the deploy job has nowhere to publish.
+The deploy workflow publishes two sites in one Pages artifact on pushes to
+`main`: the toolkit docs at the site root and the example under `/example/`.
+Without this source setting, the deploy job has nowhere to publish.
 
 ## Operating notes
 
@@ -109,9 +112,10 @@ skips.
 
 | Change group | Lanes that run |
 |---|---|
-| `code` | code-quality, doc-sanity, build-example |
+| `code` | code-quality, doc-sanity, build-example, build-site |
 | `example_content` | doc-sanity, build-example |
-| `repo_docs` | doc-sanity |
+| `repo_docs` (`docs/**`, `CHANGELOG.md`) | doc-sanity, build-site |
+| `repo_meta` (`agents/**`, other root Markdown) | doc-sanity |
 | `workflows` | everything (CI logic itself changed) |
 | `ignored` | none |
 
@@ -125,8 +129,9 @@ section and whole-site PDFs from the drafts-off build, checks them, and prints
 them a second time to prove the bytes do not change. It is **advisory**: `ci-ok`
 does not need it, so a red `pdf` run never blocks a merge. Read its log, and the
 `example-pdf` artifact, for the PDFs themselves. The deploy on `main` prints the
-PDFs the same way and publishes them with the site. A print failure there fails
-the deploy. See [Printing and PDF](../guides/printing-and-pdf.md).
+PDFs of both sites the same way, each at its own base, and publishes them with
+the sites. A print failure there fails the deploy. See
+[Printing and PDF](../guides/printing-and-pdf.md).
 
 The [lane matrix](../architecture/ci-cd-pipeline.md#lane-matrix) in the design
 doc is authoritative, including the reasons each lane runs where it does.
@@ -165,12 +170,13 @@ first, which re-runs the check.
 
 ### Nightly smoke and the deployed-since marker
 
-A scheduled nightly flow exercises the live deployed site (link rot, SEO, a
-subset of accessibility). It **reports**; it never gates a merge. To avoid
-burning minutes on nights with no new deploy, it first compares the live Pages
-deployment SHA against the SHA recorded by the previous run, persisted in a
-durable git-ref marker. If the two match, the run exits early. Otherwise it runs
-the suite and updates the marker to the deployed SHA. See
+A scheduled nightly flow exercises both live sites, the toolkit docs and the
+example (link rot, SEO, a subset of accessibility). It **reports**; it never
+gates a merge. To avoid burning minutes on nights with no new deploy, it first
+compares the live Pages deployment SHA against the SHA recorded by the previous
+run, persisted in a durable git-ref marker. If the two match, the run exits
+early. Otherwise it runs the suite and updates the marker to the deployed SHA.
+See
 [nightly smoke](../architecture/ci-cd-pipeline.md#nightly-smoke--post-deploy-monitoring)
 for the full gate and suite.
 
@@ -183,7 +189,9 @@ skipped lane never turns it red. To find the cause:
    itself. `ci-ok` only aggregates; the real failure is upstream.
 2. Read that lane's log. Typical causes: doc-sanity (frontmatter, dangling
    link, markdownlint, or Vale), code-quality (typecheck, lint, or unit test),
-   or build-example (Astro build or a missing build artifact).
+   build-example or build-site (Astro build of the example or of the toolkit
+   docs site, a missing build artifact, a broken link, or an accessibility
+   violation on the toolkit site).
 3. Fix the change, push, and let the same lane re-run. `ci-ok` goes green once
    every applicable lane passes.
 

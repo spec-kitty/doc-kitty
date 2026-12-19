@@ -1,8 +1,8 @@
 ---
 title: Kitty packs in doc-kitty
 description: "Research on first-class support for Spec Kitty packs: what a pack is under the charter's contract, what open-packs and core do today, and which pack behaviour doc-kitty should own."
-doc_status: draft
-updated: 2026-11-13T00:00:00Z
+doc_status: active
+updated: 2026-12-19T00:00:00Z
 type: Architecture
 kind: Explanation
 tags: [packs, doctrine, generated, charter, open-packs]

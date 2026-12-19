@@ -19,12 +19,14 @@ import { REDIRECT_STUB_RE } from '../lib/legacy-html-redirects.mjs';
 const DIAGRAM_LANGUAGE = '(?:mermaid|plantuml)';
 /** An attribute value, quoted either way or unquoted: `name="… x …"`, `name='x'`, `name=x`. */
 const attrHas = (name, word) => `\\b${name}\\s*=\\s*(?:"[^"]*\\b${word}\\b[^"]*"|'[^']*\\b${word}\\b[^']*'|${word}\\b)`;
+/** Inside a real start tag, so escaped prose (`&#x3C;div class="…">` in a code span) never matches. */
+const IN_TAG = '<[a-z][\\w-]*\\b[^>]*';
 const FIGURE_OPEN_RE = new RegExp(`<figure\\b[^>]*${attrHas('class', 'dk-diagram')}[^>]*>`, 'gi');
 const CHECKS = [
   [new RegExp(`<pre\\b[^>]*${attrHas('data-language', DIAGRAM_LANGUAGE)}`, 'gi'), 'raw diagram code block (the fence shipped as code)'],
-  [new RegExp(attrHas('class', `language-${DIAGRAM_LANGUAGE}`), 'gi'), 'raw diagram code block (the fence shipped as code)'],
+  [new RegExp(IN_TAG + attrHas('class', `language-${DIAGRAM_LANGUAGE}`), 'gi'), 'raw diagram code block (the fence shipped as code)'],
   [new RegExp(`<pre\\b[^>]*${attrHas('class', 'mermaid')}`, 'gi'), 'client-rendered <pre class="mermaid"> (not drawn at build time)'],
-  [new RegExp(attrHas('class', 'plantuml-error'), 'gi'), 'plantuml-error block (the diagram failed to render)'],
+  [new RegExp(IN_TAG + attrHas('class', 'plantuml-error'), 'gi'), 'plantuml-error block (the diagram failed to render)'],
 ];
 const PLANTUML_LOAD_RE =
   /plantuml\.com\/plantuml\/(?:svg|png|img|txt|uml)\/[^\s"'<>]*|\b(?:src|srcset|data|poster)\s*=\s*["']?[^"'\s>]*plantuml\.com[^"'\s>]*/i;

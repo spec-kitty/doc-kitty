@@ -8,12 +8,12 @@
 // the colour scheme, so those run in `light` and skip in `dark`.
 import { test, expect, type Browser, type Page, type TestInfo } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { BASE, ROUTES, TOC_RAIL_TOGGLE, WCAG_TAGS, isLightProject } from './routes';
+import { BASE, FIXTURE_BASE, ROUTES, TOC_RAIL_TOGGLE, WCAG_TAGS, isLightProject } from './routes';
 import { gotoInMode, modeOf } from './mode';
 import { collectTargets, targetSizeFailures } from './helpers/targets';
 
 const BOOK_ONE = `${BASE}/rhetoric/book-one/`;
-const FIXTURE_PAGE = `${BASE}/guides/getting-started/`;
+const FIXTURE_PAGE = `${FIXTURE_BASE}/guides/getting-started/`;
 /** Three blocks and an outline, so the rail's toggle is on the same page. */
 const WITH_RAIL = `${BASE}/rhetoric/book-one/chapter-08/`;
 const WITH_RAIL_BLOCKS = 3;

@@ -22,7 +22,7 @@ Accepted. Establishes the M5 (Diagrams) rendering + accessibility seam; paired w
 [ADR-0024](./0024-diagram-token-promotion-and-brand-wiring.md) (token promotion + brand
 wiring). Client-side rendering only; the build-time static-SVG render is deferred
 (issue #13). Grounded in
-[findings-D](../../research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md)
+[findings-D](https://github.com/open-kitty/doc-kitty/blob/main/research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md)
 topic 4.
 
 ## Context
@@ -127,6 +127,6 @@ SVG; the mermaid-native accessibility statements are the designed path.
 
 - [ADR-0024](./0024-diagram-token-promotion-and-brand-wiring.md),
   [ADR-0022](./0022-reveal-integration-and-token-theme.md) (the deck client-script pattern).
-- [findings-D](../../research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md)
+- [findings-D](https://github.com/open-kitty/doc-kitty/blob/main/research/2026-08-21-astro-feature-discovery/findings-D-contextive-diagrams.md)
   topic 4; [astro-markdown-extensions](../architecture/research/astro-markdown-extensions.md).
 - Mermaid accessibility (`accTitle`/`accDescr`) and theming (`themeVariables`) docs.
