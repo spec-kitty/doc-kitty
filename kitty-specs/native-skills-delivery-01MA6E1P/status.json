@@ -151,6 +151,9 @@
       "last_event_id": "01MA6XXJM9FM5P7KEJDZFTB759",
       "last_transition_at": "2026-12-19T10:35:18.025067+00:00",
       "model": "__resolved_model_absent__",
+      "notes": [
+        "Ready for review: direction statements, consumer guide section, release step, changelog fragment, ADR-0092. Review note: doctrine/README.md 'What the directory holds' still says 'four procedures recast from the agents/ skills' (accurate history; candidate for that section's owner). ADR index regeneration also added the missing 0089-0091 rows and a 0040 date the base index lacked."
+      ],
       "provider": "__resolved_provider_absent__",
       "role": "implementer",
       "shell_pid": 25285,
