@@ -1,0 +1,8 @@
+{
+  "event": "completed",
+  "invocation_id": "01MA6DFPJ69CR8E35S37VFCE5K",
+  "completed_at": "2026-12-19T05:48:56.148001+00:00",
+  "outcome": "done",
+  "closed_by": "agent",
+  "evidence_ref": "/tmp/claude-0/s/367923480468/scratchpad/native-skills-assessment.md"
+}
