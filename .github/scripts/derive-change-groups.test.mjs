@@ -44,6 +44,9 @@ const CLASSIFY_CASES = [
   ['site/astro.config.mjs', 'code'],
   ['site/package.json', 'code'],
   ['site/src/content.config.ts', 'code'],
+  ['tests/a11y-site/site-smoke.spec.ts', 'code'],
+  ['playwright.site.config.ts', 'code'],
+  ['site/public/robots.txt', 'repo_docs'],
   // the deployed toolkit docs site's content (ADR-0092): docs/ and CHANGELOG.md.
   ['docs/architecture/ci-cd-pipeline.md', 'repo_docs'],
   ['CHANGELOG.md', 'repo_docs'],

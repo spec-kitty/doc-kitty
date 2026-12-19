@@ -44,6 +44,9 @@ export const GROUP_GLOBS = {
     'site/*.mjs',
     'site/*.js',
     'site/*.json',
+    // The toolkit site's accessibility smoke and its config.
+    'tests/a11y-site/**',
+    'playwright.site.config.ts',
     'package.json',
     'pnpm-lock.yaml',
     'pnpm-workspace.yaml',
@@ -53,7 +56,7 @@ export const GROUP_GLOBS = {
   example_content: ['example/docs/**', 'example/public/**', 'example/features/**', 'example/scenarios/**', 'example/.contextive/**'],
   // The toolkit docs site's content (ADR-0092): deployed, so it builds the site.
   // CHANGELOG.md is rendered at changelog/releases.
-  repo_docs: ['docs/**', 'CHANGELOG.md'],
+  repo_docs: ['docs/**', 'CHANGELOG.md', 'site/public/**'],
   // Repository Markdown that is not deployed: sanity checks only.
   repo_meta: ['agents/**', '*.md'],
   ignored: ['research/**', '**/*.excalidraw'],

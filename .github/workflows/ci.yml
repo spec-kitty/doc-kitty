@@ -520,16 +520,6 @@ jobs:
           path: test-results
           retention-days: 7
 
-  # --- Lane: pdf — print the section and whole-site PDFs (ADR-0081, #396). ------
-  # ADVISORY: this job is deliberately NOT in ci-ok's `needs` nor in REQUIRED_LANES
-  # (.github/scripts/ci-ok-decision.mjs), so a red run here never blocks a merge.
-  # Joining ci-ok is a maintainers' decision once the lane has been green for a
-  # while (ADR-0081 §6). Path-scoped like a11y (ADR-0007): it runs when build-example
-  # runs, so a change to this repo's own docs/ alone never triggers it. It consumes
-  # the DRAFTS-OFF dist build-example already uploads (the build the deploy
-  # publishes) and runs no second site build; Chromium comes from the same pinned
-  # Playwright container as the a11y lane. Steps: print, gate, determinism. The lane
-  # reads built output only and never runs a generated-section producer (#359).
   # --- Lane: build-site (code || repo_docs || workflows), ADR-0092. -----------
   # The toolkit's own docs site (site/, rendering docs/ at /doc-kitty/). It builds
   # with the SAME composite the deploy uses (./.github/actions/build-site), with
@@ -639,6 +629,16 @@ jobs:
           path: test-results
           retention-days: 7
 
+  # --- Lane: pdf — print the section and whole-site PDFs (ADR-0081, #396). ------
+  # ADVISORY: this job is deliberately NOT in ci-ok's `needs` nor in REQUIRED_LANES
+  # (.github/scripts/ci-ok-decision.mjs), so a red run here never blocks a merge.
+  # Joining ci-ok is a maintainers' decision once the lane has been green for a
+  # while (ADR-0081 §6). Path-scoped like a11y (ADR-0007): it runs when build-example
+  # runs, so a change to this repo's own docs/ alone never triggers it. It consumes
+  # the DRAFTS-OFF dist build-example already uploads (the build the deploy
+  # publishes) and runs no second site build; Chromium comes from the same pinned
+  # Playwright container as the a11y lane. Steps: print, gate, determinism. The lane
+  # reads built output only and never runs a generated-section producer (#359).
   pdf:
     needs: [detect-changes, build-example]
     if: needs.detect-changes.outputs.run_build_example == 'true'

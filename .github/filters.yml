@@ -43,6 +43,9 @@ code:
   - 'site/*.mjs'
   - 'site/*.js'
   - 'site/*.json'
+  # The toolkit site's accessibility smoke and its config (ADR-0092).
+  - 'tests/a11y-site/**'
+  - 'playwright.site.config.ts'
   - 'package.json'
   - 'pnpm-lock.yaml'
   - 'pnpm-workspace.yaml'
@@ -71,6 +74,8 @@ example_content:
 repo_docs:
   - 'docs/**'
   - 'CHANGELOG.md'
+  # The toolkit site's static assets, like example/public/** for the example.
+  - 'site/public/**'
 
 # repo_meta — repository Markdown that is not deployed → doc-sanity only.
 repo_meta:
