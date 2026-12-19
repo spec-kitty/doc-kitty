@@ -28,7 +28,7 @@ laid out as `writing` lays them out:
   `frontmatter-free-index`, `two-index-files-in-one-folder`,
   `editing-generated-output` and `status-in-the-wrong-field`;
 - the **Kitty structural-lint policy**, an asset under `assets/`:
-  `kitty-variation-structural-lint.config.yaml` and its descriptor.
+  `kitty_variation_structural_lint.config.yaml` and its descriptor.
 
 It states the convention, not the Astro toolkit.
 
@@ -39,7 +39,7 @@ tree under its default policy: the default does not sanction `presentations/`
 and does not exempt `log.md`. Run it with the Kitty policy instead:
 
 ```sh
-python docs_structural_lint.py --styleguide kitty-variation-structural-lint.config.yaml docs
+python docs_structural_lint.py --styleguide kitty_variation_structural_lint.config.yaml docs
 ```
 
 The policy sanctions the canonical sections, requires the canonical fields on

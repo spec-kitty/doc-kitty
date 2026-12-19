@@ -43,7 +43,7 @@ describe('the Kitty Variation doctrine', () => {
     for (const a of DOCTRINE_ARTIFACTS) {
       expect(at(a.path), a.path).toMatchObject({ expect: 'mapped', kind: kindOf[a.kind] ?? a.kind });
     }
-    expect(at('assets/kitty-variation-structural-lint.config.yaml')).toMatchObject({ expect: 'mapped', kind: 'asset-payload' });
+    expect(at('assets/kitty_variation_structural_lint.config.yaml')).toMatchObject({ expect: 'mapped', kind: 'asset-payload' });
     expect(DOCTRINE_ARTIFACTS.filter((a) => a.kind === 'anti_pattern').map((a) => a.id)).toEqual([
       'frontmatter-free-index',
       'two-index-files-in-one-folder',
@@ -53,14 +53,14 @@ describe('the Kitty Variation doctrine', () => {
   });
 
   it('gives the structural lint the Kitty Variation policy: its sections, required fields and a frontmatter-free log.md', () => {
-    const policy = parseYaml(read(`${PACK_DIR}/assets/kitty-variation-structural-lint.config.yaml`)).structural_lint_config;
+    const policy = parseYaml(read(`${PACK_DIR}/assets/kitty_variation_structural_lint.config.yaml`)).structural_lint_config;
     expect(policy.sanctioned_content_sections).toEqual(['index', ...Object.keys(SECTION_TYPE)]);
     expect(policy.sanctioned_content_sections).toContain('presentations');
     expect(policy.frontmatter_required_fields).toEqual([...CANONICAL_REQUIRED]);
     expect(policy.frontmatter_in_scope_exclusions).toContain('**/log.md');
     expect(policy.shadow_tree_nav_exemptions).toEqual([`${DEFAULT_INDEX_BASENAME}.md`, 'log.md']);
-    const asset = parseYaml(read(`${PACK_DIR}/assets/kitty-variation-structural-lint.config.yaml.asset.yaml`));
-    expect(asset.path).toBe('kitty-variation-structural-lint.config.yaml');
+    const asset = parseYaml(read(`${PACK_DIR}/assets/kitty_variation_structural_lint.config.yaml.asset.yaml`));
+    expect(asset.path).toBe('kitty_variation_structural_lint.config.yaml');
   });
 
   it('states every value of the vocabulary the validator enforces', () => {
