@@ -189,7 +189,7 @@ export default defineConfig({
         A11Y_PORT: String(TITLE_AS_INDEX_PORT),
         DK_A11Y_DIST: chromeDistPath('title-as-index'),
         DK_A11Y_EXPECT_DRAFTS: 'on',
-        // The chrome fixture keeps the base /doc-kitty; the example moved (ADR-0092).
+        // The chrome fixture keeps the base /doc-kitty; the example moved (ADR-0093).
         DK_A11Y_BASE: '/doc-kitty',
       },
     },

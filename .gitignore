@@ -104,7 +104,7 @@ example/dist-wp07-consumer-sidebar-test/
 # Draft-free example build asserted by CI next to the main build (WP05), and
 # served to the a11y lane's published projects (layout-guards-decisions WP08).
 example/dist-nodrafts/
-# The toolkit docs site's drafts-off build (ADR-0092): ci.yml's build-site lane
+# The toolkit docs site's drafts-off build (ADR-0093): ci.yml's build-site lane
 # builds it beside site/dist and checks the tree is clean afterwards.
 site/dist-nodrafts/
 

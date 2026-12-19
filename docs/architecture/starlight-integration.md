@@ -21,7 +21,6 @@ toolkit into Astro. It composes Starlight and the sitemap preset and adds the
 feed and agent-API links to the page `<head>`. This page expands the integration
 the [overview](./overview.md) names as a component.
 
-
 - **What the call returns** — the Astro integrations array a site spreads into
   its config; the single wiring point for consumers.
 - **Starlight configuration** — navigation from the section order, search, and
