@@ -27,22 +27,30 @@
  *        - every `pnpm exec dockitty-*` names a bin in node_modules/.bin;
  *        - every relative link resolves inside the skill directory (none is
  *          expected in the shipped skills);
- *        - every `https://github.com/open-kitty/doc-kitty/blob/v<version>/<path>`
- *          has `<version>` equal to the installed package version and `<path>`
- *          present in this repository's WORKING TREE. These URLs are checked
- *          OFFLINE against the working tree and never fetched, so the suite
- *          stays hermetic in CI;
+ *        - every repository link has one of the forms the drift gate accepts,
+ *          `https://github.com/open-kitty/doc-kitty/(blob|tree)/v<version>/<path>`
+ *          or `https://raw.githubusercontent.com/open-kitty/doc-kitty/v<version>/<path>`,
+ *          with `<version>` (full semver, prerelease included) equal to the
+ *          installed package version and `<path>` present in this repository's
+ *          WORKING TREE: a directory for `tree`, a file otherwise. These URLs
+ *          are checked OFFLINE against the working tree and never fetched, so
+ *          the suite stays hermetic in CI;
  *        - the forbidden source-tree patterns (`node src/`, `../../`,
  *          `pnpm generate:`) appear nowhere, code blocks included.
  *        Positive control: the same checker runs first over an inline seed with
- *        a bad link and a `node src/` command and must report both, or this
- *        script fails (a checker that cannot fail proves nothing).
+ *        one contradiction per check (a missing repo path, a version mismatch,
+ *        a link that isn't a blob/tree/raw URL, a `tree` link to a file, a raw
+ *        link to a missing path, a relative link leaving the skill directory,
+ *        a missing file inside it, a `node src/` command, an unknown bin) and
+ *        must report each, while the seed's valid blob/tree/raw links are not
+ *        reported, or this script fails (a checker that cannot fail proves
+ *        nothing).
  *
  * Exit 0 when every check passes; 1 with one `✖ [<check>] <skill>: …` line per
  * failure otherwise. Node's stdlib only.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,6 +66,12 @@ const ABSENT_SKILLS = ['doc-kitty-convert'];
 const HARNESS_ROOTS = { claude: '.claude/skills', agents: '.agents/skills' };
 const FORBIDDEN = ['node src/', '../../', 'pnpm generate:'];
 const REPO_URL = 'https://github.com/open-kitty/doc-kitty';
+const RAW_URL = 'https://raw.githubusercontent.com/open-kitty/doc-kitty';
+/** Full semver, prerelease included: `v0.9.0-rc.1` is not `v0.9.0`. */
+const SEMVER = String.raw`\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?`;
+const REPO_LINK = new RegExp(String.raw`^https:\/\/github\.com\/open-kitty\/doc-kitty\/(blob|tree)\/v(${SEMVER})\/(.+)$`);
+const RAW_LINK = new RegExp(String.raw`^https:\/\/raw\.githubusercontent\.com\/open-kitty\/doc-kitty\/v(${SEMVER})\/(.+)$`);
+const FORMS = `${REPO_URL}/(blob|tree)/v<version>/<path> or ${RAW_URL}/v<version>/<path>`;
 
 const failures = [];
 const fail = (check, skill, message) => failures.push(`[${check}] ${skill}: ${message}`);
@@ -92,20 +106,22 @@ export function checkSkillText(text, ctx) {
     else if (!existsSync(resolved)) add('relative-link', `\`${t}\` does not resolve inside the skill directory`);
   }
 
-  for (const m of text.matchAll(/https?:\/\/github\.com\/open-kitty\/doc-kitty[^\s)>`"'\]]*/g)) {
+  for (const m of text.matchAll(/https?:\/\/(?:github\.com|raw\.githubusercontent\.com)\/open-kitty\/doc-kitty[^\s)>`"'\]]*/g)) {
     const url = m[0].replace(/[.,;:]+$/, '');
-    const blob = url.match(/^https:\/\/github\.com\/open-kitty\/doc-kitty\/blob\/v([^/]+)\/(.+)$/);
-    if (!blob) {
-      add('repo-link', `\`${url}\` is not of the form ${REPO_URL}/blob/v<version>/<path>`);
+    const repo = url.match(REPO_LINK);
+    const raw = repo ? undefined : url.match(RAW_LINK);
+    if (!repo && !raw) {
+      add('repo-link', `\`${url}\` is not of the form ${FORMS}`);
       continue;
     }
-    const [, version, rawPath] = blob;
+    const [kind, version, rawPath] = repo ? [repo[1], repo[2], repo[3]] : ['raw', raw[1], raw[2]];
     if (version !== ctx.version) add('repo-link', `\`${url}\` pins v${version}, the installed package is v${ctx.version}`);
-    const rel = decodeURIComponent(rawPath.split('#')[0].split('?')[0]);
+    const rel = decodeURIComponent(rawPath.split('#')[0].split('?')[0]).replace(/\/+$/, '');
     const resolved = path.resolve(ctx.repoRoot, rel);
-    if (!resolved.startsWith(ctx.repoRoot + path.sep) || !existsSync(resolved)) {
-      add('repo-link', `\`${url}\`: ${rel} does not exist in the repository working tree`);
-    }
+    const stat = resolved.startsWith(ctx.repoRoot + path.sep) && existsSync(resolved) ? statSync(resolved) : undefined;
+    if (!stat) add('repo-link', `\`${url}\`: ${rel} does not exist in the repository working tree`);
+    else if (kind === 'tree' && !stat.isDirectory()) add('repo-link', `\`${url}\`: a tree link, but ${rel} is not a directory in the working tree`);
+    else if (kind !== 'tree' && !stat.isFile()) add('repo-link', `\`${url}\`: a ${kind} link, but ${rel} is not a file in the working tree`);
   }
 
   for (const pattern of FORBIDDEN) {
@@ -114,39 +130,67 @@ export function checkSkillText(text, ctx) {
   return problems;
 }
 
-/** Positive control: the checker must catch a bad link and a `node src/` command. */
+/** Positive control: the checker must catch one contradiction per check, and pass the valid links. */
 function selfTest() {
-  const seed = [
-    '---',
-    'name: seed',
-    'description: A seed that must fail.',
-    '---',
-    '',
-    'See [the convention](https://github.com/open-kitty/doc-kitty/blob/v0.0.0-seed/docs/no-such-file.md)',
-    'and [a sibling](../other-skill/SKILL.md).',
-    '',
-    '```sh',
-    'node src/scripts/scaffold.mjs',
-    'pnpm exec dockitty-no-such-bin',
-    '```',
-  ].join('\n');
-  const found = checkSkillText(seed, {
-    skillDir: path.join(tmpdir(), 'dk-skill-seed'),
-    bins: new Set(['dockitty-scaffold']),
-    version: '0.0.0-seed',
-    repoRoot: REPO_ROOT,
-  });
-  const has = (check, needle) => found.some((p) => p.check === check && p.message.includes(needle));
-  const expected = [
-    ['repo-link', 'docs/no-such-file.md'],
-    ['relative-link', '../other-skill/SKILL.md'],
-    ['forbidden', 'node src/'],
-    ['bin', 'dockitty-no-such-bin'],
-  ];
-  const missed = expected.filter(([c, n]) => !has(c, n));
-  for (const [c, n] of missed) fail('self-test', 'seed', `the checker did not report ${c} for \`${n}\``);
-  if (missed.length === 0) console.log(`✓ self-test: the seed is reported (${found.length} problems, incl. bad link and \`node src/\`)`);
-  return missed.length === 0;
+  const version = '0.0.0-seed.1';
+  const skillDir = mkdtempSync(path.join(tmpdir(), 'dk-skill-seed-'));
+  try {
+    // A real file inside the seed skill, so the missing one is missing for its own reason.
+    mkdirSync(path.join(skillDir, 'references'));
+    writeFileSync(path.join(skillDir, 'references', 'present.md'), '# present\n');
+    const seed = [
+      '---',
+      'name: seed',
+      'description: A seed that must fail.',
+      '---',
+      '',
+      `See [the convention](${REPO_URL}/blob/v${version}/docs/no-such-file.md)`,
+      'and [a sibling](../other-skill/SKILL.md).',
+      `An old pin: [convention](${REPO_URL}/blob/v0.0.1/docs/context/convention.md).`,
+      `A prerelease read short: [convention](${REPO_URL}/blob/v0.0.0/docs/context/agent-first.md).`,
+      `Not a file link: [issue](${REPO_URL}/issues/504).`,
+      `A tree link to a file: [tree](${REPO_URL}/tree/v${version}/docs/context/README.md).`,
+      `A raw link to nothing: ${RAW_URL}/v${version}/docs/no-such-raw.md.`,
+      'A [missing reference](references/missing.md) and a [present one](references/present.md).',
+      // The valid forms, which must NOT be reported.
+      `Valid: [blob](${REPO_URL}/blob/v${version}/docs/context/convention.md),`,
+      `[tree](${REPO_URL}/tree/v${version}/docs/context/) and`,
+      `${RAW_URL}/v${version}/docs/context/convention.md as text.`,
+      '',
+      '```sh',
+      'node src/scripts/scaffold.mjs',
+      'pnpm exec dockitty-no-such-bin',
+      '```',
+    ].join('\n');
+    const found = checkSkillText(seed, { skillDir, bins: new Set(['dockitty-scaffold']), version, repoRoot: REPO_ROOT });
+    const has = (check, needle) => found.some((p) => p.check === check && p.message.includes(needle));
+    const expected = [
+      ['repo-link', 'docs/no-such-file.md does not exist'],
+      ['repo-link', 'pins v0.0.1, the installed package'],
+      ['repo-link', 'pins v0.0.0, the installed package'],
+      ['repo-link', '/issues/504` is not of the form'],
+      ['repo-link', 'docs/context/README.md is not a directory'],
+      ['repo-link', 'docs/no-such-raw.md does not exist'],
+      ['relative-link', '`../other-skill/SKILL.md` leaves the skill directory'],
+      ['relative-link', '`references/missing.md` does not resolve inside the skill directory'],
+      ['forbidden', 'node src/'],
+      ['bin', 'dockitty-no-such-bin'],
+    ];
+    const missed = expected.filter(([c, n]) => !has(c, n));
+    for (const [c, n] of missed) fail('self-test', 'seed', `the checker did not report ${c} for \`${n}\``);
+    // Negative control on the same seed: the valid blob, tree and raw links and the
+    // present reference pass, so the checker discriminates rather than flagging every link.
+    const unexpected = found.filter((p) => !expected.some(([c, n]) => p.check === c && p.message.includes(n)));
+    for (const p of unexpected) fail('self-test', 'seed', `the checker reported a valid line: [${p.check}] ${p.message}`);
+    const ok = missed.length === 0 && unexpected.length === 0;
+    if (ok) {
+      console.log(`✓ self-test: the seed's ${expected.length} contradictions are reported and its valid blob/tree/raw links are not:`);
+      for (const [c, n] of expected) console.log(`    ${c}: ${n}`);
+    }
+    return ok;
+  } finally {
+    rmSync(skillDir, { recursive: true, force: true });
+  }
 }
 
 // ── T018: tarball contents ───────────────────────────────────────────────────
