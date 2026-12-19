@@ -161,9 +161,10 @@ flowchart TD
   - a known page rendered with its metadata-derived chrome.
   A small Node assertion script over `dist/` suffices at first; graduate to
   Playwright when interactive components (lightbox, term tooltips, decks) land.
-- **E2E / a11y** (deferred, own lane or nightly): Playwright + axe against the
-  built site — nav, search, diagram lightbox, glossary tooltips, deck rendering.
-  Aligns with the docs-accessibility doctrine; introduced with M2 components.
+- **E2E / a11y** (own lanes): Playwright + axe against the built sites. The
+  `a11y` lane covers the example's components (nav, search, diagram lightbox,
+  glossary tooltips, decks) with visual baselines; the `site-a11y` lane runs an
+  axe smoke over the toolkit docs site.
 
 ## Doc sanity checks
 
@@ -232,9 +233,10 @@ not gate merges.
 The suite runs against both published sites: the toolkit docs at the site root
 and the example at `/doc-kitty/example/`, each with its sitemap.
 
-**Playwright is deferred to M2** — so the nightly starts browser-light (tools that
-bring their own headless Chrome) and gains the click-through / visual / deep-a11y
-suite once components exist.
+The nightly stays browser-light (tools that bring their own headless Chrome).
+Click-through, visual and deep accessibility checks run per pull request in the
+`a11y` and `site-a11y` lanes instead; the M2 rows below record where they
+started.
 
 | Phase | Check | Tool (candidate) | What it catches |
 |---|---|---|---|
@@ -265,18 +267,18 @@ and console-error/failed-request rendering checks, all without Playwright.
 - *(Future, if the graph grows)* Turborepo/Nx task caching. Not warranted at the
   current size; plain pnpm plus path filters is enough.
 
-## Open questions
+## Settled questions
 
-1. **Smoke-run marker persistence.** A git ref (`smoke/last-run` tag or orphan
-   branch) or `actions/cache` for the "deployed since last run" gate. A git ref is
-   durable; cache eviction only causes a harmless extra run. Leaning git ref.
-2. **Where unit tests live.** Toolkit-only unit tests, with the example covered by
-   the build-integration lane. Leaning toolkit-only unit, example via integration.
+1. **Smoke-run marker persistence.** A git ref, `refs/smoke/last-run`
+   (`nightly.yml`). It is durable; cache eviction would only cause a harmless
+   extra run.
+2. **Where unit tests live.** Toolkit-only unit tests, with each site covered by
+   its build-integration lane.
 3. **Fork PRs and secrets.** Test and build lanes need no secrets, so they must
    pass on fork PRs. Deploy and the nightly's Deployments-API call use
    `GITHUB_TOKEN` and run only on the base repo.
 
-## Acceptance criteria (draft)
+## Acceptance criteria
 
 - A PR touching only `docs/**` runs `doc-sanity` and `build-site`; `code-quality`
   and `build-example` show as skipped, and `ci-ok` passes.

@@ -21,8 +21,6 @@ fourth is the agent-API. Each is a route handler a consuming site mounts as a
 short endpoint file. This page expands the surfaces the
 [overview](./overview.md) summarizes.
 
-<!-- Outline — to be fleshed out. One short section per surface. -->
-
 - **`sitemap-index.xml`** — the sitemap entry point. It links to `sitemap-0.xml`, which lists every published page whose section feeds `sitemap`, via the
   `@astrojs/sitemap` preset. Inclusion composes the per-page `doc_status` gate with
   the section-level `feeds` filter (a section that omits `feeds` feeds all four

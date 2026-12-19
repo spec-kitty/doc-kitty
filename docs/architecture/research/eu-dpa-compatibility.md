@@ -24,6 +24,15 @@ related:
 
 # EU DPA compatibility
 
+> [!NOTE]
+> **A research record, dated 2026-11.** Parts of the recommendation have
+> shipped since: the `tom_classification` field and measures catalog
+> ([ADR-0080](../../adr/0080-tom-classification-field-and-measures-catalog.md)),
+> the generated TOM annex (`/api/tom-annex.json`,
+> [TOM annex](../../guides/tom-annex.md)) and the operating-model templates
+> ([Operating model](../../guides/operating-model.md)). The gap tables below
+> describe DocKitty as it was when this page was written.
+
 > [!CAUTION]
 > **This page is not legal advice.** It is an engineering reading of public
 > texts, written for DocKitty maintainers. Items marked **⚖ counsel** need review
